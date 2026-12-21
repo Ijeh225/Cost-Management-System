@@ -1,0 +1,108 @@
+# Full Live End-to-End Test Plan (2026-12-21)
+
+Status: APPROVED IN PRINCIPLE, NOT STARTED. The owner confirmed the step list in chat before the test begins.
+
+Owner decisions (2026-12-21):
+- A permanent test branch is fine. It will be turned OFF at the end.
+- WhatsApp (not working now), email and AI are left out for now. Test them later, after the main tests.
+- All test money is posted into the accounting book marked TEST ONLY.
+
+Rules:
+- Every record is labelled `FULLTEST-20261221`; test emails end in `example.com`.
+- No code changes. If a step fails, stop, record it and tell the owner.
+- No passwords are written to any file.
+- Each step gets PASS, FAIL or SKIPPED with a short note. Results also go to `docs/LIVE_E2E_TEST_REGISTER.md`.
+
+| # | Part | Step | Result |
+| --- | --- | --- | --- |
+| 1 | A. Start | Check the app is up (health check) and log in as Owner | |
+| 2 | A. Start | Write down counts: branches, users, banks, clients, containers, invoices, payments, expenses | |
+| 3 | A. Start | Write down every bank balance | |
+| 4 | A. Start | Write down TEST ONLY book totals (trial balance, profit) | |
+| 5 | B. Branches | Create branch FULLTEST-20261221 with name, short code, address and phone | |
+| 6 | B. Branches | Create a second test branch using the "use head-office address/number" options | |
+| 7 | B. Branches | Edit branch 1 (change phone); check it saved | |
+| 8 | B. Branches | Open Branch Settings for branch 1, change a value, save, and check it | |
+| 9 | B. Branches | Check the new branch shows in branch filters and the "All branches" view | |
+| 10 | C. Users | Create a Branch Admin for branch 1 | |
+| 11 | C. Users | Create a Documentation staff user | |
+| 12 | C. Users | Create an Accounts staff user | |
+| 13 | C. Users | Create an Operations staff user (Transire, Shipping, Terminal, Pull-out desks) | |
+| 14 | C. Users | Create a Terminal Manager user | |
+| 15 | C. Users | Create a Delivery user | |
+| 16 | C. Users | Create a Security (gate) user | |
+| 17 | C. Users | Edit one user's desks; check the sidebar changes | |
+| 18 | C. Users | Turn one user off; check they cannot log in; turn them back on | |
+| 19 | C. Users | Log in as the Branch Admin; check they see only branch 1 | |
+| 20 | D. Banks | Create Bank 1 (name, account number, bank code, opening balance) | |
+| 21 | D. Banks | Create Bank 2 the same way | |
+| 22 | D. Banks | Add funds to Bank 1; check the balance goes up by the exact amount | |
+| 23 | D. Banks | Transfer from Bank 1 to Bank 2; check both balances | |
+| 24 | D. Banks | Open the Bank 1 statement; check opening + in - out = closing | |
+| 25 | D. Banks | Open the Bank 2 statement; check transfer in shows correctly | |
+| 26 | E. Settings | Change aging thresholds and reminder days; save; check; put back | |
+| 27 | E. Settings | Look at VAT setup and VAT codes (read only, no live tax rule changes) | |
+| 28 | F. Clients | Create test client FULLTEST-20261221 Client | |
+| 29 | F. Clients | Edit the client; check it saved | |
+| 30 | F. Clients | Open the client page and its statement | |
+| 31 | G. Containers | Add container 1 by hand (test client, branch 1) | |
+| 32 | G. Containers | Add container 2 by hand (for the write-off case) | |
+| 33 | G. Containers | Upload a small 2-row test spreadsheet of containers | |
+| 34 | G. Containers | Edit container 1; check it saved | |
+| 35 | G. Containers | Open the container 1 print page | |
+| 36 | H. Desks | Documentation desk: complete papers/declaration for container 1 | |
+| 37 | H. Desks | Check the job moves on and shows in pipeline and My Tasks | |
+| 38 | H. Desks | Transire desk: do its step | |
+| 39 | H. Desks | Shipping desk: do its step | |
+| 40 | H. Desks | Terminal desk: do its step | |
+| 41 | H. Desks | Pull-out desk: do its step | |
+| 42 | H. Desks | Terminal Manager: approve | |
+| 43 | H. Desks | Gate/Security: gate-in | |
+| 44 | H. Desks | Gate/Security: gate-out | |
+| 45 | H. Desks | Delivery desk: mark delivered | |
+| 46 | H. Desks | Gate/Security: empty container gate-in / return | |
+| 47 | H. Desks | Check notifications and the container timeline at each step | |
+| 48 | I. Payments | Record a duty payment for container 1 from Bank 1; check bank goes down | |
+| 49 | I. Payments | Reverse the duty payment; check bank goes back up | |
+| 50 | I. Payments | Record the duty payment again (the correct one) | |
+| 51 | I. Payments | Record a shipping/terminal payment for container 1 | |
+| 52 | I. Payments | Check container 1 cost totals add up | |
+| 53 | J. Approvals | Send an item for approval and approve it | |
+| 54 | J. Approvals | Send an item for approval and reject it with a reason | |
+| 55 | K. Invoices | Create invoice for container 1; check VAT by hand | |
+| 56 | K. Invoices | Print the invoice | |
+| 57 | K. Invoices | Record part payment into Bank 1; check invoice and bank | |
+| 58 | K. Invoices | Check payment schedule and money owed (receivables) | |
+| 59 | K. Invoices | Record the rest of the payment; check invoice shows Paid and bank | |
+| 60 | K. Invoices | Check the invoice aging report | |
+| 61 | L. Credit/Write-off | Create invoice for container 2 | |
+| 62 | L. Credit/Write-off | Give a small credit note; print it | |
+| 63 | L. Credit/Write-off | Write off the rest of invoice 2; print it (expect DRAFT problem) | |
+| 64 | M. Expenses | Record an office (overhead) expense paid from Bank 2; check bank | |
+| 65 | M. Expenses | Print the expense | |
+| 66 | N. Accounting | Work out on paper the expected totals for every step above | |
+| 67 | N. Accounting | Enter opening balances for branch 1; send for review; approve | |
+| 68 | N. Accounting | Make a small manual journal; send for review; approve | |
+| 69 | N. Accounting | Check journals were made for each money step | |
+| 70 | N. Accounting | Trial balance: both sides equal and match paper | |
+| 71 | N. Accounting | General ledger: bank and client accounts match paper | |
+| 72 | N. Accounting | Management accounts: income, expenses, profit match paper | |
+| 73 | N. Accounting | Balance sheet matches paper | |
+| 74 | N. Accounting | Statement of affairs opens and makes sense | |
+| 75 | O. Reports | Profit and loss print | |
+| 76 | O. Reports | Cash flow report and print | |
+| 77 | O. Reports | VAT summary print | |
+| 78 | O. Reports | Client statement print | |
+| 79 | O. Reports | Delivery report print | |
+| 80 | O. Reports | Branch comparison report and print (new branch shows) | |
+| 81 | O. Reports | Disbursement reconciliation | |
+| 82 | O. Reports | Dashboard, Operations and Analytics numbers include the new work | |
+| 83 | P. Access | Each desk user tries pages they should not open; must be blocked | |
+| 84 | P. Access | Branch Admin cannot see the other branches' data | |
+| 85 | P. Phone | Repeat 3 key steps on a phone-size screen | |
+| 86 | P. Finish | Compare counts and balances with step 2-4; differences must equal what was added | |
+| 87 | P. Finish | Turn off the test branches and test users (owner agreed) | |
+| 88 | P. Finish | Write the pass/fail report and list every test record | |
+| 89 | P. Finish | Update PROJECT_STATE, session summary, index, test register and evidence | |
+
+Later (not in this test): email alerts, WhatsApp alerts, AI assistant.

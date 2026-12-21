@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 17:58 WAT: [89-step test list](2026-12-21-railway-restore.md). The owner answered the three questions (test branch OK, email/WhatsApp/AI later, TEST ONLY book). The test list was written to docs/FULL_E2E_TEST_PLAN_2026-12-21.md. Not started.
+
 - Latest 2026-12-21 17:43 WAT: [Detailed full test plan](2026-12-21-railway-restore.md). The owner said banks, funds and branches were missing, so the plan was rewritten in 16 parts covering every module. Waiting for approval.
 
 - Latest 2026-12-21 17:30 WAT: [Was the review live? Full test plan](2026-12-21-railway-restore.md). Confirmed the review was a live read-only walk-through. A 13-step full end-to-end test plan was proposed and is waiting for owner approval.

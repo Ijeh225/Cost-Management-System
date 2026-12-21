@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-21 17:58 WAT - Owner answers test questions; 89-step test list written
+- **Owner decisions:** (1) a permanent test branch is fine and will be turned off at the end; (2) WhatsApp (not working now), email and AI are left out for now and tested later, after the main tests; (3) test money goes into the TEST ONLY accounting book.
+- **Written:** [docs/FULL_E2E_TEST_PLAN_2026-12-21.md](../FULL_E2E_TEST_PLAN_2026-12-21.md), 89 numbered steps to be done one by one, each with a result column. NOT started.
+- Next action: the owner says go, then step 1 begins.
+
 ## 2026-12-21 17:43 WAT - Owner: full test plan not detailed enough; plan rewritten module by module
 - **Owner feedback:** the plan left out creating bank accounts, adding funds, and creating and testing branches, so it was not detailed enough. Accepted.
 - **Checked in code (read only):** the Banks pages support add bank, opening balance, Fund Additions, bank-to-bank transfers and a statement with Transfers In/Out. Branches support create (short code, head-office address/number options) and activate/deactivate (no delete was seen). Branch Settings, System Settings (aging thresholds, email/WhatsApp alerts, AI budget), opening balances, VAT setup and manual journals use maker-checker review. There are also duty payments with reversal, container payments, gate (gate-in/out, empty return), approvals, payment schedules, receivables, analytics, the AI assistant, notifications and upload.

@@ -58,7 +58,12 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The owner approves the detailed 16-part full live test plan and answers its questions (test branch, email/WhatsApp/AI, TEST ONLY book), and decides which fixes to start (suggested: printed company details, and the DRAFT label).
+**Next step.** The owner says go on the 89-step full live test (`docs/FULL_E2E_TEST_PLAN_2026-12-21.md`; email/WhatsApp/AI later). Then decide which fixes to start (suggested: printed company details, and the DRAFT label).
+
+## 2026-12-21 17:58 WAT - Owner answers test questions; 89-step test list written
+- **Owner decisions:** (1) a permanent test branch is fine and will be turned off at the end; (2) WhatsApp (not working now), email and AI are left out for now and tested later, after the main tests; (3) test money goes into the TEST ONLY accounting book.
+- **Written:** [docs/FULL_E2E_TEST_PLAN_2026-12-21.md](FULL_E2E_TEST_PLAN_2026-12-21.md), 89 numbered steps to be done one by one, each with a result column. NOT started.
+- Next action: the owner says go, then step 1 begins.
 
 ## 2026-12-21 17:43 WAT - Owner: full test plan not detailed enough; plan rewritten module by module
 - **Owner feedback:** the plan left out creating bank accounts, adding funds, and creating and testing branches, so it was not detailed enough. Accepted.
