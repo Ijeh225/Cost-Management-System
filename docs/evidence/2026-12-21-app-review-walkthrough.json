@@ -1,0 +1,885 @@
+{
+ "date": "2026-12-21",
+ "app": "https://donclimaxmanagementapp.com",
+ "release": "5f6caa1",
+ "method": "Playwright headless Chromium, live UI, read-only except one test user creation",
+ "owner_walk": {
+  "pages": [
+   {
+    "route": "/",
+    "landed": "/",
+    "load_ms": 2996,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Overview"
+    ]
+   },
+   {
+    "route": "/operations",
+    "landed": "/operations",
+    "load_ms": 2612,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Operations"
+    ]
+   },
+   {
+    "route": "/documentation",
+    "landed": "/documentation",
+    "load_ms": 2616,
+    "headings": [
+     "Monday, December 21, 2026",
+     "My Jobs"
+    ]
+   },
+   {
+    "route": "/containers",
+    "landed": "/containers",
+    "load_ms": 2665,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Container Directory"
+    ]
+   },
+   {
+    "route": "/clients",
+    "landed": "/clients",
+    "load_ms": 2583,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Clients"
+    ]
+   },
+   {
+    "route": "/pipeline",
+    "landed": "/pipeline",
+    "load_ms": 2550,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Pipeline Board"
+    ]
+   },
+   {
+    "route": "/approvals",
+    "landed": "/approvals",
+    "load_ms": 2765,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Approval Queue"
+    ]
+   },
+   {
+    "route": "/my-tasks",
+    "landed": "/my-tasks",
+    "load_ms": 2549,
+    "headings": [
+     "Monday, December 21, 2026",
+     "My Tasks: Daily Queue"
+    ]
+   },
+   {
+    "route": "/notifications",
+    "landed": "/notifications",
+    "load_ms": 3252,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Notifications"
+    ]
+   },
+   {
+    "route": "/gate",
+    "landed": "/gate",
+    "load_ms": 2679,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Gate Security"
+    ]
+   },
+   {
+    "route": "/invoices",
+    "landed": "/invoices",
+    "load_ms": 2725,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Invoices"
+    ]
+   },
+   {
+    "route": "/accounts-receivable",
+    "landed": "/accounts-receivable",
+    "load_ms": 2613,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Accounts Receivable"
+    ]
+   },
+   {
+    "route": "/banks",
+    "landed": "/banks",
+    "load_ms": 2793,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Bank Management"
+    ]
+   },
+   {
+    "route": "/container-payments",
+    "landed": "/container-payments",
+    "load_ms": 2543,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Container Payments"
+    ]
+   },
+   {
+    "route": "/duty-payments",
+    "landed": "/duty-payments",
+    "load_ms": 2729,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Duty Payments"
+    ]
+   },
+   {
+    "route": "/payment-schedules",
+    "landed": "/payment-schedules",
+    "load_ms": 2634,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Payment Schedule"
+    ]
+   },
+   {
+    "route": "/overhead-expenses",
+    "landed": "/overhead-expenses",
+    "load_ms": 2605,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Overhead Expenses"
+    ]
+   },
+   {
+    "route": "/analytics",
+    "landed": "/analytics",
+    "load_ms": 2720,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Analytics"
+    ]
+   },
+   {
+    "route": "/reports",
+    "landed": "/reports",
+    "load_ms": 2807,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Reports",
+     "Report Centre"
+    ]
+   },
+   {
+    "route": "/reports/cashflow",
+    "landed": "/reports/cashflow",
+    "load_ms": 2622,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Cash Flow Statement"
+    ]
+   },
+   {
+    "route": "/reports/branch-comparison",
+    "landed": "/reports/branch-comparison",
+    "load_ms": 2652,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Branch Comparison"
+    ]
+   },
+   {
+    "route": "/reports/disbursement-reconciliation",
+    "landed": "/reports/disbursement-reconciliation",
+    "load_ms": 3512,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Disbursement vs Budget Reconciliation"
+    ]
+   },
+   {
+    "route": "/accounting/general-ledger",
+    "landed": "/accounting/general-ledger",
+    "load_ms": 2696,
+    "headings": [
+     "Monday, December 21, 2026",
+     "General Ledger"
+    ]
+   },
+   {
+    "route": "/accounting/trial-balance",
+    "landed": "/accounting/trial-balance",
+    "load_ms": 2700,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Trial Balance"
+    ]
+   },
+   {
+    "route": "/accounting/balance-sheet",
+    "landed": "/accounting/balance-sheet",
+    "load_ms": 2618,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Balance Sheet"
+    ]
+   },
+   {
+    "route": "/accounting/management-accounts",
+    "landed": "/accounting/management-accounts",
+    "load_ms": 2535,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Management Accounts"
+    ]
+   },
+   {
+    "route": "/accounting/statement-of-affairs",
+    "landed": "/accounting/statement-of-affairs",
+    "load_ms": 2599,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Statement of Affairs"
+    ]
+   },
+   {
+    "route": "/accounting/manual-journals",
+    "landed": "/accounting/manual-journals",
+    "load_ms": 2652,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Manual Journals and Adjustments"
+    ]
+   },
+   {
+    "route": "/accounting/opening-balances",
+    "landed": "/accounting/opening-balances",
+    "load_ms": 2552,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Opening Balances"
+    ]
+   },
+   {
+    "route": "/accounting/tax-configuration",
+    "landed": "/accounting/tax-configuration",
+    "load_ms": 11744,
+    "headings": [
+     "Monday, December 21, 2026",
+     "VAT and Direct Expenses"
+    ]
+   },
+   {
+    "route": "/ai-assistant",
+    "landed": "/ai-assistant",
+    "load_ms": 2950,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Financial Intelligence Assistant",
+     "What would you like to review?"
+    ]
+   },
+   {
+    "route": "/users",
+    "landed": "/users",
+    "load_ms": 2612,
+    "headings": [
+     "Monday, December 21, 2026",
+     "User Management"
+    ]
+   },
+   {
+    "route": "/settings",
+    "landed": "/settings",
+    "load_ms": 2661,
+    "headings": [
+     "Monday, December 21, 2026",
+     "System Settings"
+    ]
+   },
+   {
+    "route": "/settings/branches",
+    "landed": "/settings/branches",
+    "load_ms": 2549,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Branches"
+    ]
+   },
+   {
+    "route": "/branch-settings",
+    "landed": "/branch-settings",
+    "load_ms": 2528,
+    "headings": [
+     "Monday, December 21, 2026"
+    ]
+   },
+   {
+    "route": "/containers/upload",
+    "landed": "/containers/upload",
+    "load_ms": 2613,
+    "headings": [
+     "Monday, December 21, 2026"
+    ]
+   },
+   {
+    "route": "/workspace/documentation",
+    "landed": "/documentation",
+    "load_ms": 2570,
+    "headings": [
+     "Monday, December 21, 2026",
+     "My Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/transire",
+    "landed": "/workspace/transire",
+    "load_ms": 2498,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/shipping",
+    "landed": "/workspace/shipping",
+    "load_ms": 2505,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Shipping Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/shipping-terminal",
+    "landed": "/workspace/shipping",
+    "load_ms": 2530,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Shipping Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/terminal",
+    "landed": "/workspace/terminal",
+    "load_ms": 2517,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Terminal Workspace"
+    ]
+   },
+   {
+    "route": "/workspace/terminal-ops",
+    "landed": "/workspace/terminal-ops",
+    "load_ms": 2534,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Terminal Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/pull-out",
+    "landed": "/workspace/pull-out",
+    "load_ms": 2629,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Pull-Out Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/operations",
+    "landed": "/workspace/transire",
+    "load_ms": 2590,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/delivery",
+    "landed": "/workspace/delivery",
+    "load_ms": 2647,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Deliveries"
+    ]
+   },
+   {
+    "route": "/workspace/accounts",
+    "landed": "/workspace/accounts",
+    "load_ms": 2602,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Accounts Workspace"
+    ]
+   }
+  ],
+  "errors": [
+   [
+    "",
+    "console",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   [
+    "",
+    "http",
+    "401 GET /api/auth/me"
+   ],
+   [
+    "/branch-settings",
+    "console",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+   ],
+   [
+    "/branch-settings",
+    "http",
+    "400 GET /api/my-branch"
+   ]
+  ]
+ },
+ "staff_walk": {
+  "pages": [
+   {
+    "route": "/",
+    "landed": "/workspace/transire",
+    "load_ms": 2583,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/operations",
+    "landed": "/workspace/transire",
+    "load_ms": 2571,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/transire",
+    "landed": "/workspace/transire",
+    "load_ms": 2561,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/shipping",
+    "landed": "/workspace/shipping",
+    "load_ms": 2584,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Shipping Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/terminal-ops",
+    "landed": "/workspace/transire",
+    "load_ms": 4083,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/workspace/documentation",
+    "landed": "/workspace/transire",
+    "load_ms": 2761,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/containers",
+    "landed": "/containers",
+    "load_ms": 2754,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Container Directory"
+    ]
+   },
+   {
+    "route": "/containers/31",
+    "landed": "/containers/31",
+    "load_ms": 2756,
+    "headings": [
+     "Monday, December 21, 2026",
+     "E2ER260907",
+     "Job Overview"
+    ]
+   },
+   {
+    "route": "/my-tasks",
+    "landed": "/my-tasks",
+    "load_ms": 2494,
+    "headings": [
+     "Monday, December 21, 2026",
+     "My Tasks: Daily Queue"
+    ]
+   },
+   {
+    "route": "/notifications",
+    "landed": "/notifications",
+    "load_ms": 2900,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Notifications"
+    ]
+   },
+   {
+    "route": "/invoices",
+    "landed": "/workspace/transire",
+    "load_ms": 2550,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/banks",
+    "landed": "/workspace/transire",
+    "load_ms": 2600,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/accounting/general-ledger",
+    "landed": "/workspace/transire",
+    "load_ms": 3451,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/users",
+    "landed": "/workspace/transire",
+    "load_ms": 2619,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/settings",
+    "landed": "/workspace/transire",
+    "load_ms": 2531,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/reports",
+    "landed": "/workspace/transire",
+    "load_ms": 2517,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   },
+   {
+    "route": "/clients",
+    "landed": "/workspace/transire",
+    "load_ms": 2530,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Transire Jobs"
+    ]
+   }
+  ],
+  "errors": [
+   [
+    "",
+    "console",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   [
+    "",
+    "http",
+    "401 GET /api/auth/me"
+   ],
+   [
+    "/containers",
+    "console",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   [
+    "/containers",
+    "http",
+    "403 GET /api/clients"
+   ],
+   [
+    "/containers/31",
+    "console",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   [
+    "/containers/31",
+    "http",
+    "403 GET /api/clients"
+   ],
+   [
+    "/containers/31",
+    "http",
+    "403 GET /api/invoices"
+   ],
+   [
+    "/containers/31",
+    "http",
+    "403 GET /api/settings"
+   ]
+  ]
+ },
+ "mobile_walk": {
+  "pages": [
+   {
+    "route": "/",
+    "landed": "/",
+    "load_ms": 2833,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Overview"
+    ]
+   },
+   {
+    "route": "/operations",
+    "landed": "/operations",
+    "load_ms": 2683,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Operations"
+    ]
+   },
+   {
+    "route": "/containers",
+    "landed": "/containers",
+    "load_ms": 2537,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Container Directory"
+    ]
+   },
+   {
+    "route": "/containers/36",
+    "landed": "/containers/36",
+    "load_ms": 2862,
+    "headings": [
+     "Monday, December 21, 2026",
+     "S12Q2610141",
+     "Job Overview"
+    ]
+   },
+   {
+    "route": "/invoices",
+    "landed": "/invoices",
+    "load_ms": 2548,
+    "headings": [
+     "Monday, December 21, 2026",
+     "Invoices"
+    ]
+   },
+   {
+    "route": "/documentation",
+    "landed": "/documentation",
+    "load_ms": 2598,
+    "headings": [
+     "Monday, December 21, 2026",
+     "My Jobs"
+    ]
+   }
+  ],
+  "errors": [
+   [
+    "",
+    "console",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   [
+    "",
+    "http",
+    "401 GET /api/auth/me"
+   ]
+  ]
+ },
+ "detail_walk": {
+  "pages": [
+   {
+    "route": "/containers/36",
+    "landed": "/containers/36",
+    "load_ms": 2956,
+    "headings": [
+     "Monday, December 21, 2026",
+     "S12Q2610141",
+     "Job Overview"
+    ]
+   },
+   {
+    "route": "/containers/20",
+    "landed": "/containers/20",
+    "load_ms": 2916,
+    "headings": [
+     "Monday, December 21, 2026",
+     "HLCU8765432",
+     "Job Overview"
+    ]
+   },
+   {
+    "route": "/operations/36",
+    "landed": "/operations/36",
+    "load_ms": 2814,
+    "headings": [
+     "Monday, December 21, 2026",
+     "S12Q2610141"
+    ]
+   },
+   {
+    "route": "/operations/20",
+    "landed": "/operations/20",
+    "load_ms": 2660,
+    "headings": [
+     "Monday, December 21, 2026",
+     "HLCU8765432"
+    ]
+   },
+   {
+    "route": "/clients/12",
+    "landed": "/clients/12",
+    "load_ms": 2683,
+    "headings": [
+     "Monday, December 21, 2026",
+     "STEP12 LIVE 20261014 Financial Workflow QA"
+    ]
+   },
+   {
+    "route": "/clients/1",
+    "landed": "/clients/1",
+    "load_ms": 2651,
+    "headings": [
+     "Monday, December 21, 2026"
+    ]
+   },
+   {
+    "route": "/invoices/23",
+    "landed": "/invoices/23",
+    "load_ms": 2675,
+    "headings": [
+     "Monday, December 21, 2026",
+     "INV-202610-008",
+     "Written-off Debt Recovery"
+    ]
+   },
+   {
+    "route": "/invoices/23/print",
+    "landed": "/invoices/23/print",
+    "load_ms": 2543,
+    "headings": []
+   },
+   {
+    "route": "/containers/36/print",
+    "landed": "/containers/36/print",
+    "load_ms": 2494,
+    "headings": []
+   },
+   {
+    "route": "/banks/2",
+    "landed": "/banks/2",
+    "load_ms": 2574,
+    "headings": [
+     "Monday, December 21, 2026",
+     "chris Bank"
+    ]
+   },
+   {
+    "route": "/credit-notes/6/print",
+    "landed": "/credit-notes/6/print",
+    "load_ms": 2558,
+    "headings": []
+   },
+   {
+    "route": "/overhead-expenses/15/print",
+    "landed": "/overhead-expenses/15/print",
+    "load_ms": 2473,
+    "headings": [
+     "MONEY ADDED",
+     "PAYMENT HISTORY",
+     "SCHEDULED PAYMENTS AND MD APPROVALS"
+    ]
+   },
+   {
+    "route": "/reports/pl/print",
+    "landed": "/reports/pl/print",
+    "load_ms": 2587,
+    "headings": []
+   },
+   {
+    "route": "/reports/invoice-aging/print",
+    "landed": "/reports/invoice-aging/print",
+    "load_ms": 2544,
+    "headings": []
+   }
+  ],
+  "errors": [
+   [
+    "",
+    "console",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   [
+    "",
+    "http",
+    "401 GET /api/auth/me"
+   ],
+   [
+    "/clients/1",
+    "console",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   [
+    "/clients/1",
+    "http",
+    "404 GET /api/clients/1"
+   ],
+   [
+    "/clients/1",
+    "http",
+    "404 GET /api/clients/1/deposits"
+   ],
+   [
+    "/clients/1",
+    "http",
+    "404 GET /api/clients/1/receivables"
+   ],
+   [
+    "/clients/1",
+    "http",
+    "404 GET /api/clients/1/wallet-summary"
+   ]
+  ]
+ },
+ "test_user": {
+  "name": "CLAUDE TEST Operations Staff",
+  "email": "claude.test.ops@example.com",
+  "authority": "staff",
+  "job_function": "operations",
+  "branch": "E2E-20260901-Lagos (id 2)",
+  "workspaces": [
+   "transire",
+   "shipping"
+  ],
+  "create_http": 201,
+  "password": "not stored"
+ }
+}

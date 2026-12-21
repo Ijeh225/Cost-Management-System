@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 17:10 WAT: [Full app review and launch checklist](2026-12-21-railway-restore.md). 66 live screens checked as Owner and phone; a test staff user was created and access control passed. 12 problems found (High: no Don Climax details on prints; Medium: written-off invoice prints DRAFT); 7 design proposals. Report and checklist are Claude docs. No code changed.
+
 - Latest 2026-12-21 16:56 WAT: [Goal: finish for launch](2026-12-21-railway-restore.md). The owner left the site down on purpose while the client lost interest; the client is interested again. New objective: finish everything needed for launch. The alarm is now optional; a launch checklist is proposed.
 
 - Latest 2026-12-21 16:55 WAT: [Alarm options re-explained](2026-12-21-railway-restore.md). Simple explanation of option A (free outside monitor, no code) and option B (GitHub check, needs code permission). Owner to choose; nothing done.

@@ -31,6 +31,10 @@ acceptance tests and printed or PDF reports. The last test results (14 Oct 2026,
 book 1, all branches): 28 accounts, 75 entries, Dr = Cr 13,322.84, profit 230.50.
 These were re-checked and unchanged on 2026-12-21.
 
+**Latest review (2026-12-21).** A full app review found 12 problems (1 High:
+printed documents do not show Don Climax's name and details). See the app review
+report and launch checklist docs linked in the newest dated entry.
+
 **What is NOT done yet (needed before real company launch).**
 1. The company must approve its real chart of accounts, entity setup and tax (VAT) rules.
 2. Enter the real opening balances.
@@ -54,7 +58,16 @@ These were re-checked and unchanged on 2026-12-21.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Prepare a plain-language launch checklist (what the client must give and what the developer must do), and bring the rules and records to `master`. See the newest dated entry.
+**Next step.** The owner reviews the app review report and launch checklist, answers its four questions, and approves which fixes to start (suggested: printed company details, and the DRAFT label on written-off invoices).
+
+## 2026-12-21 17:10 WAT - Full app review, staff-account test, report and launch checklist
+- **Owner request:** go through the whole app (dashboard, operations, documentation, containers, clients, accounting, everything), read the guides and PDFs, research Nigerian bonded-terminal clearing, create a user account and test as that user, then write a report, UI suggestions and the launch checklist. Rule reminder: no code changes without permission; none were made.
+- **Read:** `Cost_Analysis_Per_Container_Full_Guide.pdf` (33 pp, Apr 2026) and `docs/manual/APPLICATION_MANUAL.md` (Ed. 1.0). The app is Don Climax's container-clearing, cost and accounting system for Nigerian bonded terminals. Brief web research covered: scanning before bonded transfer, DO/transire matching at release, and Form M moving to B'Odogwu.
+- **Live UI walk (Playwright, read-only):** 46 Owner main screens, 14 detail/print pages, 6 phone-width (390 px) screens. All loaded in about 2.5 to 3.5 s; VAT/Direct Expenses about 11.7 s. Only one screen errored: `/branch-settings` showed "No branch assigned" with `400 GET /api/my-branch`. Evidence: `docs/evidence/2026-12-21-app-review-walkthrough.json` (routes, landing pages, load times, API errors; no screenshots committed).
+- **Test user created (owner-authorised):** "CLAUDE TEST Operations Staff", `claude.test.ops@example.com`, Staff / Operations, branch E2E-20260901-Lagos (id 2), workspaces Transire and Shipping, created via the Add User form (POST 201). The password was random and has not been kept; the owner can reset it or disable the account. Staff walk of 17 routes: sidebar shows only Transire Jobs and Shipping Jobs; `/`, `/operations`, `/invoices`, `/banks`, `/accounting/*`, `/users`, `/settings`, `/reports`, `/clients` all redirect to `/workspace/transire` (PASS). `/containers` and `/containers/:id` are reachable by URL and show clearing charges; container pages make 403 calls to `/api/clients`, `/api/invoices` and `/api/settings` (hidden noise). Signing in on a second device ends the first session (single-session behaviour observed).
+- **Confirmed problems (not fixed; each needs owner permission):** (1) HIGH: print/brand names are inconsistent and generic, with no Don Climax legal details. "Bonded Terminal Clearing" in `invoices/print/[id].tsx` and `reports/pl/print.tsx`, "Bonded Terminal" in `credit-notes/print/[id].tsx`, "Cost Analysis System" in `containers/print/[id].tsx` and `login.tsx`, "Cost Management" in `overhead-expenses/print/[id].tsx`. (2) MEDIUM: a written-off invoice prints "DRAFT", because the status label chain in `artifacts/cost-analysis/src/pages/invoices/print/[id].tsx` lines 135-140 has no `written_off` case (seen on INV-202610-008). (3) Payment Schedule card shows "Overdue 16" but the tab shows "Overdue (2)": needs checking. (4) Operations shows "13 approved jobs" with "50 need attention / 50 stuck": needs checking. (5) Branch Settings 400 for the Owner. (6) Money values wrap inside KPI cards. (7) Branch Comparison axis shows "N0.0M" on every tick. (8) VAT page is slow. (9) Staff 403 noise. (10) Duplicate or redirecting desk routes (terminal vs terminal-ops; operations goes to transire; shipping-terminal goes to shipping). (11) Settings General tab is empty but has a Save button. (12) Long Declaration text makes rows tall. Design proposals: Don Climax branding, grouped sidebar, auto-select the single book/branch, one clear profit figure, phone card layout, shorter long text, consistent page width.
+- **Deliverables (private Claude docs, owner to share):** "Don Climax app review report" https://claude.ai/artifact/AwpcWj6N8XTCWqREZTiymQ and "Don Climax app launch checklist" https://claude.ai/artifact/KqhSBceJYdDN8uNtnDdHjc (12 items from Don Climax, 12 developer items, go-live steps, all "Not started").
+- Next action: the owner reviews both docs, answers the four questions (company details, staff price visibility, test-data plan, keep or disable the test user), and approves which fixes to start. Suggested first: problems 1 and 2.
 
 ## 2026-12-21 16:56 WAT - Owner clarifies the outage; goal is now to finish everything for launch
 - **Correction from the owner:** the owner knew the site was down. The client company the app is being built for had lost interest, so the owner deliberately left it. Earlier entries today that say the outage "went unnoticed" are wrong on that point; the technical facts (deployments removed 12 Nov, backups missing from 22 Oct to 20 Dec, billing gap) still stand.

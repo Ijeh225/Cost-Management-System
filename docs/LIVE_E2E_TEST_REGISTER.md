@@ -1,5 +1,17 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 17:10 WAT - Full live UI review and staff access check
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Owner screens (46 main + 14 detail/print) | PASS, with 1 error screen | All load in about 2.5 to 3.5 s (VAT about 11.7 s); `/branch-settings` returns 400 `/api/my-branch`. |
+| Phone width 390 px (6 screens) | PASS (usability notes) | No page-level overflow; wide tables show only 2 columns. |
+| Create staff user via UI | PASS | CLAUDE TEST Operations Staff, Lagos test branch, Transire and Shipping, POST 201. |
+| Staff access control (17 routes) | PASS | Forbidden finance/admin routes redirect to `/workspace/transire`; sidebar limited to the 2 desks. Container directory is reachable and shows prices: owner to decide. |
+| Invoice print for written-off invoice | FAIL | INV-202610-008 prints "DRAFT"; the print code has no written_off label. |
+| Print branding | FAIL (launch blocker) | Four different generic company names; no Don Climax legal details. |
+
+Evidence: `docs/evidence/2026-12-21-app-review-walkthrough.json`. Only the test user was created; no other records changed.
+
 ## 2026-12-21 16:51 WAT - Backup restore test PASS
 | Check | Result | Evidence |
 | --- | --- | --- |
