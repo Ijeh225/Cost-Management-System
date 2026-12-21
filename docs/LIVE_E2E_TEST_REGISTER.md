@@ -1,5 +1,15 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 16:35 WAT - Post-restore live data check PASS (read-only)
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Railway restore | PASS | Production DBs \`5ea63af5\`/\`265b9e26\`/\`cb3bd68a\` and app \`3ccce7c3\` (commit \`5f6caa1\`) SUCCESS 2026-12-21; \`/api/healthz\` ok. |
+| Owner sign-in | PASS | super_admin user 1 via \`/api/auth/login\`; the login was owner-supplied and is not stored. |
+| GL / Trial Balance, book1, all branches, 14 Oct | PASS | 28 accounts, 75 entries, Dr=Cr 13,322.84, closing 10,900.00/10,900.00, difference 0, matches the accepted 2026-10-16 values. |
+| Management Accounts, same scope | PASS | Income 900.00, expenses 669.50, profit 230.50, matches the record. |
+
+Read-only API GETs only; nothing was created, changed or posted. The logout POST returned 403 (likely a CSRF or session-check rule); the local cookie was discarded. This was not investigated and no defect is claimed.
+
 ## 2026-10-16 15:39 WAT - Final native-print acceptance COMPLETE
 | Output | Final result | Actual evidence |
 | --- | --- | --- |

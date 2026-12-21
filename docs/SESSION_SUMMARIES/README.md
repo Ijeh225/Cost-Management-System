@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 16:35 WAT: [Owner rules set; records audited; data check PASS](2026-12-21-railway-restore.md). Five owner rules were added to AGENTS.md. The records audit found no secrets and no broken links, but the records are oversized, hard to read and have stale "Current" sections; a cleanup was proposed, not done. After the restore, the TEST ONLY book1 for 14 Oct still shows 28 accounts, 75 entries, Dr=Cr 13,322.84 and profit 230.50; read-only.
+
 - Latest 2026-12-21 16:29 WAT: [Railway outage found and live app restored](2026-12-21-railway-restore.md). All account deployments were REMOVED on 12 Nov (likely billing lapse); the plan is active again since 20 Dec. Volumes were intact. Three production DBs and app `5f6caa1` were redeployed (SUCCESS, health ok). Owner sign-in and TEST ONLY data spot-check are next; no code or data changes.
 
 - Latest 2026-10-16 15:39 WAT: [Final native Affairs PASS; native-print checks complete](2026-10-15-step12-status.md). Actual2page Chrome output matches approved1/book1/branch2/14Oct/100.01assets/20liabilities/80.01net, retained UI/evidence/warnings/audits; both pages individually rendered/reviewed. GL andManagement stay accepted, not repeated. No native-output checks remain in this continuation; real-company launch approvals/openings/history/reconciliation/training remain separate. No app/data/gate changes or new valuation; final evidence/3records/matrix updated for publication.
