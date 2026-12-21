@@ -58,7 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test in progress (`docs/FULL_E2E_TEST_PLAN_2026-12-21.md`): Parts A and C PASS; Part B has one FAIL (Branch Settings screen for the Owner, fix later). Part D (banks) is next, on the Lagos test branch.
+**Next step.** Full live test in progress (`docs/FULL_E2E_TEST_PLAN_2026-12-21.md`): Parts A, C, D PASS; Part B has one FAIL (Branch Settings screen for the Owner, fix later). Part E-F (settings and clients) is next.
+
+## 2026-12-21 18:26 WAT - Full live test Part D (banks, steps 20-25) PASS
+- **Live UI as Owner, Lagos test branch:** created FULLTEST-20261221 Bank One (id 7) and Bank Two (id 8), both 201. Added funds of 50,000.00 to Bank One (201). Repeating the same reference was refused (409, correct). Transferred 12,500.50 from Bank One to Bank Two (201).
+- **Statements add up:** Bank One 0 + 50,000.00 - 12,500.50 = 37,499.50 (2 lines). Bank Two shows Transfer In 12,500.50, closing 12,500.50. The API balances match.
+- **Notes:** the Add Bank form has no opening-balance box, so money goes in with Add Funds (plan wording corrected). The TEST ONLY accounting book did not change after these bank movements (still 10,905 = 10,905); this will be checked in Part N.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-d-banks.json`.
+- Next action: owner OK to start Part E-F (settings and clients, steps 26-30).
 
 ## 2026-12-21 18:21 WAT - Full live test: step 9 and Part C (users, steps 10-19) PASS
 - **Owner decision:** continue the test; fix the Branch Settings bug (step 8) later.

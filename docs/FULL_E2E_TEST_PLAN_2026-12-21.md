@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A and C PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part D (banks) next. Money steps use the Lagos test branch (2).
+Status: IN PROGRESS. Parts A, C, D PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part E-F (settings and clients) next. Money steps use the Lagos test branch (2).
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -40,12 +40,12 @@ Rules:
 | 17 | C. Users | Edit one user's desks; check the sidebar changes | PASS: removed Pullout from the Operations user; sidebar went from 4 desks to 3; typing the Pull-Out address redirects away |
 | 18 | C. Users | Turn one user off; check they cannot log in; turn them back on | PASS: Disable 200 -> login refused (401); Enable 200 -> login works |
 | 19 | C. Users | Log in as the Branch Admin; check they see only branch 1 | PASS: Branch Admin sees only Branch One (users 1 = self, containers/clients/invoices/banks 0); cannot open branch list; Branch Settings works for Branch Admin (step-8 bug is Owner-only). Minor: 403 noise from /api/branches |
-| 20 | D. Banks | Create Bank 1 (name, account number, bank code, opening balance) | |
-| 21 | D. Banks | Create Bank 2 the same way | |
-| 22 | D. Banks | Add funds to Bank 1; check the balance goes up by the exact amount | |
-| 23 | D. Banks | Transfer from Bank 1 to Bank 2; check both balances | |
-| 24 | D. Banks | Open the Bank 1 statement; check opening + in - out = closing | |
-| 25 | D. Banks | Open the Bank 2 statement; check transfer in shows correctly | |
+| 20 | D. Banks | Create Bank 1 (name, account number, bank code, opening balance) | PASS: UI 201, bank id 7 on Lagos (form has no opening-balance box; money goes in with Add Funds) |
+| 21 | D. Banks | Create Bank 2 the same way | PASS: UI 201, bank id 8 on Lagos |
+| 22 | D. Banks | Add funds to Bank 1; check the balance goes up by the exact amount | PASS: Add Funds 50,000.00 (ref FT1221-DEP-001) 201; balance 0 -> 50,000.00. Extra: same reference again was refused (409), which is correct |
+| 23 | D. Banks | Transfer from Bank 1 to Bank 2; check both balances | PASS: transfer 12,500.50 Bank One -> Bank Two (ref FT1221-TRF-001) 201; Bank One 37,499.50, Bank Two 12,500.50 |
+| 24 | D. Banks | Open the Bank 1 statement; check opening + in - out = closing | PASS: Bank One statement 0 + 50,000.00 - 12,500.50 = 37,499.50, 2 lines, matches API |
+| 25 | D. Banks | Open the Bank 2 statement; check transfer in shows correctly | PASS: Bank Two statement shows Transfer In 12,500.50, closing 12,500.50. Note for Part N: the TEST ONLY book did not change |
 | 26 | E. Settings | Change aging thresholds and reminder days; save; check; put back | |
 | 27 | E. Settings | Look at VAT setup and VAT codes (read only, no live tax rule changes) | |
 | 28 | F. Clients | Create test client FULLTEST-20261221 Client | |

@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-21 18:26 WAT - Full live test Part D (banks, steps 20-25) PASS
+- **Live UI as Owner, Lagos test branch:** created FULLTEST-20261221 Bank One (id 7) and Bank Two (id 8), both 201. Added funds of 50,000.00 to Bank One (201). Repeating the same reference was refused (409, correct). Transferred 12,500.50 from Bank One to Bank Two (201).
+- **Statements add up:** Bank One 0 + 50,000.00 - 12,500.50 = 37,499.50 (2 lines). Bank Two shows Transfer In 12,500.50, closing 12,500.50. The API balances match.
+- **Notes:** the Add Bank form has no opening-balance box, so money goes in with Add Funds (plan wording corrected). The TEST ONLY accounting book did not change after these bank movements (still 10,905 = 10,905); this will be checked in Part N.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-d-banks.json`.
+- Next action: owner OK to start Part E-F (settings and clients, steps 26-30).
+
 ## 2026-12-21 18:21 WAT - Full live test: step 9 and Part C (users, steps 10-19) PASS
 - **Owner decision:** continue the test; fix the Branch Settings bug (step 8) later.
 - **Step 9 PASS:** the new branch appears in the switcher, the user form and Branch Comparison. With it selected, the lists are empty (data kept separate).

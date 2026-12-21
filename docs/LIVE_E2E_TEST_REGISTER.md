@@ -1,5 +1,15 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 18:26 WAT - Full live E2E test, Part D (banks, steps 20-25)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 20-21 Create 2 banks (Lagos) | PASS | ids 7, 8; 201 |
+| 22 Add funds 50,000.00 | PASS | 201; duplicate reference refused 409 |
+| 23 Transfer 12,500.50 | PASS | 201; balances 37,499.50 / 12,500.50 |
+| 24-25 Statements | PASS | opening + in - out = closing on both |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-d-banks.json`. TEST ONLY book unchanged (check in Part N).
+
 ## 2026-12-21 18:21 WAT - Full live E2E test, step 9 and Part C (steps 10-19)
 | Step | Result | Evidence |
 | --- | --- | --- |
