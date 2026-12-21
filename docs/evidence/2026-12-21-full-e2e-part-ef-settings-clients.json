@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-21",
+  "part": "E-F (steps 26-30)",
+  "method": "Playwright live UI as Owner, Lagos (2) picked",
+  "step26": {
+    "original": {
+      "notifyBeforeDueDays": 7,
+      "inactivityDays": 7,
+      "warning": 30,
+      "highWarning": 60,
+      "critical": 90
+    },
+    "invalid_order_check": "Warning set above Critical -> Save disabled and red message shown (correct)",
+    "changed_to": {
+      "notifyBeforeDueDays": 8,
+      "critical": 91
+    },
+    "save": 200,
+    "after_reload": "8,7,30,60,91 (match)",
+    "restore_save": 200,
+    "restored": "7,7,30,60,90 (match)"
+  },
+  "step27": {
+    "page": "/accounting/tax-configuration",
+    "read_only": true,
+    "load_ms": "about 2,800 + 2,000 after picking the book",
+    "seen": "book STEP12 TEST ONLY, branch E2E-20260901-Lagos locked to the active branch, configuration #1 approved from 2026-10-14 (preparer #1, reviewer #16)",
+    "changes": "none"
+  },
+  "step28": {
+    "client_id": 13,
+    "name": "FULLTEST-20261221 Client",
+    "branchId": 2,
+    "agreedClearingRate": 150000,
+    "http": 201
+  },
+  "step29": {
+    "edit": "phone changed",
+    "http": 200,
+    "kept_after_reload": true
+  },
+  "step30": {
+    "client_page": "0 containers, wallet 0, rate 150,000 shown as auto-applied",
+    "statement_print": "opens; no invoices yet; totals 0",
+    "branding_seen": "Bonded Terminal Clearing / NIGERIAN PORT CLEARING SERVICES (fix list item 1)"
+  },
+  "new_feature_seen": "Client Wallet: Record Deposit, apply deposit to invoice, Reset Wallet (added to Part K)",
+  "ui_errors": []
+}

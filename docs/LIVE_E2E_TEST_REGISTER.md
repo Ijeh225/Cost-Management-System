@@ -1,5 +1,15 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 18:35 WAT - Full live E2E test, Part E-F (steps 26-30)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 26 Aging/reminder settings change and restore | PASS | 200/200; values back to 7,7,30,60,90 |
+| 27 VAT setup (read only) | PASS | config #1 approved; no change |
+| 28-29 Create/edit client | PASS | client id 13 Lagos; edit kept |
+| 30 Client page and statement | PASS | opens; statement has the made-up brand (fix 1) |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-ef-settings-clients.json`. Faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md`.
+
 ## 2026-12-21 18:26 WAT - Full live E2E test, Part D (banks, steps 20-25)
 | Step | Result | Evidence |
 | --- | --- | --- |

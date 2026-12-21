@@ -1,5 +1,14 @@
 # Railway Outage and Restore
 
+## 2026-12-21 18:35 WAT - Full live test Part E-F (settings and clients, steps 26-30) PASS; fix list started
+- **Owner request:** keep a record of every fault to fix after the test. Done: [docs/FIX_LIST_FROM_TESTS_2026-12-21.md](../FIX_LIST_FROM_TESTS_2026-12-21.md) now holds 16 items (review problems plus test finds), each OPEN, TO CHECK or OWNER DECISION. Nothing is fixed yet.
+- **Step 26 PASS:** Container Aging values (7, 7, 30, 60, 90) changed, saved, kept after reload, then put back exactly. A wrong order is blocked with a message.
+- **Step 27 PASS (read only):** the VAT setup shows approved configuration #1 for the TEST ONLY book and Lagos. It loaded in about 5 s (it was 12 s in the review, so item 8 is now TO CHECK).
+- **Steps 28-30 PASS:** test client id 13 (Lagos, agreed rate 150,000) created and edited in the UI; the client page and statement open. The statement print also shows "Bonded Terminal Clearing" (added to fix item 1).
+- **New feature found:** Client Wallet (record deposit, apply to invoice). Added to the plan as steps 60a and 60b.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-ef-settings-clients.json`.
+- Next action: owner OK to start Part G-H (containers and the desk journey, steps 31-47).
+
 ## 2026-12-21 18:26 WAT - Full live test Part D (banks, steps 20-25) PASS
 - **Live UI as Owner, Lagos test branch:** created FULLTEST-20261221 Bank One (id 7) and Bank Two (id 8), both 201. Added funds of 50,000.00 to Bank One (201). Repeating the same reference was refused (409, correct). Transferred 12,500.50 from Bank One to Bank Two (201).
 - **Statements add up:** Bank One 0 + 50,000.00 - 12,500.50 = 37,499.50 (2 lines). Bank Two shows Transfer In 12,500.50, closing 12,500.50. The API balances match.

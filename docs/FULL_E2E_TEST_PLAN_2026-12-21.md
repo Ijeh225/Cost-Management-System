@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A, C, D PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part E-F (settings and clients) next. Money steps use the Lagos test branch (2).
+Status: IN PROGRESS. Parts A, C, D, E-F PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part G-H (containers and desks) next. Money steps use the Lagos test branch (2). Faults go to docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -46,11 +46,11 @@ Rules:
 | 23 | D. Banks | Transfer from Bank 1 to Bank 2; check both balances | PASS: transfer 12,500.50 Bank One -> Bank Two (ref FT1221-TRF-001) 201; Bank One 37,499.50, Bank Two 12,500.50 |
 | 24 | D. Banks | Open the Bank 1 statement; check opening + in - out = closing | PASS: Bank One statement 0 + 50,000.00 - 12,500.50 = 37,499.50, 2 lines, matches API |
 | 25 | D. Banks | Open the Bank 2 statement; check transfer in shows correctly | PASS: Bank Two statement shows Transfer In 12,500.50, closing 12,500.50. Note for Part N: the TEST ONLY book did not change |
-| 26 | E. Settings | Change aging thresholds and reminder days; save; check; put back | |
-| 27 | E. Settings | Look at VAT setup and VAT codes (read only, no live tax rule changes) | |
-| 28 | F. Clients | Create test client FULLTEST-20261221 Client | |
-| 29 | F. Clients | Edit the client; check it saved | |
-| 30 | F. Clients | Open the client page and its statement | |
+| 26 | E. Settings | Change aging thresholds and reminder days; save; check; put back | PASS: aging/reminder values 7,7,30,60,90 changed to 8 and 91, saved (200), kept after reload, put back (200) and checked. Wrong order is blocked with a red message |
+| 27 | E. Settings | Look at VAT setup and VAT codes (read only, no live tax rule changes) | PASS (read only): VAT setup opens for the TEST ONLY book and Lagos; approved configuration #1 from 14 Oct; nothing changed. Loaded in about 5 s today |
+| 28 | F. Clients | Create test client FULLTEST-20261221 Client | PASS: UI 201, client id 13 on Lagos, agreed rate 150,000 |
+| 29 | F. Clients | Edit the client; check it saved | PASS: phone edited (200), kept after reload |
+| 30 | F. Clients | Open the client page and its statement | PASS: client page and statement print open with zero totals. Statement shows the made-up name 'Bonded Terminal Clearing' (fix list 1) |
 | 31 | G. Containers | Add container 1 by hand (test client, branch 1) | |
 | 32 | G. Containers | Add container 2 by hand (for the write-off case) | |
 | 33 | G. Containers | Upload a small 2-row test spreadsheet of containers | |
@@ -81,6 +81,8 @@ Rules:
 | 58 | K. Invoices | Check payment schedule and money owed (receivables) | |
 | 59 | K. Invoices | Record the rest of the payment; check invoice shows Paid and bank | |
 | 60 | K. Invoices | Check the invoice aging report | |
+| 60a | K. Client wallet | (Added during test) Record a client deposit into Bank 1; check wallet and bank | |
+| 60b | K. Client wallet | (Added during test) Apply part of the deposit to an invoice; check invoice and wallet | |
 | 61 | L. Credit/Write-off | Create invoice for container 2 | |
 | 62 | L. Credit/Write-off | Give a small credit note; print it | |
 | 63 | L. Credit/Write-off | Write off the rest of invoice 2; print it (expect DRAFT problem) | |

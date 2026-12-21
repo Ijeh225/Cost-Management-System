@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 18:35 WAT: [Full test Part E-F PASS; fix list started](2026-12-21-railway-restore.md). Settings changed and restored; VAT viewed; test client created and edited. 16 faults are now kept in docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+
 - Latest 2026-12-21 18:26 WAT: [Full test Part D PASS](2026-12-21-railway-restore.md). 2 test banks, 50,000 added, 12,500.50 moved; statements add up; duplicate reference refused. The book did not change (check in Part N).
 
 - Latest 2026-12-21 18:21 WAT: [Full test Part C PASS](2026-12-21-railway-restore.md). 7 test users created; desk change, disable/enable and branch-admin limits all work. The Branch Settings bug is Owner-only.
