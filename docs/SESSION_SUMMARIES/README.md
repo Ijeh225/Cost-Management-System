@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 16:41 WAT: [Recommended next steps](2026-12-21-railway-restore.md). Proposal only: (1) password change, billing, backup check and a site-down alert; (2) docs-only PR to bring the owner rules and records to master; (3) then launch prep or new work. Owner to choose.
+
 - Latest 2026-12-21 16:39 WAT: [Start Here status added](2026-12-21-railway-restore.md). A plain-language START HERE box now sits at the top of PROJECT_STATE (app, live version 5f6caa1, test-only status, accounting switches true, launch gaps, risks, rules). Four stale "Current" headings were relabelled "Historical", with no history deleted. Docs only.
 
 - Latest 2026-12-21 16:35 WAT: [Owner rules set; records audited; data check PASS](2026-12-21-railway-restore.md). Five owner rules were added to AGENTS.md. The records audit found no secrets and no broken links, but the records are oversized, hard to read and have stale "Current" sections; a cleanup was proposed, not done. After the restore, the TEST ONLY book1 for 14 Oct still shows 28 accounts, 75 entries, Dr=Cr 13,322.84 and profit 230.50; read-only.

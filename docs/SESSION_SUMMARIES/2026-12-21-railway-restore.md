@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-21 16:41 WAT - Developer's recommended next steps (proposal only, nothing done)
+- The owner asked for the developer's own view of what to do next. Proposed order; none of it has started, and each step needs the owner's go-ahead:
+  1. **Protect what exists:** the owner changes the app password (it was shared in chat) and keeps Railway billing current; confirm that the `postgres-backup` service really makes usable backups (its deployment is SUCCESS, but its schedule and output were not checked; it was also down from 12 Nov to 21 Dec); add a simple "site down" alert, because the outage went unnoticed for about 5 weeks.
+  2. **Bring the owner rules and records to `master`:** the rules, START HERE box and records exist only on branch `claude/adoring-turing-j560dj` (commits `72ba429` to `1a705ab`, docs/evidence only). New sessions start from `master` and would not see them. Proposed: a pull request with docs-only changes; nothing deploys because no code changes.
+  3. **Then choose the direction:** prepare for the real launch (the six steps in START HERE, mostly owner and company decisions; the developer can write a simple checklist), or more app work, which would start with a check of the app per rule 3.
+- Next action: owner picks which step to start.
+
 ## 2026-12-21 16:39 WAT - "Start Here" status added; old "Current" sections relabelled
 - Owner approved the proposed records cleanup. Added a plain-language **START HERE** box at the top of this file: what the app is, where it runs, test-only status, what is finished, what is still needed before launch, known risks, developer rules and next step. Fact checks: live version `5f6caa1`; production `NATIVE_ACCOUNTING_ENABLED` and `NATIVE_ACCOUNTING_SCHEMA_ENABLED` = `true`, read from Railway on 2026-12-21 (this corrects the older entries that said default OFF, which predate the owner-approved TEST ONLY rehearsal); launch gates taken from `docs/STEP12_LIVE_ACCEPTANCE.md` "Exact Continuation and Launch Gates".
 - Renamed four old headings only; no history was deleted or reworded: Current Release Status -> Historical Release Status (as of 2026-09-01); Latest Verified Checkpoint -> Historical Verified Checkpoint; Current Work Register -> Historical Work Register (as of 2026-10-14); Current Session Record -> Historical Session Record. Updated the one in-file reference. No other file linked to these names.
