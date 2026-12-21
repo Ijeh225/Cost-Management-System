@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 16:44 WAT: [Backup and billing check](2026-12-21-railway-restore.md). The nightly backup targets the live DB and today's startup backup succeeded (156 kB, uploaded), but no restore test has been done yet. Billing is active with a card on file and no November invoice. Proposed: restore test and site-down alarm. Owner to change the password.
+
 - Latest 2026-12-21 16:41 WAT: [Recommended next steps](2026-12-21-railway-restore.md). Proposal only: (1) password change, billing, backup check and a site-down alert; (2) docs-only PR to bring the owner rules and records to master; (3) then launch prep or new work. Owner to choose.
 
 - Latest 2026-12-21 16:39 WAT: [Start Here status added](2026-12-21-railway-restore.md). A plain-language START HERE box now sits at the top of PROJECT_STATE (app, live version 5f6caa1, test-only status, accounting switches true, launch gaps, risks, rules). Four stale "Current" headings were relabelled "Historical", with no history deleted. Docs only.

@@ -41,6 +41,8 @@ These were re-checked and unchanged on 2026-12-21.
 **Known risks.**
 - On 2026-11-12, Railway stopped everything because the plan lapsed (probably a
   failed payment). The site was down until 2026-12-21. Keep billing current.
+- Backups run nightly (02:00 WAT) to a Railway bucket and worked on 2026-12-21, but
+  a full restore from that bucket has not yet been tested.
 - These records are very long, and many older lines squash words together.
   Trust the newest dated entry if anything disagrees.
 
@@ -49,6 +51,13 @@ code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
 **Next step.** The owner chooses from the proposed next steps (protect the app and backups, bring the rules and records to `master`, then launch prep or new work). See the newest dated entry.
+
+## 2026-12-21 16:44 WAT - Step 1 safety check: backups and billing (read-only)
+- **Backups: running and pointed at the right database; a full restore is NOT yet proven.** The Railway service `postgres-backup` (production) reads `BACKUP_DATABASE_URL`, which has the same host and database (`postgres.railway.internal:5432/railway`) as the app's `DATABASE_URL`, so it backs up the live app database. Schedule `BACKUP_CRON_SCHEDULE=0 1 * * *` (daily 01:00 UTC = 02:00 WAT), plus `RUN_ON_STARTUP=true`. Bucket `postgres-backups-e-mmmtbh` (Railway storage, `t3.storageapi.dev`, folder `postgres`, prefix `cost-management-system`). Startup log of deployment `cb3bd68a` on 2026-12-21 15:25 UTC: dump OK, "Backup archive file is valid", 155.98 kB, uploaded, complete. No secret values were read into the records.
+- **Limits:** Railway keeps logs only for a short time, so earlier nightly results can't be checked (the old deployment's logs are empty). Backups did not run from 12 Nov to 21 Dec, when everything was stopped. Today's 156 kB file can't be directly compared with the October hand-made checkpoint (448,413 bytes, `pg_dump --format=custom` via `scripts/accounting-checkpoint.mjs`, restore-tested to 77 tables), because the tools and formats differ. Bucket retention (how many old copies are kept) is unknown. Proposed, not done: a restore test of the latest bucket backup into a temporary database, comparing table count and the 14 Oct totals. It needs owner permission and a method (bucket access or the October SSH checkpoint method).
+- **Billing:** workspace ACTIVE, Visa card on file. Invoices paid monthly from Jun to Oct 2026 (Oct 27: $0.75); no November invoice; on 2026-12-20 one $5 invoice was voided and one $5 invoice paid (plan restarted). This fits the 12 Nov stop being a plan lapse; the exact reason was not shown.
+- **Still for the owner:** change the app password (shared in chat). **Site-down alarm:** proposed, not done (an external uptime monitor set up by the owner, or a small GitHub Actions check that needs code permission).
+- Next action: owner chooses the restore test and the alarm option.
 
 ## 2026-12-21 16:41 WAT - Developer's recommended next steps (proposal only, nothing done)
 - The owner asked for the developer's own view of what to do next. Proposed order; none of it has started, and each step needs the owner's go-ahead:
