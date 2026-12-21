@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-21",
+  "part": "B step 9 + C (steps 10-19)",
+  "method": "Playwright live UI (Owner and each test user) + API re-check; passwords generated per run, not stored",
+  "step9": "Branch One picked in switcher: containers, clients, invoices empty (isolated); All branches shows the 22 existing containers view; Add User branch list includes the new branch; Branch Comparison lists Branch One and Two",
+  "users_created_in_ui": [
+    {
+      "email": "ft.badmin@example.com",
+      "http": 201,
+      "id": 19,
+      "authority": "branch_admin",
+      "job": "general_staff",
+      "branchId": 4,
+      "workspaces": "[]"
+    },
+    {
+      "email": "ft.docs@example.com",
+      "http": 201,
+      "id": 20,
+      "authority": "staff",
+      "job": "documentation",
+      "branchId": 2,
+      "workspaces": "[\"documentation\"]"
+    },
+    {
+      "email": "ft.accounts@example.com",
+      "http": 201,
+      "id": 21,
+      "authority": "staff",
+      "job": "accounts",
+      "branchId": 2,
+      "workspaces": "[\"accounts\"]"
+    },
+    {
+      "email": "ft.ops@example.com",
+      "http": 201,
+      "id": 22,
+      "authority": "staff",
+      "job": "operations",
+      "branchId": 2,
+      "workspaces": "[\"transire\",\"shipping\",\"terminal\",\"pullout\"]"
+    },
+    {
+      "email": "ft.tmanager@example.com",
+      "http": 201,
+      "id": 23,
+      "authority": "staff",
+      "job": "terminal_manager",
+      "branchId": 2,
+      "workspaces": "[\"terminal_manager\"]"
+    },
+    {
+      "email": "ft.delivery@example.com",
+      "http": 201,
+      "id": 24,
+      "authority": "staff",
+      "job": "delivery",
+      "branchId": 2,
+      "workspaces": "[\"delivery\"]"
+    },
+    {
+      "email": "ft.security@example.com",
+      "http": 201,
+      "id": 25,
+      "authority": "staff",
+      "job": "security",
+      "branchId": 2,
+      "workspaces": "[\"security\"]"
+    }
+  ],
+  "step17": {
+    "before": [
+      "Transire Jobs",
+      "Shipping Jobs",
+      "Terminal Jobs",
+      "Pull-Out Jobs"
+    ],
+    "action": "Owner removed Pullout via Access dialog (200)",
+    "after": [
+      "Transire Jobs",
+      "Shipping Jobs",
+      "Terminal Jobs"
+    ],
+    "direct_url_/workspace/pull-out": "redirected to /workspace/transire"
+  },
+  "step18": {
+    "disable": 200,
+    "login_while_disabled": 401,
+    "enable": 200,
+    "login_after_enable": "200, lands on /workspace/delivery"
+  },
+  "step19": {
+    "branch_admin_sidebar_badge": "FULLTEST-20261221 Branch One",
+    "api_view": {
+      "users": "1 (only self, branch 4)",
+      "containers": 0,
+      "clients": 0,
+      "invoices": 0,
+      "banks": 0
+    },
+    "branch_settings": "opens and shows Branch One (FT1221A) form, so the step-8 bug affects the Owner only",
+    "/settings/branches": "redirected to / (blocked)",
+    "noise": "403 GET /api/branches on that redirect"
+  }
+}

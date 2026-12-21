@@ -1,5 +1,16 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 18:21 WAT - Full live E2E test, step 9 and Part C (steps 10-19)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 9 New branch in filters / All / comparison | PASS | branch data separate; both branches listed |
+| 10-16 Create 7 role users in UI | PASS | ids 19-25, all 201, correct branch and desks |
+| 17 Change desks | PASS | sidebar 4 -> 3 desks; removed desk URL redirects |
+| 18 Disable / enable user | PASS | login 401 while disabled, 200 after enable |
+| 19 Branch Admin scope | PASS | sees only Branch One; Branch Settings works for them |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-c-users.json`.
+
 ## 2026-12-21 18:14 WAT - Full live E2E test, Part B (steps 5-8)
 | Step | Result | Evidence |
 | --- | --- | --- |

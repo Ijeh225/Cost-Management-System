@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: PAUSED at step 8 (FAIL) on 2026-12-21, waiting for owner decision. Part A PASS; steps 5-7 PASS. Owner decision: money steps use the Lagos test branch (2).
+Status: IN PROGRESS. Parts A and C PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part D (banks) next. Money steps use the Lagos test branch (2).
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -29,17 +29,17 @@ Rules:
 | 6 | B. Branches | Create a second test branch using the "use head-office address/number" options | PASS: created in UI, HTTP 201, branch id 5, code FT1221B, Head Office WhatsApp/email (the 'head-office' options are sender options) |
 | 7 | B. Branches | Edit branch 1 (change phone); check it saved | PASS: phone changed in Edit dialog, HTTP 200, still there after reload |
 | 8 | B. Branches | Open Branch Settings for branch 1, change a value, save, and check it | FAIL (screen): Owner picked Branch One in the switcher, but Branch Settings shows 'No branch assigned' because the page does not send the chosen branch (400). The server works when told the branch (GET/PATCH 200, saved). Test stopped here for owner decision |
-| 9 | B. Branches | Check the new branch shows in branch filters and the "All branches" view | |
-| 10 | C. Users | Create a Branch Admin for branch 1 | |
-| 11 | C. Users | Create a Documentation staff user | |
-| 12 | C. Users | Create an Accounts staff user | |
-| 13 | C. Users | Create an Operations staff user (Transire, Shipping, Terminal, Pull-out desks) | |
-| 14 | C. Users | Create a Terminal Manager user | |
-| 15 | C. Users | Create a Delivery user | |
-| 16 | C. Users | Create a Security (gate) user | |
-| 17 | C. Users | Edit one user's desks; check the sidebar changes | |
-| 18 | C. Users | Turn one user off; check they cannot log in; turn them back on | |
-| 19 | C. Users | Log in as the Branch Admin; check they see only branch 1 | |
+| 9 | B. Branches | Check the new branch shows in branch filters and the "All branches" view | PASS: Branch One shows in switcher and user form; its containers/clients/invoices are empty (kept separate); All branches shows everything; Branch Comparison lists both new branches |
+| 10 | C. Users | Create a Branch Admin for branch 1 | PASS: UI 201, id 19, Branch Admin, Branch One (4) |
+| 11 | C. Users | Create a Documentation staff user | PASS: UI 201, id 20, Lagos, desk Documentation |
+| 12 | C. Users | Create an Accounts staff user | PASS: UI 201, id 21, Lagos, desk Accounts |
+| 13 | C. Users | Create an Operations staff user (Transire, Shipping, Terminal, Pull-out desks) | PASS: UI 201, id 22, Lagos, desks Transire/Shipping/Terminal/Pullout |
+| 14 | C. Users | Create a Terminal Manager user | PASS: UI 201, id 23, Lagos, desk Terminal Manager |
+| 15 | C. Users | Create a Delivery user | PASS: UI 201, id 24, Lagos, desk Delivery |
+| 16 | C. Users | Create a Security (gate) user | PASS: UI 201, id 25, Lagos, desk Gate Security |
+| 17 | C. Users | Edit one user's desks; check the sidebar changes | PASS: removed Pullout from the Operations user; sidebar went from 4 desks to 3; typing the Pull-Out address redirects away |
+| 18 | C. Users | Turn one user off; check they cannot log in; turn them back on | PASS: Disable 200 -> login refused (401); Enable 200 -> login works |
+| 19 | C. Users | Log in as the Branch Admin; check they see only branch 1 | PASS: Branch Admin sees only Branch One (users 1 = self, containers/clients/invoices/banks 0); cannot open branch list; Branch Settings works for Branch Admin (step-8 bug is Owner-only). Minor: 403 noise from /api/branches |
 | 20 | D. Banks | Create Bank 1 (name, account number, bank code, opening balance) | |
 | 21 | D. Banks | Create Bank 2 the same way | |
 | 22 | D. Banks | Add funds to Bank 1; check the balance goes up by the exact amount | |

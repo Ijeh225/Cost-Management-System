@@ -58,7 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test PAUSED at step 8 (Branch Settings screen does not send the chosen branch for the Owner; server OK). The owner decides: continue and fix later, or fix first. Money steps use the Lagos test branch.
+**Next step.** Full live test in progress (`docs/FULL_E2E_TEST_PLAN_2026-12-21.md`): Parts A and C PASS; Part B has one FAIL (Branch Settings screen for the Owner, fix later). Part D (banks) is next, on the Lagos test branch.
+
+## 2026-12-21 18:21 WAT - Full live test: step 9 and Part C (users, steps 10-19) PASS
+- **Owner decision:** continue the test; fix the Branch Settings bug (step 8) later.
+- **Step 9 PASS:** the new branch appears in the switcher, the user form and Branch Comparison. With it selected, the lists are empty (data kept separate).
+- **Part C PASS (live UI):** created 7 test users (ids 19-25): Branch Admin on Branch One; Documentation, Accounts, Operations (4 desks), Terminal Manager, Delivery and Gate Security on Lagos. Removing the Pullout desk took it out of the user's sidebar and blocked its address. Disabling a user blocked login (401); enabling restored it. The Branch Admin sees only Branch One (API: users 1, containers/clients/invoices/banks 0), cannot open the branch list, and CAN use Branch Settings, so the step-8 bug is Owner-only. Minor noise: 403 on `/api/branches` for the Branch Admin.
+- Test passwords are made at run time and not stored. Evidence: `docs/evidence/2026-12-21-full-e2e-part-c-users.json`.
+- Next action: owner OK to start Part D (banks, steps 20-25) on the Lagos test branch.
 
 ## 2026-12-21 18:14 WAT - Full live test Part B: steps 5-7 PASS, step 8 FAIL (Branch Settings); test paused
 - **Owner decision:** money steps use the Lagos test branch (E2E-20260901-Lagos, id 2), because the TEST ONLY book covers only Lagos and Abuja.

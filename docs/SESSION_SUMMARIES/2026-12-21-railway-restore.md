@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-21 18:21 WAT - Full live test: step 9 and Part C (users, steps 10-19) PASS
+- **Owner decision:** continue the test; fix the Branch Settings bug (step 8) later.
+- **Step 9 PASS:** the new branch appears in the switcher, the user form and Branch Comparison. With it selected, the lists are empty (data kept separate).
+- **Part C PASS (live UI):** created 7 test users (ids 19-25): Branch Admin on Branch One; Documentation, Accounts, Operations (4 desks), Terminal Manager, Delivery and Gate Security on Lagos. Removing the Pullout desk took it out of the user's sidebar and blocked its address. Disabling a user blocked login (401); enabling restored it. The Branch Admin sees only Branch One (API: users 1, containers/clients/invoices/banks 0), cannot open the branch list, and CAN use Branch Settings, so the step-8 bug is Owner-only. Minor noise: 403 on `/api/branches` for the Branch Admin.
+- Test passwords are made at run time and not stored. Evidence: `docs/evidence/2026-12-21-full-e2e-part-c-users.json`.
+- Next action: owner OK to start Part D (banks, steps 20-25) on the Lagos test branch.
+
 ## 2026-12-21 18:14 WAT - Full live test Part B: steps 5-7 PASS, step 8 FAIL (Branch Settings); test paused
 - **Owner decision:** money steps use the Lagos test branch (E2E-20260901-Lagos, id 2), because the TEST ONLY book covers only Lagos and Abuja.
 - **Live UI as Owner:** created FULLTEST-20261221 Branch One (id 4, FT1221A) and Branch Two (id 5, FT1221B), both HTTP 201 with Head Office senders. Edited Branch One's phone (200, kept after reload). Both appear in the sidebar branch switcher.

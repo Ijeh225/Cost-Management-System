@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 18:21 WAT: [Full test Part C PASS](2026-12-21-railway-restore.md). 7 test users created; desk change, disable/enable and branch-admin limits all work. The Branch Settings bug is Owner-only.
+
 - Latest 2026-12-21 18:14 WAT: [Full test Part B paused at step 8](2026-12-21-railway-restore.md). Two test branches created and edited (PASS). The Branch Settings screen does not send the chosen branch for the Owner (FAIL; server OK). Waiting for the owner.
 
 - Latest 2026-12-21 18:08 WAT: [Full test Part A PASS](2026-12-21-railway-restore.md). Starting counts, bank balances and TEST ONLY book totals recorded. Found that the book covers only the Lagos and Abuja test branches.
