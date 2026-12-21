@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-21 16:56 WAT - Owner clarifies the outage; goal is now to finish everything for launch
+- **Correction from the owner:** the owner knew the site was down. The client company the app is being built for had lost interest, so the owner deliberately left it. Earlier entries today that say the outage "went unnoticed" are wrong on that point; the technical facts (deployments removed 12 Nov, backups missing from 22 Oct to 20 Dec, billing gap) still stand.
+- **New objective (owner):** the client is interested again, and the owner wants to finish all the necessary work so the app can be handed over and launched.
+- Effect on the plan: the site-down alarm is now optional (nice to have, not urgent). Priority moves to launch readiness. Proposed next steps (not started): (1) a docs-only PR to bring the owner rules and records to `master`; (2) a plain-language launch checklist that splits what the client must provide (approved chart of accounts, tax/VAT rules, real opening balances, evidence for three old unknown payments, bank records for reconciliation, staff list and training time) from what the developer does (check the app, prepare a clean real book, set up users, training material, final tests); (3) the owner still changes the shared password.
+- Next action: owner confirms whether to prepare the launch checklist.
+
 ## 2026-12-21 16:55 WAT - Site-down alarm options re-explained simply
 - The owner said they still didn't understand the alarm choice, so it was explained again in simpler words: an alarm is a "doorbell checker" that visits the website and emails the owner if it is down. Option A: the owner signs up for a free outside website (for example UptimeRobot); no code. Option B: the developer adds a small automatic GitHub check; this is new code, so it needs the owner's permission first. Recommendation: Option A. Nothing was done yet. Next: the owner chooses A or B.
 

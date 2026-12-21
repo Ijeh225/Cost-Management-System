@@ -22,6 +22,8 @@ All records in it are **test data**. The accounting book is labelled
 "STEP12 TEST ONLY - NOT OFFICIAL COMPANY BOOKS". The production accounting
 switches `NATIVE_ACCOUNTING_ENABLED` and `NATIVE_ACCOUNTING_SCHEMA_ENABLED` are
 currently `true` (read 2026-12-21) for this test rehearsal.
+**Goal now (2026-12-21):** the client company is interested again, so finish
+everything needed for hand-over and launch.
 
 **What is finished and tested.** The core container, cost, staff, branch and
 document features, and the full accounting build (Steps 1-12), including live
@@ -39,11 +41,12 @@ These were re-checked and unchanged on 2026-12-21.
    and only with the owner's explicit approval.
 
 **Known risks.**
-- On 2026-11-12, Railway stopped everything because the plan lapsed (probably a
-  failed payment). The site was down until 2026-12-21. Keep billing current.
+- On 2026-11-12, Railway stopped everything after the plan lapsed. The owner knew and
+  left it on purpose while the client was not interested. It was restored on 2026-12-21.
+  Keep billing current now that the client is interested again.
 - Backups run nightly (02:00 WAT) to a Railway bucket. A full restore test on 2026-12-21
   PASSED (77 tables, 14 Oct totals match). Backups were missing from 22 Oct to 20 Dec 2026.
-  A site-down alarm is not set up yet.
+  A site-down alarm is optional (not set up).
 - These records are very long, and many older lines squash words together.
   Trust the newest dated entry if anything disagrees.
 
@@ -51,7 +54,13 @@ These were re-checked and unchanged on 2026-12-21.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Set up a site-down alarm and change the app password, then copy the owner rules and records to `master` (docs-only PR). See the newest dated entry.
+**Next step.** Prepare a plain-language launch checklist (what the client must give and what the developer must do), and bring the rules and records to `master`. See the newest dated entry.
+
+## 2026-12-21 16:56 WAT - Owner clarifies the outage; goal is now to finish everything for launch
+- **Correction from the owner:** the owner knew the site was down. The client company the app is being built for had lost interest, so the owner deliberately left it. Earlier entries today that say the outage "went unnoticed" are wrong on that point; the technical facts (deployments removed 12 Nov, backups missing from 22 Oct to 20 Dec, billing gap) still stand.
+- **New objective (owner):** the client is interested again, and the owner wants to finish all the necessary work so the app can be handed over and launched.
+- Effect on the plan: the site-down alarm is now optional (nice to have, not urgent). Priority moves to launch readiness. Proposed next steps (not started): (1) a docs-only PR to bring the owner rules and records to `master`; (2) a plain-language launch checklist that splits what the client must provide (approved chart of accounts, tax/VAT rules, real opening balances, evidence for three old unknown payments, bank records for reconciliation, staff list and training time) from what the developer does (check the app, prepare a clean real book, set up users, training material, final tests); (3) the owner still changes the shared password.
+- Next action: owner confirms whether to prepare the launch checklist.
 
 ## 2026-12-21 16:55 WAT - Site-down alarm options re-explained simply
 - The owner said they still didn't understand the alarm choice, so it was explained again in simpler words: an alarm is a "doorbell checker" that visits the website and emails the owner if it is down. Option A: the owner signs up for a free outside website (for example UptimeRobot); no code. Option B: the developer adds a small automatic GitHub check; this is new code, so it needs the owner's permission first. Recommendation: Option A. Nothing was done yet. Next: the owner chooses A or B.
