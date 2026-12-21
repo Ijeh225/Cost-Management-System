@@ -1,5 +1,61 @@
 # Project State
 
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-21 16:38 WAT)
+
+Read this box first. The dated entries below it are the detailed diary, newest
+first. Every section further down that is marked "Historical" is old history.
+
+**What the app is.** "Cost Analysis Per Container" is a web app for a Nigerian
+port clearing and logistics company. It tracks clients, containers and jobs,
+every cost in Naira, documents, deliveries, staff roles and approvals,
+dashboards and reports. It also has a full accounting module: books,
+chart of accounts, journals, General Ledger, Trial Balance, Management Accounts,
+Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
+
+**Where it lives.**
+- Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
+- Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
+- Running version: commit `5f6caa1`, redeployed 2026-12-21. Health check: ok.
+
+**Who uses it now.** Nobody outside the company yet: the app is NOT launched.
+All records in it are **test data**. The accounting book is labelled
+"STEP12 TEST ONLY - NOT OFFICIAL COMPANY BOOKS". The production accounting
+switches `NATIVE_ACCOUNTING_ENABLED` and `NATIVE_ACCOUNTING_SCHEMA_ENABLED` are
+currently `true` (read 2026-12-21) for this test rehearsal.
+
+**What is finished and tested.** The core container, cost, staff, branch and
+document features, and the full accounting build (Steps 1-12), including live
+acceptance tests and printed or PDF reports. The last test results (14 Oct 2026,
+book 1, all branches): 28 accounts, 75 entries, Dr = Cr 13,322.84, profit 230.50.
+These were re-checked and unchanged on 2026-12-21.
+
+**What is NOT done yet (needed before real company launch).**
+1. The company must approve its real chart of accounts, entity setup and tax (VAT) rules.
+2. Enter the real opening balances.
+3. Collect evidence for three old unknown money sources (do not guess them).
+4. Independently reconcile against real bank and company records.
+5. Train the staff.
+6. Owner signs off the launch. Only then are the test data and switches handled,
+   and only with the owner's explicit approval.
+
+**Known risks.**
+- On 2026-11-12, Railway stopped everything because the plan lapsed (probably a
+  failed payment). The site was down until 2026-12-21. Keep billing current.
+- These records are very long, and many older lines squash words together.
+  Trust the newest dated entry if anything disagrees.
+
+**Rules for any developer.** See `AGENTS.md`: ask the owner before changing any
+code or working module, check the app before adding anything, explain simply,
+and update these records after every piece of work.
+
+**Next step.** Waiting for the owner's next instruction.
+
+## 2026-12-21 16:39 WAT - "Start Here" status added; old "Current" sections relabelled
+- Owner approved the proposed records cleanup. Added a plain-language **START HERE** box at the top of this file: what the app is, where it runs, test-only status, what is finished, what is still needed before launch, known risks, developer rules and next step. Fact checks: live version `5f6caa1`; production `NATIVE_ACCOUNTING_ENABLED` and `NATIVE_ACCOUNTING_SCHEMA_ENABLED` = `true`, read from Railway on 2026-12-21 (this corrects the older entries that said default OFF, which predate the owner-approved TEST ONLY rehearsal); launch gates taken from `docs/STEP12_LIVE_ACCEPTANCE.md` "Exact Continuation and Launch Gates".
+- Renamed four old headings only; no history was deleted or reworded: Current Release Status -> Historical Release Status (as of 2026-09-01); Latest Verified Checkpoint -> Historical Verified Checkpoint; Current Work Register -> Historical Work Register (as of 2026-10-14); Current Session Record -> Historical Session Record. Updated the one in-file reference. No other file linked to these names.
+- `AGENTS.md` rule 5 now also requires keeping the START HERE box current. Documentation only: no code, data, settings or deployment changes.
+- Next action: waiting for the owner's next instruction.
+
 ## 2026-12-21 16:35 WAT - Owner rules set, records audited, post-restore data check PASS
 - **Owner rules (new, in `AGENTS.md`):** (1) never edit or remove a working module without asking first; (2) ask permission before editing any code or script, after checking it carefully; (3) check the existing app before adding any module or feature; (4) explain in very simple words; (5) update the records after every discussion, check, fix, test or deployment: PROJECT_STATE first, then the session summary and its index, then any other register touched.
 - **Records audit (read-only), decided: findings only, no restructuring yet.** No passwords or secrets found in the records. Every session summary is indexed and every index link works. Every evidence file named in the records exists. Key release commits (`04e3a7c`, `7ad1f97`, `6cc54b6`, `ef8a855`, `d183db0`, `7cf518f`, tag base `c816352`) exist; three September hashes (`0f63688`, `c06d356`, `b772158`) can't be checked because this cloud clone is shallow (52 commits), which is not a record error. `origin/master` = `5f6caa1` = the deployed app. Problems found: PROJECT_STATE is very large (about 390 KB, 4,500+ lines) with no short "where we are now" summary at the top; about 166 lines have squashed words that are hard to read (for example "profit230.50/cash10177.50"); several old sections still say "Current" or "Latest" (Current Release Status from Sept 1, Latest Verified Checkpoint from Sept 5, Current Work Register from Oct 14, Current Session Record); many index entries are labelled "Latest" and point to the same file; `replit.md` describes the older Replit setup. Proposed (not done, owner to decide): add a plain-language "Start Here" status at the top and relabel old "Current" sections as history. No history would be deleted.
@@ -412,7 +468,7 @@
 - Official accounting/schema flags stay OFF. Controlled implementation/testing is in progress; no production financial writes or activation.
 - Session: `docs/SESSION_SUMMARIES/2026-10-14-step11-statement-of-affairs.md`.
 
-## Current Work Register - Authoritative as of 2026-10-14
+## Historical Work Register (as of 2026-10-14)
 
 ### Step 10 Deployed INACTIVE / Exact Resume - 2026-10-14 13:00 WAT
 
@@ -3025,7 +3081,7 @@ release `6a327a5`, which includes that fix, is Active / Deployment successful:
   in the same commit. Do not use an older “Next action” paragraph to choose
   work without checking this section first.
 
-## Latest Verified Checkpoint - 2026-09-05
+## Historical Verified Checkpoint - 2026-09-05
 
 - APR-001: CLOSED for the tested owner/Lagos workflow. Job 26 was submitted
   and rejected once; Pending Review immediately cleared and Recently Reviewed
@@ -3046,7 +3102,7 @@ release `6a327a5`, which includes that fix, is Active / Deployment successful:
 - Exact stopping point: Abuja Dashboard after deployment, Completed 1.
   Both requested controls are complete; do not repeat their writes. Older
   Open/Blocked entries below are historical and superseded by this checkpoint.
-  The register closeout review is recorded in the Current Work Register above.
+  The register closeout review is recorded in the Historical Work Register (as of 2026-10-14) above.
   Do not repeat APR-001/DEL-001 writes or claim that every app workflow has
   passed.
 
@@ -3084,7 +3140,7 @@ the deployed re-tests of Steps 1-6. Do not reorder, rename, or replace these
 steps from memory. Read this section and `docs/LIVE_E2E_TEST_REGISTER.md`
 before planning any further changes.
 
-## Current Session Record
+## Historical Session Record
 
 - On 2026-09-01, the user made automatic project-state recording a standing
   command. `AGENTS.md` now requires every future session to record all
@@ -3279,7 +3335,7 @@ before planning any further changes.
   Super Admin. A fresh owner-login verification remains advisable; the disabled
   accounts retain an Enable action for controlled recovery.
 
-## Current Release Status
+## Historical Release Status (as of 2026-09-01)
 
 - Financial Dashboard implementation was pushed in `0f63688`.
 - Its first Railway deployment failed because Operations View could reference

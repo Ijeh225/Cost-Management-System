@@ -22,6 +22,8 @@ this project, in every session.
    work touches (for example `docs/LIVE_E2E_TEST_REGISTER.md` for live tests, or
    `docs/evidence/` for proof). This is stricter than the "every third request" rule
    below: do it after every piece of work.
+   Also keep the "START HERE" box at the top of `docs/PROJECT_STATE.md` true and
+   current whenever the status it describes changes.
 
 These record updates are a standing duty and do not need fresh permission each
 time. Never write passwords or other secrets into any file.
