@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 16:55 WAT: [Alarm options re-explained](2026-12-21-railway-restore.md). Simple explanation of option A (free outside monitor, no code) and option B (GitHub check, needs code permission). Owner to choose; nothing done.
+
 - Latest 2026-12-21 16:51 WAT: [Backup restore test PASS](2026-12-21-railway-restore.md). The latest bucket backup was rebuilt into a throwaway local DB: 77 tables, 14 Oct Dr=Cr 13,322.84, 75 lines. New finding: nightly backups were missing from 22 Oct to 20 Dec. Everything was deleted afterwards and nothing on Railway changed. Next: site-down alarm, password, docs PR to master.
 
 - Latest 2026-12-21 16:44 WAT: [Backup and billing check](2026-12-21-railway-restore.md). The nightly backup targets the live DB and today's startup backup succeeded (156 kB, uploaded), but no restore test has been done yet. Billing is active with a card on file and no November invoice. Proposed: restore test and site-down alarm. Owner to change the password.

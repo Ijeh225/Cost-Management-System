@@ -53,6 +53,9 @@ and update these records after every piece of work.
 
 **Next step.** Set up a site-down alarm and change the app password, then copy the owner rules and records to `master` (docs-only PR). See the newest dated entry.
 
+## 2026-12-21 16:55 WAT - Site-down alarm options re-explained simply
+- The owner said they still didn't understand the alarm choice, so it was explained again in simpler words: an alarm is a "doorbell checker" that visits the website and emails the owner if it is down. Option A: the owner signs up for a free outside website (for example UptimeRobot); no code. Option B: the developer adds a small automatic GitHub check; this is new code, so it needs the owner's permission first. Recommendation: Option A. Nothing was done yet. Next: the owner chooses A or B.
+
 ## 2026-12-21 16:51 WAT - Backup restore test PASS (latest bucket backup rebuilt and verified)
 - **Owner approved the restore test.** The owner also approved adding `t3.storageapi.dev` and `postgres-backups-e-mmmtbh.t3.storageapi.dev` to the cloud Default environment's allowed hosts. Bucket keys were read from Railway into a private temporary file, used only to list and download, then deleted; they are not in any record.
 - **Bucket contents:** 126 backups, from 2026-06-01 to 2026-12-21 (`postgres/cost-management-system-<timestamp>.tar.gz`), nightly at 01:00 UTC. **New finding:** the last nightly backup before the outage is **2026-10-21**; none exist from 22 Oct to 20 Dec. So backups stopped about 3 weeks before the app's deployments were removed on 12 Nov (probably the same billing or usage problem; cause not confirmed). Sizes rose from about 29 KB (June) to about 156 KB (Oct onward), which matches the test data growing.
