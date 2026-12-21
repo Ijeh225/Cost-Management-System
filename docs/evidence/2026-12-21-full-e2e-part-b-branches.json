@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21",
+  "part": "B (steps 5-8; step 9 not run)",
+  "method": "Playwright live UI as Owner + Python API check",
+  "money_branch_decision": "Owner: money steps use E2E-20260901-Lagos (2)",
+  "step5": {
+    "ui": "Create Branch dialog",
+    "http": 201,
+    "branch_id": 4,
+    "name": "FULLTEST-20261221 Branch One",
+    "shortCode": "FT1221A",
+    "whatsappMode": "head_office",
+    "emailMode": "head_office"
+  },
+  "step6": {
+    "ui": "Create Branch dialog, Head Office senders (default)",
+    "http": 201,
+    "branch_id": 5,
+    "name": "FULLTEST-20261221 Branch Two",
+    "shortCode": "FT1221B"
+  },
+  "step7": {
+    "ui": "Edit Branch, phone changed",
+    "http": 200,
+    "saved_after_reload": true
+  },
+  "step8": {
+    "result": "FAIL (screen)",
+    "ui": "Owner selected Branch One in the sidebar switcher (localStorage cost_analysis_active_branch=4), opened /branch-settings",
+    "seen": "No branch assigned.",
+    "api": "GET /api/my-branch sent with no X-Branch-Id header -> 400 Select a specific branch first.",
+    "cause": "artifacts/cost-analysis/src/pages/branch-settings/index.tsx uses its own fetch helper (lines 13-25) that does not add X-Branch-Id; the shared client lib/api-client-react/src/custom-fetch.ts does add it from localStorage.",
+    "server_check": "Same request with X-Branch-Id: 4 -> GET 200, PATCH 200 (location and alert number saved, re-read OK). Backend works; the screen does not send the branch."
+  },
+  "switcher_options_seen": [
+    "All branches",
+    "Don Climax (Head Office)",
+    "E2E-20260901-Lagos",
+    "E2E-20260901-Abuja",
+    "FULLTEST-20261221 Branch One",
+    "FULLTEST-20261221 Branch Two"
+  ]
+}

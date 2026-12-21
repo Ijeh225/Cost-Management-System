@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Part A done (steps 1-4 PASS) on 2026-12-21. Part B is next.
+Status: PAUSED at step 8 (FAIL) on 2026-12-21, waiting for owner decision. Part A PASS; steps 5-7 PASS. Owner decision: money steps use the Lagos test branch (2).
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -25,10 +25,10 @@ Rules:
 | 2 | A. Start | Write down counts: branches, users, banks, clients, containers, invoices, payments, expenses | PASS: branches 3, users 18, banks 5, clients 9, containers 22, invoices 17, credit notes 6, overhead expenses 8, duty-payment rows 22, payment schedules 19, approvals 4, bank transfers 4 |
 | 3 | A. Start | Write down every bank balance | PASS: bank 2 = 42,499,997; bank 3 = 1,593; bank 4 = 1; bank 5 = 10,153.50; bank 6 = 25 |
 | 4 | A. Start | Write down TEST ONLY book totals (trial balance, profit) | PASS: book 1, 14 Oct-21 Dec, 28 accounts, Dr = Cr 13,347.34, closing 10,905/10,905, balanced; income 904, expense 673.50, profit 230.50. Note: this book covers only Lagos (2) and Abuja (3) |
-| 5 | B. Branches | Create branch FULLTEST-20261221 with name, short code, address and phone | |
-| 6 | B. Branches | Create a second test branch using the "use head-office address/number" options | |
-| 7 | B. Branches | Edit branch 1 (change phone); check it saved | |
-| 8 | B. Branches | Open Branch Settings for branch 1, change a value, save, and check it | |
+| 5 | B. Branches | Create branch FULLTEST-20261221 with name, short code, address and phone | PASS: created in UI, HTTP 201, branch id 4, code FT1221A, Head Office senders |
+| 6 | B. Branches | Create a second test branch using the "use head-office address/number" options | PASS: created in UI, HTTP 201, branch id 5, code FT1221B, Head Office WhatsApp/email (the 'head-office' options are sender options) |
+| 7 | B. Branches | Edit branch 1 (change phone); check it saved | PASS: phone changed in Edit dialog, HTTP 200, still there after reload |
+| 8 | B. Branches | Open Branch Settings for branch 1, change a value, save, and check it | FAIL (screen): Owner picked Branch One in the switcher, but Branch Settings shows 'No branch assigned' because the page does not send the chosen branch (400). The server works when told the branch (GET/PATCH 200, saved). Test stopped here for owner decision |
 | 9 | B. Branches | Check the new branch shows in branch filters and the "All branches" view | |
 | 10 | C. Users | Create a Branch Admin for branch 1 | |
 | 11 | C. Users | Create a Documentation staff user | |

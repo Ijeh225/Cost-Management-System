@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 18:14 WAT: [Full test Part B paused at step 8](2026-12-21-railway-restore.md). Two test branches created and edited (PASS). The Branch Settings screen does not send the chosen branch for the Owner (FAIL; server OK). Waiting for the owner.
+
 - Latest 2026-12-21 18:08 WAT: [Full test Part A PASS](2026-12-21-railway-restore.md). Starting counts, bank balances and TEST ONLY book totals recorded. Found that the book covers only the Lagos and Abuja test branches.
 
 - Latest 2026-12-21 17:58 WAT: [89-step test list](2026-12-21-railway-restore.md). The owner answered the three questions (test branch OK, email/WhatsApp/AI later, TEST ONLY book). The test list was written to docs/FULL_E2E_TEST_PLAN_2026-12-21.md. Not started.

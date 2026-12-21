@@ -1,5 +1,16 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 18:14 WAT - Full live E2E test, Part B (steps 5-8)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 5 Create branch 1 | PASS | UI, 201, id 4 FT1221A |
+| 6 Create branch 2 (Head Office senders) | PASS | UI, 201, id 5 FT1221B |
+| 7 Edit branch | PASS | phone saved, kept after reload |
+| 8 Branch Settings for chosen branch | FAIL (screen) | "No branch assigned"; page omits X-Branch-Id; server GET/PATCH 200 with header |
+| 9 Filters / All branches | NOT RUN | test paused after step 8 failure |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-b-branches.json`.
+
 ## 2026-12-21 18:08 WAT - Full live E2E test, Part A (steps 1-4)
 | Step | Result | Evidence |
 | --- | --- | --- |

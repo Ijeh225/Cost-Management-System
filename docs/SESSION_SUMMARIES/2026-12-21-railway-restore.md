@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-21 18:14 WAT - Full live test Part B: steps 5-7 PASS, step 8 FAIL (Branch Settings); test paused
+- **Owner decision:** money steps use the Lagos test branch (E2E-20260901-Lagos, id 2), because the TEST ONLY book covers only Lagos and Abuja.
+- **Live UI as Owner:** created FULLTEST-20261221 Branch One (id 4, FT1221A) and Branch Two (id 5, FT1221B), both HTTP 201 with Head Office senders. Edited Branch One's phone (200, kept after reload). Both appear in the sidebar branch switcher.
+- **Step 8 FAIL (confirmed bug):** with Branch One picked in the switcher, `/branch-settings` still says "No branch assigned". Cause: `artifacts/cost-analysis/src/pages/branch-settings/index.tsx` uses its own fetch helper that does not send the `X-Branch-Id` header (the shared client in `lib/api-client-react/src/custom-fetch.ts` does). Server check: the same call with the header gives GET 200 and PATCH 200, and the values were saved. So the server is fine and the screen is broken for the Owner. This also explains review problem 5. Not fixed (needs owner permission).
+- Test records now in production: branches 4 and 5 (to be turned off at the end). Evidence: `docs/evidence/2026-12-21-full-e2e-part-b-branches.json`.
+- Next action: the owner decides whether to continue the test and fix later (recommended), or fix Branch Settings first.
+
 ## 2026-12-21 18:08 WAT - Full live test Part A (steps 1-4) PASS: starting counts recorded
 - **Done live, read only, as Owner:** health 200 ok; login 200 (super_admin). Counts: branches 3, users 18, banks 5, clients 9, containers 22, invoices 17, credit notes 6, overhead expenses 8, payment schedules 19, approvals 4, bank transfers 4. Bank balances: 2 = 42,499,997; 3 = 1,593; 4 = 1; 5 = 10,153.50; 6 = 25. TEST ONLY book 1 (14 Oct-21 Dec): 28 accounts, Dr = Cr 13,347.34, closing 10,905 = 10,905, balanced, profit 230.50 (income 904, expense 673.50). Evidence: `docs/evidence/2026-12-21-full-e2e-part-a-baseline.json`.
 - **Finding for the plan:** the TEST ONLY book covers only branches E2E-20260901-Lagos (2) and E2E-20260901-Abuja (3). A newly created FULLTEST branch will have no accounting book, so its money would not post into it. Proposal: test branch/user/access steps on the new branch, but do money steps (banks, payments, invoices, expenses, accounting) on Lagos (2), unless the owner prefers otherwise.
