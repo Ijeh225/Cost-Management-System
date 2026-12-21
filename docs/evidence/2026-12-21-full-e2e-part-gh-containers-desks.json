@@ -29,5 +29,16 @@
     "cause": "Pipeline puts a copy of a fully released job in the gate_in list with status 'gate_in' (containers.ts pipeline), so pages/workspace/terminal.tsx thinks it is already at Gate-In and sends 'examination' instead of 'gate_in'; the server sees a jump from transire_processing and refuses non-admins. The Gate screen only allows Gate-In for statuses shipping/pull_out/gate_in/examination/final_release (pages/gate/index.tsx), and no non-admin can advance a job out of transire_processing (canAdvanceFromStage has no rule for it).",
     "effect": "desk staff cannot move a fully released job to Gate-In; only an Admin/Owner can"
   },
-  "audit_trail": "history shows every action with the user name (verify, PAAR, 3 auto-advances, 4 releases, duty payment, auto-advance)"
+  "audit_trail": "history shows every action with the user name (verify, PAAR, 3 auto-advances, 4 releases, duty payment, auto-advance)",
+  "continued_after_owner_ok": {
+    "owner_decision": "move it on as Owner and continue; fix 17 later",
+    "42_override": "Owner clicked 'Go to Gate In' on the job progress bar (/operations/41): 200, status gate_in",
+    "43": "Security user: Record Gate-In 200",
+    "42a-d": "Terminal Manager: Submit to Examination 200 -> Submit to Final Release 200 -> Confirm Final Release 200 -> Submit to Delivery 200 (status delivery)",
+    "44": "Security: Record Gate-Out 200",
+    "45": "Delivery user: Mark as Closed 200 (status closed)",
+    "46": "Security: Empty Gate-In 200, Empty Gate-Out to Port 200",
+    "47": "Job history (audit) has 23 entries, each with the user name, from create to empty gate-out. Timeline feed (manual notes) is empty, as expected. Only one notification about the job remains ('Negative profit'): stage notifications are replaced at each move, so the bell does not keep a history (fix 22, to check).",
+    "final_state": "closed; PAAR, Transire, DO, TDO, Pullout, Final Release, Gate-In, Gate-Out, Empty Gate-In, Empty Gate-Out all recorded"
+  }
 }

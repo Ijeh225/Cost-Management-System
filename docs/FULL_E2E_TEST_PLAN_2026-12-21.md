@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: PAUSED at step 42 (FAIL) on 2026-12-21, waiting for owner decision. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H steps 36-41 PASS; step 48 done early. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M next. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -62,12 +62,12 @@ Rules:
 | 39 | H. Desks | Shipping desk: do its step | PASS: DO released (200) |
 | 40 | H. Desks | Terminal desk: do its step | PASS: TDO released (200) |
 | 41 | H. Desks | Pull-out desk: do its step | PASS: Pullout released (200) after the Owner gave the Pullout desk back to the Operations user |
-| 42 | H. Desks | Terminal Manager: approve | FAIL: Terminal Manager button 'Submit to Examination' refused (403 'Stage navigation is restricted to administrators'); Gate-In button greyed out. Fully released job is stuck at Transire status for desk staff (fix list 17). Test stopped |
-| 43 | H. Desks | Gate/Security: gate-in | |
-| 44 | H. Desks | Gate/Security: gate-out | |
-| 45 | H. Desks | Delivery desk: mark delivered | |
-| 46 | H. Desks | Gate/Security: empty container gate-in / return | |
-| 47 | H. Desks | Check notifications and the container timeline at each step | |
+| 42 | H. Desks | Terminal Manager: approve | FAIL: Terminal Manager button 'Submit to Examination' refused (403 'Stage navigation is restricted to administrators'); Gate-In button greyed out. Fully released job is stuck at Transire status for desk staff (fix list 17). Owner approved an override: Owner moved it to Gate-In (200), then Terminal Manager: Examination, Final Release, Confirm Final Release, Delivery all 200 |
+| 43 | H. Desks | Gate/Security: gate-in | PASS: Security recorded Gate-In (200) |
+| 44 | H. Desks | Gate/Security: gate-out | PASS: Security recorded Gate-Out (200) |
+| 45 | H. Desks | Delivery desk: mark delivered | PASS: Delivery user marked the job Closed (200) |
+| 46 | H. Desks | Gate/Security: empty container gate-in / return | PASS: Security recorded Empty Gate-In and Empty Gate-Out to Port (200 each) |
+| 47 | H. Desks | Check notifications and the container timeline at each step | PASS: job history has 23 entries with user names from start to end. Note: the notification bell keeps only the latest message per job (fix 22, to check) |
 | 48 | I. Payments | Record a duty payment for container 1 from Bank 1; check bank goes down | PASS (done early, before step 42): Accounts paid duty 250,000 from Bank One (200); job moved on by itself. Bank One went to -212,500.50 (fix list 18) |
 | 49 | I. Payments | Reverse the duty payment; check bank goes back up | |
 | 50 | I. Payments | Record the duty payment again (the correct one) | |

@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 22:27 WAT: [Part H finished](2026-12-21-railway-restore.md). After the Owner override, gate, Terminal Manager, delivery and empty return all passed; container 1 is closed with full history.
+
 - Latest 2026-12-21 21:02 WAT: [Full test paused at step 42](2026-12-21-railway-restore.md). Containers and desks 31-41 PASS; duty paid early. A fully released job cannot reach Gate-In without an Admin (FAIL, fix 17). Bank went below zero (fix 18).
 
 - Latest 2026-12-21 18:35 WAT: [Full test Part E-F PASS; fix list started](2026-12-21-railway-restore.md). Settings changed and restored; VAT viewed; test client created and edited. 16 faults are now kept in docs/FIX_LIST_FROM_TESTS_2026-12-21.md.

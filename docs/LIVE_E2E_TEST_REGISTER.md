@@ -1,5 +1,16 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 22:27 WAT - Full live E2E test, Part H finish (steps 42 override, 43-47)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 42 Owner override to Gate-In | DONE (owner-approved) | 200; fix 17 stays OPEN |
+| 43 Gate-In (Security) | PASS | 200 |
+| 42a-d Examination, Final Release, Delivery (Terminal Manager) | PASS | 200 each |
+| 44 Gate-Out | PASS | 200 |
+| 45 Delivery closes job | PASS | status closed |
+| 46 Empty Gate-In / Gate-Out | PASS | 200 each |
+| 47 History | PASS | 23 audit entries with users |
+
 ## 2026-12-21 21:02 WAT - Full live E2E test, Part G and Part H (steps 31-42, 48 early)
 | Step | Result | Evidence |
 | --- | --- | --- |

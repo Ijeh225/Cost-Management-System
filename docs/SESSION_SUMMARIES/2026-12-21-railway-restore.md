@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-21 22:27 WAT - Full live test Part H finished (owner override at step 42); steps 43-47 PASS
+- **Owner decision:** move the stuck job on as Owner and continue; fix 17 later.
+- **Done live:** the Owner clicked "Go to Gate In" on the job's progress bar (200). Then Security recorded Gate-In. The Terminal Manager moved it to Examination, then Final Release, confirmed the release, and sent it to Delivery. Security recorded Gate-Out. The Delivery user marked it Closed. Security recorded the Empty Gate-In and the Empty Gate-Out to Port. Every action returned 200.
+- **History:** the job history has 23 entries, each with the user name, from creation to empty return. The notification bell keeps only the latest message per job (fix 22, to check). Fix list: 22 items.
+- Next action: owner OK to start Part I-M (payments, approvals, invoices, client wallet, credit note, write-off, expenses).
+
 ## 2026-12-21 21:02 WAT - Full live test Part G PASS, Part H steps 36-41 PASS, step 42 FAIL (job stuck before Gate-In); test paused
 - **Part G PASS (live UI, Owner, Lagos):** containers 41 (FTCU1221001) and 42 (FTCU1221002) created; FTCU1221003/004 imported from a 2-row CSV; container 41 edited and printed.
 - **Part H:** the Owner (verification officer) verified 41. The Documentation user saved PAAR, release date and duty 250,000, and the job moved to Duty Payment. A "Negative profit" alert appeared. The Operations user released Transire, DO, TDO and Pullout (the Pullout desk was given back first; it had been removed in step 17).
