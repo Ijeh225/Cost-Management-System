@@ -7,6 +7,12 @@ Owner decisions (2026-12-21):
 - WhatsApp (not working now), email and AI are left out for now. Test them later, after the main tests.
 - All test money is posted into the accounting book marked TEST ONLY.
 
+How it runs (one by one):
+- The steps are done in number order, one at a time. A step starts only after the one before it has a result.
+- After each step, its Result cell is filled in here (PASS, FAIL or SKIPPED, with a short note).
+- The 89 steps are grouped into 9 parts (A to P). After each part, the records are updated and pushed, and the owner gets a short plain report before the next part begins.
+- If a step FAILS, the test stops there. The owner is told, and the owner decides whether to continue.
+
 Rules:
 - Every record is labelled `FULLTEST-20261221`; test emails end in `example.com`.
 - No code changes. If a step fails, stop, record it and tell the owner.
