@@ -58,7 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The owner approves (or changes) the proposed full live end-to-end test plan, and decides which fixes to start (suggested: printed company details, and the DRAFT label on written-off invoices).
+**Next step.** The owner approves the detailed 16-part full live test plan and answers its questions (test branch, email/WhatsApp/AI, TEST ONLY book), and decides which fixes to start (suggested: printed company details, and the DRAFT label).
+
+## 2026-12-21 17:43 WAT - Owner: full test plan not detailed enough; plan rewritten module by module
+- **Owner feedback:** the plan left out creating bank accounts, adding funds, and creating and testing branches, so it was not detailed enough. Accepted.
+- **Checked in code (read only):** the Banks pages support add bank, opening balance, Fund Additions, bank-to-bank transfers and a statement with Transfers In/Out. Branches support create (short code, head-office address/number options) and activate/deactivate (no delete was seen). Branch Settings, System Settings (aging thresholds, email/WhatsApp alerts, AI budget), opening balances, VAT setup and manual journals use maker-checker review. There are also duty payments with reversal, container payments, gate (gate-in/out, empty return), approvals, payment schedules, receivables, analytics, the AI assistant, notifications and upload.
+- **Proposed (NOT started):** a detailed plan in 16 parts. (A) safety and baseline; (B) branches; (C) users and roles; (D) banks and funds; (E) settings and tax; (F) clients; (G) containers, including upload; (H) the desk-by-desk journey; (I) duty and container payments with a reversal; (J) approvals; (K) invoices, payments, schedules and receivables; (L) credit note and write-off; (M) overhead expenses; (N) accounting, with opening balances and manual journals checked against hand figures; (O) reports, analytics and prints; (P) access, phone and cleanup. Open questions for the owner: is a permanent test branch acceptable (it can be deactivated, not deleted); should email/WhatsApp/AI tests be done (they could message real numbers or cost money); is it fine to use the TEST ONLY book.
+- Next action: the owner approves the detailed plan and answers the three questions.
 
 ## 2026-12-21 17:30 WAT - Owner asks: was the review live? Full end-to-end test plan proposed
 - **Clarified to the owner:** the 2026-12-21 review was a real live, read-only walk-through on the production site (Playwright, dated evidence JSON). Problem 1 (print branding) came mainly from a code search; the other screen problems were seen live. No full start-to-finish business process was run, and no records were created except the test user.
