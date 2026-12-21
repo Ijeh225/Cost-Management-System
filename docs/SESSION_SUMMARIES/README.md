@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-21 17:30 WAT: [Was the review live? Full test plan](2026-12-21-railway-restore.md). Confirmed the review was a live read-only walk-through. A 13-step full end-to-end test plan was proposed and is waiting for owner approval.
+
 - Latest 2026-12-21 17:10 WAT: [Full app review and launch checklist](2026-12-21-railway-restore.md). 66 live screens checked as Owner and phone; a test staff user was created and access control passed. 12 problems found (High: no Don Climax details on prints; Medium: written-off invoice prints DRAFT); 7 design proposals. Report and checklist are Claude docs. No code changed.
 
 - Latest 2026-12-21 16:56 WAT: [Goal: finish for launch](2026-12-21-railway-restore.md). The owner left the site down on purpose while the client lost interest; the client is interested again. New objective: finish everything needed for launch. The alarm is now optional; a launch checklist is proposed.

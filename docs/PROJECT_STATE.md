@@ -58,7 +58,12 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The owner reviews the app review report and launch checklist, answers its four questions, and approves which fixes to start (suggested: printed company details, and the DRAFT label on written-off invoices).
+**Next step.** The owner approves (or changes) the proposed full live end-to-end test plan, and decides which fixes to start (suggested: printed company details, and the DRAFT label on written-off invoices).
+
+## 2026-12-21 17:30 WAT - Owner asks: was the review live? Full end-to-end test plan proposed
+- **Clarified to the owner:** the 2026-12-21 review was a real live, read-only walk-through on the production site (Playwright, dated evidence JSON). Problem 1 (print branding) came mainly from a code search; the other screen problems were seen live. No full start-to-finish business process was run, and no records were created except the test user.
+- **Proposed (NOT started, needs owner approval):** a full live end-to-end test. All records labelled `FULLTEST-20261221` on the test branch E2E-20260901-Lagos, with `example.com` emails only. Steps: (1) counts before; (2) a test client and one test user per desk; (3) one container through every desk (documentation, duty, transire, shipping, terminal, pull-out, terminal manager, gate/security, delivery), checking pipeline, my tasks and notifications; (4) costs, container payments and approvals; (5) an invoice with VAT and its print; (6) part and full payment, bank balance, payment schedule, receivables and aging; (7) a credit note and a write-off; (8) an overhead expense; (9) accounting checks against hand-worked expected figures (journals, trial balance, ledger, management accounts, balance sheet, P&L, cash flow, VAT); (10) report prints; (11) desk and branch access checks; (12) a phone check; (13) a cleanup list for the owner to decide on. No code changes; stop and report on any failure.
+- Next action: the owner approves, changes or rejects the plan.
 
 ## 2026-12-21 17:10 WAT - Full app review, staff-account test, report and launch checklist
 - **Owner request:** go through the whole app (dashboard, operations, documentation, containers, clients, accounting, everything), read the guides and PDFs, research Nigerian bonded-terminal clearing, create a user account and test as that user, then write a report, UI suggestions and the launch checklist. Rule reminder: no code changes without permission; none were made.
