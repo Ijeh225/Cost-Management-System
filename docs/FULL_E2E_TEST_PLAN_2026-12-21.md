@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: APPROVED IN PRINCIPLE, NOT STARTED. The owner confirmed the step list in chat before the test begins.
+Status: IN PROGRESS. Part A done (steps 1-4 PASS) on 2026-12-21. Part B is next.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -21,10 +21,10 @@ Rules:
 
 | # | Part | Step | Result |
 | --- | --- | --- | --- |
-| 1 | A. Start | Check the app is up (health check) and log in as Owner | |
-| 2 | A. Start | Write down counts: branches, users, banks, clients, containers, invoices, payments, expenses | |
-| 3 | A. Start | Write down every bank balance | |
-| 4 | A. Start | Write down TEST ONLY book totals (trial balance, profit) | |
+| 1 | A. Start | Check the app is up (health check) and log in as Owner | PASS: health 200 ok; Owner login 200 (super_admin); CSRF token issued |
+| 2 | A. Start | Write down counts: branches, users, banks, clients, containers, invoices, payments, expenses | PASS: branches 3, users 18, banks 5, clients 9, containers 22, invoices 17, credit notes 6, overhead expenses 8, duty-payment rows 22, payment schedules 19, approvals 4, bank transfers 4 |
+| 3 | A. Start | Write down every bank balance | PASS: bank 2 = 42,499,997; bank 3 = 1,593; bank 4 = 1; bank 5 = 10,153.50; bank 6 = 25 |
+| 4 | A. Start | Write down TEST ONLY book totals (trial balance, profit) | PASS: book 1, 14 Oct-21 Dec, 28 accounts, Dr = Cr 13,347.34, closing 10,905/10,905, balanced; income 904, expense 673.50, profit 230.50. Note: this book covers only Lagos (2) and Abuja (3) |
 | 5 | B. Branches | Create branch FULLTEST-20261221 with name, short code, address and phone | |
 | 6 | B. Branches | Create a second test branch using the "use head-office address/number" options | |
 | 7 | B. Branches | Edit branch 1 (change phone); check it saved | |

@@ -1,5 +1,15 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 18:08 WAT - Full live E2E test, Part A (steps 1-4)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 1 Health and Owner login | PASS | healthz 200 ok; login 200 super_admin |
+| 2 Starting counts | PASS | branches 3, users 18, banks 5, clients 9, containers 22, invoices 17 |
+| 3 Bank balances | PASS | 5 banks recorded |
+| 4 TEST ONLY book totals | PASS | Dr = Cr 13,347.34; closing 10,905 balanced; profit 230.50 |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-a-baseline.json`. Plan: `docs/FULL_E2E_TEST_PLAN_2026-12-21.md`. No records changed.
+
 ## 2026-12-21 17:10 WAT - Full live UI review and staff access check
 | Check | Result | Evidence |
 | --- | --- | --- |
