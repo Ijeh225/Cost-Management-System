@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A, C, D, E-F PASS; Part B 4 PASS + 1 FAIL (step 8, fix later per owner). Part G-H (containers and desks) next. Money steps use the Lagos test branch (2). Faults go to docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+Status: PAUSED at step 42 (FAIL) on 2026-12-21, waiting for owner decision. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H steps 36-41 PASS; step 48 done early. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -51,24 +51,24 @@ Rules:
 | 28 | F. Clients | Create test client FULLTEST-20261221 Client | PASS: UI 201, client id 13 on Lagos, agreed rate 150,000 |
 | 29 | F. Clients | Edit the client; check it saved | PASS: phone edited (200), kept after reload |
 | 30 | F. Clients | Open the client page and its statement | PASS: client page and statement print open with zero totals. Statement shows the made-up name 'Bonded Terminal Clearing' (fix list 1) |
-| 31 | G. Containers | Add container 1 by hand (test client, branch 1) | |
-| 32 | G. Containers | Add container 2 by hand (for the write-off case) | |
-| 33 | G. Containers | Upload a small 2-row test spreadsheet of containers | |
-| 34 | G. Containers | Edit container 1; check it saved | |
-| 35 | G. Containers | Open the container 1 print page | |
-| 36 | H. Desks | Documentation desk: complete papers/declaration for container 1 | |
-| 37 | H. Desks | Check the job moves on and shows in pipeline and My Tasks | |
-| 38 | H. Desks | Transire desk: do its step | |
-| 39 | H. Desks | Shipping desk: do its step | |
-| 40 | H. Desks | Terminal desk: do its step | |
-| 41 | H. Desks | Pull-out desk: do its step | |
-| 42 | H. Desks | Terminal Manager: approve | |
+| 31 | G. Containers | Add container 1 by hand (test client, branch 1) | PASS: UI 201, container id 41 FTCU1221001 (Lagos, client 13, charges 150,000), status Pending Verification |
+| 32 | G. Containers | Add container 2 by hand (for the write-off case) | PASS: UI 201, container id 42 FTCU1221002 (charges 120,000) |
+| 33 | G. Containers | Upload a small 2-row test spreadsheet of containers | PASS: CSV with 2 rows (FTCU1221003/004) imported: created 2, no duplicates or errors |
+| 34 | G. Containers | Edit container 1; check it saved | PASS: vessel edited (200), kept after reload |
+| 35 | G. Containers | Open the container 1 print page | PASS: print opens with correct details; header shows made-up name 'Cost Analysis System' (fix 1) |
+| 36 | H. Desks | Documentation desk: complete papers/declaration for container 1 | PASS: Owner verified the job first (200). Documentation user saved PAAR, release date and duty 250,000 (200); job moved to Duty Payment |
+| 37 | H. Desks | Check the job moves on and shows in pipeline and My Tasks | PASS: job shows in the desk lists; My Tasks 200; a 'Negative profit' alert appeared (duty 250k > charges 150k) |
+| 38 | H. Desks | Transire desk: do its step | PASS: Transire released (200) |
+| 39 | H. Desks | Shipping desk: do its step | PASS: DO released (200) |
+| 40 | H. Desks | Terminal desk: do its step | PASS: TDO released (200) |
+| 41 | H. Desks | Pull-out desk: do its step | PASS: Pullout released (200) after the Owner gave the Pullout desk back to the Operations user |
+| 42 | H. Desks | Terminal Manager: approve | FAIL: Terminal Manager button 'Submit to Examination' refused (403 'Stage navigation is restricted to administrators'); Gate-In button greyed out. Fully released job is stuck at Transire status for desk staff (fix list 17). Test stopped |
 | 43 | H. Desks | Gate/Security: gate-in | |
 | 44 | H. Desks | Gate/Security: gate-out | |
 | 45 | H. Desks | Delivery desk: mark delivered | |
 | 46 | H. Desks | Gate/Security: empty container gate-in / return | |
 | 47 | H. Desks | Check notifications and the container timeline at each step | |
-| 48 | I. Payments | Record a duty payment for container 1 from Bank 1; check bank goes down | |
+| 48 | I. Payments | Record a duty payment for container 1 from Bank 1; check bank goes down | PASS (done early, before step 42): Accounts paid duty 250,000 from Bank One (200); job moved on by itself. Bank One went to -212,500.50 (fix list 18) |
 | 49 | I. Payments | Reverse the duty payment; check bank goes back up | |
 | 50 | I. Payments | Record the duty payment again (the correct one) | |
 | 51 | I. Payments | Record a shipping/terminal payment for container 1 | |

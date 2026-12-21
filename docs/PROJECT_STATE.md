@@ -58,7 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test in progress (`docs/FULL_E2E_TEST_PLAN_2026-12-21.md`): Parts A, C, D, E-F PASS; Part B has one FAIL (fix later). Part G-H (containers and desks) is next. Every fault is kept in `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` for fixing after the test.
+**Next step.** Full live test PAUSED at step 42: a fully released job cannot be moved to Gate-In by desk staff (fix 17). The owner decides whether the Owner/Admin moves it on so the test continues, or fix first. All faults are in `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (21 items).
+
+## 2026-12-21 21:02 WAT - Full live test Part G PASS, Part H steps 36-41 PASS, step 42 FAIL (job stuck before Gate-In); test paused
+- **Part G PASS (live UI, Owner, Lagos):** containers 41 (FTCU1221001) and 42 (FTCU1221002) created; FTCU1221003/004 imported from a 2-row CSV; container 41 edited and printed.
+- **Part H:** the Owner (verification officer) verified 41. The Documentation user saved PAAR, release date and duty 250,000, and the job moved to Duty Payment. A "Negative profit" alert appeared. The Operations user released Transire, DO, TDO and Pullout (the Pullout desk was given back first; it had been removed in step 17).
+- **Step 48 done early:** the Gate screen needs duty paid first, so the Accounts user paid 250,000 from Bank One. The job moved on by itself. Bank One went to **-212,500.50**: the app allowed a payment bigger than the balance (fix 18, owner decision).
+- **Step 42 FAIL (confirmed bug, fix 17):** the fully released job sits at Transire status. The Terminal Manager's "Submit to Examination" is refused (403 "Stage navigation is restricted to administrators"), and the Gate screen's Gate-In is greyed out. Cause: the pipeline marks the Gate-In copy as already `gate_in`, so the page sends the wrong next step. The Gate screen does not allow that status, and no non-admin can move a job out of Transire. Effect: desk staff cannot get a released job into Gate-In; only an Admin can.
+- Fix list now has 21 items (new: 17-21). Evidence: `docs/evidence/2026-12-21-full-e2e-part-gh-containers-desks.json`.
+- Next action: the owner decides: let the Owner (Admin) move the job to Gate-In so the test can continue, with fix 17 kept for later (recommended), or fix first.
 
 ## 2026-12-21 18:35 WAT - Full live test Part E-F (settings and clients, steps 26-30) PASS; fix list started
 - **Owner request:** keep a record of every fault to fix after the test. Done: [docs/FIX_LIST_FROM_TESTS_2026-12-21.md](FIX_LIST_FROM_TESTS_2026-12-21.md) now holds 16 items (review problems plus test finds), each OPEN, TO CHECK or OWNER DECISION. Nothing is fixed yet.

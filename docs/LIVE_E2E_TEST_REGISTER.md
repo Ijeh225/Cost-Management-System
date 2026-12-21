@@ -1,5 +1,17 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 21:02 WAT - Full live E2E test, Part G and Part H (steps 31-42, 48 early)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 31-35 Create, upload, edit, print containers | PASS | ids 41, 42 + 2 imported; edit kept; print opens |
+| 36 Verify + Documentation (PAAR, duty) | PASS | 200; job to Duty Payment |
+| 37 Lists, tasks, alerts | PASS | in desk lists; negative-profit alert |
+| 38-41 Transire, DO, TDO, Pullout | PASS | 200 each |
+| 48 (early) Duty payment 250,000 from Bank One | PASS | 200; auto-advanced; bank -212,500.50 (fix 18) |
+| 42 Terminal Manager / Gate-In | FAIL | 403 stage navigation; Gate-In disabled (fix 17) |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-gh-containers-desks.json`.
+
 ## 2026-12-21 18:35 WAT - Full live E2E test, Part E-F (steps 26-30)
 | Step | Result | Evidence |
 | --- | --- | --- |

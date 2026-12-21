@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-21",
+  "part": "G (31-35) and H (36-41, 42 FAIL); step 48 done early",
+  "method": "Playwright live UI as Owner and each desk user; API/audit re-check",
+  "containers": {
+    "41": "FTCU1221001 / FTBL20261221A, TinCan, 40FT, client 13, charges 150,000",
+    "42": "FTCU1221002 / FTBL20261221B, Apapa, 20FT, charges 120,000 (write-off case)",
+    "upload": "FTCU1221003 and FTCU1221004 via CSV (general mode), created 2, duplicates 0, errors 0"
+  },
+  "step34": "vessel edited to 'FULLTEST VESSEL (edited)' (200), kept after reload",
+  "step35": "print opens; header 'Cost Analysis System' (fix 1); revenue 150,000",
+  "verify": "Owner (configured verification officer) pressed Verify Container: 200, moved to Registered. Berthing button was not shown.",
+  "step36": "Documentation user: PAAR PAAR/FULLTEST/20261221/001, release today, duty assessed 250,000, Save & Submit 200; job auto-advanced registered -> documentation -> duty_assessment -> duty_payment",
+  "step37": "job in Transire desk list; my-tasks 200; notification 'Negative profit: FTCU1221001 ... -100,000' (duty 250k > charges 150k)",
+  "steps38_41": "Operations user: Transire, DO, TDO, Pullout all marked released (200 each). Pullout desk had been removed in step 17, so the Owner gave it back first (Access 200).",
+  "step48_early": {
+    "why": "the Gate screen allows Gate-In only after duty is paid",
+    "by": "Accounts user, Duty Payments page",
+    "amount": 250000,
+    "bank": "FULLTEST Bank One (7)",
+    "reference": "FT1221-DUTY-001",
+    "http": 200,
+    "auto": "job auto-advanced to transire_processing right after the payment (audit: status_advanced by Accounts)",
+    "bank_after": -212500.5,
+    "note": "payment allowed even though the bank had only 37,499.50"
+  },
+  "step42_FAIL": {
+    "seen": "Terminal Manager page lists the job under Gate-In with button 'Submit to Examination'; click -> 403 'Stage navigation is restricted to administrators.' Gate screen 'Record Gate-In' button disabled.",
+    "cause": "Pipeline puts a copy of a fully released job in the gate_in list with status 'gate_in' (containers.ts pipeline), so pages/workspace/terminal.tsx thinks it is already at Gate-In and sends 'examination' instead of 'gate_in'; the server sees a jump from transire_processing and refuses non-admins. The Gate screen only allows Gate-In for statuses shipping/pull_out/gate_in/examination/final_release (pages/gate/index.tsx), and no non-admin can advance a job out of transire_processing (canAdvanceFromStage has no rule for it).",
+    "effect": "desk staff cannot move a fully released job to Gate-In; only an Admin/Owner can"
+  },
+  "audit_trail": "history shows every action with the user name (verify, PAAR, 3 auto-advances, 4 releases, duty payment, auto-advance)"
+}
