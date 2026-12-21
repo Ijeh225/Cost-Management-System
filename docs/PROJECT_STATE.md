@@ -41,8 +41,9 @@ These were re-checked and unchanged on 2026-12-21.
 **Known risks.**
 - On 2026-11-12, Railway stopped everything because the plan lapsed (probably a
   failed payment). The site was down until 2026-12-21. Keep billing current.
-- Backups run nightly (02:00 WAT) to a Railway bucket and worked on 2026-12-21, but
-  a full restore from that bucket has not yet been tested.
+- Backups run nightly (02:00 WAT) to a Railway bucket. A full restore test on 2026-12-21
+  PASSED (77 tables, 14 Oct totals match). Backups were missing from 22 Oct to 20 Dec 2026.
+  A site-down alarm is not set up yet.
 - These records are very long, and many older lines squash words together.
   Trust the newest dated entry if anything disagrees.
 
@@ -50,7 +51,16 @@ These were re-checked and unchanged on 2026-12-21.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The owner chooses from the proposed next steps (protect the app and backups, bring the rules and records to `master`, then launch prep or new work). See the newest dated entry.
+**Next step.** Set up a site-down alarm and change the app password, then copy the owner rules and records to `master` (docs-only PR). See the newest dated entry.
+
+## 2026-12-21 16:51 WAT - Backup restore test PASS (latest bucket backup rebuilt and verified)
+- **Owner approved the restore test.** The owner also approved adding `t3.storageapi.dev` and `postgres-backups-e-mmmtbh.t3.storageapi.dev` to the cloud Default environment's allowed hosts. Bucket keys were read from Railway into a private temporary file, used only to list and download, then deleted; they are not in any record.
+- **Bucket contents:** 126 backups, from 2026-06-01 to 2026-12-21 (`postgres/cost-management-system-<timestamp>.tar.gz`), nightly at 01:00 UTC. **New finding:** the last nightly backup before the outage is **2026-10-21**; none exist from 22 Oct to 20 Dec. So backups stopped about 3 weeks before the app's deployments were removed on 12 Nov (probably the same billing or usage problem; cause not confirmed). Sizes rose from about 29 KB (June) to about 156 KB (Oct onward), which matches the test data growing.
+- **Restore method:** the latest file (2026-12-21 15:25 UTC, 155,983 bytes) is a `pg_dump` tar-format archive (format 1.16, PostgreSQL 18). Local `pg_restore` 16 can't read 1.16 archives, so the archive's own `restore.sql` was run with psql 16 into a throwaway local PostgreSQL 16 server, in this cloud container only (not on Railway). Compatibility edits: `\\restrict`/`\\unrestrict` and `SET transaction_timeout` removed, locale en_US.utf8 -> C.UTF-8, server-side `COPY ... FROM file` -> client-side `\\copy`. Result: no errors except the expected initial "database railway does not exist" from the script's DROP.
+- **Verified in the rebuilt copy:** 77 tables (same as the October checkpoint restore); users 17, containers 22, clients 9, branches 3; accounting book 1 has 28 accounts and 51 posted journals (latest 2026-10-15). 14 Oct posted lines: 75 lines in 36 journals over 19 used accounts, Dr = Cr = 13,322.84, which matches the live report and the accepted 2026-10-16 figures.
+- **Cleanup:** the practice server was stopped; the practice database, downloaded archive and keys were deleted; temporary folder permissions were restored. Nothing on Railway, the live app or the bucket was changed.
+- **Limit:** restored with PostgreSQL 16 tools, not 18. For the test data this was enough, but a real emergency restore should use PostgreSQL 18 tools.
+- **Next action:** a site-down alarm (owner picks option a or b) and the owner's password change. Then step 2: a docs-only PR to bring the owner rules and records to `master`.
 
 ## 2026-12-21 16:44 WAT - Step 1 safety check: backups and billing (read-only)
 - **Backups: running and pointed at the right database; a full restore is NOT yet proven.** The Railway service `postgres-backup` (production) reads `BACKUP_DATABASE_URL`, which has the same host and database (`postgres.railway.internal:5432/railway`) as the app's `DATABASE_URL`, so it backs up the live app database. Schedule `BACKUP_CRON_SCHEDULE=0 1 * * *` (daily 01:00 UTC = 02:00 WAT), plus `RUN_ON_STARTUP=true`. Bucket `postgres-backups-e-mmmtbh` (Railway storage, `t3.storageapi.dev`, folder `postgres`, prefix `cost-management-system`). Startup log of deployment `cb3bd68a` on 2026-12-21 15:25 UTC: dump OK, "Backup archive file is valid", 155.98 kB, uploaded, complete. No secret values were read into the records.

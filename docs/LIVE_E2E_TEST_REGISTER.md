@@ -1,5 +1,14 @@
 # Live End-to-End Test Register
 
+## 2026-12-21 16:51 WAT - Backup restore test PASS
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Nightly backups exist | PASS with gap | 126 bucket objects, 2026-06-01 to 2026-12-21; none from 2026-10-22 to 2026-12-20. |
+| Latest backup restores | PASS | The 2026-12-21 15:25 UTC archive was rebuilt into a throwaway local PG16 DB with no data errors; 77 tables. |
+| Restored financial figures | PASS | Book 1, 14 Oct: 75 lines/36 journals, Dr=Cr 13,322.84; 28 accounts in the chart; matches the live report. |
+
+Restore ran only in the cloud container and was deleted afterwards; no Railway, live-app or bucket changes. PG16 tools were used with compatibility edits, so use PG18 tools for any real recovery.
+
 ## 2026-12-21 16:35 WAT - Post-restore live data check PASS (read-only)
 | Check | Result | Evidence |
 | --- | --- | --- |
