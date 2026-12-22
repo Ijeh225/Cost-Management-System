@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 09:40 WAT - Will the posting retest be remembered?
+- Owner asked if the developer will remember to rerun steps 68-73 after fix 28. Explained that memory lives in the records, not in the assistant.
+- Recorded the retest in START HERE, fix 28 and the test plan. Not yet decided: option A or B.
+- Next action: owner's choice, then Part P.
+
 ## 2026-12-22 09:25 WAT - Full live test Part N-O (accounting and reports)
 - Discussed: owner said continue with Part N-O and fix step 52 later. Confirmed done live, read-only; nothing proposed was built.
 - Results: 66, 70-80, 82 PASS (70-73 for the book as it stands); 81 FAIL (reconciliation budget 620,010 vs 370,000); 67 already done in October; 68-69 BLOCKED.
