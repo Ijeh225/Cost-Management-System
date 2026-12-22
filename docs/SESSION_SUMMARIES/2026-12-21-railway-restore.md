@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check
+- Owner said yes to 2.2 and 2.2b.
+- Found: "Mark as Closed" closes with no check; "Delivered" saves no date unless typed; no place or paper number for the empty return.
+- Proposed (not done): auto delivery date; refuse closing until empty return recorded; greyed close button with reason; "Empty returned to" and EIR number fields (small database change).
+- Next action: owner's yes.
+
 ## 2026-12-22 16:20 WAT - Step 2.1 live and retested
 - Owner said put 2.1 live.
 - Done: pull request 3 merged (f2f0080), deployed. Fresh test job FTCU1222001 walked through the desks: Gate screen named the missing release, Terminal Manager's "Move to Gate-In" worked without an Admin, Security recorded Gate-In. Test users switched on for the retest, then off again.

@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 16:45 WAT: [Steps 2.2 + 2.2b check done](2026-12-21-railway-restore.md). Plan for delivery date and closing rule waiting for yes.
+
 - Latest 2026-12-22 16:20 WAT: [Step 2.1 live and retested](2026-12-21-railway-restore.md). Released jobs reach Gate-In without an Admin (f2f0080). Step 42 now passes.
 
 - Latest 2026-12-22 15:50 WAT: [Step 2.1 done in code](2026-12-21-railway-restore.md). Released jobs can reach Gate-In from the desks. Not live yet.

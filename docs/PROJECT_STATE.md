@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:45 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 complete; Stage 2 step 2.1 (fixes 17, 19) is **live and passed the live retest** (version `f2f0080`, 2026-12-22). Next: steps 2.2 (fix 30, delivery date) and 2.2b (fix 33, close only after empty return), after the owner's yes. Fix list: 36 items.
+**Next step.** Stage 1 complete; step 2.1 live and retested (version `f2f0080`). Steps 2.2 + 2.2b (fixes 30, 33: delivery date, close only after empty return) are checked; plan waiting for the owner's yes (includes a small database change). Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check done (fixes 30, 33); plan waiting for owner yes
+- **Owner:** "Yes" to start steps 2.2 and 2.2b.
+- **Found (read-only):** the Delivery desk only has "Mark as Closed", which moves a job from delivery straight to closed with no check (the old separate empty_return stage was merged into delivery by an earlier migration). The delivery details live in the "Delivery Execution" panel on the job page (`pages/operations/[id].tsx`, reached from the desk card): delivery status, delivered date, empty return date. Choosing "Delivered" does not save a date unless one is typed (fix 30). The empty return date is also set automatically when Security records Empty Gate-Out. Nothing stops closing before the empty is returned (fix 33). There is no field for where the empty went or its return paper.
+- **Proposed (not done):** (1) choosing "Delivered" saves today's date when none is given; (2) the server refuses "Closed" (both status routes, everyone including admins) until the empty return date is recorded; (3) Delivery desk "Mark as Closed" greyed with "Waiting for empty container return"; (4) Delivery Execution panel adds "Empty returned to" (Terminal or straight to the shipping line) and "Return paper number (EIR)", which needs two new optional columns added with the app's existing safe startup method; Empty Gate-Out fills "Terminal" automatically; (5) tests; owner's yes to go live; live retest.
+- Next action: owner's yes to this plan (includes a small database change).
 
 ## 2026-12-22 16:20 WAT - Step 2.1 (fixes 17, 19) LIVE and passed the live retest
 - **Owner:** "Yes, put step 2.1 live now".
