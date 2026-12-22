@@ -1,0 +1,35 @@
+{
+ "title": "Fixes 43 + 44 live retest",
+ "time": "2026-12-22 21:40 WAT",
+ "version": "fa55249 (PR 6)",
+ "fix43": {
+  "job": "FTCU1222002 (id 46), owner in browser, Current Stage Actions box",
+  "save": {
+   "method": "PATCH",
+   "status": 200
+  },
+  "afterReload": {
+   "owner": "TEST Docs Officer B",
+   "next": "TEST collect PAAR from customs",
+   "delay": "TEST customs portal slow"
+  },
+  "server": {
+   "stageOwner": "TEST Docs Officer B",
+   "nextAction": "TEST collect PAAR from customs",
+   "delayReason": "TEST customs portal slow"
+  },
+  "history": [
+   "Stage Owner: \"\u2014\" \u2192 \"TEST Docs Officer B\"; Next Action: \"\u2014\" \u2192 \"TEST collect PAAR from customs\"; Next Action Due Date updated; Delay Reason: \"\u2014\" \u2192 \"TEST customs portal slow\"",
+   "Stage Owner: \"\u2014\" \u2192 \"TEST Docs Officer\"; Next Action: \"\u2014\" \u2192 \"TEST chase PAAR\"; Next Action Due Date updated; Delay Reason: \"\u2014\" \u2192 \"TEST waiting for customs portal\""
+  ],
+  "result": "PASS: Save Changes sends PATCH 200; note stays after reload; stored on server; change written to history"
+ },
+ "fix44": {
+  "job": 47,
+  "verify": 200,
+  "status": "registered",
+  "stageEnteredAt": "2026-12-22T14:36:47.305Z",
+  "verifiedAt": "2026-12-22T14:36:47.305Z",
+  "result": "PASS: verify sets status registered and stage-entered time"
+ }
+}

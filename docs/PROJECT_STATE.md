@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 21:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 21:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `9c55c85` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, container card upload; fixes 37-42), deployed 2026-12-22. Site answers (200). Document uploads work (fix 37).
+- Running version: commit `fa55249` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, container card upload; fixes 37-44), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 43 + 44 built and tested; going live now, then live retest; then step 2.3 (fix 3). Fix list: 44 items.
+**Next step.** Fixes 37-44 live and retested (version `fa55249`); the Stage Actions note now really saves. Next: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"), waiting for the owner's yes. Fix list: 44 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 21:40 WAT - Fixes 43 + 44 LIVE and retested
+- PR 6 merged (merge `fa55249`), Railway deploy SUCCESS. Running version `fa55249`.
+- Fix 43 PASS: on test job 46 the owner typed a stage owner, next action and delay reason in the browser and pressed Save Changes: PATCH 200; after reloading the page the note was still there; stored on the server and written to the history.
+- Fix 44 PASS: new test job FTCU1222003 (id 47, Lagos, TEST data) created and verified: status registered with the stage-entered time set.
+- Test jobs 46 (documentation, with a TEST note) and 47 (registered) remain as test data.
+- Evidence: `docs/evidence/2026-12-22-fixes43-44-live-retest.json`.
+- Next action: owner's yes to start step 2.3 (fix 3, Branch Settings "No branch assigned").
 
 ## 2026-12-22 21:20 WAT - Fixes 43 + 44 built (owner yes: fix, then go live)
 - 43: the job page's Current Stage Actions "Save Changes" (both the general box and the Gate-In/Examination box) now saves with PATCH `/containers/:id` through a new client hook `useUpdateStageFollowUp`, instead of PUT, which ignored the note. PATCH already stores and audits the four fields and refuses closed jobs.

@@ -1,5 +1,9 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 21:40 WAT - Fixes 43 + 44 retest
+- Version `fa55249`. Job 46: note saved with PATCH 200, still there after reload, in history. PASS. New test job FTCU1222003 (id 47) verified: stage time set. PASS.
+- Evidence: `docs/evidence/2026-12-22-fixes43-44-live-retest.json`.
+
 ## 2026-12-22 20:55 WAT - Fixes 38-42 retest (Stage Actions box)
 - Version `9c55c85`. Test job FTCU1222002 (id 46) created; job 45 (closed), job 26 (documentation) used.
 - PASS: note cleared on stage change with history; closed job box hidden, note change refused 409, card correction 200; days in stage 111d after a save today.
