@@ -68,6 +68,7 @@ and update these records after every piece of work.
 - **New automated test:** `artifacts/api-server/src/tests/container-duty-disbursed.integration.test.ts` (payment, reversal, payment again must show 250,000 paid once, 0 outstanding). It fails without the fix (paid 0) and passes with it.
 - **Checks (local only, throwaway test database, never the live one):** typecheck PASS; unit tests 498 passed, 3 skipped; database tests 145 passed, 2 failed. The same 2 fail on the original code too (accounting 6A, 6C, plus an older clean-up error), so they are not caused by this fix (new fix 35, to check). Full production build PASS.
 - **Not done:** not merged to `master`, so the live site is unchanged; no live retest yet.
+- Commit: `5902d28` (work branch).
 - Next action: owner chooses to put 1.1 live now, or to continue with 1.2 (fix 27) and 1.3 (fix 29) first and put Stage 1 live together (suggested).
 
 ## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure proposed
