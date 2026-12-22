@@ -2336,9 +2336,16 @@ router.put("/containers/:id/charges", requireAuth, async (req: AuthRequest, res)
         .onConflictDoUpdate({ target: shippingChargesTable.containerId, set: { ...strNums(shipping), updatedAt: new Date() } });
     }
     if (section === "customs" && customs) {
+      // Duty paid changes only through the Duty Payments page (its immutable
+      // ledger). Ignore any typed Duty Paid / Duty Not Paid, keep the stored paid
+      // amount, and always derive Not Paid from the assessed duty (fixes 21, 34).
+      const { dutyPaid: _ignoredDutyPaid, dutyNotPaid: _ignoredDutyNotPaid, ...customsCharges } = customs;
       await db.insert(customsChargesTable)
-        .values({ containerId: id, branchId: c.branchId, ...strNums(customs) })
-        .onConflictDoUpdate({ target: customsChargesTable.containerId, set: { ...strNums(customs), updatedAt: new Date() } });
+        .values({ containerId: id, branchId: c.branchId, ...strNums(customsCharges) })
+        .onConflictDoUpdate({ target: customsChargesTable.containerId, set: { ...strNums(customsCharges), updatedAt: new Date() } });
+      await db.update(customsChargesTable)
+        .set({ dutyNotPaid: sql`GREATEST(${customsChargesTable.duty} - ${customsChargesTable.dutyPaid}, 0)` })
+        .where(eq(customsChargesTable.containerId, id));
     }
     if (section === "terminal" && terminal) {
       await db.insert(terminalChargesTable)

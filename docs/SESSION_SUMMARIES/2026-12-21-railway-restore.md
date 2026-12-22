@@ -1,5 +1,22 @@
 # Railway Outage and Restore
 
+## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 done in code
+- Owner approved the plan.
+- Done: server ignores typed Duty Paid / Not Paid and works Not Paid out; Customs payments no longer change Duty Paid; duty lines read-only with a link on both pages; 3 new tests (fail on old code, pass now); local checks pass (same 2 old failures).
+- Not done: not live; c26 repair and live retest after going live.
+- Next action: owner's yes to go live.
+
+## 2026-12-22 13:55 WAT - Step 1.4 check; plan for 1.4 + 1.5
+- Owner said start the duty-not-paid check, then remove duty from Container Payments.
+- Found: Duty Paid / Not Paid can be typed by hand; Customs payments on Container Payments add to Duty Paid (new fix 36); live c26 shows 1 unpaid wrongly. No Customs payments exist live.
+- Proposed (not done): duty paid changes only on the Duty Payments page; read-only duty lines with a link; re-save c26 after going live.
+- Next action: owner's yes.
+
+## 2026-12-22 13:30 WAT - Stage 1 fixes 26, 27, 29 live and retested
+- Owner asked if 1.1 was live (it was not; none were), then said put 26, 27, 29 live.
+- Done: pull request 1 merged to master (b61d6db); Railway deployed it; live retest on job 41 passed (customs paid 250,000; report budget 370,000 not 620,010; Customs box 250,000 not 500,000; no minus sign). Test steps 52 and 81 now pass.
+- Next action: owner's yes for step 1.4 (fix 21 check) and 1.5 (fix 34).
+
 ## 2026-12-22 13:05 WAT - Steps 1.2 and 1.3 done in code
 - Owner said continue with 1.2 and 1.3.
 - Done: Customs box no longer adds Duty Paid / Not Paid (container page and Container Payments page); reconciliation report budget counts only real costs (was 500,148 instead of 250,000 in the test). Checks pass locally (same 2 old failures).

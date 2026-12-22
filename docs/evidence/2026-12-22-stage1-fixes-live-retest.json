@@ -1,0 +1,79 @@
+{
+ "when": "2026-12-22 13:30 WAT",
+ "what": "Live retest after deploy of Stage 1 fixes 26, 27, 29",
+ "deploy": {
+  "pull_request": "https://github.com/Ijeh225/Cost-Management-System/pull/1",
+  "merge_commit": "b61d6db",
+  "railway": "SUCCESS",
+  "site_http": 200
+ },
+ "user": "Owner (super admin), Lagos test branch 2",
+ "container": "41 FTCU1221001 (full test job)",
+ "api": {
+  "by_section": {
+   "shipping": [
+    80000,
+    80000,
+    0
+   ],
+   "customs": [
+    250000,
+    250000,
+    0
+   ],
+   "terminal": [
+    40000,
+    40000,
+    0
+   ],
+   "delivery": [
+    0,
+    0,
+    0
+   ],
+   "operations": [
+    0,
+    0,
+    0
+   ],
+   "columns": "charged, paid, outstanding"
+  },
+  "container_reconciliation_totals": {
+   "budgeted": 370000,
+   "disbursed": 370000,
+   "variance": 0
+  },
+  "report_row_41": {
+   "totals": {
+    "budgeted": 370000,
+    "disbursed": 370000,
+    "variance": 0
+   },
+   "budgeted_by_section": {
+    "shipping": 80000,
+    "customs": 250000,
+    "terminal": 40000,
+    "delivery": 0,
+    "operations": 0
+   }
+  }
+ },
+ "screens": {
+  "container_page_summary": "Total Expenses 370,000; Disbursed (Paid Out) 370,000 (no minus); All expenses disbursed; Cash P&L -208,750",
+  "container_page_customs_box": "Customs Duty & Taxes: Paid 250,000, Settled 250,000",
+  "container_payments_customs": "250,000 charged, Paid 250,000, Settled"
+ },
+ "before_fix": {
+  "customs_paid": 0,
+  "cash_pnl": 41250,
+  "customs_box": 500000,
+  "report_budget": 620010
+ },
+ "result": {
+  "fix_26": "PASS",
+  "fix_27": "PASS",
+  "fix_29": "PASS",
+  "test_step_52": "PASS on retest",
+  "test_step_81": "PASS on retest"
+ }
+}

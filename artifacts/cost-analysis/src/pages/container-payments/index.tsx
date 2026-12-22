@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,7 +27,7 @@ import {
 } from "@workspace/api-client-react";
 import { useAuth } from "@/components/layout/auth-provider";
 import { useToast } from "@/hooks/use-toast";
-import { formatCurrency, isChargeTotalField } from "@/lib/format";
+import { formatCurrency, isChargeTotalField, isDutyPaymentStatusField } from "@/lib/format";
 import { BranchChip } from "@/components/layout/branch-chip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -100,6 +100,9 @@ function SectionPanel({
   const extraTotal = sectionExtras.reduce((s, r) => s + r.amount, 0);
 
   const fields = Object.keys(schema.shape).filter(f => !isBuiltInFieldHidden(sectionSettings, sectionKey, f));
+  // Owner decision (fix 34): duty is assessed on the container record and paid on
+  // the Duty Payments page, so all duty lines are view-only here.
+  const isDutyReadOnly = (field: string) => sectionKey === "customs" && (field === "duty" || isDutyPaymentStatusField(field));
   const baseTotal = fields.filter(isChargeTotalField).reduce((sum, f) => sum + Number(initialData?.[f] || 0), 0);
   const chargedTotal = baseTotal + extraTotal;
 
@@ -227,9 +230,10 @@ function SectionPanel({
                             <span className="absolute left-2.5 top-2 text-muted-foreground text-xs font-mono pointer-events-none">₦</span>
                             <Input
                               type="number"
-                              disabled={updateMutation.isPending}
                               {...ff}
-                              className="pl-6 font-mono text-sm h-9 bg-background/40 border-border/50"
+                              disabled={updateMutation.isPending || isDutyReadOnly(field)}
+                              readOnly={isDutyReadOnly(field)}
+                              className="pl-6 font-mono text-sm h-9 bg-background/40 border-border/50 disabled:opacity-70"
                               onFocus={e => e.target.select()}
                             />
                           </div>
@@ -240,6 +244,14 @@ function SectionPanel({
                   />
                 ))}
               </div>
+
+              {sectionKey === "customs" && (
+                <div className="mt-3 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-muted-foreground" data-testid="duty-payments-notice">
+                  Duty is paid only on the{" "}
+                  <Link href="/duty-payments" className="font-semibold text-amber-400 underline underline-offset-2">Duty Payments page</Link>.
+                  {" "}The duty lines here are for viewing. Use this Customs section for other customs costs only.
+                </div>
+              )}
 
               {sectionExtras.length > 0 && (
                 <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground border-t border-border/20 pt-3">

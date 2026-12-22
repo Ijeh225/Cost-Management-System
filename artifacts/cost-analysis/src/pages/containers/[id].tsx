@@ -36,6 +36,7 @@ import {
   STAGE_SECTION,
   getApprovalStatusColor, getApprovalStatusLabel, canEditSectionGranular,
   isChargeTotalField,
+  isDutyPaymentStatusField,
 } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -859,6 +860,8 @@ function ChargeSectionForm({
 
   const allFields = Object.keys(schema.shape);
   const fields = allFields.filter(f => !isBuiltInFieldHidden(sectionSettings, sectionKey, f));
+  // Duty Paid / Not Paid follow the Duty Payments page only (fixes 21, 34).
+  const isDutyStatusLocked = (field: string) => sectionKey === "customs" && isDutyPaymentStatusField(field);
   const baseTotal = fields.filter(isChargeTotalField).reduce((sum, field) => sum + Number(initialData?.[field] || 0), 0);
 
   const ngnEquivalent =
@@ -967,8 +970,9 @@ function ChargeSectionForm({
                           <span className="absolute left-3 top-2.5 text-muted-foreground text-sm font-mono">₦</span>
                           <Input
                             type="number"
-                            disabled={!canEdit || updateMutation.isPending}
                             {...ff}
+                            disabled={!canEdit || updateMutation.isPending || isDutyStatusLocked(field)}
+                            readOnly={isDutyStatusLocked(field)}
                             className="pl-7 font-mono text-sm bg-background/50 border-border/60 disabled:opacity-70 h-10"
                             onFocus={(e) => e.target.select()}
                           />
@@ -979,6 +983,12 @@ function ChargeSectionForm({
                   )} />
                 ))}
               </div>
+              {sectionKey === "customs" && (
+                <p className="text-xs text-muted-foreground" data-testid="duty-payments-notice">
+                  Duty Paid and Duty Not Paid update automatically. Pay duty on the{" "}
+                  <Link href="/duty-payments" className="font-semibold text-amber-400 underline underline-offset-2">Duty Payments page</Link>.
+                </p>
+              )}
               {/* USD / FX Entry */}
               <div className="mt-2 border-t border-border/30 pt-4">
                 <div className="flex items-center gap-2 mb-3">
