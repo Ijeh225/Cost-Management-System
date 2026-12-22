@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 00:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,17 +58,24 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 3.1 (fix 28, Accounting Access page) built and tested; going live, then step 3.2 (retest owed steps 68-73). Fix list: 45 items.
+**Next step.** Fix 28 (Accounting Access page) is live and retested (version `9d0e3da`). Now step 3.2: the owed retest of steps 68-73 (ft.accounts prepares, owner posts, reports match paper). Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
 
-## 2026-12-23 00:20 WAT - Stage 3.1 (fix 28) built (owner yes)
+## 2026-12-22 22:20 WAT - Stage 3.1 (fix 28) LIVE and retested: PASS
+- PR 9 merged as `9d0e3da` (first merge try was refused "base branch was modified"; a plain retry worked, nothing else changed). Railway deploy SUCCESS 9d0e3da.
+- Live browser check as owner: "Accounting Access" in the menu; book 1 with branches Abuja and Lagos; current rights table shows the earlier 14 Oct rights. On Lagos, ft.accounts was offered (on Abuja it correctly was not). Gave ft.accounts read + prepare with a TEST reason: both 201; table and history show them. Evidence `docs/evidence/2026-12-22-stage3-fix28-accounting-access-live-retest.json`.
+- Left live: ft.accounts (id 21) switched ON with read + prepare on book 1 / Lagos, for step 3.2.
+- Record time correction: from about midday on 22 Dec the time labels on entries in these records ran ahead of the real clock (up to about 8 hours; one entry was even dated 23 Dec). The true times are the git commit times (`git log`). The two newest labels were corrected; older labels are left as written, and this note is the correction.
+- Next action: step 3.2, the owed retest of steps 68-73 (ft.accounts prepares, owner checks and posts; reports must match the paper totals).
+
+## 2026-12-22 21:58 WAT - Stage 3.1 (fix 28) built (owner yes)
 - New `routes/accounting-access.ts` (owner only via `requireSuperAdmin`): `GET /accounting/access` (books + branches, current rights, active people, last 100 grant/remove history rows), `POST /accounting/access/grant` and `POST /accounting/access/revoke` (book, branch, person, right, reason), both through the existing `NativeAccounting.grantAccess` / `revokeAccess`.
 - New owner-only page `pages/accounting/access.tsx` at `/accounting/access` ("Accounting Access" in the accounting menu): choose book and branch, table of who has which right (with reason), give rights with ticks and a required reason, remove with a reason, recent changes list. Only people in that branch or administrators can be chosen.
 - Test `accounting-access-api.test.ts` (5 tests: non-owner refused, list, give/remove call the safe code with the signed-in owner, missing reason/unknown right refused, book refusals passed on). Unit 505 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass. No database change.
 - Next action: merge, deploy, live check of the page; then step 3.2 (retest steps 68-73).
 
-## 2026-12-22 23:55 WAT - Stage 3 (fix 28) checked; plan proposed
+## 2026-12-22 16:29 WAT - Stage 3 (fix 28) checked; plan proposed
 - Found: accounting rights live in `accounting_grants` (per book, per branch, per person, per right). Rights: read, configure, prepare, post, reverse, close, reopen. `NativeAccounting.grantAccess` / `revokeAccess` (`lib/native-accounting.ts` ~99/115) already check the owner (super admin), stop a grant from widening a person's branch, need a written reason and record every change in `accounting_audit`. No route or page calls them. Live today (from the full test): book 1 "STEP12 TEST ONLY" for Lagos; owner has prepare + post; ft.accounts has none, so a second person cannot prepare and the owner cannot check-and-post (maker-checker).
 - Plan (no database change): new owner-only server routes `GET/POST /accounting/books/:bookId/access` (list rights + eligible people; give a right) and a remove route (with reason), all using the existing code; a new owner-only page "Accounting Access" in the accounting menu: pick book and branch, see who has which right, give rights with a reason, remove with a reason. Automated test; then go live; then step 3.2 live retest (give ft.accounts read + prepare on book 1 / Lagos, run steps 68-73: ft.accounts prepares, owner checks and posts, reports match the paper totals).
 - Next action: owner's yes.

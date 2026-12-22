@@ -1,8 +1,9 @@
 # Session Summaries
 
-- Latest 2026-12-23 00:20 WAT: [Stage 3.1 built](2026-12-21-railway-restore.md). Accounting Access page; going live.
+- Latest 2026-12-22 22:20 WAT: [Fix 28 live, PASS](2026-12-21-railway-restore.md). Next: retest steps 68-73.
+- 2026-12-22 21:58 WAT: [Stage 3.1 built](2026-12-21-railway-restore.md). Accounting Access page; going live.
 
-- Latest 2026-12-22 23:55 WAT: [Stage 3 checked](2026-12-21-railway-restore.md). Accounting Access plan waiting for yes.
+- 2026-12-22 16:29 WAT: [Stage 3 checked](2026-12-21-railway-restore.md). Accounting Access plan waiting for yes.
 
 - Latest 2026-12-22 23:20 WAT: [Step 2.3 live](2026-12-21-railway-restore.md). Branch Settings works for the owner; retest PASS.
 

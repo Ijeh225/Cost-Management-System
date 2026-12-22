@@ -1,0 +1,31 @@
+{
+ "title": "Stage 3.1 fix 28 Accounting Access page live retest",
+ "when": "2026-12-22 22:20 WAT",
+ "version": "9d0e3da (PR 9, code 1cc4b8e)",
+ "checks": {
+  "menu_link_for_owner": true,
+  "book": [
+   "STEP12 TEST ONLY - 20261014 - NOT OFFICIAL COMPANY BOOKS (NGN)"
+  ],
+  "branches": [
+   "E2E-20260901-Abuja",
+   "E2E-20260901-Lagos"
+  ],
+  "first_try_on_Abuja_ft_accounts_not_offered": "correct: ft.accounts belongs to Lagos",
+  "ft_accounts_was_switched_off": "switched on (PUT /users/21 isActive true, 200) for the step 3.2 retest",
+  "grant_read_and_prepare_to_ft_accounts_on_book1_lagos": [
+   201,
+   201
+  ],
+  "history_shows": [
+   "22/12/2026, 21:12:24: christian ifeanyi gave prepare to FULLTEST-20261221 Accounts (TEST ONLY: step 3.2 retest of steps 68-73, test accountant prepares, owner posts (owner approved 22 Dec 2026))",
+   "22/12/2026, 21:12:24: christian ifeanyi gave read to FULLTEST-20261221 Accounts (TEST ONLY: step 3.2 retest of steps 68-73, test accountant prepares, owner posts (owner approved 22 Dec 2026))"
+  ]
+ },
+ "result": "PASS",
+ "screenshots": [
+  "shots22/14-accounting-access-before.png",
+  "shots22/15-accounting-access-after.png (scratchpad)"
+ ],
+ "left_live": "ft.accounts (id 21) is switched ON and has read + prepare on book 1 / Lagos, for step 3.2"
+}
