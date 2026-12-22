@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-22 23:20 WAT - Step 2.3 live and retested
+- Live (ea5aba0). Owner view: Lagos settings shown, save works, All branches shows the pick-a-branch message. PASS. Delivery Report lists the delivered test job (step 79 PASS). Stage 2 complete.
+- Next action: owner picks the next fix-plan item.
+
 ## 2026-12-22 23:05 WAT - Step 2.3 built
 - Owner said yes. Branch Settings uses the shared helper; clear message on All branches. Going live.
 

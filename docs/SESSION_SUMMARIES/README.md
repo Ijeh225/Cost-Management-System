@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 23:20 WAT: [Step 2.3 live](2026-12-21-railway-restore.md). Branch Settings works for the owner; retest PASS.
+
 - Latest 2026-12-22 23:05 WAT: [Step 2.3 built](2026-12-21-railway-restore.md). Going live.
 
 - Latest 2026-12-22 22:50 WAT: [Step 2.3 checked](2026-12-21-railway-restore.md). Plan for Branch Settings waiting for yes.

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `d2bdeeb` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, container card upload; fixes 37-45), deployed 2026-12-22. Site answers (200).
+- Running version: commit `ea5aba0` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, 2.3, container card upload; fixes 37-45), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Step 2.3 (fix 3, Branch Settings) built; going live and retest. Fix list: 45 items.
+**Next step.** Stage 2 COMPLETE (steps 2.1-2.3) and fixes 37-45 live and retested (version `ea5aba0`). Next: the following item in `docs/FIX_PLAN_2026-12-22.md`, waiting for the owner. Retest owed: steps 68-73 after fix 28. Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 23:20 WAT - Step 2.3 (fix 3) LIVE and retested
+- PR 8 merged (merge `ea5aba0`), Railway deploy SUCCESS. Running version `ea5aba0`.
+- As owner in the browser: Lagos picked: Branch Settings shows "E2E-20260901-Lagos (E2ELAG)" with its settings (no "No branch assigned"); Save with unchanged values: PATCH 200 with branch 2 sent; All branches: "Pick a branch at the top to see its settings." All PASS. Step 8 of the full test now passes.
+- Step 79 retest: the Delivery Report (Lagos, December) now lists test job FTCU1222001 with delivered date 22 Dec 2026. PASS. **Stage 2 is complete.**
+- Evidence: `docs/evidence/2026-12-22-step23-branch-settings-live-retest.json`.
+- Next action: owner's choice of the next item in the fix plan.
 
 ## 2026-12-22 23:05 WAT - Step 2.3 (fix 3) built (owner yes)
 - `pages/branch-settings/index.tsx` now loads and saves through the shared `customFetch` (sends the chosen branch and the security token). The query key includes the chosen branch. On "All branches" the owner sees "Pick a branch at the top to see its settings." Screen only. Typecheck and build pass.

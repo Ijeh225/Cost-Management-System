@@ -1,5 +1,10 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 23:20 WAT - Step 8 retest (fix 3, Branch Settings)
+- Version `ea5aba0`. Owner, Lagos picked: settings shown; save 200 with branch sent; All branches shows pick-a-branch message. RETEST PASS.
+- Step 79: Delivery Report lists FTCU1222001 delivered 22 Dec 2026. RETEST PASS. Stage 2 batch retest complete.
+- Evidence: `docs/evidence/2026-12-22-step23-branch-settings-live-retest.json`.
+
 ## 2026-12-22 22:30 WAT - Fix 45 retest (+ fix 42 clicked live)
 - Version `d2bdeeb`. Test job FTCU1222003 (id 47) at Delivery. Job page close button greyed with reason before the return; enabled after return date + container card saved. Delivery delay reason saved and shown. PASS. Job 47 not closed.
 - Evidence: `docs/evidence/2026-12-22-fix45-live-retest.json`.

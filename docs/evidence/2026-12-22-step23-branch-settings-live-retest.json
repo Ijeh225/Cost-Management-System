@@ -1,0 +1,55 @@
+{
+ "title": "Step 2.3 (fix 3) live retest: Branch Settings as owner",
+ "time": "2026-12-22 23:20 WAT",
+ "version": "ea5aba0 (PR 8)",
+ "browser_owner": {
+  "lagos": {
+   "noBranchText": 0,
+   "text": "Branch Settings E2E-20260901-Lagos (E2ELAG) CONTACT Location Contact Email Contact Phone WHATSAPP NOTIFICATIONS Sender Use head-office number EMAIL NOTIFICATIONS Sender Use head-office address ALERT DIGEST (WHATSAPP) When you trigger the daily digest from the dashboard, alerts are sent to this numbe"
+  },
+  "save": {
+   "status": 200,
+   "branchHeader": "2"
+  },
+  "all": {
+   "pickMsg": 1,
+   "text": "Pick a branch at the top to see its settings."
+  }
+ },
+ "result": {
+  "lagos_settings_shown": "PASS",
+  "save_same_values": "PASS (PATCH 200, X-Branch-Id 2; values unchanged)",
+  "all_branches_message": "PASS"
+ },
+ "step79_delivery_report": {
+  "call": "GET /api/analytics/deliveries?from=2026-12-01&to=2026-12-31 (Lagos)",
+  "status": 200,
+  "ft_items": [
+   {
+    "id": 45,
+    "containerNumber": "FTCU1222001",
+    "blNumber": "FIX17-RETEST-20261222",
+    "clientName": "FULLTEST-20261221 Client",
+    "status": "closed",
+    "deliveredAt": "2026-12-22T00:00:00.000Z",
+    "deliveredAtEstimated": false,
+    "clearingCharges": 0,
+    "daysToComplete": 0,
+    "createdAt": "2026-12-22T10:43:10.659Z",
+    "truckNumber": null,
+    "driverName": null,
+    "dispatchOfficer": null,
+    "deliveryStatus": "delivered",
+    "deliveryLocation": null,
+    "offloadingConfirmed": false,
+    "emptyReturnDate": "2026-12-22T00:00:00.000Z",
+    "gateInDate": "2026-12-22T10:46:23.880Z",
+    "totalCustodyDays": 0,
+    "custodyClosed": true,
+    "branchId": 2,
+    "branchName": "E2E-20260901-Lagos"
+   }
+  ],
+  "result": "PASS: test job FTCU1222001 listed with delivered date 22 Dec 2026"
+ }
+}
