@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 13:30 WAT - Stage 1 fixes 26, 27, 29 live and retested
+- Owner asked if 1.1 was live (it was not; none were), then said put 26, 27, 29 live.
+- Done: pull request 1 merged to master (b61d6db); Railway deployed it; live retest on job 41 passed (customs paid 250,000; report budget 370,000 not 620,010; Customs box 250,000 not 500,000; no minus sign). Test steps 52 and 81 now pass.
+- Next action: owner's yes for step 1.4 (fix 21 check) and 1.5 (fix 34).
+
 ## 2026-12-22 13:05 WAT - Steps 1.2 and 1.3 done in code
 - Owner said continue with 1.2 and 1.3.
 - Done: Customs box no longer adds Duty Paid / Not Paid (container page and Container Payments page); reconciliation report budget counts only real costs (was 500,148 instead of 250,000 in the test). Checks pass locally (same 2 old failures).

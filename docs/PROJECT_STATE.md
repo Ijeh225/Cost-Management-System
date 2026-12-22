@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:30 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `5f6caa1`, redeployed 2026-12-21. Health check: ok.
+- Running version: commit `b61d6db` (Stage 1 fixes 26, 27, 29), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,19 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixing has started (plan `docs/FIX_PLAN_2026-12-22.md`). Steps 1.1, 1.2 and 1.3 (fixes 26, 27, 29: money summary faults) are done in code on the work branch and passed the local checks, but are **not live yet**. Next: owner's yes to put them live (pull request to `master`), then a live retest. Still in Stage 1: 1.4 (fix 21) and 1.5 (fix 34). Fix list: 35 items.
+**Next step.** Fixing is under way (plan `docs/FIX_PLAN_2026-12-22.md`). Stage 1 steps 1.1-1.3 (fixes 26, 27, 29: duty counted wrongly in money summaries) are **live and passed the live retest** on 2026-12-22 (version `b61d6db`). Next: step 1.4 (fix 21, a check) and 1.5 (fix 34, duty only on the Duty Payments page), each after the owner's yes. Fix list: 35 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 13:30 WAT - Stage 1 fixes 26, 27, 29 are LIVE and passed the live retest
+- **Owner:** "Yes, put fixes 26, 27 and 29 live now" (owner also confirmed 1.1 was not live before; correct, none were).
+- **Deploy:** pull request https://github.com/Ijeh225/Cost-Management-System/pull/1 (work branch to `master`), merged as `b61d6db`. No GitHub checks are set up on the repo. Railway deploy of `b61d6db`: SUCCESS; site answers 200. Previous running version was `5f6caa1`.
+- **Live retest (Owner, Lagos branch 2, test job 41):**
+  - Section totals: Customs charged 250,000, paid 250,000, outstanding 0 (paid was 0 before). Container reconciliation 370,000 / 370,000 / 0.
+  - Report "Disbursement reconciliation": job 41 budget 370,000 (was 620,010), disbursed 370,000, difference 0.
+  - Screens: container page "Disbursed (Paid Out) 370,000" with no minus and "All expenses disbursed"; Cash P&L -208,750 (was +41,250); Customs box 250,000 Settled (was 500,000); Container Payments Customs 250,000 charged, 250,000 paid, Settled.
+  - Result: fixes 26, 27, 29 PASS; full-test steps 52 and 81 now PASS. Evidence `docs/evidence/2026-12-22-stage1-fixes-live-retest.json`.
+- Next action: Stage 1 continues with 1.4 (fix 21, check only) and 1.5 (fix 34, duty only on the Duty Payments page). Ask the owner's yes before each code change.
 
 ## 2026-12-22 13:05 WAT - Steps 1.2 (fix 27) and 1.3 (fix 29) done in code on the work branch, not live yet
 - **Owner:** "Yes, continue with 1.2 and 1.3".

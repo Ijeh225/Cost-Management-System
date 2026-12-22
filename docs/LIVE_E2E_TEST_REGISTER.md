@@ -1,5 +1,13 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 13:30 WAT - Live retest of Stage 1 fixes 26, 27, 29 (version b61d6db)
+User: Owner, Lagos test branch (2), test job 41. Read-only.
+- Customs paid 250,000, outstanding 0 (was paid 0). Container reconciliation 370,000/370,000/0. PASS (fix 26).
+- Customs box 250,000 Settled on container page and Container Payments page (was 500,000). PASS (fix 27).
+- Disbursement reconciliation report job 41 budget 370,000 (was 620,010). PASS (fix 29).
+- Disbursed shown as 370,000 without minus; Cash P&L -208,750. Full-test steps 52 and 81 now PASS.
+Evidence: `docs/evidence/2026-12-22-stage1-fixes-live-retest.json`.
+
 ## 2026-12-22 10:35 WAT - Full live E2E test, Part P (steps 83-89) and test close
 - 83 access by desk PASS (pages redirected, APIs 403; fix 32 small branch-admin mismatch). 84 branch-admin scope PASS. 85 phone PASS (7 screens, no overflow). 86 before/after counts PASS. 87 test users 19-25 and branches 4-5 turned off PASS (login refused 401). 88 report written. 89 records updated.
 - Whole test: 91 steps, 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69, fix 28; retest 68-73 after it), 1 not done (67).
