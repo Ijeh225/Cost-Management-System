@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 16:55 WAT - Owner correction on closing
+- Owner: empty back at the terminal is not closing; only return to the shipper (shipping line) closes the job.
+- Plan corrected (not done): terminal empty gate events no longer count as returned; closing needs "returned to shipping line" date + EIR number recorded by Delivery.
+- Next action: owner's yes to the corrected plan.
+
 ## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check
 - Owner said yes to 2.2 and 2.2b.
 - Found: "Mark as Closed" closes with no check; "Delivered" saves no date unless typed; no place or paper number for the empty return.

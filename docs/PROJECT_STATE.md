@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:45 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:55 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 complete; step 2.1 live and retested (version `f2f0080`). Steps 2.2 + 2.2b (fixes 30, 33: delivery date, close only after empty return) are checked; plan waiting for the owner's yes (includes a small database change). Fix list: 36 items.
+**Next step.** Stage 1 complete; step 2.1 live and retested (version `f2f0080`). Steps 2.2 + 2.2b plan corrected by the owner (a job closes only when the empty is returned to the shipping line, not to the terminal); waiting for the owner's yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 16:55 WAT - Owner correction: closed only when the empty is returned to the shipper (shipping line)
+- **Owner:** an empty returned back to the terminal does NOT close the job; a job is closed only when that empty is returned to the shipper.
+- **Effect on the 2.2b plan (proposed, not done):** Empty Gate-In / Gate-Out at the terminal stay movement records only and no longer count as "returned". Today Empty Gate-Out fills the empty return date automatically; that would stop. Closing needs "Empty returned to shipping line" recorded by the Delivery user, with the date and the shipping line's return paper (EIR) number, whether the empty went from the terminal or straight from the delivery place. A box "Returned from" (Terminal / Delivery place) replaces the earlier "Empty returned to" idea. Recommended: the EIR number is required to close (proof). Jobs already closed are not changed.
+- Next action: owner's yes to the corrected plan.
 
 ## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check done (fixes 30, 33); plan waiting for owner yes
 - **Owner:** "Yes" to start steps 2.2 and 2.2b.
