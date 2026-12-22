@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 14:25 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 14:55 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `b61d6db` (Stage 1 fixes 26, 27, 29), deployed 2026-12-22. Site answers (200).
+- Running version: commit `2f940ae` (Stage 1 complete: fixes 26, 27, 29, 21, 34, 36), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 steps 1.1-1.3 are live and retested (version `b61d6db`). Steps 1.4 + 1.5 (fixes 21, 34, 36: duty paid changes only on the Duty Payments page) are done in code and passed local checks, **not live yet**. Next: owner's yes to put them live, then repair c26 and retest live. Fix list: 36 items.
+**Next step.** **Stage 1 of the fix plan is complete** (6 fixes live and retested, version `2f940ae`, 2026-12-22). Next: Stage 2, jobs that get stuck (fixes 17+19, 30, 33, 3), starting with step 2.1 after the owner's yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 14:55 WAT - Steps 1.4 + 1.5 LIVE and retested; Stage 1 complete
+- **Owner:** "Yes, put steps 1.4 and 1.5 live now".
+- **Deploy:** pull request https://github.com/Ijeh225/Cost-Management-System/pull/2 merged as `2f940ae`; Railway SUCCESS; site 200.
+- **c26 repair (test data, owner approved in the plan):** re-saved its Customs box with the same values; stored Duty Not Paid 1 -> 0 (duty 100, paid 100); other fields unchanged; containers list now shows 0.
+- **Live retest:** typed Duty Paid 999,999 / Not Paid 5 sent on c26 were ignored (stored stays 100 / 0). Container page Customs shows the "Pay duty on the Duty Payments page" notice; Container Payments Customs shows the notice, Duty locked, Valuation still typeable. Duty Paid / Not Paid boxes are hidden by the company's section settings; if shown they are locked. Fix 36 (Customs payment no longer changes Duty Paid) proved by the automated test; no live Customs payment was made, to avoid adding test money records.
+- Result: fixes 21, 34, 36 PASS. **Stage 1 of the fix plan is complete.** Evidence `docs/evidence/2026-12-22-stage1-duty-rules-live-retest.json`.
+- Next action: Stage 2 (jobs that get stuck): 2.1 fixes 17+19 (released job cannot reach Gate-In without an Admin), 2.2 fix 30 (delivery date), 2.2b fix 33 (close only after empty return), 2.3 fix 3. Explain each and get the owner's yes before code changes.
 
 ## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 (fixes 21, 34, 36) done in code on the work branch, not live yet
 - **Owner:** "Yes, I approve the plan, go ahead".

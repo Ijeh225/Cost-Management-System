@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 14:55 WAT: [Stage 1 complete](2026-12-21-railway-restore.md). Fixes 21, 34, 36 live and retested (2f940ae); c26 repaired.
+
 - Latest 2026-12-22 14:25 WAT: [Steps 1.4 + 1.5 done in code](2026-12-21-railway-restore.md). Duty paid changes only on the Duty Payments page. Not live yet.
 
 - Latest 2026-12-22 13:55 WAT: [Step 1.4 check done](2026-12-21-railway-restore.md). Duty Paid can be typed or changed by Customs payments (fix 36); plan for 1.4 + 1.5 waiting for yes.

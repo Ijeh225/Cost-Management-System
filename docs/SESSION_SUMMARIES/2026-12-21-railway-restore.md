@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 14:55 WAT - Steps 1.4 + 1.5 live; Stage 1 complete
+- Owner said put 1.4 and 1.5 live.
+- Done: pull request 2 merged (2f940ae), deployed; c26 repaired (not paid 1 -> 0); typed Duty Paid ignored live; notices and locks seen on both screens.
+- Stage 1 complete (fixes 26, 27, 29, 21, 34, 36).
+- Next action: owner's yes to start Stage 2, step 2.1.
+
 ## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 done in code
 - Owner approved the plan.
 - Done: server ignores typed Duty Paid / Not Paid and works Not Paid out; Customs payments no longer change Duty Paid; duty lines read-only with a link on both pages; 3 new tests (fail on old code, pass now); local checks pass (same 2 old failures).

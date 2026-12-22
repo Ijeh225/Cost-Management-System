@@ -1,5 +1,13 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 14:55 WAT - Live retest of Stage 1 fixes 21, 34, 36 (version 2f940ae)
+User: Owner.
+- c26 Customs re-saved: Duty Not Paid 1 -> 0, other fields unchanged. PASS (fix 21).
+- Typed Duty Paid 999,999 / Not Paid 5 ignored by the server. PASS (fixes 21, 34).
+- Container page and Container Payments show the Duty Payments notice; Duty locked on Container Payments; Valuation typeable. PASS (fix 34).
+- Customs payment no longer changes Duty Paid: proved by automated test only (no live payment made). Fix 36.
+Evidence: `docs/evidence/2026-12-22-stage1-duty-rules-live-retest.json`.
+
 ## 2026-12-22 13:30 WAT - Live retest of Stage 1 fixes 26, 27, 29 (version b61d6db)
 User: Owner, Lagos test branch (2), test job 41. Read-only.
 - Customs paid 250,000, outstanding 0 (was paid 0). Container reconciliation 370,000/370,000/0. PASS (fix 26).

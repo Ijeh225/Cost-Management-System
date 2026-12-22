@@ -1,0 +1,48 @@
+{
+ "when": "2026-12-22 14:55 WAT",
+ "what": "Live deploy and retest of Stage 1 steps 1.4 + 1.5 (fixes 21, 34, 36)",
+ "deploy": {
+  "pull_request": "https://github.com/Ijeh225/Cost-Management-System/pull/2",
+  "merge_commit": "2f940ae",
+  "railway": "SUCCESS",
+  "site_http": 200
+ },
+ "user": "Owner (super admin)",
+ "c26_repair": {
+  "container": "26 E2EL260901 (test data)",
+  "method": "re-saved its Customs box with the same values (owner approved in the plan)",
+  "before": {
+   "duty": 100,
+   "dutyPaid": 100,
+   "dutyNotPaid": 1
+  },
+  "after": {
+   "duty": 100,
+   "dutyPaid": 100,
+   "dutyNotPaid": 0
+  },
+  "other_fields_unchanged": true,
+  "containers_list_not_paid_after": 0
+ },
+ "typed_value_ignored": {
+  "sent": {
+   "dutyPaid": 999999,
+   "dutyNotPaid": 5
+  },
+  "stored": {
+   "duty": 100,
+   "dutyPaid": 100,
+   "dutyNotPaid": 0
+  }
+ },
+ "screens": {
+  "container_page_41": "notice shown: 'Duty Paid and Duty Not Paid update automatically. Pay duty on the Duty Payments page.' Duty (assessment) still typeable.",
+  "container_payments_41": "notice shown: 'Duty is paid only on the Duty Payments page...'; Duty locked; Valuation typeable",
+  "note": "Duty Paid / Duty Not Paid boxes are hidden by the company's section settings (hide__customs__dutyPaid, hide__customs__dutyNotPaid = 1); if shown again they are locked, and the server ignores typed values (proved above)."
+ },
+ "result": {
+  "fix_21": "PASS",
+  "fix_34": "PASS",
+  "fix_36": "PASS (server rule proved by automated test; no live Customs payment made, to avoid adding test money records)"
+ }
+}
