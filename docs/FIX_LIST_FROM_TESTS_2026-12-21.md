@@ -8,7 +8,7 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 | --- | --- | --- | --- | --- | --- |
 | 1 | Review | High | Printed papers show four different made-up company names and no Don Climax details | `invoices/print/[id].tsx`, `reports/pl/print.tsx`, `credit-notes/print/[id].tsx`, `containers/print/[id].tsx`, `overhead-expenses/print/[id].tsx`, `login.tsx`; also the client statement print (seen in test step 30) | OPEN (needs company details from Don Climax) |
 | 2 | Review | Medium | A written-off invoice prints the word "DRAFT" | `invoices/print/[id].tsx` lines 135-140 (no `written_off` label) | OPEN |
-| 3 | Test step 8 | Medium | Branch Settings says "No branch assigned" for the Owner even after picking a branch (works for Branch Admin) | `pages/branch-settings/index.tsx` own fetch helper does not send `X-Branch-Id` | OPEN |
+| 3 | Test step 8 | Medium | Branch Settings says "No branch assigned" for the Owner even after picking a branch (works for Branch Admin) | `pages/branch-settings/index.tsx` own fetch helper does not send `X-Branch-Id` | **FIXED AND LIVE-RETESTED 2026-12-22 (ea5aba0).** |
 | 4 | Review | Medium | Payment Schedule card says 16 overdue but the tab says 2 | Payment Schedule page | TO CHECK |
 | 5 | Review | Low | Operations shows "13 approved jobs" but "50 need attention / 50 stuck" | Operations page | TO CHECK |
 | 6 | Review | Low | Big money figures wrap onto two lines inside cards | Dashboard/KPI cards | OPEN |

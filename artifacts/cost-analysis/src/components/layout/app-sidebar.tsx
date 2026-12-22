@@ -24,7 +24,7 @@ import {
   LayoutDashboard, Box, UploadCloud, Users, ShieldAlert, ClipboardCheck,
   ListTodo, BarChart2, FileDown, Building2, Bell, Settings, FileText, Activity, BookOpen, FileCheck2,
   Truck, Kanban, Banknote, Anchor, Ship, PackageOpen, ChevronDown, ShieldCheck,
-  Sun, Moon, Landmark, TrendingDown, CreditCard, CalendarClock, Bot,
+  Sun, Moon, Landmark, TrendingDown, CreditCard, CalendarClock, Bot, KeyRound,
 } from "lucide-react";
 
 type NavItem = {
@@ -93,6 +93,7 @@ export function AppSidebar() {
       { title: "Opening Balances", url: "/accounting/opening-balances", icon: BookOpen },
       { title: "Statement of Affairs", url: "/accounting/statement-of-affairs", icon: BookOpen },
       { title: "VAT / Direct Expenses", url: "/accounting/tax-configuration", icon: BookOpen }] : []),
+    ...(isSuperAdmin ? [{ title: "Accounting Access", url: "/accounting/access", icon: KeyRound }] : []),
     { title: "My Tasks",        url: "/my-tasks",       icon: ListTodo         },
     { title: "Notifications",   url: "/notifications",  icon: Bell, badge: unreadCount, badgeLoading: notificationsLoading },
     ...(staffCanUpload ? [{ title: "Upload Data", url: "/containers/upload", icon: UploadCloud }] : []),

@@ -1,5 +1,15 @@
 # Railway Outage and Restore
 
+## 2026-12-23 00:20 WAT - Stage 3.1 built
+- Owner said proceed. Accounting Access routes + owner-only page built and tested. Going live; then retest steps 68-73.
+
+## 2026-12-22 23:55 WAT - Stage 3 checked
+- Rights code exists but no screen. Plan: owner-only routes + "Accounting Access" page to give/remove rights with a reason (all recorded). Then retest steps 68-73. Waiting for yes.
+
+## 2026-12-22 23:20 WAT - Step 2.3 live and retested
+- Live (ea5aba0). Owner view: Lagos settings shown, save works, All branches shows the pick-a-branch message. PASS. Delivery Report lists the delivered test job (step 79 PASS). Stage 2 complete.
+- Next action: owner picks the next fix-plan item.
+
 ## 2026-12-22 23:05 WAT - Step 2.3 built
 - Owner said yes. Branch Settings uses the shared helper; clear message on All branches. Going live.
 
