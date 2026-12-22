@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-22 21:20 WAT - Fixes 43 + 44 built
+- Owner: fix 43 and 44, then go live. Save Changes now uses PATCH (saves the note); Verify sets the stage time. Tests pass. Going live.
+
 ## 2026-12-22 20:55 WAT - Fixes 38-42 live and retested; fix 43 found
 - Live (9c55c85). PASS: note cleared on stage change with history; closed job box hidden and locked; days in stage correct. Delivery delay reason box not clicked live.
 - Found: Stage Actions Save Changes never saved the note (sent to the wrong address) - fix 43 (High, older). Verify step doesn't set stage time - fix 44 (Low).

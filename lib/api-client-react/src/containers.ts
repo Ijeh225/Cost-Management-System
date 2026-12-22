@@ -201,6 +201,34 @@ export type DeliveryExecutionFields = {
   deliveredAtEstimated?: boolean;
 };
 
+export type StageFollowUpFields = {
+  stageOwner?: string | null;
+  nextAction?: string | null;
+  nextActionDueDate?: string | null;
+  delayReason?: string | null;
+};
+
+// Fix 43 (2026-12-22): the stage follow-up note (stage owner, next action, due
+// date, delay reason) is saved with PATCH /containers/:id, which stores and audits
+// these fields. The general container update (PUT) ignores them.
+export function useUpdateStageFollowUp() {
+  const qc = useQueryClient();
+  return useMutation<Record<string, unknown>, Error, { id: number; data: StageFollowUpFields }>({
+    mutationFn: ({ id, data }) =>
+      customFetch(`/api/containers/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      }),
+    onSuccess: (_data, { id }) => {
+      invalidateShipmentSummaries(qc);
+      qc.invalidateQueries({ queryKey: [`/api/containers/${id}`] });
+      qc.invalidateQueries({ queryKey: [`/api/containers/${id}/audit`] });
+      qc.invalidateQueries({ queryKey: ["/api/containers"] });
+    },
+  });
+}
+
 export function useUpdateDeliveryExecution() {
   const qc = useQueryClient();
   return useMutation<Record<string, unknown>, Error, { id: number } & DeliveryExecutionFields>({

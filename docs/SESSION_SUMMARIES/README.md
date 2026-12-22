@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 21:20 WAT: [Fixes 43 + 44 built](2026-12-21-railway-restore.md). Going live.
+
 - Latest 2026-12-22 20:55 WAT: [Fixes 38-42 live](2026-12-21-railway-restore.md). Retest PASS; older fault found: Stage Actions box never saved (fix 43).
 
 - Latest 2026-12-22 20:25 WAT: [Fixes 38-42 built](2026-12-21-railway-restore.md). Going live.

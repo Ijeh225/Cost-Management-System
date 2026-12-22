@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 20:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 21:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 38-42 live and retested (version `9c55c85`). Found older fault fix 43 (Stage Actions Save Changes saves nothing) and small fix 44 (Verify step stage time); waiting for owner's yes; then step 2.3 (fix 3). Fix list: 44 items.
+**Next step.** Fixes 43 + 44 built and tested; going live now, then live retest; then step 2.3 (fix 3). Fix list: 44 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 21:20 WAT - Fixes 43 + 44 built (owner yes: fix, then go live)
+- 43: the job page's Current Stage Actions "Save Changes" (both the general box and the Gate-In/Examination box) now saves with PATCH `/containers/:id` through a new client hook `useUpdateStageFollowUp`, instead of PUT, which ignored the note. PATCH already stores and audits the four fields and refuses closed jobs.
+- 44: the Verify step now sets the stage-entered time and starts the Registered stage fresh (old note kept in history).
+- Tests: `stage-followup.integration.test.ts` now 3 tests (verify case added). Unit 500 passed / 3 skipped; integration 161 passed + same 2 old failures 6A/6C; typecheck and build pass. No database change.
+- Next action: merge, deploy, live retest (type a note on a test job and see it stay).
 
 ## 2026-12-22 20:55 WAT - Fixes 38-42 LIVE and retested; older fault found: Stage Actions box never saved (fix 43)
 - PR 5 merged (merge `9c55c85`), Railway deploy SUCCESS. Running version `9c55c85`.
