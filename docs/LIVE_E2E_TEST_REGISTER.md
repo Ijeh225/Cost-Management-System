@@ -1,5 +1,10 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 19:20 WAT - Fix 37 retest: document upload (container card)
+- Railway storage secret corrected (settings only). As the Delivery & Transport test user: container card upload to job 45 returned 201 (doc 16), opens 200 with the same file. PASS.
+- Limit: sent the same request as the button from the user's browser, because job 45 was already closed.
+- Evidence: `docs/evidence/2026-12-22-fix37-document-storage-key-retest.json`.
+
 ## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b retest (fixes 30, 33) and container card upload
 - Version `e6458f5`. Job FTCU1222001 (id 45), Lagos, test data. Actor: Delivery & Transport test user; owner for the admin check.
 - PASS: delivery date saved automatically; close refused 409 (Delivery user and admin) before the empty return; desk button greyed with reason; return date, source and container card number saved; close 200 afterwards (job 45 closed).

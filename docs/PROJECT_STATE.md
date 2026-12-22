@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:40 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 19:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `e6458f5` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b and container card upload), deployed 2026-12-22. Site answers (200). Document uploads failing until fix 37.
+- Running version: commit `e6458f5` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b and container card upload), deployed 2026-12-22. Site answers (200). Document storage key corrected 2026-12-22 (fix 37); uploads work.
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Steps 2.2 + 2.2b live and retested (version `e6458f5`): a job closes only after the empty is returned to the shipping line with its container card number. Container card upload button is live but ALL document uploads fail because the storage secret key on Railway is wrong (new fix 37); waiting for the owner's yes to fix the key, then retest. Then step 2.3 (fix 3). Fix list: 37 items.
+**Next step.** Steps 2.2 + 2.2b and the container card upload are live and retested (version `e6458f5`); document uploads fixed (fix 37, Railway storage key). Next: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"), waiting for the owner's yes. Fix list: 37 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 19:20 WAT - Fix 37 done: document uploads work again (owner yes)
+- Owner approved fixing the storage key. On Railway (production, app service) `DOCUMENT_STORAGE_SECRET_ACCESS_KEY` was set to the `app-documents` bucket's current secret, copied server-to-server (never shown or written; fingerprint now matches the bucket). Railway redeployed (deployment 7a8d76c7) SUCCESS. No code change; running code still `e6458f5`.
+- Live retest as the Delivery & Transport test user (switched on, then off): container card upload to job 45 returned 201 (document id 16, type `container_card`, TEST ONLY picture); opening it returned 200 with the identical file. PASS.
+- Learned: once a job is closed, the Delivery Execution box (with the upload button) is no longer shown, so transport users must upload the card **before** pressing Mark as Closed. After closing, the card stays in the job's Documents.
+- Evidence: `docs/evidence/2026-12-22-fix37-document-storage-key-retest.json`.
+- Next action: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"); owner's yes to start.
 
 ## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b LIVE and retested; container card upload blocked by a storage key problem (new fix 37)
 - **Live:** PR 4 merged (merge `e6458f5`), Railway deploy SUCCESS. Running version `e6458f5`.
