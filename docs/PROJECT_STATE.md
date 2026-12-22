@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:50 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 37-45 live (version `d2bdeeb`). Step 2.3 (fix 3, Branch Settings) checked and plan proposed (screen only); waiting for the owner's yes. Fix list: 45 items.
+**Next step.** Step 2.3 (fix 3, Branch Settings) built; going live and retest. Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 23:05 WAT - Step 2.3 (fix 3) built (owner yes)
+- `pages/branch-settings/index.tsx` now loads and saves through the shared `customFetch` (sends the chosen branch and the security token). The query key includes the chosen branch. On "All branches" the owner sees "Pick a branch at the top to see its settings." Screen only. Typecheck and build pass.
+- Next action: merge, deploy, live retest as owner.
 
 ## 2026-12-22 22:50 WAT - Step 2.3 (fix 3) checked; plan proposed
 - Cause confirmed: `pages/branch-settings/index.tsx` uses its own fetch helper that does not send the chosen branch (`X-Branch-Id`). For the owner (super admin) the server reads the branch only from that header (`GET/PATCH /my-branch`, `routes/branches.ts` 72/92), so it answers "Select a specific branch first" and the page shows "No branch assigned". Branch Admins work because the server uses their own branch.

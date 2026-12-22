@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-22 23:05 WAT - Step 2.3 built
+- Owner said yes. Branch Settings uses the shared helper; clear message on All branches. Going live.
+
 ## 2026-12-22 22:50 WAT - Step 2.3 checked
 - Branch Settings page doesn't tell the server which branch the owner picked, so it says "No branch assigned". Plan: use the shared request helper; clearer message on All branches. Waiting for yes.
 
