@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 14:25 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 steps 1.1-1.3 are live and retested (version `b61d6db`). Step 1.4 check is done; a combined plan for 1.4 + 1.5 (duty only changed on the Duty Payments page; fixes 21, 34, 36) is waiting for the owner's yes. Fix list: 36 items.
+**Next step.** Stage 1 steps 1.1-1.3 are live and retested (version `b61d6db`). Steps 1.4 + 1.5 (fixes 21, 34, 36: duty paid changes only on the Duty Payments page) are done in code and passed local checks, **not live yet**. Next: owner's yes to put them live, then repair c26 and retest live. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 (fixes 21, 34, 36) done in code on the work branch, not live yet
+- **Owner:** "Yes, I approve the plan, go ahead".
+- **Server:** `routes/containers.ts` (save Customs charges) ignores typed Duty Paid / Duty Not Paid, keeps the stored paid amount and sets Not Paid = max(Duty - Paid, 0). `routes/container-expenses.ts` no longer adds Customs container payments to Duty Paid.
+- **Screens:** container page Customs box shows Duty Paid / Not Paid read-only with "Pay duty on the Duty Payments page" link; Container Payments Customs shows Duty, Duty Paid and Duty Not Paid read-only with a notice and link (Customs there is for other customs costs only). Helper `isDutyPaymentStatusField` in `lib/format.ts`.
+- **Tests:** 3 new checks in `container-duty-disbursed.integration.test.ts` (typed paid ignored and Not Paid derived; Not Paid recalculated when duty changes; Customs payment leaves Duty Paid unchanged). All 3 fail on the old code and pass now.
+- **Checks (local throwaway database):** typecheck PASS; unit 498 passed, 3 skipped; database 149 passed, 2 failed (same old fix 35); build PASS.
+- **Not done:** not live; c26 repair (re-save its Customs box) after going live; live retest.
+- Next action: owner's yes to put 1.4 + 1.5 live.
 
 ## 2026-12-22 13:55 WAT - Step 1.4 check done (fix 21); new fault 36; plan for 1.4 + 1.5 waiting for owner yes
 - **Owner:** "start the duty-not-paid check, then remove duty from Container Payment".

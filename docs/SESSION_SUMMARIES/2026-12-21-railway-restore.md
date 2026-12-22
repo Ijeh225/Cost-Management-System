@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 done in code
+- Owner approved the plan.
+- Done: server ignores typed Duty Paid / Not Paid and works Not Paid out; Customs payments no longer change Duty Paid; duty lines read-only with a link on both pages; 3 new tests (fail on old code, pass now); local checks pass (same 2 old failures).
+- Not done: not live; c26 repair and live retest after going live.
+- Next action: owner's yes to go live.
+
 ## 2026-12-22 13:55 WAT - Step 1.4 check; plan for 1.4 + 1.5
 - Owner said start the duty-not-paid check, then remove duty from Container Payments.
 - Found: Duty Paid / Not Paid can be typed by hand; Customs payments on Container Payments add to Duty Paid (new fix 36); live c26 shows 1 unpaid wrongly. No Customs payments exist live.

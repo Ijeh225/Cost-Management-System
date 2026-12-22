@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 14:25 WAT: [Steps 1.4 + 1.5 done in code](2026-12-21-railway-restore.md). Duty paid changes only on the Duty Payments page. Not live yet.
+
 - Latest 2026-12-22 13:55 WAT: [Step 1.4 check done](2026-12-21-railway-restore.md). Duty Paid can be typed or changed by Customs payments (fix 36); plan for 1.4 + 1.5 waiting for yes.
 
 - Latest 2026-12-22 13:30 WAT: [Fixes 26, 27, 29 live and retested](2026-12-21-railway-restore.md). Running version b61d6db; steps 52 and 81 now pass.

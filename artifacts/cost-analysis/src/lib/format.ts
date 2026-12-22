@@ -107,6 +107,12 @@ export function isChargeTotalField(field: string): boolean {
   return !DUTY_STATUS_FIELDS.has(field);
 }
 
+// Duty Paid / Duty Not Paid change only through the Duty Payments page; the
+// server ignores typed values, so forms show them read-only.
+export function isDutyPaymentStatusField(field: string): boolean {
+  return DUTY_STATUS_FIELDS.has(field);
+}
+
 export type DutyPaymentStatus = "paid" | "partial" | "unpaid" | "not_assessed";
 
 export function getDutyPaymentStatus(customs: {
