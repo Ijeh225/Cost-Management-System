@@ -62,6 +62,13 @@ and update these records after every piece of work.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
 
+## 2026-12-22 11:35 WAT - Owner answers D1, D2, D5; asks for plain explanations of D3, D4, D6, D7
+- **Decided D1:** the app serves many companies; build a Company Profile in Settings (name, address, phone, email, RC number, logo, app name shown in the app) used by every print. Don Climax is the first test company.
+- **Decided D2:** prices visible by default only to Admins, Terminal Managers and Accounts, plus a flexible tick option to allow any other staff member.
+- **Decided D5:** keep the extra test deposit for now.
+- Checked (read only): the app has no company-profile settings and no price-visibility option today, so both are new features (plan steps 4.1 and 5.3 updated in `docs/FIX_PLAN_2026-12-22.md`).
+- Still open: Q1 (where duty is paid), D3, D4, D6, D7 (explained again in plain words).
+
 ## 2026-12-22 11:15 WAT - Owner asked for the developer's questions before fixing starts
 - Questions put to the owner (no answers yet): Q1 where duty should be paid (only on the Duty Payments page, or also in Container Payments "Customs"), needed for step 1.1; plus D1-D7 from the fix plan (company details, staff price visibility, bank overdraft rule, which moment counts as delivered, extra test deposit, old test user, real accountant and reviewer).
 - Next action: owner answers Q1 (needed before step 1.1) and the others when ready.

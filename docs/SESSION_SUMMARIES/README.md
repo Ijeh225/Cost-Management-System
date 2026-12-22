@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.
+
 - Latest 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.
 
 - Latest 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
