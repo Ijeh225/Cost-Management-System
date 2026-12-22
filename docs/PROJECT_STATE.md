@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:50 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `2f940ae` (Stage 1 complete: fixes 26, 27, 29, 21, 34, 36), deployed 2026-12-22. Site answers (200).
+- Running version: commit `f2f0080` (Stage 1 complete; Stage 2 step 2.1), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,49 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 step 2.1 (fixes 17, 19: released job stuck before Gate-In) is done in code and passed local checks, **not live yet**. Next: owner's yes to put it live, then a live retest with a fresh test job. Fix list: 36 items.
+**Next step.** Steps 2.2 + 2.2b + container card upload approved by the owner and being put live; then a live retest. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 18:05 WAT - Container card upload added (owner yes); going live with 2.2 + 2.2b
+- Owner: the Delivery & Transport users (transporters) key in the container card number and upload the card, because the driver hands the card to them after returning the empty to the shipping line. In the app this is the existing job role "Delivery & Transport" (jobFunction `delivery`, Delivery desk).
+- Added document type `container_card` ("Container card (EIR)") to the existing job Documents (no database change: the type is stored as text). Added an "Upload container card" button (photo or PDF, max 20 MB) inside the Delivery Execution box; uploaded cards show as links there and in the job's Documents tab.
+- Test added in `document-readiness-api.test.ts` (container card accepted; unknown type refused). Unit 500 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass.
+- Upload is encouraged, not required to close (the number is required), as proposed.
+- Next action: merge to master, watch Railway, live retest.
+
+## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built on the work branch (fixes 30, 33); not live yet
+- Owner approved the corrected plan with the container card (EIR) number required to close. Owner calls the EIR the "container card".
+- **Server:** marking goods Delivered saves today's date when none is entered (fix 30). A job cannot move to Closed (status route, container update route, and full container review approval) until the date returned to the shipping line AND the container card (EIR) number are recorded; applies to admins too (fix 33, code `EMPTY_NOT_RETURNED_TO_SHIPPING_LINE`). Empty Gate-Out at the terminal no longer fills the empty return date. Jobs already closed are not changed.
+- **Database:** two optional columns `containers.empty_return_from` (terminal / delivery_place) and `containers.empty_return_eir`, added at startup with `ADD COLUMN IF NOT EXISTS` (`lib/empty-return-schema.ts`) before the server starts.
+- **Screens:** Delivery Execution box now has "Date returned to shipping line", "Empty returned from" (Terminal / Delivery place) and "Container card (EIR) number". Delivery desk "Mark as Closed" is greyed with "Waiting for empty return to shipping line" until both are recorded.
+- **Tests:** new `delivery-close.integration.test.ts` (5 tests, all fail on the old code, all pass now). Two older tests updated to the owner's rule (admin close needs the return; Empty Gate-Out no longer sets the return date). Unit 499 passed / 3 skipped; integration 158 passed, 2 old failures 6A/6C (fix 35, unchanged); typecheck and build pass.
+- **Owner asked (not done):** a place to upload the container card file for each container. The job page Documents tab already uploads files; proposed: add a "Container card (EIR)" document type. Waiting for the owner's yes.
+- Next action: owner's yes to put 2.2 + 2.2b live (and decide on the container card upload).
+
+## 2026-12-22 16:55 WAT - Owner correction: closed only when the empty is returned to the shipper (shipping line)
+- **Owner:** an empty returned back to the terminal does NOT close the job; a job is closed only when that empty is returned to the shipper.
+- **Effect on the 2.2b plan (proposed, not done):** Empty Gate-In / Gate-Out at the terminal stay movement records only and no longer count as "returned". Today Empty Gate-Out fills the empty return date automatically; that would stop. Closing needs "Empty returned to shipping line" recorded by the Delivery user, with the date and the shipping line's return paper (EIR) number, whether the empty went from the terminal or straight from the delivery place. A box "Returned from" (Terminal / Delivery place) replaces the earlier "Empty returned to" idea. Recommended: the EIR number is required to close (proof). Jobs already closed are not changed.
+- Next action: owner's yes to the corrected plan.
+
+## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check done (fixes 30, 33); plan waiting for owner yes
+- **Owner:** "Yes" to start steps 2.2 and 2.2b.
+- **Found (read-only):** the Delivery desk only has "Mark as Closed", which moves a job from delivery straight to closed with no check (the old separate empty_return stage was merged into delivery by an earlier migration). The delivery details live in the "Delivery Execution" panel on the job page (`pages/operations/[id].tsx`, reached from the desk card): delivery status, delivered date, empty return date. Choosing "Delivered" does not save a date unless one is typed (fix 30). The empty return date is also set automatically when Security records Empty Gate-Out. Nothing stops closing before the empty is returned (fix 33). There is no field for where the empty went or its return paper.
+- **Proposed (not done):** (1) choosing "Delivered" saves today's date when none is given; (2) the server refuses "Closed" (both status routes, everyone including admins) until the empty return date is recorded; (3) Delivery desk "Mark as Closed" greyed with "Waiting for empty container return"; (4) Delivery Execution panel adds "Empty returned to" (Terminal or straight to the shipping line) and "Return paper number (EIR)", which needs two new optional columns added with the app's existing safe startup method; Empty Gate-Out fills "Terminal" automatically; (5) tests; owner's yes to go live; live retest.
+- Next action: owner's yes to this plan (includes a small database change).
+
+## 2026-12-22 16:20 WAT - Step 2.1 (fixes 17, 19) LIVE and passed the live retest
+- **Owner:** "Yes, put step 2.1 live now".
+- **Deploy:** pull request https://github.com/Ijeh225/Cost-Management-System/pull/3 merged as `f2f0080`; Railway SUCCESS; site 200.
+- **Live retest (fresh test job FTCU1222001, id 45, BL FIX17-RETEST-20261222, Lagos branch 2, created by the Owner as test data):** test users ft.docs, ft.ops, ft.tmanager, ft.security were switched on for the retest and switched off again afterwards.
+  - Owner verified; Documentation saved PAAR; Operations released Transire, DO and TDO: all 200.
+  - Gate screen (Security) before pull-out release: Record Gate-In greyed, note "Gate-In not available yet. Waiting for: Pullout release". PASS.
+  - Pull-out released; Gate screen then enabled with no note. PASS.
+  - Terminal Manager desk: job listed once, real stage `duty_payment`, button "Move to Gate-In". Clicked: 200, status gate_in (no Admin). Desk then shows it once with "Submit to Examination". PASS.
+  - Security recorded Gate-In: 200; gate-in time saved.
+- Result: fixes 17, 19 PASS; full-test step 42 now PASS. Evidence `docs/evidence/2026-12-22-stage2-step21-gate-in-live-retest.json`.
+- Test data added: container 45 (left at Gate-In; to be tidied with the other test data later).
+- Next action: step 2.2 (fix 30, save the delivery date) and 2.2b (fix 33, close only after empty return): explain and get the owner's yes first.
 
 ## 2026-12-22 15:50 WAT - Step 2.1 (fixes 17, 19) done in code on the work branch, not live yet
 - **Owner:** "Yes, I approve the plan for step 2.1, go ahead".

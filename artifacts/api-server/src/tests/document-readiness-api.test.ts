@@ -114,6 +114,16 @@ describe("CAP-02 isolated database/API", () => {
     expect((await request(app).delete(`/containers/1/documents/${result.body.id}`)).status).toBe(409);
     await expect(pg.exec(`DELETE FROM container_documents WHERE id=${result.body.id}`)).rejects.toThrow("Retained document history cannot be deleted");
   });
+  it("accepts the container card (EIR) as its own document type", async () => {
+    // Owner 2026-12-22: Delivery & Transport uploads the shipping line's container card.
+    const result = await request(app).post("/containers/3/documents").field("documentType", "container_card").field("section", "delivery")
+      .attach("file", Buffer.from("container card"), { filename: "container-card.jpg", contentType: "image/jpeg" });
+    expect(result.status).toBe(201);
+    expect(result.body.documentType).toBe("container_card");
+    const bad = await request(app).post("/containers/3/documents").field("documentType", "not_a_type")
+      .attach("file", Buffer.from("x"), { filename: "x.jpg", contentType: "image/jpeg" });
+    expect(bad.status).toBe(400);
+  });
   it("recomputes safe suggestions from stored OCR without changing source or accepted reviews", async () => {
     const before = (await request(app).get("/containers/1/document-readiness")).body;
     for (const [text, expected] of [

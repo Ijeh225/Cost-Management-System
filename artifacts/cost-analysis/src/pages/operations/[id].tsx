@@ -54,6 +54,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { ContainerCardUpload } from "@/components/containers/ContainerCardUpload";
 
 const PIPELINE_STAGES = WORKFLOW_STAGES.filter(
   (s) => s.value !== "pending_verification"
@@ -836,6 +837,8 @@ function OperationalForm({
   const [delayReason, setDelayReason] = useState(container.delayReason ?? "");
   const [isDirty, setIsDirty] = useState(false);
 
+  // Fix 33: return to the shipping line, proven by the container card (EIR).
+  const emptyReturnInfo = container as typeof container & { emptyReturnFrom?: string | null; emptyReturnEir?: string | null };
   const [dex, setDex] = useState({
     deliveryTime: container.deliveryTime ?? "",
     deliveryLocation: container.deliveryLocation ?? "",
@@ -847,6 +850,8 @@ function OperationalForm({
     offloadingConfirmed: container.offloadingConfirmed ?? false,
     emptyReturnDueDate: container.emptyReturnDueDate ? container.emptyReturnDueDate.slice(0, 10) : "",
     emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
+    emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
+    emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
     deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
     deliveredAtEstimated: container.deliveredAtEstimated ?? false,
   });
@@ -872,6 +877,8 @@ function OperationalForm({
       offloadingConfirmed: container.offloadingConfirmed ?? false,
       emptyReturnDueDate: container.emptyReturnDueDate ? container.emptyReturnDueDate.slice(0, 10) : "",
       emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
+      emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
+      emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
       deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
       deliveredAtEstimated: container.deliveredAtEstimated ?? false,
     });
@@ -920,6 +927,8 @@ function OperationalForm({
       offloadingConfirmed: container.offloadingConfirmed ?? false,
       emptyReturnDueDate: container.emptyReturnDueDate ? container.emptyReturnDueDate.slice(0, 10) : "",
       emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
+      emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
+      emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
       deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
       deliveredAtEstimated: container.deliveredAtEstimated ?? false,
     });
@@ -940,6 +949,8 @@ function OperationalForm({
         offloadingConfirmed: dex.offloadingConfirmed,
         emptyReturnDueDate: dex.emptyReturnDueDate || null,
         emptyReturnDate: dex.emptyReturnDate || null,
+        emptyReturnFrom: dex.emptyReturnFrom || null,
+        emptyReturnEir: dex.emptyReturnEir.trim() || null,
         deliveredAt: dex.deliveredAt || null,
         deliveredAtEstimated: dex.deliveredAtEstimated,
       });
@@ -1162,10 +1173,29 @@ function OperationalForm({
                     <Input type="date" value={dex.emptyReturnDueDate} onChange={e => setDex(d => ({ ...d, emptyReturnDueDate: e.target.value }))} className="h-8 text-xs" />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs text-muted-foreground flex items-center gap-1.5"><Package className="w-3 h-3" /> Empty Return Date</Label>
+                    <Label className="text-xs text-muted-foreground flex items-center gap-1.5"><Package className="w-3 h-3" /> Date returned to shipping line</Label>
                     <Input type="date" value={dex.emptyReturnDate} onChange={e => setDex(d => ({ ...d, emptyReturnDate: e.target.value }))} className="h-8 text-xs" />
                   </div>
                 </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground">Empty returned from</Label>
+                    <div className="flex gap-2">
+                      {([["terminal", "Terminal"], ["delivery_place", "Delivery place"]] as const).map(([value, label]) => (
+                        <button key={value} type="button" onClick={() => setDex(d => ({ ...d, emptyReturnFrom: value }))}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${dex.emptyReturnFrom === value ? "bg-green-500/15 text-green-400 border-green-500/40" : "border-border/50 text-muted-foreground hover:text-foreground"}`}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground">Container card (EIR) number</Label>
+                    <Input value={dex.emptyReturnEir} onChange={e => setDex(d => ({ ...d, emptyReturnEir: e.target.value }))} placeholder="From the shipping line's container card" className="h-8 text-xs" data-testid="empty-return-eir" />
+                  </div>
+                </div>
+                <ContainerCardUpload containerId={container.id} />
+                <p className="text-[11px] text-muted-foreground">The job can be closed only after the empty is returned to the shipping line: enter the date and the container card (EIR) number, and upload the card. An empty brought back to the terminal does not close the job.</p>
                 <div className="flex items-center gap-3">
                   <Switch checked={dex.offloadingConfirmed} onCheckedChange={v => setDex(d => ({ ...d, offloadingConfirmed: v }))} id="ops-offloading-switch" />
                   <Label htmlFor="ops-offloading-switch" className="text-xs cursor-pointer">Offloading Confirmed</Label>
@@ -1195,7 +1225,7 @@ function OperationalForm({
                     </span>
                   )}
                 </div>
-                {(dex.truckNumber || dex.driverName || dex.dispatchOfficer || dex.deliveryLocation || dex.emptyReturnDueDate || dex.deliveredAt) ? (
+                {(dex.truckNumber || dex.driverName || dex.dispatchOfficer || dex.deliveryLocation || dex.emptyReturnDueDate || dex.emptyReturnDate || dex.deliveredAt) ? (
                   <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs">
                     {dex.truckNumber && (
                       <div className="flex items-center gap-1.5 text-muted-foreground">
@@ -1229,6 +1259,18 @@ function OperationalForm({
                         <span>Empty return due: <span className={`font-medium ${dex.emptyReturnDate ? "text-green-400" : new Date(dex.emptyReturnDueDate) < new Date() ? "text-orange-400" : "text-foreground"}`}>{new Date(dex.emptyReturnDueDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span></span>
                         {dex.emptyReturnDate && <span className="text-green-400 font-medium">· Returned {new Date(dex.emptyReturnDate).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span>}
                       </div>
+                    )}
+                    {dex.emptyReturnDate && (
+                      <div className="col-span-2 flex items-center gap-1.5 text-muted-foreground" data-testid="empty-return-summary">
+                        <Package className="w-3 h-3 shrink-0 text-green-400" />
+                        <span>Empty returned to shipping line: <span className="text-green-400 font-medium">{new Date(dex.emptyReturnDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span>
+                          {dex.emptyReturnFrom && <> · from {dex.emptyReturnFrom === "terminal" ? "Terminal" : "Delivery place"}</>}
+                          {" · "}Container card (EIR): {dex.emptyReturnEir ? <span className="text-foreground font-medium">{dex.emptyReturnEir}</span> : <span className="text-orange-400">not entered</span>}
+                        </span>
+                      </div>
+                    )}
+                    {dex.emptyReturnDate && (
+                      <div className="col-span-2"><ContainerCardUpload containerId={container.id} /></div>
                     )}
                     {dex.deliveredAt && (
                       <div className="col-span-2 flex items-center gap-1.5 text-muted-foreground">
@@ -1430,7 +1472,7 @@ function OperationalForm({
                   { label: "Gate-In", value: fmtDate(container.gateInDate), color: "text-emerald-400" },
                   { label: "Gate-Out", value: fmtDate(container.gateOutDate), color: "text-amber-400" },
                   { label: "Empty Gate-In", value: fmtDate((container as any).emptyGateInDate), color: "text-violet-400" },
-                  { label: "Empty Return to Port", value: fmtDate(container.emptyReturnDate), color: "text-green-400" },
+                  { label: "Empty Returned to Shipping Line", value: fmtDate(container.emptyReturnDate), color: "text-green-400" },
                 ].map(({ label, value, color }) => (
                   <div key={label} className="rounded-md border border-border/30 bg-card/40 p-2.5">
                     <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">{label}</p>

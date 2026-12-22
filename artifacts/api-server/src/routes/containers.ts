@@ -228,6 +228,8 @@ function formatContainer(
     offloadingConfirmed: c.offloadingConfirmed ?? false,
     emptyReturnDueDate: c.emptyReturnDueDate instanceof Date ? c.emptyReturnDueDate.toISOString() : (c.emptyReturnDueDate ?? null),
     emptyReturnDate: c.emptyReturnDate instanceof Date ? c.emptyReturnDate.toISOString() : (c.emptyReturnDate ?? null),
+    emptyReturnFrom: c.emptyReturnFrom ?? null,
+    emptyReturnEir: c.emptyReturnEir ?? null,
     paarNumber: c.paarNumber ?? null,
     paarOfficer: c.paarOfficer ?? null,
     paarReleasedAt: c.paarReleasedAt instanceof Date ? c.paarReleasedAt.toISOString() : (c.paarReleasedAt ?? null),
@@ -887,6 +889,7 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
       pulloutFinalDate: containersTable.pulloutFinalDate,
       gateInDate: containersTable.gateInDate,
       emptyReturnDate: containersTable.emptyReturnDate,
+      emptyReturnEir: containersTable.emptyReturnEir,
       emptyReturnDueDate: containersTable.emptyReturnDueDate,
       branchId: containersTable.branchId,
     })
@@ -1012,6 +1015,7 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
         pulloutFinalDate: c.pulloutFinalDate instanceof Date ? c.pulloutFinalDate.toISOString() : (c.pulloutFinalDate ?? null),
         gateInDate: c.gateInDate instanceof Date ? c.gateInDate.toISOString() : (c.gateInDate ?? null),
         emptyReturnDate: c.emptyReturnDate instanceof Date ? c.emptyReturnDate.toISOString() : (c.emptyReturnDate ?? null),
+        emptyReturnEir: c.emptyReturnEir ?? null,
         emptyReturnDueDate: c.emptyReturnDueDate instanceof Date ? c.emptyReturnDueDate.toISOString() : (c.emptyReturnDueDate ?? null),
         lifespanDays,
         lifespanClosed: !!(c.emptyReturnDate),
@@ -1169,6 +1173,17 @@ function canAdvanceFromStage(req: AuthRequest, stage: string): boolean {
   return false;
 }
 
+// Owner rule (2026-12-22, fix 33): a job is closed only when its empty is returned
+// to the shipping line, proven by the date and the container card (EIR) number.
+// An empty brought back to the terminal does not count. Applies to everyone.
+function closeJobError(container: { emptyReturnDate: Date | string | null; emptyReturnEir: string | null }) {
+  if (container.emptyReturnDate && container.emptyReturnEir?.trim()) return null;
+  return {
+    error: "This job cannot be closed yet. Record the date the empty container was returned to the shipping line and its container card (EIR) number in Delivery Execution first.",
+    code: "EMPTY_NOT_RETURNED_TO_SHIPPING_LINE",
+  };
+}
+
 function finalWorkflowReadinessError(container: Parameters<typeof getFinalWorkflowMissingStages>[0]) {
   const missingStages = getFinalWorkflowMissingStages(container);
   if (missingStages.length === 0) return null;
@@ -1248,6 +1263,10 @@ router.patch("/containers/:id/status", requireAuth, async (req: AuthRequest, res
     if (["gate_in", "examination", "final_release", "delivery", "closed"].includes(nextStatus)) {
       const readinessError = finalWorkflowReadinessError(existing);
       if (readinessError) return res.status(409).json(readinessError);
+    }
+    if (nextStatus === "closed") {
+      const closeError = closeJobError(existing);
+      if (closeError) return res.status(409).json(closeError);
     }
 
     if (!isAdmin) {
@@ -1660,7 +1679,9 @@ for (const event of Object.keys(GATE_EVENTS) as GateEvent[]) {
         if (event === "gate-in" && !["gate_in", "examination", "final_release"].includes(existing.status)) {
           updates.status = "gate_in";
         }
-        if (event === "empty-gate-out") updates.emptyReturnDate = now;
+        // Empty Gate-Out only records the empty leaving the terminal. It is not the
+        // return to the shipping line, which Delivery records with the container
+        // card (EIR) number (owner rule 2026-12-22, fix 33).
         const [updated] = await tx.update(containersTable).set(updates)
           .where(eq(containersTable.id, id)).returning();
         await tx.insert(auditLogTable).values({
@@ -1852,6 +1873,10 @@ router.put("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
         const readinessError = finalWorkflowReadinessError(existing);
         if (readinessError) return res.status(409).json(readinessError);
       }
+      if (status === "closed" && existing.status !== "closed") {
+        const closeError = closeJobError(existing);
+        if (closeError) return res.status(409).json(closeError);
+      }
       if (!isAdmin) {
         const currentIdx = PIPELINE_STAGE_ORDER.indexOf(existing.status);
         const naturalNext = currentIdx !== -1 ? PIPELINE_STAGE_ORDER[currentIdx + 1] : undefined;
@@ -1902,6 +1927,7 @@ router.patch("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
       deliveredAt, stageOwner, nextAction, nextActionDueDate, delayReason,
       deliveryTime, deliveryLocation, truckNumber, driverName, driverPhone,
       dispatchOfficer, deliveryStatus, offloadingConfirmed, emptyReturnDueDate, emptyReturnDate,
+      emptyReturnFrom, emptyReturnEir,
       paarNumber, paarOfficer, paarReleasedAt, paarDelayReason,
       eta, consignee, tdoReleasedAt,
     } = req.body;
@@ -1921,6 +1947,13 @@ router.patch("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
         }
       }
     }
+    const VALID_EMPTY_RETURN_FROM = ["terminal", "delivery_place"];
+    if (emptyReturnFrom !== undefined && emptyReturnFrom !== null && emptyReturnFrom !== "" && !VALID_EMPTY_RETURN_FROM.includes(emptyReturnFrom)) {
+      return res.status(400).json({ error: `Invalid emptyReturnFrom — must be one of: ${VALID_EMPTY_RETURN_FROM.join(", ")}` });
+    }
+    if (emptyReturnEir !== undefined && emptyReturnEir !== null && (typeof emptyReturnEir !== "string" || emptyReturnEir.length > 100)) {
+      return res.status(400).json({ error: "Invalid container card (EIR) number" });
+    }
     const updates: Record<string, unknown> = { updatedAt: new Date() };
     if (deliveredAt !== undefined) {
       updates.deliveredAt = deliveredAt ? new Date(deliveredAt as string) : null;
@@ -1939,6 +1972,14 @@ router.patch("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
     if (offloadingConfirmed !== undefined) updates.offloadingConfirmed = !!offloadingConfirmed;
     if (emptyReturnDueDate !== undefined) updates.emptyReturnDueDate = emptyReturnDueDate ? new Date(emptyReturnDueDate as string) : null;
     if (emptyReturnDate !== undefined) updates.emptyReturnDate = emptyReturnDate ? new Date(emptyReturnDate as string) : null;
+    if (emptyReturnFrom !== undefined) updates.emptyReturnFrom = emptyReturnFrom || null;
+    if (emptyReturnEir !== undefined) updates.emptyReturnEir = typeof emptyReturnEir === "string" && emptyReturnEir.trim() ? emptyReturnEir.trim() : null;
+    // Fix 30: marking the goods Delivered saves the delivery date. Keep a date
+    // that was entered or already saved; otherwise use today.
+    if (deliveryStatus === "delivered" && !updates.deliveredAt && !(deliveredAt === undefined && existing.deliveredAt)) {
+      updates.deliveredAt = existing.deliveredAt ?? new Date();
+      updates.deliveredAtEstimated = false;
+    }
     const changed: string[] = [];
     if (stageOwner !== undefined) {
       const prev = existing.stageOwner ?? null;
@@ -2455,6 +2496,8 @@ router.post("/containers/:id/sections/:section/approve", requireBranchAdminOrAbo
     if (section === "container_review" && container && container.status !== "closed") {
       const readinessError = finalWorkflowReadinessError(container);
       if (readinessError) return res.status(409).json(readinessError);
+      const closeError = closeJobError(container);
+      if (closeError) return res.status(409).json(closeError);
     }
     const [updated] = await db.update(sectionApprovalsTable)
       .set({ status: "approved", reviewedById: user.id, reviewedAt: new Date(), updatedAt: new Date() })

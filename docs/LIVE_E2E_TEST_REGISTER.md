@@ -1,5 +1,14 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 16:20 WAT - Live retest of Stage 2 step 2.1, fixes 17, 19 (version f2f0080)
+Users: Owner (verify), ft.docs, ft.ops, ft.tmanager, ft.security (switched on for this test, then off). Fresh test job FTCU1222001 (id 45), Lagos branch 2.
+- Verify, PAAR, Transire, DO, TDO releases: all 200.
+- Gate screen before pull-out release: greyed with "Waiting for: Pullout release". PASS.
+- After pull-out release: Gate-In enabled. PASS.
+- Terminal Manager: job listed once, "Move to Gate-In" -> 200, status gate_in, no Admin. Then "Submit to Examination". PASS.
+- Security Gate-In: 200. Full-test step 42 now PASS.
+Evidence: `docs/evidence/2026-12-22-stage2-step21-gate-in-live-retest.json`.
+
 ## 2026-12-22 14:55 WAT - Live retest of Stage 1 fixes 21, 34, 36 (version 2f940ae)
 User: Owner.
 - c26 Customs re-saved: Duty Not Paid 1 -> 0, other fields unchanged. PASS (fix 21).

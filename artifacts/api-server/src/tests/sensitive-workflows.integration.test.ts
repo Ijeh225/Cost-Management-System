@@ -286,7 +286,10 @@ describe("sensitive workflow integration", () => {
     }
     const [saved] = await db.select().from(containersTable).where(eq(containersTable.id, row.id));
     expect(saved.gateInDate!.toISOString()).toBe(original);
-    expect(saved.emptyReturnDate).toEqual(saved.emptyGateOutDate);
+    // Owner rule 2026-12-22 (fix 33): Empty Gate-Out at the terminal is not the
+    // return to the shipping line, so it must not fill the empty return date.
+    expect(saved.emptyGateOutDate).not.toBeNull();
+    expect(saved.emptyReturnDate).toBeNull();
     expect(saved.emptyGateInDate!.getTime()).toBeGreaterThanOrEqual(saved.gateOutDate!.getTime());
     expect(await db.select().from(auditLogTable).where(eq(auditLogTable.containerId, row.id))).toHaveLength(4);
     expect(await db.select().from(workflowNotificationsTable).where(eq(workflowNotificationsTable.containerId, row.id))).toHaveLength(5);

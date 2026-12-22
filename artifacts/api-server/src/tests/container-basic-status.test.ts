@@ -30,8 +30,15 @@ describe("Basic-edit route cannot bypass the final-workflow prerequisites",()=>{
     expect(r.status).toBe(409);expect(r.body.missingStages).toContain("Documentation / PAAR");
     expect(mocks.update).not.toHaveBeenCalled();expect(mocks.insert).not.toHaveBeenCalled();
   });
-  it("permits administrator navigation after all required departments submitted",async()=>{
+  it("refuses closing, even for an administrator, until the empty is returned to the shipping line",async()=>{
+    // Owner rule 2026-12-22 (fix 33): return date and container card (EIR) number are required.
     existing={...existing,paarNumber:"QA-PAAR",paarReleasedAt:readyDate,transireReleasedAt:readyDate,doReleasedAt:readyDate,tdoReleasedAt:readyDate,pulloutReleasedAt:readyDate};
+    const r=await request(app).put("/api/containers/37").set("X-Branch-Id","2").send({status:"closed"});
+    expect(r.status).toBe(409);expect(r.body.code).toBe("EMPTY_NOT_RETURNED_TO_SHIPPING_LINE");
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+  it("permits administrator navigation after all required departments submitted and the empty is returned",async()=>{
+    existing={...existing,paarNumber:"QA-PAAR",paarReleasedAt:readyDate,transireReleasedAt:readyDate,doReleasedAt:readyDate,tdoReleasedAt:readyDate,pulloutReleasedAt:readyDate,emptyReturnDate:readyDate,emptyReturnEir:"EIR-QA-001"};
     const r=await request(app).put("/api/containers/37").set("X-Branch-Id","2").send({status:"closed"});
     expect(r.status).toBe(200);expect(r.body.status).toBe("closed");expect(mocks.insert).toHaveBeenCalledOnce();
   });

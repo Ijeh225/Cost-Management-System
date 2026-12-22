@@ -48,6 +48,7 @@ export type PipelineContainer = {
   pulloutDelayReason?: string | null;
   pulloutFinalDate?: string | null;
   gateInDate?: string | null;
+  emptyReturnEir?: string | null;
   emptyReturnDate?: string | null;
   emptyReturnDueDate?: string | null;
   lifespanDays?: number | null;
@@ -193,6 +194,8 @@ export type DeliveryExecutionFields = {
   offloadingConfirmed?: boolean;
   emptyReturnDueDate?: string | null;
   emptyReturnDate?: string | null;
+  emptyReturnFrom?: "terminal" | "delivery_place" | null;
+  emptyReturnEir?: string | null;
   deliveredAt?: string | null;
   deliveredAtEstimated?: boolean;
 };

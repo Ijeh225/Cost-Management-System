@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-export const documentTypes = ["bill_of_lading", "assessment", "release", "permit", "receipt", "other"] as const;
+// container_card: the shipping line's Equipment Interchange Receipt (EIR), the proof
+// that the empty was returned. Uploaded by Delivery & Transport (owner 2026-12-22).
+export const documentTypes = ["bill_of_lading", "assessment", "release", "permit", "receipt", "container_card", "other"] as const;
 export const documentTypeSchema = z.enum(documentTypes);
 export const expirySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v => {
   const d = new Date(`${v}T00:00:00Z`);

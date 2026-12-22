@@ -1,5 +1,33 @@
 # Railway Outage and Restore
 
+## 2026-12-22 18:05 WAT - Container card upload added
+- Owner: transport users (Delivery & Transport role) key in and upload the container card.
+- Added "Container card (EIR)" document type and an upload button in Delivery Execution; tested.
+- Owner said go live after adding it. Next: merge, deploy, live retest.
+
+## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built (not live)
+- Owner explained EIR = "container card" and approved the EIR number as required to close.
+- Built: auto delivery date; close refused until return date + container card number (admins too); Empty Gate-Out no longer counts as returned; two new optional columns; Delivery Execution boxes; desk button greyed with reason.
+- Tests: 5 new (fail on old code, pass now); 2 older tests updated to the new rule; same 2 old failures 6A/6C.
+- Owner asked for a container card file upload; proposed adding a "Container card (EIR)" type to the existing Documents tab. Waiting for yes.
+- Next action: owner's yes to go live; decide on the upload.
+
+## 2026-12-22 16:55 WAT - Owner correction on closing
+- Owner: empty back at the terminal is not closing; only return to the shipper (shipping line) closes the job.
+- Plan corrected (not done): terminal empty gate events no longer count as returned; closing needs "returned to shipping line" date + EIR number recorded by Delivery.
+- Next action: owner's yes to the corrected plan.
+
+## 2026-12-22 16:45 WAT - Steps 2.2 + 2.2b check
+- Owner said yes to 2.2 and 2.2b.
+- Found: "Mark as Closed" closes with no check; "Delivered" saves no date unless typed; no place or paper number for the empty return.
+- Proposed (not done): auto delivery date; refuse closing until empty return recorded; greyed close button with reason; "Empty returned to" and EIR number fields (small database change).
+- Next action: owner's yes.
+
+## 2026-12-22 16:20 WAT - Step 2.1 live and retested
+- Owner said put 2.1 live.
+- Done: pull request 3 merged (f2f0080), deployed. Fresh test job FTCU1222001 walked through the desks: Gate screen named the missing release, Terminal Manager's "Move to Gate-In" worked without an Admin, Security recorded Gate-In. Test users switched on for the retest, then off again.
+- Next action: owner's yes for 2.2 and 2.2b.
+
 ## 2026-12-22 15:50 WAT - Step 2.1 done in code
 - Owner approved the 2.1 plan.
 - Done: desk list keeps the real stage; Terminal button "Move to Gate-In" uses the proper door; job listed once; Gate screen follows the server rule and names missing releases; new Terminal Manager test; local checks pass (same 2 old failures).

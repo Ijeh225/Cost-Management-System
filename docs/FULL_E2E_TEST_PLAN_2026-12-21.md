@@ -62,7 +62,7 @@ Rules:
 | 39 | H. Desks | Shipping desk: do its step | PASS: DO released (200) |
 | 40 | H. Desks | Terminal desk: do its step | PASS: TDO released (200) |
 | 41 | H. Desks | Pull-out desk: do its step | PASS: Pullout released (200) after the Owner gave the Pullout desk back to the Operations user |
-| 42 | H. Desks | Terminal Manager: approve | FAIL: Terminal Manager button 'Submit to Examination' refused (403 'Stage navigation is restricted to administrators'); Gate-In button greyed out. Fully released job is stuck at Transire status for desk staff (fix list 17). Owner approved an override: Owner moved it to Gate-In (200), then Terminal Manager: Examination, Final Release, Confirm Final Release, Delivery all 200 |
+| 42 | H. Desks | Terminal Manager: approve | FAIL: Terminal Manager button 'Submit to Examination' refused (403 'Stage navigation is restricted to administrators'); Gate-In button greyed out. Fully released job is stuck at Transire status for desk staff (fix list 17). Owner approved an override: Owner moved it to Gate-In (200), then Terminal Manager: Examination, Final Release, Confirm Final Release, Delivery all 200  **RETEST 2026-12-22: PASS after fixes 17, 19 went live (f2f0080): fresh job FTCU1222001 moved to Gate-In by the Terminal Manager without an Admin.** |
 | 43 | H. Desks | Gate/Security: gate-in | PASS: Security recorded Gate-In (200) |
 | 44 | H. Desks | Gate/Security: gate-out | PASS: Security recorded Gate-Out (200) |
 | 45 | H. Desks | Delivery desk: mark delivered | PASS: Delivery user marked the job Closed (200) |

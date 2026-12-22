@@ -385,13 +385,16 @@ function ContainerJobCard({
   onSubmit,
   isSubmitting,
 }: {
-  c: { id: number; containerNumber: string; blNumber?: string | null; customerName: string; daysInStage: number; lifespanDays?: number | null; lifespanClosed?: boolean };
+  c: { id: number; containerNumber: string; blNumber?: string | null; customerName: string; daysInStage: number; lifespanDays?: number | null; lifespanClosed?: boolean; emptyReturnDate?: string | null; emptyReturnEir?: string | null };
   isClose: boolean;
   stage: string;
   onSubmit: () => void;
   isSubmitting: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
+  // Owner rule (fix 33): close only after the empty is returned to the shipping
+  // line, with its container card (EIR) number. The server enforces it too.
+  const waitingForEmptyReturn = isClose && !(c.emptyReturnDate && c.emptyReturnEir?.trim());
 
   return (
     <Card className="overflow-hidden border-border/60">
@@ -404,6 +407,11 @@ function ContainerJobCard({
             <CustodyChip days={c.lifespanDays} closed={c.lifespanClosed} />
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
+          {waitingForEmptyReturn && (
+            <p className="text-xs text-amber-400 mt-1" data-testid="waiting-empty-return">
+              Waiting for empty return to shipping line. Open View Job, Delivery Execution: enter the return date and container card (EIR) number.
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
@@ -427,7 +435,7 @@ function ContainerJobCard({
             size="sm"
             className={`gap-1 text-xs ${isClose ? "bg-emerald-600 hover:bg-emerald-700" : "bg-teal-600 hover:bg-teal-700"}`}
             onClick={onSubmit}
-            disabled={isSubmitting}
+            disabled={isSubmitting || waitingForEmptyReturn}
           >
             {isClose ? <CheckCircle2 className="w-3 h-3" /> : <SendHorizonal className="w-3 h-3" />}
             {STAGE_SUBMIT_LABEL[stage]}
