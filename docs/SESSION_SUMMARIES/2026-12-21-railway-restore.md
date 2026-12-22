@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b live and retested; fix 37 found
+- PR 4 merged (`e6458f5`), deployed. Live retest on job 45 as the Delivery & Transport test user: delivery date auto-saved, close refused (Delivery user and admin), desk button greyed, return details saved, close then worked. All PASS.
+- Container card upload failed 500: storage secret key on Railway does not match the bucket. All document uploads are affected. Recorded as fix 37 (High). Proposed: copy the bucket's real secret into the app's setting. Waiting for owner's yes.
+- Next action: owner's yes for fix 37.
+
 ## 2026-12-22 18:05 WAT - Container card upload added
 - Owner: transport users (Delivery & Transport role) key in and upload the container card.
 - Added "Container card (EIR)" document type and an upload button in Delivery Execution; tested.

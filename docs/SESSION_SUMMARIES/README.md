@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 18:40 WAT: [Steps 2.2 + 2.2b live](2026-12-21-railway-restore.md). Close rule retested PASS; document uploads broken by a wrong storage key (fix 37).
+
 - Latest 2026-12-22 18:05 WAT: [Container card upload added](2026-12-21-railway-restore.md). Going live with steps 2.2 + 2.2b.
 
 - Latest 2026-12-22 17:40 WAT: [Steps 2.2 + 2.2b built](2026-12-21-railway-restore.md). Close only after empty returned to the shipping line with container card number; tested, not live.

@@ -1,5 +1,11 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b retest (fixes 30, 33) and container card upload
+- Version `e6458f5`. Job FTCU1222001 (id 45), Lagos, test data. Actor: Delivery & Transport test user; owner for the admin check.
+- PASS: delivery date saved automatically; close refused 409 (Delivery user and admin) before the empty return; desk button greyed with reason; return date, source and container card number saved; close 200 afterwards (job 45 closed).
+- FAIL: container card upload 500 (`SignatureDoesNotMatch`); storage secret key mismatch on Railway, affects all uploads (fix 37).
+- Evidence: `docs/evidence/2026-12-22-stage2-step22-close-rule-live-retest.json`.
+
 ## 2026-12-22 16:20 WAT - Live retest of Stage 2 step 2.1, fixes 17, 19 (version f2f0080)
 Users: Owner (verify), ft.docs, ft.ops, ft.tmanager, ft.security (switched on for this test, then off). Fresh test job FTCU1222001 (id 45), Lagos branch 2.
 - Verify, PAAR, Transire, DO, TDO releases: all 200.

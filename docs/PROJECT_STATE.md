@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `f2f0080` (Stage 1 complete; Stage 2 step 2.1), deployed 2026-12-22. Site answers (200).
+- Running version: commit `e6458f5` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b and container card upload), deployed 2026-12-22. Site answers (200). Document uploads failing until fix 37.
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,22 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Steps 2.2 + 2.2b + container card upload approved by the owner and being put live; then a live retest. Fix list: 36 items.
+**Next step.** Steps 2.2 + 2.2b live and retested (version `e6458f5`): a job closes only after the empty is returned to the shipping line with its container card number. Container card upload button is live but ALL document uploads fail because the storage secret key on Railway is wrong (new fix 37); waiting for the owner's yes to fix the key, then retest. Then step 2.3 (fix 3). Fix list: 37 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b LIVE and retested; container card upload blocked by a storage key problem (new fix 37)
+- **Live:** PR 4 merged (merge `e6458f5`), Railway deploy SUCCESS. Running version `e6458f5`.
+- **Live retest on test job FTCU1222001 (id 45)** as `ft.delivery` (Delivery & Transport; switched on, then off again):
+  - Delivered with no date: date saved automatically (fix 30) PASS.
+  - Mark as Closed before the empty return: refused 409 for the Delivery user AND for the owner (admin) PASS.
+  - Delivery desk: Mark as Closed greyed with "Waiting for empty return to shipping line" PASS.
+  - Delivery Execution: date returned 22 Dec 2026, from Terminal, container card FT-EIR-20261222-001 saved and shown PASS.
+  - Desk button then enabled; Mark as Closed returned 200; job 45 is now **closed** (test data) PASS.
+  - **Upload container card: FAIL (500).** Railway logs: `SignatureDoesNotMatch` from document storage.
+- **New fix 37 (High, found in this retest):** the app's `DOCUMENT_STORAGE_SECRET_ACCESS_KEY` on Railway does not match the `app-documents` bucket's real secret (bucket name, endpoint, region and access key id all match; only the secret differs, compared by short fingerprints, no values written). So **every** document upload in the app fails today, not only the container card. Uploads worked in Sept 2026; likely changed around the Railway restore. Proposed fix: copy the bucket's current secret into the app's variable on Railway (no code change; the app restarts). Waiting for the owner's yes.
+- Evidence: `docs/evidence/2026-12-22-stage2-step22-close-rule-live-retest.json`.
+- Next action: owner's yes to fix the storage key (fix 37), then retest the container card upload.
 
 ## 2026-12-22 18:05 WAT - Container card upload added (owner yes); going live with 2.2 + 2.2b
 - Owner: the Delivery & Transport users (transporters) key in the container card number and upload the card, because the driver hands the card to them after returning the empty to the shipping line. In the app this is the existing job role "Delivery & Transport" (jobFunction `delivery`, Delivery desk).
