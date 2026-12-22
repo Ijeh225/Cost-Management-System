@@ -69,6 +69,7 @@ and update these records after every piece of work.
 - **Tests:** 3 new checks in `container-duty-disbursed.integration.test.ts` (typed paid ignored and Not Paid derived; Not Paid recalculated when duty changes; Customs payment leaves Duty Paid unchanged). All 3 fail on the old code and pass now.
 - **Checks (local throwaway database):** typecheck PASS; unit 498 passed, 3 skipped; database 149 passed, 2 failed (same old fix 35); build PASS.
 - **Not done:** not live; c26 repair (re-save its Customs box) after going live; live retest.
+- Commit: `6c477ab` (work branch).
 - Next action: owner's yes to put 1.4 + 1.5 live.
 
 ## 2026-12-22 13:55 WAT - Step 1.4 check done (fix 21); new fault 36; plan for 1.4 + 1.5 waiting for owner yes
