@@ -1,7 +1,7 @@
 # Fix List from the 2026-12-21 Review and Full Live Test
 
 This list collects every fault or issue found, so it can be fixed **after** the test.
-Nothing here is fixed yet. Each fix needs the owner's "yes" before any code changes (owner rules 1 and 2).
+Nothing here is fixed yet. The order of fixing is in `docs/FIX_PLAN_2026-12-22.md`. Each fix needs the owner's "yes" before any code changes (owner rules 1 and 2).
 Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECISION, FIXED.
 
 | # | Found in | Size | Problem (plain words) | Where | Status |

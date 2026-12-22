@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 11:05 WAT - Fix plan for all faults
+- Owner asked for a plan for all the fixing, done step by step. Wrote docs/FIX_PLAN_2026-12-22.md after read-only code checks. Proposal only; nothing built.
+- Order: owner decisions first, then wrong money (26, 27, 29, 21), stuck jobs (17, 30, 3), accounting rights (28) plus owed retest, prints, safety rules, checks, tidy-ups, then email/WhatsApp/AI and a full retest.
+- Next action: owner approves and says yes to step 1.1 (fix 26); answers D1-D7.
+
 ## 2026-12-22 10:35 WAT - Full live test finished (Part P)
 - Discussed: owner chose to leave posting until fix 28 and go on to Part P. Confirmed done live.
 - Results: 83-89 PASS. Whole test: 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69), 1 not done (67).

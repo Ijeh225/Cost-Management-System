@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 10:35 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 11:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The full live test is FINISHED (2026-12-22): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Report: `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`; faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (32 items). Test users and test branches are turned off. Next: the owner picks which fixes to start (each needs a "yes" first); email, WhatsApp and AI tests come later.
+**Next step.** The full live test is FINISHED (2026-12-22): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done (report `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`). A step-by-step fix plan for all 32 faults is written: `docs/FIX_PLAN_2026-12-22.md` (proposal; nothing changed yet). Next: the owner approves the plan, says "yes" to step 1.1 (fix 26, duty not counted as paid out), and answers decisions D1-D7.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 11:05 WAT - Step-by-step fix plan written (proposal only)
+- Owner asked for a plan for all the fixing, to do step by step. Written: `docs/FIX_PLAN_2026-12-22.md`. **Proposed, not started; no code changed.**
+- The code behind the main faults was checked (read only) so the plan names the right places: fix 26 (container paid totals ignore duty payment rows), 29 (report adds every number column, including branch number and Duty Paid), 27 (staff box adds Duty Paid), 30 (delivery date only set by hand), 28 (grant/revoke code exists with audit, but no route or screen).
+- Plan: a 7-step recipe per fix (explain, owner yes, change on work branch, checks, owner yes to merge to master, live retest, records) and 8 stages: 0 owner decisions D1-D7; 1 wrong money (26, 27, 29, 21); 2 stuck jobs (17+19, 30, 3); 3 accounting rights (28) then the owed retest 68-73; 4 prints (1, 2, 25, 31); 5 safety and decisions (23, 18, 14, 32, 10, 9); 6 checks first (4, 5, 24, 20, 22, 16, 8); 7 tidy-ups (6, 7, 11, 12, 13); 8 email/WhatsApp/AI tests, data tidy-up and a full retest before launch.
+- Next action: owner approves the plan and says "yes" to step 1.1 (fix 26), and answers D1-D7 when ready.
 
 ## 2026-12-22 10:35 WAT - Full live test FINISHED (Part P PASS): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done
 - **Owner instruction:** leave posting until fix 28 (retest recorded), "Go on to part p". No code changed.

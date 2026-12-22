@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
+
 - Latest 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.
 
 - Latest 2026-12-22 09:40 WAT: [Posting retest recorded](2026-12-21-railway-restore.md). If posting waits for fix 28, the retest of steps 68-73 is now written in START HERE, the fix list and the test plan.
