@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 13:55 WAT - Step 1.4 check; plan for 1.4 + 1.5
+- Owner said start the duty-not-paid check, then remove duty from Container Payments.
+- Found: Duty Paid / Not Paid can be typed by hand; Customs payments on Container Payments add to Duty Paid (new fix 36); live c26 shows 1 unpaid wrongly. No Customs payments exist live.
+- Proposed (not done): duty paid changes only on the Duty Payments page; read-only duty lines with a link; re-save c26 after going live.
+- Next action: owner's yes.
+
 ## 2026-12-22 13:30 WAT - Stage 1 fixes 26, 27, 29 live and retested
 - Owner asked if 1.1 was live (it was not; none were), then said put 26, 27, 29 live.
 - Done: pull request 1 merged to master (b61d6db); Railway deployed it; live retest on job 41 passed (customs paid 250,000; report budget 370,000 not 620,010; Customs box 250,000 not 500,000; no minus sign). Test steps 52 and 81 now pass.

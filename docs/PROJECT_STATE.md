@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:30 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:55 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixing is under way (plan `docs/FIX_PLAN_2026-12-22.md`). Stage 1 steps 1.1-1.3 (fixes 26, 27, 29: duty counted wrongly in money summaries) are **live and passed the live retest** on 2026-12-22 (version `b61d6db`). Next: step 1.4 (fix 21, a check) and 1.5 (fix 34, duty only on the Duty Payments page), each after the owner's yes. Fix list: 35 items.
+**Next step.** Stage 1 steps 1.1-1.3 are live and retested (version `b61d6db`). Step 1.4 check is done; a combined plan for 1.4 + 1.5 (duty only changed on the Duty Payments page; fixes 21, 34, 36) is waiting for the owner's yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 13:55 WAT - Step 1.4 check done (fix 21); new fault 36; plan for 1.4 + 1.5 waiting for owner yes
+- **Owner:** "start the duty-not-paid check, then remove duty from Container Payment".
+- **Check (read-only, live and code):** stored "duty not paid" is read by the containers list, alerts, notifications, reports, dashboard counts and AI assistant. Duty Paid and Duty Not Paid are free typing boxes in the Customs form (container page and Container Payments) and the save route stores whatever is sent. Live: only container c26 (E2EL260901) is wrong: duty 100 paid 100, stored not paid 1.
+- **New fault 36 (High):** a Customs payment on Container Payments adds its amount to Duty Paid (even non-duty customs costs) with no duty history row. Live: no Customs payments on Container Payments exist, so no data is lost by changing it.
+- **Proposed (not done):** server ignores typed Duty Paid / Not Paid and always works out Not Paid = Duty - Paid; Customs container payments stop touching Duty Paid; both pages show Duty Paid / Not Paid as read-only with a link to the Duty Payments page; Container Payments shows duty read-only; after going live, re-save c26 so it corrects itself.
+- Next action: owner's yes to this plan.
 
 ## 2026-12-22 13:30 WAT - Stage 1 fixes 26, 27, 29 are LIVE and passed the live retest
 - **Owner:** "Yes, put fixes 26, 27 and 29 live now" (owner also confirmed 1.1 was not live before; correct, none were).
