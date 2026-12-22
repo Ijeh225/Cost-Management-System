@@ -1,5 +1,10 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 10:35 WAT - Full live E2E test, Part P (steps 83-89) and test close
+- 83 access by desk PASS (pages redirected, APIs 403; fix 32 small branch-admin mismatch). 84 branch-admin scope PASS. 85 phone PASS (7 screens, no overflow). 86 before/after counts PASS. 87 test users 19-25 and branches 4-5 turned off PASS (login refused 401). 88 report written. 89 records updated.
+- Whole test: 91 steps, 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69, fix 28; retest 68-73 after it), 1 not done (67).
+Report: `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`. Evidence: `docs/evidence/2026-12-21-full-e2e-part-p-access-finish.json`.
+
 ## 2026-12-22 09:25 WAT - Full live E2E test, Part N-O (steps 66-82)
 User: Owner, Lagos test branch (2), TEST ONLY book 1. Read-only.
 - 66 paper totals PASS. 67 opening balances already verified 14 Oct (not re-entered).

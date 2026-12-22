@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.
+
 - Latest 2026-12-22 09:40 WAT: [Posting retest recorded](2026-12-21-railway-restore.md). If posting waits for fix 28, the retest of steps 68-73 is now written in START HERE, the fix list and the test plan.
 
 - Latest 2026-12-22 09:25 WAT: [Part N-O done](2026-12-21-railway-restore.md). Reports match paper (P&L net -227,500; Bank One 478,749.50). Step 81 FAIL (reconciliation budget wrong). Book posting BLOCKED: no screen to give a second user accounting rights. Fix list 31 items.

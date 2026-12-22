@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 09:40 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 10:35 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test: Parts A-O done. Kept for fixing: four FAILs (Branch Settings for the Owner; jobs stuck before Gate-In; duty not counted as paid out; reconciliation budget wrong). Accounting posting (steps 68-69) is BLOCKED: no screen to give a second user accounting rights. Waiting for the owner's choice on posting, then Part P. Faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (31 items).
+**Next step.** The full live test is FINISHED (2026-12-22): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Report: `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`; faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (32 items). Test users and test branches are turned off. Next: the owner picks which fixes to start (each needs a "yes" first); email, WhatsApp and AI tests come later.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 10:35 WAT - Full live test FINISHED (Part P PASS): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done
+- **Owner instruction:** leave posting until fix 28 (retest recorded), "Go on to part p". No code changed.
+- **Access (83-84) PASS:** desk users are sent back to their desk from 13 money/admin pages and the server refuses all 8 money/admin data calls; the Branch Admin sees only branch 4 and gets nothing even when faking the Lagos branch. Small Branch Admin page/server mismatch logged (fix 32).
+- **Phone (85) PASS:** 7 key screens fit an iPhone-size screen.
+- **Counts (86) PASS:** every count rose by exactly what the test added; the 5 older banks and the TEST ONLY book did not change.
+- **Clean-up (87) PASS:** test users 19-25 and test branches 4-5 turned off (owner agreed at the start); a turned-off user cannot sign in. Nothing was deleted; they can be turned back on for retests.
+- **Report (88):** `docs/FULL_E2E_TEST_REPORT_2026-12-21.md` lists results, top faults, open owner decisions and every test record. Fix list: 32 items. Evidence: `docs/evidence/2026-12-21-full-e2e-part-p-access-finish.json`.
+- Next action: owner reviews the report and chooses which fixes to start (suggested first: 26, 29, 17, 28, then 1 once company details arrive); each fix needs the owner's "yes" before code changes.
 
 ## 2026-12-22 09:40 WAT - Owner decision pending: posting may wait for fix 28; retest recorded so it is not forgotten
 - Owner asked whether the developer will remember to rerun the posting test if it waits for fix 28. Answer: the assistant does not keep memory between sessions; the project records are the memory, and every session starts by reading them.

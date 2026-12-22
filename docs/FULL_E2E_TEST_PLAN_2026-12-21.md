@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M done: one FAIL (step 52, duty not counted as paid out), rest PASS. Part N-O done: reports PASS except step 81 FAIL; book posting steps 68-69 BLOCKED (no way to give a second user accounting rights), 67 already done in October. Waiting for owner decision on posting. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+Status: FINISHED 2026-12-22. 91 steps: 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68, 69: no screen to give accounting rights, fix 28; retest 68-73 after the fix), 1 not done (67, already set in October). Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md. Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -105,12 +105,12 @@ Rules:
 | 80 | O. Reports | Branch comparison report and print (new branch shows) | PASS: Branch Comparison page and print show all 5 branches, including FULLTEST Branch One and Two (0 activity); Lagos 280,000 / 370,000 / -90,000. |
 | 81 | O. Reports | Disbursement reconciliation | FAIL: Disbursement reconciliation shows container 1 budget 620,010 instead of 370,000: customs counts Duty plus Duty Paid (500,002) and every section has an extra 2 (likely the branch number added in). Disbursed 370,000 is right. Fix 29. |
 | 82 | O. Reports | Dashboard, Operations and Analytics numbers include the new work | PASS: Dashboard shows the two new banks with right balances; Operations and Analytics include FTCU1221001/002. Operations still says '7 approved jobs' but '22 need attention' (fix 5 family). |
-| 83 | P. Access | Each desk user tries pages they should not open; must be blocked | |
-| 84 | P. Access | Branch Admin cannot see the other branches' data | |
-| 85 | P. Phone | Repeat 3 key steps on a phone-size screen | |
-| 86 | P. Finish | Compare counts and balances with step 2-4; differences must equal what was added | |
-| 87 | P. Finish | Turn off the test branches and test users (owner agreed) | |
-| 88 | P. Finish | Write the pass/fail report and list every test record | |
-| 89 | P. Finish | Update PROJECT_STATE, session summary, index, test register and evidence | |
+| 83 | P. Access | Each desk user tries pages they should not open; must be blocked | PASS: Documentation, Operations, Terminal Manager, Delivery and Security users are sent back to their own desk from 13 money/admin pages, and the server refuses all 8 money/admin data calls (403). Accounts can open money pages (as designed) but not Users, Settings, Overhead, Approvals, Container Payments or Branch Comparison. Small mismatch for the Branch Admin (fix 32). |
+| 84 | P. Access | Branch Admin cannot see the other branches' data | PASS: Branch Admin (branch 4) sees only their own user and no other branch's banks, invoices, containers, clients, deposits or credit notes. Faking the Lagos branch header returned nothing; opening a Lagos container or bank gave 404. |
+| 85 | P. Phone | Repeat 3 key steps on a phone-size screen | PASS: on an iPhone 13 size screen, the Owner dashboard, container 1, invoice 1 and Operations, the Accounts Duty Payments and Invoices pages, and the Security Gate page all load, fit the screen (no sideways scroll) and show their buttons. |
+| 86 | P. Finish | Compare counts and balances with step 2-4; differences must equal what was added | PASS: every count went up by exactly what the test added (branches +2, users +7, banks +2, clients +1, containers +4, invoices +2, credit notes +1, overhead +2, duty rows +4, approvals +2, transfers +1, container payments +2, payment schedules 0). The 5 older banks and the TEST ONLY book are unchanged. |
+| 87 | P. Finish | Turn off the test branches and test users (owner agreed) | PASS: test users 19-25 turned off (200 each) and a turned-off user cannot sign in (401). Test branches 4 and 5 turned off on Settings > Branches (200 each). Test banks, client, containers, invoices and money records are kept (not deleted). Can be turned back on for retests. |
+| 88 | P. Finish | Write the pass/fail report and list every test record | PASS: report written: docs/FULL_E2E_TEST_REPORT_2026-12-21.md (results, faults, and every test record). |
+| 89 | P. Finish | Update PROJECT_STATE, session summary, index, test register and evidence | PASS: PROJECT_STATE, session summary, index, test register and evidence updated. |
 
 Later (not in this test): email alerts, WhatsApp alerts, AI assistant.

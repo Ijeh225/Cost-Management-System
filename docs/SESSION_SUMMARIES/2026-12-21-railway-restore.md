@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-22 10:35 WAT - Full live test finished (Part P)
+- Discussed: owner chose to leave posting until fix 28 and go on to Part P. Confirmed done live.
+- Results: 83-89 PASS. Whole test: 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69), 1 not done (67).
+- Done with owner's earlier agreement: test users 19-25 and branches 4-5 turned off; nothing deleted.
+- Report written: docs/FULL_E2E_TEST_REPORT_2026-12-21.md. Fix list 32 items (new: 32, branch-admin page/server mismatch).
+- Next action: owner chooses which fixes to start.
+
 ## 2026-12-22 09:40 WAT - Will the posting retest be remembered?
 - Owner asked if the developer will remember to rerun steps 68-73 after fix 28. Explained that memory lives in the records, not in the assistant.
 - Recorded the retest in START HERE, fix 28 and the test plan. Not yet decided: option A or B.
