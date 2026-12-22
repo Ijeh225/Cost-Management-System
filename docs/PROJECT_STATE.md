@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:45 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,20 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fix 28 (Accounting Access page) is live and retested (version `9d0e3da`). Now step 3.2: the owed retest of steps 68-73 (ft.accounts prepares, owner posts, reports match paper). Fix list: 45 items.
+**Next step.** Fix 28 is live (`9d0e3da`). Step 3.2 retest is BLOCKED by new fix 46 (no screen to open a new accounting month; December has no period) and fix 47 (invoices changed before entry cannot be posted). Waiting for the owner's yes to step 3.3 (fix 46) and a choice for fix 47. Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 22:45 WAT - Step 3.2 retest started; BLOCKED by two new faults (46, 47); nothing posted
+- Mapping plan (same as the October test postings): Bank One id 7 -> 1010 Bank accounts, Bank Two id 8 -> 1011 second own bank, deposits -> 2100 Unapplied client deposits, receipts against 1100 Trade receivables, added funds -> 3000 Owner capital, bill -> 6000 Overheads / 2000 Payables, invoices -> 4000 Clearing revenue (+ 2210 output VAT for invoice 24, code STD 7.5%), duty/shipping/terminal -> their job-cost lines (code EXEMPT).
+- Dry run as ft.accounts (preview only): invoice 24, deposits 7 and 8, receipts 31 and 33, bill 17, funds 10 and 11, transfer 5 all preview correctly; the rest wait for earlier items. My first dry run misread one VAT field for the duty/cost items; corrected, no data effect.
+- Real run stopped at the first prepare: **no open December period**. Nothing was saved.
+- **New fix 46 (High, launch blocker):** no screen to open a new accounting month, or to close/reopen one. `createPeriod` / `changePeriod` exist in `lib/native-accounting.ts` but no route or page uses them. Only Oct and Nov 2026 exist.
+- **New fix 47 (High, owner decision):** an invoice that gets a credit note or write-off before it is entered in the book can never be entered (by design: "do not reconstruct it from guesses"), so invoice 25, credit note 7 and write-off 27 cannot be posted. Options: (a) rule + procedure: post every invoice into the book before any credit note or write-off (and enter invoice 25's story by one reviewed manual journal, which is also test step 68); (b) a new reviewed route to enter changed invoices from their full history.
+- Overhead record 16 (130,000) is the cash-side copy of write-off 27; left out on purpose to avoid counting bad debt twice.
+- Proposed step 3.3 (fix 46): owner-only "Accounting months" section on the Accounting Access page: list months with status; "Open next month" (1st to last day, name like "December 2026"); Close and Reopen with a reason and the checks the code already demands (no waiting drafts, all items reviewed, reconciled). New routes use the existing `createPeriod` / `changePeriod`. No database change.
+- Evidence `docs/evidence/2026-12-22-stage3-step32-accounting-retest-blocked.json`. Fix list: 47 items.
+- Next action: owner's yes for step 3.3 (fix 46) and a choice for fix 47; then resume step 3.2.
 
 ## 2026-12-22 22:20 WAT - Stage 3.1 (fix 28) LIVE and retested: PASS
 - PR 9 merged as `9d0e3da` (first merge try was refused "base branch was modified"; a plain retry worked, nothing else changed). Railway deploy SUCCESS 9d0e3da.

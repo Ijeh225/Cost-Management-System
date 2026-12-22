@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-22 22:45 WAT - Step 3.2 blocked
+- Dry run good for most items; real run stopped: no open December month. New fix 46 (no screen to open/close months) and fix 47 (changed invoices cannot be entered). Nothing posted. Proposed step 3.3 for fix 46; fix 47 needs owner choice.
+
 ## 2026-12-22 22:20 WAT - Fix 28 live: PASS
 - Accounting Access page live (9d0e3da). Owner gave ft.accounts read + prepare on the Lagos test book from the page (201, 201; shown in history). Time labels in records had drifted ahead of the real clock; corrected newest two and added a note (git commit times are true). Next: step 3.2 retest of 68-73.
 

@@ -1,0 +1,42 @@
+{
+ "title": "Step 3.2 retest of steps 68-73: started, BLOCKED (nothing posted)",
+ "when": "2026-12-22 22:45 WAT",
+ "version": "9d0e3da",
+ "who": "ft.accounts (id 21, read + prepare) prepares; owner checks and posts",
+ "dry_run_preview_as_ft_accounts": [
+  "PREVIEW invoice 24 200 [(3, '161250.00', '0'), (15, '0', '150000.00'), (22, '0', '11250.00')]",
+  "PREVIEW invoice 25 400 {'error': 'Adjusted historical invoices need previously posted original recognition; do not reconstruct it from guesses', 'code': 'SOURCE_REVIEW_REQUIRED'}",
+  "PREVIEW client_deposit 7 200 [(2, '50000.00', '0'), (9, '0', '50000.00')]",
+  "PREVIEW client_deposit 8 200 [(2, '50000.00', '0'), (9, '0', '50000.00')]",
+  "PREVIEW credit_note 7 400 {'error': 'Original invoice recognition must already be posted', 'code': 'SOURCE_NOT_POSTED'}",
+  "PREVIEW invoice_payment 31 200 [(2, '61250.00', '0'), (3, '0', '61250.00')]",
+  "PREVIEW invoice_payment 32 400 {'error': 'Post the deposit receipt before its allocation; opening liabilities need a separate approved workflow', 'code': 'DEPOSIT_NOT_POSTED'}",
+  "PREVIEW invoice_payment 33 200 [(2, '50000.00', '0'), (3, '0', '50000.00')]",
+  "PREVIEW invoice_writeoff 27 400 {'error': 'Original invoice recognition must already be posted', 'code': 'SOURCE_NOT_POSTED'}",
+  "PREVIEW overhead 17 200 [(18, '7500.00', '0.00'), (8, '0.00', '7500.00')]",
+  "PREVIEW expense_payment 14 400 {'error': 'Post dated source dependencies first; do not guess opening controls', 'code': 'SOURCE_NOT_POSTED'}",
+  "PREVIEW bank_funding 10 200 [(2, '50000.00', '0.00'), (13, '0.00', '50000.00')]",
+  "PREVIEW bank_funding 11 200 [(2, '600000.00', '0.00'), (13, '0.00', '600000.00')]",
+  "PREVIEW bank_transfer 5 200 [(28, '12500.50', '0.00'), (2, '0.00', '12500.50')]",
+  "PREVIEW duty_payment 11 400 {'error': 'VAT split must equal the recorded full payment; never add VAT to cash a second time', 'code': 'TAX_SOURCE_MISMATCH'}",
+  "PREVIEW duty_reversal 12 skipped until duty 11 is posted",
+  "PREVIEW duty_payment 13 400 {'error': 'VAT split must equal the recorded full payment; never add VAT to cash a second time', 'code': 'TAX_SOURCE_MISMATCH'}",
+  "PREVIEW container_payment 5 400 {'error': 'VAT split must equal the recorded full payment; never add VAT to cash a second time', 'code': 'TAX_SOURCE_MISMATCH'}",
+  "PREVIEW container_payment 6 400 {'error': 'VAT split must equal the recorded full payment; never add VAT to cash a second time', 'code': 'TAX_SOURCE_MISMATCH'}"
+ ],
+ "dry_run_notes": [
+  "First dry run had a developer mistake on duty/shipping/terminal items (taxAmount means the full amount paid, not the VAT); corrected before the real run. No effect on data.",
+  "Dependency refusals (post X first) are expected and clear in order."
+ ],
+ "real_run": [
+  "PREVIEW invoice 24 200 [(3, '161250.00', '0'), (15, '0', '150000.00'), (22, '0', '11250.00')]",
+  "  PREPARE(ft.accounts) 400 {'error': 'Accounting date has no open period', 'code': 'PERIOD_CLOSED'}"
+ ],
+ "real_run_result": "Stopped at the first prepare: 'Accounting date has no open period' (PERIOD_CLOSED). No journal, review or draft was created.",
+ "findings": {
+  "fix46": "Book 1 has only October (from 14 Oct) and November 2026 periods. createPeriod() and changePeriod() (close/reopen) exist in lib/native-accounting.ts but no route or page calls them, so no new month can be opened and no month can be closed or reopened from the app. Everything dated after 30 Nov 2026 cannot be posted.",
+  "fix47": "Invoice 25 got a credit note (CN-202612-001, 20,000) and a write-off (130,000) before it was ever entered in the book. The engine refuses to enter an invoice that was changed first ('Adjusted historical invoices need previously posted original recognition') and so also refuses its credit note and write-off. Safety rule by design; needs a working procedure or an owner-approved route.",
+  "note_overhead16": "Overhead record 16 (130,000, INV-202612-002) is the cash-side copy of write-off 27; it was left out on purpose so bad debt is not counted twice (same as October: overhead 10 / write-off 11)."
+ },
+ "left_live": "ft.accounts switched ON with read + prepare on book 1 / Lagos (needed when the retest resumes)"
+}
