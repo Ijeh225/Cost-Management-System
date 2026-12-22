@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-21 16:38 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 08:15 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,20 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test in progress: Parts A-H done (two FAILs kept for fixing: Branch Settings for the Owner, and jobs stuck before Gate-In). Part I-M (payments, invoices, expenses) is next. All faults are in `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (22 items).
+**Next step.** Full live test in progress: Parts A-M done (three FAILs kept for fixing: Branch Settings for the Owner, jobs stuck before Gate-In, and duty not counted as paid out on the container money summary). Waiting for the owner before Part N-O (accounting and reports). All faults are in `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (27 items).
+
+## 2026-12-22 08:15 WAT - Full live test Part I-M (steps 49-65, 60a, 60b): all PASS except step 52 FAIL; waiting for owner
+- **Owner instruction:** "Proceed with part i-m". Lagos test branch (2), test users, Bank One (7) and Bank Two (8). No code changed.
+- **Setup:** Bank One was at -212,500.50 after step 48, so the Owner added 600,000 test money first (ref FT1221-DEP-002).
+- **Payments (49-51) PASS:** duty reversed (+250,000 back to the bank, original kept and linked), paid again (-250,000), shipping 80,000 and terminal 40,000 paid on Container Payments.
+- **Step 52 FAIL:** duty paid on the Duty Payments page is not counted as "paid out" for the container (says 250,000 still to pay; Cash P&L +41,250 instead of -208,750). Accounts sees customs as 500,000 (Duty + Duty Paid added). Fix list 26 (High) and 27.
+- **Approvals (53-54) PASS:** Accounts sent Shipping and Terminal for review; Owner approved Shipping, rejected Terminal with a reason that Accounts can see.
+- **Invoices (55-60) PASS:** INV-202612-001 161,250 (VAT 7.5% checked by hand), part paid 61,250, 50,000 from a client deposit, last 50,000 paid; status Paid; receivables and aging correct.
+- **Client wallet (60a-60b):** deposit and apply PASS, but the deposit was saved twice with the same reference (my script clicked twice; the app did not refuse it, fix 23). Extra deposit id 7 (50,000) left unused for the owner to decide. Wallet balance -61,250 looks wrong (fix 24, to check).
+- **Credit note and write-off (61-63) PASS:** INV-202612-002 150,000, CN-202612-001 20,000, write-off 130,000 (makes a non-cash Bad Debt expense id 16). Written-off print says DRAFT (fix 2 seen live).
+- **Expenses (64-65) PASS:** OHE-17 7,500 paid from Bank Two (12,500.50 -> 5,000.50); statement prints.
+- Prints use three different made-up company names (fix 1). Fix list now 27 items. Evidence: `docs/evidence/2026-12-21-full-e2e-part-im-payments-invoices.json`.
+- Next action: owner says whether to continue to Part N-O (accounting and reports) with step 52 kept for fixing, and decides about the extra deposit.
 
 ## 2026-12-21 22:27 WAT - Full live test Part H finished (owner override at step 42); steps 43-47 PASS
 - **Owner decision:** move the stuck job on as Owner and continue; fix 17 later.

@@ -1,5 +1,13 @@
 # Railway Outage and Restore
 
+## 2026-12-22 08:15 WAT - Full live test Part I-M (payments, approvals, invoices, wallet, credit note, write-off, expenses)
+- Discussed: owner said "Proceed with part i-m". Confirmed done live; nothing proposed or changed in code.
+- Results: steps 49-51, 53-65, 60a, 60b PASS; step 52 FAIL (duty paid on the Duty page is not counted as paid out on the container money summary; staff view shows customs 500,000).
+- New faults 23-27: duplicate deposit reference allowed; wallet balance looks wrong; invoice print wording; duty not in "disbursed"; Duty + Duty Paid added in staff view.
+- Evidence limit: the TEST ONLY accounting book was not checked in this part (that is Part N).
+- Data left for owner decision: an extra 50,000 test deposit (id 7, same reference as id 8).
+- Next action: owner OK to start Part N-O.
+
 ## 2026-12-21 22:27 WAT - Full live test Part H finished (owner override at step 42); steps 43-47 PASS
 - **Owner decision:** move the stuck job on as Owner and continue; fix 17 later.
 - **Done live:** the Owner clicked "Go to Gate In" on the job's progress bar (200). Then Security recorded Gate-In. The Terminal Manager moved it to Examination, then Final Release, confirmed the release, and sent it to Delivery. Security recorded Gate-Out. The Delivery user marked it Closed. Security recorded the Empty Gate-In and the Empty Gate-Out to Port. Every action returned 200.

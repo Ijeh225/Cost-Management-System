@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M next. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M done: one FAIL (step 52, duty not counted as paid out), rest PASS. Waiting for owner before Part N-O. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -69,25 +69,25 @@ Rules:
 | 46 | H. Desks | Gate/Security: empty container gate-in / return | PASS: Security recorded Empty Gate-In and Empty Gate-Out to Port (200 each) |
 | 47 | H. Desks | Check notifications and the container timeline at each step | PASS: job history has 23 entries with user names from start to end. Note: the notification bell keeps only the latest message per job (fix 22, to check) |
 | 48 | I. Payments | Record a duty payment for container 1 from Bank 1; check bank goes down | PASS (done early, before step 42): Accounts paid duty 250,000 from Bank One (200); job moved on by itself. Bank One went to -212,500.50 (fix list 18) |
-| 49 | I. Payments | Reverse the duty payment; check bank goes back up | |
-| 50 | I. Payments | Record the duty payment again (the correct one) | |
-| 51 | I. Payments | Record a shipping/terminal payment for container 1 | |
-| 52 | I. Payments | Check container 1 cost totals add up | |
-| 53 | J. Approvals | Send an item for approval and approve it | |
-| 54 | J. Approvals | Send an item for approval and reject it with a reason | |
-| 55 | K. Invoices | Create invoice for container 1; check VAT by hand | |
-| 56 | K. Invoices | Print the invoice | |
-| 57 | K. Invoices | Record part payment into Bank 1; check invoice and bank | |
-| 58 | K. Invoices | Check payment schedule and money owed (receivables) | |
-| 59 | K. Invoices | Record the rest of the payment; check invoice shows Paid and bank | |
-| 60 | K. Invoices | Check the invoice aging report | |
-| 60a | K. Client wallet | (Added during test) Record a client deposit into Bank 1; check wallet and bank | |
-| 60b | K. Client wallet | (Added during test) Apply part of the deposit to an invoice; check invoice and wallet | |
-| 61 | L. Credit/Write-off | Create invoice for container 2 | |
-| 62 | L. Credit/Write-off | Give a small credit note; print it | |
-| 63 | L. Credit/Write-off | Write off the rest of invoice 2; print it (expect DRAFT problem) | |
-| 64 | M. Expenses | Record an office (overhead) expense paid from Bank 2; check bank | |
-| 65 | M. Expenses | Print the expense | |
+| 49 | I. Payments | Reverse the duty payment; check bank goes back up | PASS: Accounts reversed FT1221-DUTY-001 from the History box (ref FT1221-DUTYREV-001, reason given) (200). Original kept, reversal linked. Bank One went up by 250,000. Duty showed Unpaid again. |
+| 50 | I. Payments | Record the duty payment again (the correct one) | PASS: Accounts paid 250,000 again from Bank One (ref FT1221-DUTY-002) (200). Bank One went down by 250,000. |
+| 51 | I. Payments | Record a shipping/terminal payment for container 1 | PASS: On Container Payments the Owner set Shipping 80,000 and Terminal 40,000 charges (200) and paid both from Bank One (FT1221-SHIP-001, FT1221-TERM-001) (201). Bank One went down by 120,000. |
+| 52 | I. Payments | Check container 1 cost totals add up | FAIL: Total cost 370,000 is right, but duty paid on the Duty Payments page (250,000) is not counted as paid out: the container page says 'Still to Disburse 250,000', Container Payments says customs 'Due 250,000', and 'Cash P&L' shows +41,250 (should be -208,750). Staff view adds Duty + Duty Paid and shows customs 500,000. Fix list 26 and 27. |
+| 53 | J. Approvals | Send an item for approval and approve it | PASS: Accounts sent Shipping and Terminal for review (200, 200). The Owner approved Shipping (200); it shows Locked APPROVED. (Desk staff see a simple page with no prices and no review buttons, so Accounts sent them.) |
+| 54 | J. Approvals | Send an item for approval and reject it with a reason | PASS: The Owner rejected Terminal with a reason (200). Accounts sees the reason and the Submit for Review button again. |
+| 55 | K. Invoices | Create invoice for container 1; check VAT by hand | PASS: Accounts made INV-202612-001 for container 1 (201): 150,000 + VAT 7.5% 11,250 = 161,250 (checked by hand). The Owner marked it Sent (200). |
+| 56 | K. Invoices | Print the invoice | PASS (with known fault): print opens and all figures are right. Header shows a made-up name 'Bonded Terminal Clearing / NIGERIAN PORT CLEARING SERVICES' (fix 1); the page calls itself a 'receipt' (fix 25). |
+| 57 | K. Invoices | Record part payment into Bank 1; check invoice and bank | PASS: Accounts recorded 61,250 into Bank One (FT1221-RCPT-001) (201). Invoice Partial, owes 100,000. Bank One up by 61,250. |
+| 58 | K. Invoices | Check payment schedule and money owed (receivables) | PASS: Accounts Receivable shows the client with 161,250 invoiced and 100,000 owed in the Current column. The Payment Schedule page is for money going out (MD approval), not invoices, so the invoice is not there by design. |
+| 59 | K. Invoices | Record the rest of the payment; check invoice shows Paid and bank | PASS: Accounts paid the last 50,000 into Bank One (FT1221-RCPT-002) (201). Invoice Paid, owes 0. Bank One up by 50,000. |
+| 60 | K. Invoices | Check the invoice aging report | PASS: Aging on Accounts Receivable: test client 0 owed in every column after payment; totals card and aging buckets show. |
+| 60a | K. Client wallet | (Added during test) Record a client deposit into Bank 1; check wallet and bank | PASS with a fault: the Owner recorded a 50,000 deposit into Bank One (FT1221-DEPO-001). My script clicked twice, so it was saved twice with the SAME reference (bank screens refuse that). Bank One up 100,000. The extra deposit is left unused (50,000 wallet credit) for the owner to decide. Fix list 23. |
+| 60b | K. Client wallet | (Added during test) Apply part of the deposit to an invoice; check invoice and wallet | PASS: the Owner applied one 50,000 deposit to INV-202612-001 (200). Owed fell from 100,000 to 50,000. Wallet 'balance' then reads -61,250 although the client has paid in full and has 50,000 unused (fix 24, TO CHECK). |
+| 61 | L. Credit/Write-off | Create invoice for container 2 | PASS: Accounts made INV-202612-002 for container 2 (150,000, no VAT, due date 10 Dec on purpose so it is overdue) (201). The Owner marked it Sent; it shows Overdue. |
+| 62 | L. Credit/Write-off | Give a small credit note; print it | PASS (with known fault): the Owner raised CN-202612-001 for 20,000 with a reason (201). Owed fell to 130,000. Print opens and is right, but shows another made-up name 'Bonded Terminal CLEARING & FORWARDING SERVICES' (fix 1). |
+| 63 | L. Credit/Write-off | Write off the rest of invoice 2; print it (expect DRAFT problem) | PASS (with known fault): the Owner wrote off 130,000 after a confirm box (201); status Written Off, owed 0; a non-cash 'Bad Debt' expense (id 16) was made. Print still says DRAFT (fix 2 seen live) and shows payment method 'credit_note' in raw form (fix 25). |
+| 64 | M. Expenses | Record an office (overhead) expense paid from Bank 2; check bank | PASS: the Owner recorded expense OHE-17 'FULLTEST-20261221 office expense test' 7,500 (201) and paid it from Bank Two (201). Bank Two 12,500.50 -> 5,000.50. |
+| 65 | M. Expenses | Print the expense | PASS (with known fault): the expense statement prints, all figures right, marked PAID. Header says 'Cost Management' (another name, fix 1). |
 | 66 | N. Accounting | Work out on paper the expected totals for every step above | |
 | 67 | N. Accounting | Enter opening balances for branch 1; send for review; approve | |
 | 68 | N. Accounting | Make a small manual journal; send for review; approve | |

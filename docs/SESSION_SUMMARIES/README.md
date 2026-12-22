@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 08:15 WAT: [Part I-M done](2026-12-21-railway-restore.md). Payments, approvals, two invoices, client wallet, credit note, write-off and expense all worked live; step 52 FAIL: duty paid is not counted as paid out on the container summary. Fix list 27 items.
+
 - Latest 2026-12-21 22:27 WAT: [Part H finished](2026-12-21-railway-restore.md). After the Owner override, gate, Terminal Manager, delivery and empty return all passed; container 1 is closed with full history.
 
 - Latest 2026-12-21 21:02 WAT: [Full test paused at step 42](2026-12-21-railway-restore.md). Containers and desks 31-41 PASS; duty paid early. A fully released job cannot reach Gate-In without an Admin (FAIL, fix 17). Bank went below zero (fix 18).

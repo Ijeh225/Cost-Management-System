@@ -1,5 +1,16 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 08:15 WAT - Full live E2E test, Part I-M (steps 49-65, 60a, 60b)
+Users: ft.accounts (Accounts) and the Owner, Lagos test branch (2), Bank One (7) / Bank Two (8).
+- 49 duty reversal PASS; 50 re-pay PASS; 51 container shipping/terminal payments PASS.
+- 52 cost totals FAIL: total 370,000 right, but duty paid (250,000) is not counted as disbursed; Cash P&L +41,250 instead of -208,750; staff view customs 500,000 (fix 26, 27).
+- 53 approve PASS; 54 reject with reason PASS.
+- 55 invoice INV-202612-001 161,250 PASS; 56 print PASS (fix 1, 25); 57 part payment PASS; 58 receivables PASS; 59 paid in full PASS; 60 aging PASS.
+- 60a deposit PASS with fault (saved twice with the same reference, fix 23); 60b deposit applied PASS (wallet balance to check, fix 24).
+- 61 invoice INV-202612-002 PASS; 62 credit note CN-202612-001 + print PASS (fix 1); 63 write-off 130,000 PASS, print says DRAFT (fix 2).
+- 64 overhead expense OHE-17 from Bank Two PASS; 65 print PASS (fix 1).
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-im-payments-invoices.json`.
+
 ## 2026-12-21 22:27 WAT - Full live E2E test, Part H finish (steps 42 override, 43-47)
 | Step | Result | Evidence |
 | --- | --- | --- |
