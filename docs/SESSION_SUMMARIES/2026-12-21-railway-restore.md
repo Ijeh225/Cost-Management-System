@@ -1,0 +1,184 @@
+# Railway Outage and Restore
+
+## 2026-12-22 13:05 WAT - Steps 1.2 and 1.3 done in code
+- Owner said continue with 1.2 and 1.3.
+- Done: Customs box no longer adds Duty Paid / Not Paid (container page and Container Payments page); reconciliation report budget counts only real costs (was 500,148 instead of 250,000 in the test). Checks pass locally (same 2 old failures).
+- Not done: not live, no live retest.
+- Next action: owner's yes to put Stage 1 fixes 26, 27, 29 live, then live retest.
+
+## 2026-12-22 12:40 WAT - Step 1.1 (fix 26) done in code
+- Owner approved the plan and the delivery/closing rule; asked if all is recorded (yes: PROJECT_STATE and this session summary).
+- Done: duty payments now count as Customs paid on the container summary and reconciliation; new automated test; typecheck, unit tests, database tests (2 old failures, not caused by this) and build checked locally.
+- Not done: not live yet (needs the owner's yes to merge into master), no live retest.
+- Next action: owner chooses live now or after 1.2 and 1.3.
+
+## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure
+- Decided: duty only on the Duty Payments page (fix 34); block bank overdrafts (fix 18); job closes only after empty return to the shipper (new fix 33); old test user 18 turned off (done).
+- Proposed, not yet approved: delivery date saved at Delivery desk; accounting "two keys" procedure (docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md).
+- Next action: owner confirms the proposals and says yes to step 1.1.
+
+## 2026-12-22 11:35 WAT - Owner answers D1, D2, D5
+- Decided: Company Profile settings for all prints and app name (D1); prices for Admin, Terminal Manager and Accounts plus a tick option (D2); keep test deposit (D5).
+- Explained again in plain words: Q1, D3, D4, D6, D7 (not yet answered). Fix plan steps 4.1 and 5.3 updated. No code changed.
+
+## 2026-12-22 11:15 WAT - Developer's questions before fixing
+- Owner invited questions. Asked Q1 (where duty is paid, needed for fix 26) and D1-D7. No decisions yet.
+- Next action: owner answers.
+
+## 2026-12-22 11:05 WAT - Fix plan for all faults
+- Owner asked for a plan for all the fixing, done step by step. Wrote docs/FIX_PLAN_2026-12-22.md after read-only code checks. Proposal only; nothing built.
+- Order: owner decisions first, then wrong money (26, 27, 29, 21), stuck jobs (17, 30, 3), accounting rights (28) plus owed retest, prints, safety rules, checks, tidy-ups, then email/WhatsApp/AI and a full retest.
+- Next action: owner approves and says yes to step 1.1 (fix 26); answers D1-D7.
+
+## 2026-12-22 10:35 WAT - Full live test finished (Part P)
+- Discussed: owner chose to leave posting until fix 28 and go on to Part P. Confirmed done live.
+- Results: 83-89 PASS. Whole test: 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69), 1 not done (67).
+- Done with owner's earlier agreement: test users 19-25 and branches 4-5 turned off; nothing deleted.
+- Report written: docs/FULL_E2E_TEST_REPORT_2026-12-21.md. Fix list 32 items (new: 32, branch-admin page/server mismatch).
+- Next action: owner chooses which fixes to start.
+
+## 2026-12-22 09:40 WAT - Will the posting retest be remembered?
+- Owner asked if the developer will remember to rerun steps 68-73 after fix 28. Explained that memory lives in the records, not in the assistant.
+- Recorded the retest in START HERE, fix 28 and the test plan. Not yet decided: option A or B.
+- Next action: owner's choice, then Part P.
+
+## 2026-12-22 09:25 WAT - Full live test Part N-O (accounting and reports)
+- Discussed: owner said continue with Part N-O and fix step 52 later. Confirmed done live, read-only; nothing proposed was built.
+- Results: 66, 70-80, 82 PASS (70-73 for the book as it stands); 81 FAIL (reconciliation budget 620,010 vs 370,000); 67 already done in October; 68-69 BLOCKED.
+- Decision needed: posting needs a second accounting user and there is no screen to grant rights (fix 28). Options (A) new password for old test user 16, or (B) wait for the fix.
+- Evidence limit: the book does not yet hold any Part D-M money, so "book matches paper" is not proven; the operational P&L and cash flow do match paper.
+- Next action: owner picks A or B; then Part P.
+
+## 2026-12-22 08:15 WAT - Full live test Part I-M (payments, approvals, invoices, wallet, credit note, write-off, expenses)
+- Discussed: owner said "Proceed with part i-m". Confirmed done live; nothing proposed or changed in code.
+- Results: steps 49-51, 53-65, 60a, 60b PASS; step 52 FAIL (duty paid on the Duty page is not counted as paid out on the container money summary; staff view shows customs 500,000).
+- New faults 23-27: duplicate deposit reference allowed; wallet balance looks wrong; invoice print wording; duty not in "disbursed"; Duty + Duty Paid added in staff view.
+- Evidence limit: the TEST ONLY accounting book was not checked in this part (that is Part N).
+- Data left for owner decision: an extra 50,000 test deposit (id 7, same reference as id 8).
+- Next action: owner OK to start Part N-O.
+
+## 2026-12-21 22:27 WAT - Full live test Part H finished (owner override at step 42); steps 43-47 PASS
+- **Owner decision:** move the stuck job on as Owner and continue; fix 17 later.
+- **Done live:** the Owner clicked "Go to Gate In" on the job's progress bar (200). Then Security recorded Gate-In. The Terminal Manager moved it to Examination, then Final Release, confirmed the release, and sent it to Delivery. Security recorded Gate-Out. The Delivery user marked it Closed. Security recorded the Empty Gate-In and the Empty Gate-Out to Port. Every action returned 200.
+- **History:** the job history has 23 entries, each with the user name, from creation to empty return. The notification bell keeps only the latest message per job (fix 22, to check). Fix list: 22 items.
+- Next action: owner OK to start Part I-M (payments, approvals, invoices, client wallet, credit note, write-off, expenses).
+
+## 2026-12-21 21:02 WAT - Full live test Part G PASS, Part H steps 36-41 PASS, step 42 FAIL (job stuck before Gate-In); test paused
+- **Part G PASS (live UI, Owner, Lagos):** containers 41 (FTCU1221001) and 42 (FTCU1221002) created; FTCU1221003/004 imported from a 2-row CSV; container 41 edited and printed.
+- **Part H:** the Owner (verification officer) verified 41. The Documentation user saved PAAR, release date and duty 250,000, and the job moved to Duty Payment. A "Negative profit" alert appeared. The Operations user released Transire, DO, TDO and Pullout (the Pullout desk was given back first; it had been removed in step 17).
+- **Step 48 done early:** the Gate screen needs duty paid first, so the Accounts user paid 250,000 from Bank One. The job moved on by itself. Bank One went to **-212,500.50**: the app allowed a payment bigger than the balance (fix 18, owner decision).
+- **Step 42 FAIL (confirmed bug, fix 17):** the fully released job sits at Transire status. The Terminal Manager's "Submit to Examination" is refused (403 "Stage navigation is restricted to administrators"), and the Gate screen's Gate-In is greyed out. Cause: the pipeline marks the Gate-In copy as already `gate_in`, so the page sends the wrong next step. The Gate screen does not allow that status, and no non-admin can move a job out of Transire. Effect: desk staff cannot get a released job into Gate-In; only an Admin can.
+- Fix list now has 21 items (new: 17-21). Evidence: `docs/evidence/2026-12-21-full-e2e-part-gh-containers-desks.json`.
+- Next action: the owner decides: let the Owner (Admin) move the job to Gate-In so the test can continue, with fix 17 kept for later (recommended), or fix first.
+
+## 2026-12-21 18:35 WAT - Full live test Part E-F (settings and clients, steps 26-30) PASS; fix list started
+- **Owner request:** keep a record of every fault to fix after the test. Done: [docs/FIX_LIST_FROM_TESTS_2026-12-21.md](../FIX_LIST_FROM_TESTS_2026-12-21.md) now holds 16 items (review problems plus test finds), each OPEN, TO CHECK or OWNER DECISION. Nothing is fixed yet.
+- **Step 26 PASS:** Container Aging values (7, 7, 30, 60, 90) changed, saved, kept after reload, then put back exactly. A wrong order is blocked with a message.
+- **Step 27 PASS (read only):** the VAT setup shows approved configuration #1 for the TEST ONLY book and Lagos. It loaded in about 5 s (it was 12 s in the review, so item 8 is now TO CHECK).
+- **Steps 28-30 PASS:** test client id 13 (Lagos, agreed rate 150,000) created and edited in the UI; the client page and statement open. The statement print also shows "Bonded Terminal Clearing" (added to fix item 1).
+- **New feature found:** Client Wallet (record deposit, apply to invoice). Added to the plan as steps 60a and 60b.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-ef-settings-clients.json`.
+- Next action: owner OK to start Part G-H (containers and the desk journey, steps 31-47).
+
+## 2026-12-21 18:26 WAT - Full live test Part D (banks, steps 20-25) PASS
+- **Live UI as Owner, Lagos test branch:** created FULLTEST-20261221 Bank One (id 7) and Bank Two (id 8), both 201. Added funds of 50,000.00 to Bank One (201). Repeating the same reference was refused (409, correct). Transferred 12,500.50 from Bank One to Bank Two (201).
+- **Statements add up:** Bank One 0 + 50,000.00 - 12,500.50 = 37,499.50 (2 lines). Bank Two shows Transfer In 12,500.50, closing 12,500.50. The API balances match.
+- **Notes:** the Add Bank form has no opening-balance box, so money goes in with Add Funds (plan wording corrected). The TEST ONLY accounting book did not change after these bank movements (still 10,905 = 10,905); this will be checked in Part N.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-d-banks.json`.
+- Next action: owner OK to start Part E-F (settings and clients, steps 26-30).
+
+## 2026-12-21 18:21 WAT - Full live test: step 9 and Part C (users, steps 10-19) PASS
+- **Owner decision:** continue the test; fix the Branch Settings bug (step 8) later.
+- **Step 9 PASS:** the new branch appears in the switcher, the user form and Branch Comparison. With it selected, the lists are empty (data kept separate).
+- **Part C PASS (live UI):** created 7 test users (ids 19-25): Branch Admin on Branch One; Documentation, Accounts, Operations (4 desks), Terminal Manager, Delivery and Gate Security on Lagos. Removing the Pullout desk took it out of the user's sidebar and blocked its address. Disabling a user blocked login (401); enabling restored it. The Branch Admin sees only Branch One (API: users 1, containers/clients/invoices/banks 0), cannot open the branch list, and CAN use Branch Settings, so the step-8 bug is Owner-only. Minor noise: 403 on `/api/branches` for the Branch Admin.
+- Test passwords are made at run time and not stored. Evidence: `docs/evidence/2026-12-21-full-e2e-part-c-users.json`.
+- Next action: owner OK to start Part D (banks, steps 20-25) on the Lagos test branch.
+
+## 2026-12-21 18:14 WAT - Full live test Part B: steps 5-7 PASS, step 8 FAIL (Branch Settings); test paused
+- **Owner decision:** money steps use the Lagos test branch (E2E-20260901-Lagos, id 2), because the TEST ONLY book covers only Lagos and Abuja.
+- **Live UI as Owner:** created FULLTEST-20261221 Branch One (id 4, FT1221A) and Branch Two (id 5, FT1221B), both HTTP 201 with Head Office senders. Edited Branch One's phone (200, kept after reload). Both appear in the sidebar branch switcher.
+- **Step 8 FAIL (confirmed bug):** with Branch One picked in the switcher, `/branch-settings` still says "No branch assigned". Cause: `artifacts/cost-analysis/src/pages/branch-settings/index.tsx` uses its own fetch helper that does not send the `X-Branch-Id` header (the shared client in `lib/api-client-react/src/custom-fetch.ts` does). Server check: the same call with the header gives GET 200 and PATCH 200, and the values were saved. So the server is fine and the screen is broken for the Owner. This also explains review problem 5. Not fixed (needs owner permission).
+- Test records now in production: branches 4 and 5 (to be turned off at the end). Evidence: `docs/evidence/2026-12-21-full-e2e-part-b-branches.json`.
+- Next action: the owner decides whether to continue the test and fix later (recommended), or fix Branch Settings first.
+
+## 2026-12-21 18:08 WAT - Full live test Part A (steps 1-4) PASS: starting counts recorded
+- **Done live, read only, as Owner:** health 200 ok; login 200 (super_admin). Counts: branches 3, users 18, banks 5, clients 9, containers 22, invoices 17, credit notes 6, overhead expenses 8, payment schedules 19, approvals 4, bank transfers 4. Bank balances: 2 = 42,499,997; 3 = 1,593; 4 = 1; 5 = 10,153.50; 6 = 25. TEST ONLY book 1 (14 Oct-21 Dec): 28 accounts, Dr = Cr 13,347.34, closing 10,905 = 10,905, balanced, profit 230.50 (income 904, expense 673.50). Evidence: `docs/evidence/2026-12-21-full-e2e-part-a-baseline.json`.
+- **Finding for the plan:** the TEST ONLY book covers only branches E2E-20260901-Lagos (2) and E2E-20260901-Abuja (3). A newly created FULLTEST branch will have no accounting book, so its money would not post into it. Proposal: test branch/user/access steps on the new branch, but do money steps (banks, payments, invoices, expenses, accounting) on Lagos (2), unless the owner prefers otherwise.
+- Next action: the owner answers the branch-for-money question, then Part B (steps 5-9) begins.
+
+## 2026-12-21 17:58 WAT - Owner answers test questions; 89-step test list written
+- **Owner decisions:** (1) a permanent test branch is fine and will be turned off at the end; (2) WhatsApp (not working now), email and AI are left out for now and tested later, after the main tests; (3) test money goes into the TEST ONLY accounting book.
+- **Written:** [docs/FULL_E2E_TEST_PLAN_2026-12-21.md](../FULL_E2E_TEST_PLAN_2026-12-21.md), 89 numbered steps to be done one by one, each with a result column. NOT started.
+- Next action: the owner says go, then step 1 begins.
+
+## 2026-12-21 17:43 WAT - Owner: full test plan not detailed enough; plan rewritten module by module
+- **Owner feedback:** the plan left out creating bank accounts, adding funds, and creating and testing branches, so it was not detailed enough. Accepted.
+- **Checked in code (read only):** the Banks pages support add bank, opening balance, Fund Additions, bank-to-bank transfers and a statement with Transfers In/Out. Branches support create (short code, head-office address/number options) and activate/deactivate (no delete was seen). Branch Settings, System Settings (aging thresholds, email/WhatsApp alerts, AI budget), opening balances, VAT setup and manual journals use maker-checker review. There are also duty payments with reversal, container payments, gate (gate-in/out, empty return), approvals, payment schedules, receivables, analytics, the AI assistant, notifications and upload.
+- **Proposed (NOT started):** a detailed plan in 16 parts. (A) safety and baseline; (B) branches; (C) users and roles; (D) banks and funds; (E) settings and tax; (F) clients; (G) containers, including upload; (H) the desk-by-desk journey; (I) duty and container payments with a reversal; (J) approvals; (K) invoices, payments, schedules and receivables; (L) credit note and write-off; (M) overhead expenses; (N) accounting, with opening balances and manual journals checked against hand figures; (O) reports, analytics and prints; (P) access, phone and cleanup. Open questions for the owner: is a permanent test branch acceptable (it can be deactivated, not deleted); should email/WhatsApp/AI tests be done (they could message real numbers or cost money); is it fine to use the TEST ONLY book.
+- Next action: the owner approves the detailed plan and answers the three questions.
+
+## 2026-12-21 17:30 WAT - Owner asks: was the review live? Full end-to-end test plan proposed
+- **Clarified to the owner:** the 2026-12-21 review was a real live, read-only walk-through on the production site (Playwright, dated evidence JSON). Problem 1 (print branding) came mainly from a code search; the other screen problems were seen live. No full start-to-finish business process was run, and no records were created except the test user.
+- **Proposed (NOT started, needs owner approval):** a full live end-to-end test. All records labelled `FULLTEST-20261221` on the test branch E2E-20260901-Lagos, with `example.com` emails only. Steps: (1) counts before; (2) a test client and one test user per desk; (3) one container through every desk (documentation, duty, transire, shipping, terminal, pull-out, terminal manager, gate/security, delivery), checking pipeline, my tasks and notifications; (4) costs, container payments and approvals; (5) an invoice with VAT and its print; (6) part and full payment, bank balance, payment schedule, receivables and aging; (7) a credit note and a write-off; (8) an overhead expense; (9) accounting checks against hand-worked expected figures (journals, trial balance, ledger, management accounts, balance sheet, P&L, cash flow, VAT); (10) report prints; (11) desk and branch access checks; (12) a phone check; (13) a cleanup list for the owner to decide on. No code changes; stop and report on any failure.
+- Next action: the owner approves, changes or rejects the plan.
+
+## 2026-12-21 17:10 WAT - Full app review, staff-account test, report and launch checklist
+- **Owner request:** go through the whole app (dashboard, operations, documentation, containers, clients, accounting, everything), read the guides and PDFs, research Nigerian bonded-terminal clearing, create a user account and test as that user, then write a report, UI suggestions and the launch checklist. Rule reminder: no code changes without permission; none were made.
+- **Read:** `Cost_Analysis_Per_Container_Full_Guide.pdf` (33 pp, Apr 2026) and `docs/manual/APPLICATION_MANUAL.md` (Ed. 1.0). The app is Don Climax's container-clearing, cost and accounting system for Nigerian bonded terminals. Brief web research covered: scanning before bonded transfer, DO/transire matching at release, and Form M moving to B'Odogwu.
+- **Live UI walk (Playwright, read-only):** 46 Owner main screens, 14 detail/print pages, 6 phone-width (390 px) screens. All loaded in about 2.5 to 3.5 s; VAT/Direct Expenses about 11.7 s. Only one screen errored: `/branch-settings` showed "No branch assigned" with `400 GET /api/my-branch`. Evidence: `docs/evidence/2026-12-21-app-review-walkthrough.json` (routes, landing pages, load times, API errors; no screenshots committed).
+- **Test user created (owner-authorised):** "CLAUDE TEST Operations Staff", `claude.test.ops@example.com`, Staff / Operations, branch E2E-20260901-Lagos (id 2), workspaces Transire and Shipping, created via the Add User form (POST 201). The password was random and has not been kept; the owner can reset it or disable the account. Staff walk of 17 routes: sidebar shows only Transire Jobs and Shipping Jobs; `/`, `/operations`, `/invoices`, `/banks`, `/accounting/*`, `/users`, `/settings`, `/reports`, `/clients` all redirect to `/workspace/transire` (PASS). `/containers` and `/containers/:id` are reachable by URL and show clearing charges; container pages make 403 calls to `/api/clients`, `/api/invoices` and `/api/settings` (hidden noise). Signing in on a second device ends the first session (single-session behaviour observed).
+- **Confirmed problems (not fixed; each needs owner permission):** (1) HIGH: print/brand names are inconsistent and generic, with no Don Climax legal details. "Bonded Terminal Clearing" in `invoices/print/[id].tsx` and `reports/pl/print.tsx`, "Bonded Terminal" in `credit-notes/print/[id].tsx`, "Cost Analysis System" in `containers/print/[id].tsx` and `login.tsx`, "Cost Management" in `overhead-expenses/print/[id].tsx`. (2) MEDIUM: a written-off invoice prints "DRAFT", because the status label chain in `artifacts/cost-analysis/src/pages/invoices/print/[id].tsx` lines 135-140 has no `written_off` case (seen on INV-202610-008). (3) Payment Schedule card shows "Overdue 16" but the tab shows "Overdue (2)": needs checking. (4) Operations shows "13 approved jobs" with "50 need attention / 50 stuck": needs checking. (5) Branch Settings 400 for the Owner. (6) Money values wrap inside KPI cards. (7) Branch Comparison axis shows "N0.0M" on every tick. (8) VAT page is slow. (9) Staff 403 noise. (10) Duplicate or redirecting desk routes (terminal vs terminal-ops; operations goes to transire; shipping-terminal goes to shipping). (11) Settings General tab is empty but has a Save button. (12) Long Declaration text makes rows tall. Design proposals: Don Climax branding, grouped sidebar, auto-select the single book/branch, one clear profit figure, phone card layout, shorter long text, consistent page width.
+- **Deliverables (private Claude docs, owner to share):** "Don Climax app review report" https://claude.ai/artifact/AwpcWj6N8XTCWqREZTiymQ and "Don Climax app launch checklist" https://claude.ai/artifact/KqhSBceJYdDN8uNtnDdHjc (12 items from Don Climax, 12 developer items, go-live steps, all "Not started").
+- Next action: the owner reviews both docs, answers the four questions (company details, staff price visibility, test-data plan, keep or disable the test user), and approves which fixes to start. Suggested first: problems 1 and 2.
+
+## 2026-12-21 16:56 WAT - Owner clarifies the outage; goal is now to finish everything for launch
+- **Correction from the owner:** the owner knew the site was down. The client company the app is being built for had lost interest, so the owner deliberately left it. Earlier entries today that say the outage "went unnoticed" are wrong on that point; the technical facts (deployments removed 12 Nov, backups missing from 22 Oct to 20 Dec, billing gap) still stand.
+- **New objective (owner):** the client is interested again, and the owner wants to finish all the necessary work so the app can be handed over and launched.
+- Effect on the plan: the site-down alarm is now optional (nice to have, not urgent). Priority moves to launch readiness. Proposed next steps (not started): (1) a docs-only PR to bring the owner rules and records to `master`; (2) a plain-language launch checklist that splits what the client must provide (approved chart of accounts, tax/VAT rules, real opening balances, evidence for three old unknown payments, bank records for reconciliation, staff list and training time) from what the developer does (check the app, prepare a clean real book, set up users, training material, final tests); (3) the owner still changes the shared password.
+- Next action: owner confirms whether to prepare the launch checklist.
+
+## 2026-12-21 16:55 WAT - Site-down alarm options re-explained simply
+- The owner said they still didn't understand the alarm choice, so it was explained again in simpler words: an alarm is a "doorbell checker" that visits the website and emails the owner if it is down. Option A: the owner signs up for a free outside website (for example UptimeRobot); no code. Option B: the developer adds a small automatic GitHub check; this is new code, so it needs the owner's permission first. Recommendation: Option A. Nothing was done yet. Next: the owner chooses A or B.
+
+## 2026-12-21 16:51 WAT - Backup restore test PASS (latest bucket backup rebuilt and verified)
+- **Owner approved the restore test.** The owner also approved adding `t3.storageapi.dev` and `postgres-backups-e-mmmtbh.t3.storageapi.dev` to the cloud Default environment's allowed hosts. Bucket keys were read from Railway into a private temporary file, used only to list and download, then deleted; they are not in any record.
+- **Bucket contents:** 126 backups, from 2026-06-01 to 2026-12-21 (`postgres/cost-management-system-<timestamp>.tar.gz`), nightly at 01:00 UTC. **New finding:** the last nightly backup before the outage is **2026-10-21**; none exist from 22 Oct to 20 Dec. So backups stopped about 3 weeks before the app's deployments were removed on 12 Nov (probably the same billing or usage problem; cause not confirmed). Sizes rose from about 29 KB (June) to about 156 KB (Oct onward), which matches the test data growing.
+- **Restore method:** the latest file (2026-12-21 15:25 UTC, 155,983 bytes) is a `pg_dump` tar-format archive (format 1.16, PostgreSQL 18). Local `pg_restore` 16 can't read 1.16 archives, so the archive's own `restore.sql` was run with psql 16 into a throwaway local PostgreSQL 16 server, in this cloud container only (not on Railway). Compatibility edits: `\restrict`/`\unrestrict` and `SET transaction_timeout` removed, locale en_US.utf8 -> C.UTF-8, server-side `COPY ... FROM file` -> client-side `\copy`. Result: no errors except the expected initial "database railway does not exist" from the script's DROP.
+- **Verified in the rebuilt copy:** 77 tables (same as the October checkpoint restore); users 17, containers 22, clients 9, branches 3; accounting book 1 has 28 accounts and 51 posted journals (latest 2026-10-15). 14 Oct posted lines: 75 lines in 36 journals over 19 used accounts, Dr = Cr = 13,322.84, which matches the live report and the accepted 2026-10-16 figures.
+- **Cleanup:** the practice server was stopped; the practice database, downloaded archive and keys were deleted; temporary folder permissions were restored. Nothing on Railway, the live app or the bucket was changed.
+- **Limit:** restored with PostgreSQL 16 tools, not 18. For the test data this was enough, but a real emergency restore should use PostgreSQL 18 tools.
+- **Next action:** a site-down alarm (owner picks option a or b) and the owner's password change. Then step 2: a docs-only PR to bring the owner rules and records to `master`.
+
+## 2026-12-21 16:44 WAT - Step 1 safety check: backups and billing (read-only)
+- **Backups: running and pointed at the right database; a full restore is NOT yet proven.** The Railway service `postgres-backup` (production) reads `BACKUP_DATABASE_URL`, which has the same host and database (`postgres.railway.internal:5432/railway`) as the app's `DATABASE_URL`, so it backs up the live app database. Schedule `BACKUP_CRON_SCHEDULE=0 1 * * *` (daily 01:00 UTC = 02:00 WAT), plus `RUN_ON_STARTUP=true`. Bucket `postgres-backups-e-mmmtbh` (Railway storage, `t3.storageapi.dev`, folder `postgres`, prefix `cost-management-system`). Startup log of deployment `cb3bd68a` on 2026-12-21 15:25 UTC: dump OK, "Backup archive file is valid", 155.98 kB, uploaded, complete. No secret values were read into the records.
+- **Limits:** Railway keeps logs only for a short time, so earlier nightly results can't be checked (the old deployment's logs are empty). Backups did not run from 12 Nov to 21 Dec, when everything was stopped. Today's 156 kB file can't be directly compared with the October hand-made checkpoint (448,413 bytes, `pg_dump --format=custom` via `scripts/accounting-checkpoint.mjs`, restore-tested to 77 tables), because the tools and formats differ. Bucket retention (how many old copies are kept) is unknown. Proposed, not done: a restore test of the latest bucket backup into a temporary database, comparing table count and the 14 Oct totals. It needs owner permission and a method (bucket access or the October SSH checkpoint method).
+- **Billing:** workspace ACTIVE, Visa card on file. Invoices paid monthly from Jun to Oct 2026 (Oct 27: $0.75); no November invoice; on 2026-12-20 one $5 invoice was voided and one $5 invoice paid (plan restarted). This fits the 12 Nov stop being a plan lapse; the exact reason was not shown.
+- **Still for the owner:** change the app password (shared in chat). **Site-down alarm:** proposed, not done (an external uptime monitor set up by the owner, or a small GitHub Actions check that needs code permission).
+- Next action: owner chooses the restore test and the alarm option.
+
+## 2026-12-21 16:41 WAT - Developer's recommended next steps (proposal only, nothing done)
+- The owner asked for the developer's own view of what to do next. Proposed order; none of it has started, and each step needs the owner's go-ahead:
+  1. **Protect what exists:** the owner changes the app password (it was shared in chat) and keeps Railway billing current; confirm that the `postgres-backup` service really makes usable backups (its deployment is SUCCESS, but its schedule and output were not checked; it was also down from 12 Nov to 21 Dec); add a simple "site down" alert, because the outage went unnoticed for about 5 weeks.
+  2. **Bring the owner rules and records to `master`:** the rules, START HERE box and records exist only on branch `claude/adoring-turing-j560dj` (commits `72ba429` to `1a705ab`, docs/evidence only). New sessions start from `master` and would not see them. Proposed: a pull request with docs-only changes; nothing deploys because no code changes.
+  3. **Then choose the direction:** prepare for the real launch (the six steps in START HERE, mostly owner and company decisions; the developer can write a simple checklist), or more app work, which would start with a check of the app per rule 3.
+- Next action: owner picks which step to start.
+
+## 2026-12-21 16:39 WAT - "Start Here" status added; old "Current" sections relabelled
+- Owner approved the proposed records cleanup. Added a plain-language **START HERE** box at the top of this file: what the app is, where it runs, test-only status, what is finished, what is still needed before launch, known risks, developer rules and next step. Fact checks: live version `5f6caa1`; production `NATIVE_ACCOUNTING_ENABLED` and `NATIVE_ACCOUNTING_SCHEMA_ENABLED` = `true`, read from Railway on 2026-12-21 (this corrects the older entries that said default OFF, which predate the owner-approved TEST ONLY rehearsal); launch gates taken from `docs/STEP12_LIVE_ACCEPTANCE.md` "Exact Continuation and Launch Gates".
+- Renamed four old headings only; no history was deleted or reworded: Current Release Status -> Historical Release Status (as of 2026-09-01); Latest Verified Checkpoint -> Historical Verified Checkpoint; Current Work Register -> Historical Work Register (as of 2026-10-14); Current Session Record -> Historical Session Record. Updated the one in-file reference. No other file linked to these names.
+- `AGENTS.md` rule 5 now also requires keeping the START HERE box current. Documentation only: no code, data, settings or deployment changes.
+- Next action: waiting for the owner's next instruction.
+
+## 2026-12-21 16:35 WAT - Owner rules set, records audited, post-restore data check PASS
+- **Owner rules (new, in `AGENTS.md`):** (1) never edit or remove a working module without asking first; (2) ask permission before editing any code or script, after checking it carefully; (3) check the existing app before adding any module or feature; (4) explain in very simple words; (5) update the records after every discussion, check, fix, test or deployment: PROJECT_STATE first, then the session summary and its index, then any other register touched.
+- **Records audit (read-only), decided: findings only, no restructuring yet.** No passwords or secrets found in the records. Every session summary is indexed and every index link works. Every evidence file named in the records exists. Key release commits (`04e3a7c`, `7ad1f97`, `6cc54b6`, `ef8a855`, `d183db0`, `7cf518f`, tag base `c816352`) exist; three September hashes (`0f63688`, `c06d356`, `b772158`) can't be checked because this cloud clone is shallow (52 commits), which is not a record error. `origin/master` = `5f6caa1` = the deployed app. Problems found: PROJECT_STATE is very large (about 390 KB, 4,500+ lines) with no short "where we are now" summary at the top; about 166 lines have squashed words that are hard to read (for example "profit230.50/cash10177.50"); several old sections still say "Current" or "Latest" (Current Release Status from Sept 1, Latest Verified Checkpoint from Sept 5, Current Work Register from Oct 14, Current Session Record); many index entries are labelled "Latest" and point to the same file; `replit.md` describes the older Replit setup. Proposed (not done, owner to decide): add a plain-language "Start Here" status at the top and relabel old "Current" sections as history. No history would be deleted.
+- **Live check after the restore, read-only, PASS:** the Owner (super_admin, user 1) signed in with a login the owner supplied (not stored). TEST ONLY book 1, all branches (Lagos 2 and Abuja 3), 14 Oct 2026 matches the recorded numbers: General Ledger and Trial Balance both show 28 accounts, 75 entries, debits = credits = 13,322.84, closing 10,900.00 each side, and zero difference. Management Accounts: income 900.00, expenses 669.50, profit 230.50. The restart lost no data. No records were created or changed. The logout call returned 403; the local session cookie was deleted, so that session will just expire.
+- **Next action:** the owner decides whether to approve the "Start Here" records cleanup. Real company launch requirements (approvals, opening balances, reconciliation, training) are still open and separate.
+
+## 2026-12-21 16:29 WAT - Railway outage found and live app restored
+- Discussed this session: the cloud assistant's own browser vs. the owner's browser, and network access. The owner confirmed that all app data is TEST ONLY; the app has not launched to outside users. With owner approval, the cloud Default environment now allows `donclimaxmanagementapp.com`, `railway.com` and `backboard.railway.com`, and a Railway workspace token is saved as an environment network secret (never in the repo).
+- Finding: the live domain returned Railway `Application not found` (404). Railway API evidence: every deployment in the account was REMOVED within one minute on 2026-11-12 ~19:51-19:52 UTC, including the app's last release `6ee1ead3` (commit `5f6caa1`, 2026-10-16) and all databases. The owner's other projects (BOT ADS, SpicyFood Meta Ads) also show 0 services online. Workspace is now Hobby/ACTIVE, not banned or over limit, with a new billing period that started 2026-12-20. Most likely cause is a subscription/billing lapse (inferred, not confirmed in billing history). No code defect is implicated.
+- Data: the database volumes were intact before the restart: `Postgres` 232 MB, `Postgres-Idm_` 170 MB, integration-test `Postgres-2Wsy` 239 MB, all READY.
+- Owner approved the restart. Redeployed production `Postgres` (`5ea63af5`), `Postgres-Idm_` (`265b9e26`) and `postgres-backup` (`cb3bd68a`), all SUCCESS. Then redeployed the app from `5f6caa1` as `3ccce7c3-14e0-4377-84d5-0d5ce1ab7c9e`: SUCCESS at 2026-12-21 15:29 UTC (pre-deploy db:push included). Live `/api/healthz` returns `{"status":"ok"}`, and `/` and `/login` return 200; a headless screenshot showed the app shell. The integration-test DB and the other Railway projects were not restarted. No code, schema, data, grant or gate changes.
+- Not verified: owner sign-in and whether the retained TEST ONLY records, including book1/14Oct totals, are still intact after the restart. Next action: sign in (owner supplies login out of band, never stored) and read-only spot-check the retained TEST ONLY book against recorded totals (DrCr 13322.84 for 14 Oct); also check Railway billing to prevent a repeat stop.
+

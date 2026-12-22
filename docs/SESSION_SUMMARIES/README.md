@@ -1,5 +1,63 @@
 # Session Summaries
 
+- Latest 2026-12-22 13:05 WAT: [Fixes 27 and 29 done in code](2026-12-21-railway-restore.md). Customs box no double duty; report budget counts real costs only. Not live yet.
+
+- Latest 2026-12-22 12:40 WAT: [Fix 26 done in code](2026-12-21-railway-restore.md). Duty payments now count as paid out on the container summary; new test passes; local checks pass. Not live yet.
+
+- Latest 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.
+
+- Latest 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.
+
+- Latest 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.
+
+- Latest 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
+
+- Latest 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.
+
+- Latest 2026-12-22 09:40 WAT: [Posting retest recorded](2026-12-21-railway-restore.md). If posting waits for fix 28, the retest of steps 68-73 is now written in START HERE, the fix list and the test plan.
+
+- Latest 2026-12-22 09:25 WAT: [Part N-O done](2026-12-21-railway-restore.md). Reports match paper (P&L net -227,500; Bank One 478,749.50). Step 81 FAIL (reconciliation budget wrong). Book posting BLOCKED: no screen to give a second user accounting rights. Fix list 31 items.
+
+- Latest 2026-12-22 08:15 WAT: [Part I-M done](2026-12-21-railway-restore.md). Payments, approvals, two invoices, client wallet, credit note, write-off and expense all worked live; step 52 FAIL: duty paid is not counted as paid out on the container summary. Fix list 27 items.
+
+- Latest 2026-12-21 22:27 WAT: [Part H finished](2026-12-21-railway-restore.md). After the Owner override, gate, Terminal Manager, delivery and empty return all passed; container 1 is closed with full history.
+
+- Latest 2026-12-21 21:02 WAT: [Full test paused at step 42](2026-12-21-railway-restore.md). Containers and desks 31-41 PASS; duty paid early. A fully released job cannot reach Gate-In without an Admin (FAIL, fix 17). Bank went below zero (fix 18).
+
+- Latest 2026-12-21 18:35 WAT: [Full test Part E-F PASS; fix list started](2026-12-21-railway-restore.md). Settings changed and restored; VAT viewed; test client created and edited. 16 faults are now kept in docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+
+- Latest 2026-12-21 18:26 WAT: [Full test Part D PASS](2026-12-21-railway-restore.md). 2 test banks, 50,000 added, 12,500.50 moved; statements add up; duplicate reference refused. The book did not change (check in Part N).
+
+- Latest 2026-12-21 18:21 WAT: [Full test Part C PASS](2026-12-21-railway-restore.md). 7 test users created; desk change, disable/enable and branch-admin limits all work. The Branch Settings bug is Owner-only.
+
+- Latest 2026-12-21 18:14 WAT: [Full test Part B paused at step 8](2026-12-21-railway-restore.md). Two test branches created and edited (PASS). The Branch Settings screen does not send the chosen branch for the Owner (FAIL; server OK). Waiting for the owner.
+
+- Latest 2026-12-21 18:08 WAT: [Full test Part A PASS](2026-12-21-railway-restore.md). Starting counts, bank balances and TEST ONLY book totals recorded. Found that the book covers only the Lagos and Abuja test branches.
+
+- Latest 2026-12-21 17:58 WAT: [89-step test list](2026-12-21-railway-restore.md). The owner answered the three questions (test branch OK, email/WhatsApp/AI later, TEST ONLY book). The test list was written to docs/FULL_E2E_TEST_PLAN_2026-12-21.md. Not started.
+
+- Latest 2026-12-21 17:43 WAT: [Detailed full test plan](2026-12-21-railway-restore.md). The owner said banks, funds and branches were missing, so the plan was rewritten in 16 parts covering every module. Waiting for approval.
+
+- Latest 2026-12-21 17:30 WAT: [Was the review live? Full test plan](2026-12-21-railway-restore.md). Confirmed the review was a live read-only walk-through. A 13-step full end-to-end test plan was proposed and is waiting for owner approval.
+
+- Latest 2026-12-21 17:10 WAT: [Full app review and launch checklist](2026-12-21-railway-restore.md). 66 live screens checked as Owner and phone; a test staff user was created and access control passed. 12 problems found (High: no Don Climax details on prints; Medium: written-off invoice prints DRAFT); 7 design proposals. Report and checklist are Claude docs. No code changed.
+
+- Latest 2026-12-21 16:56 WAT: [Goal: finish for launch](2026-12-21-railway-restore.md). The owner left the site down on purpose while the client lost interest; the client is interested again. New objective: finish everything needed for launch. The alarm is now optional; a launch checklist is proposed.
+
+- Latest 2026-12-21 16:55 WAT: [Alarm options re-explained](2026-12-21-railway-restore.md). Simple explanation of option A (free outside monitor, no code) and option B (GitHub check, needs code permission). Owner to choose; nothing done.
+
+- Latest 2026-12-21 16:51 WAT: [Backup restore test PASS](2026-12-21-railway-restore.md). The latest bucket backup was rebuilt into a throwaway local DB: 77 tables, 14 Oct Dr=Cr 13,322.84, 75 lines. New finding: nightly backups were missing from 22 Oct to 20 Dec. Everything was deleted afterwards and nothing on Railway changed. Next: site-down alarm, password, docs PR to master.
+
+- Latest 2026-12-21 16:44 WAT: [Backup and billing check](2026-12-21-railway-restore.md). The nightly backup targets the live DB and today's startup backup succeeded (156 kB, uploaded), but no restore test has been done yet. Billing is active with a card on file and no November invoice. Proposed: restore test and site-down alarm. Owner to change the password.
+
+- Latest 2026-12-21 16:41 WAT: [Recommended next steps](2026-12-21-railway-restore.md). Proposal only: (1) password change, billing, backup check and a site-down alert; (2) docs-only PR to bring the owner rules and records to master; (3) then launch prep or new work. Owner to choose.
+
+- Latest 2026-12-21 16:39 WAT: [Start Here status added](2026-12-21-railway-restore.md). A plain-language START HERE box now sits at the top of PROJECT_STATE (app, live version 5f6caa1, test-only status, accounting switches true, launch gaps, risks, rules). Four stale "Current" headings were relabelled "Historical", with no history deleted. Docs only.
+
+- Latest 2026-12-21 16:35 WAT: [Owner rules set; records audited; data check PASS](2026-12-21-railway-restore.md). Five owner rules were added to AGENTS.md. The records audit found no secrets and no broken links, but the records are oversized, hard to read and have stale "Current" sections; a cleanup was proposed, not done. After the restore, the TEST ONLY book1 for 14 Oct still shows 28 accounts, 75 entries, Dr=Cr 13,322.84 and profit 230.50; read-only.
+
+- Latest 2026-12-21 16:29 WAT: [Railway outage found and live app restored](2026-12-21-railway-restore.md). All account deployments were REMOVED on 12 Nov (likely billing lapse); the plan is active again since 20 Dec. Volumes were intact. Three production DBs and app `5f6caa1` were redeployed (SUCCESS, health ok). Owner sign-in and TEST ONLY data spot-check are next; no code or data changes.
+
 - Latest 2026-10-16 15:39 WAT: [Final native Affairs PASS; native-print checks complete](2026-10-15-step12-status.md). Actual2page Chrome output matches approved1/book1/branch2/14Oct/100.01assets/20liabilities/80.01net, retained UI/evidence/warnings/audits; both pages individually rendered/reviewed. GL andManagement stay accepted, not repeated. No native-output checks remain in this continuation; real-company launch approvals/openings/history/reconciliation/training remain separate. No app/data/gate changes or new valuation; final evidence/3records/matrix updated for publication.
 
 - Latest 2026-10-16 15:08 WAT: [Only native Affairs PDF pending](2026-10-15-step12-status.md). Management native10page/92row output PASS, GL remains CLOSED. Actual original approved Affairs1/book1/Lagos2/14Oct UI100.01assets/20liabilities/80.01net/evidence/unknown-book warning/two audit events intact. No new valuation or posting. Prepared Chrome tab2003695602; one owner native Save as PDF request active because native-control guard cannot safely identify print URL. Do not bypass guard or substitute direct export. Next inspect actual Affairs PDF and all rendered pages, no repeated Management/GL/finance tests.

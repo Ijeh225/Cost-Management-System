@@ -4,6 +4,7 @@ import {
   containersTable, usersTable, auditLogTable,
   shippingChargesTable, customsChargesTable, terminalChargesTable,
   deliveryChargesTable, operationsChargesTable, containerExtraChargesTable,
+  dutyPaymentTransactionsTable,
 } from "@workspace/db";
 import { eq, desc, inArray, sql } from "drizzle-orm";
 import { requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
@@ -28,6 +29,18 @@ const SECTION_CHARGE_FIELDS = {
   delivery: ["passingOfTruck", "passingOfTruckForEmptyReturn", "parkingForPullout", "pullout", "delivery", "emptyReturn", "unchainingTruck", "emptyCallUp", "pulloutExpenses", "transferToIkorodu", "transportAllowance"],
   operations: ["fouBooking", "fou", "scanningToPhysical", "security", "additionalDeliveryExpenses", "miscellaneous", "abandoned", "agenciesBlocks", "callUp", "transireRunnings", "officePtml", "freshPayment"],
 } as const;
+
+// Customs duty is paid on the Duty Payments page, not as a container expense
+// payment. Its immutable ledger holds positive payments and negative linked
+// reversals, so the sum is the net duty actually paid for the container.
+async function getNetDutyPaid(containerId: number): Promise<number> {
+  const [row] = await db
+    .select({ total: sql<string>`COALESCE(SUM(${dutyPaymentTransactionsTable.amount}), 0)` })
+    .from(dutyPaymentTransactionsTable)
+    .where(eq(dutyPaymentTransactionsTable.containerId, containerId));
+  const amount = Number.parseFloat(row?.total ?? "0");
+  return Number.isFinite(amount) ? amount : 0;
+}
 
 function sumChargeFields(row: Record<string, unknown>, fields: readonly string[]): number {
   return fields.reduce((total, field) => {
@@ -332,7 +345,7 @@ containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requi
       if (_scope !== null && ctr.branchId !== _scope) { res.status(404).json({ error: "Container not found" }); return; }
     }
 
-    const [charged, paidRows] = await Promise.all([
+    const [charged, paidRows, netDutyPaid] = await Promise.all([
       getSectionChargedTotals(containerId),
       db.select({
         section: containerExpensePaymentsTable.section,
@@ -341,6 +354,7 @@ containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requi
         .from(containerExpensePaymentsTable)
         .where(eq(containerExpensePaymentsTable.containerId, containerId))
         .groupBy(containerExpensePaymentsTable.section),
+      getNetDutyPaid(containerId),
     ]);
 
     const paidBySection: Record<string, number> = {};
@@ -349,6 +363,7 @@ containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requi
         paidBySection[r.section] = parseFloat(r.totalPaid ?? "0");
       }
     }
+    paidBySection.customs = (paidBySection.customs ?? 0) + netDutyPaid;
 
     const LABELS: Record<string, string> = {
       shipping: "Shipping", customs: "Customs", terminal: "Terminal",
@@ -555,7 +570,7 @@ containerExpensesRouter.get("/containers/:id/reconciliation", requireBranchAdmin
       const _scope = getBranchScope(req);
       if (_scope !== null && ctr.branchId !== _scope) return res.status(404).json({ error: "Container not found" });
     }
-    const [budgeted, disbPayments] = await Promise.all([
+    const [budgeted, disbPayments, netDutyPaid] = await Promise.all([
       getSectionChargedTotals(containerId),
       db.select({
         section: containerExpensePaymentsTable.section,
@@ -564,6 +579,7 @@ containerExpensesRouter.get("/containers/:id/reconciliation", requireBranchAdmin
         .from(containerExpensePaymentsTable)
         .where(eq(containerExpensePaymentsTable.containerId, containerId))
         .groupBy(containerExpensePaymentsTable.section),
+      getNetDutyPaid(containerId),
     ]);
 
     const disbursedBySection: Record<string, number> = {};
@@ -573,6 +589,8 @@ containerExpensesRouter.get("/containers/:id/reconciliation", requireBranchAdmin
       disbursedBySection[r.section ?? "other"] = (disbursedBySection[r.section ?? "other"] ?? 0) + amt;
       totalDisbursedAllSections += amt;
     }
+    disbursedBySection.customs = (disbursedBySection.customs ?? 0) + netDutyPaid;
+    totalDisbursedAllSections += netDutyPaid;
 
     const SECTIONS = ["shipping", "customs", "terminal", "delivery", "operations"] as const;
     const sections: Array<{ section: string; budgeted: number; disbursed: number; variance: number }> = SECTIONS.map(sec => {

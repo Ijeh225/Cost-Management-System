@@ -1,5 +1,135 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 10:35 WAT - Full live E2E test, Part P (steps 83-89) and test close
+- 83 access by desk PASS (pages redirected, APIs 403; fix 32 small branch-admin mismatch). 84 branch-admin scope PASS. 85 phone PASS (7 screens, no overflow). 86 before/after counts PASS. 87 test users 19-25 and branches 4-5 turned off PASS (login refused 401). 88 report written. 89 records updated.
+- Whole test: 91 steps, 84 PASS, 4 FAIL (8, 42, 52, 81), 2 BLOCKED (68-69, fix 28; retest 68-73 after it), 1 not done (67).
+Report: `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`. Evidence: `docs/evidence/2026-12-21-full-e2e-part-p-access-finish.json`.
+
+## 2026-12-22 09:25 WAT - Full live E2E test, Part N-O (steps 66-82)
+User: Owner, Lagos test branch (2), TEST ONLY book 1. Read-only.
+- 66 paper totals PASS. 67 opening balances already verified 14 Oct (not re-entered).
+- 68 manual journal and 69 posting of Part D-M items BLOCKED: maker-checker needs a second named accounting user; no grant screen (fix 28). ft.accounts gets 403 on accounting.
+- 70-73 Trial Balance, GL, Management Accounts, Balance Sheet open and balance (13,347.34; closing 10,905), unchanged from Part A.
+- 74 Statement of Affairs opens. 75 P&L print PASS (matches paper, net -227,500). 76 cash flow PASS (Bank One closing 478,749.50). 77 VAT summary PASS (fix 31). 78 client statement PASS. 79 delivery report print PASS but job missing (fix 30). 80 branch comparison PASS (new branches show). 81 disbursement reconciliation FAIL (budget 620,010 vs 370,000, fix 29). 82 dashboards PASS.
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 08:15 WAT - Full live E2E test, Part I-M (steps 49-65, 60a, 60b)
+Users: ft.accounts (Accounts) and the Owner, Lagos test branch (2), Bank One (7) / Bank Two (8).
+- 49 duty reversal PASS; 50 re-pay PASS; 51 container shipping/terminal payments PASS.
+- 52 cost totals FAIL: total 370,000 right, but duty paid (250,000) is not counted as disbursed; Cash P&L +41,250 instead of -208,750; staff view customs 500,000 (fix 26, 27).
+- 53 approve PASS; 54 reject with reason PASS.
+- 55 invoice INV-202612-001 161,250 PASS; 56 print PASS (fix 1, 25); 57 part payment PASS; 58 receivables PASS; 59 paid in full PASS; 60 aging PASS.
+- 60a deposit PASS with fault (saved twice with the same reference, fix 23); 60b deposit applied PASS (wallet balance to check, fix 24).
+- 61 invoice INV-202612-002 PASS; 62 credit note CN-202612-001 + print PASS (fix 1); 63 write-off 130,000 PASS, print says DRAFT (fix 2).
+- 64 overhead expense OHE-17 from Bank Two PASS; 65 print PASS (fix 1).
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-im-payments-invoices.json`.
+
+## 2026-12-21 22:27 WAT - Full live E2E test, Part H finish (steps 42 override, 43-47)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 42 Owner override to Gate-In | DONE (owner-approved) | 200; fix 17 stays OPEN |
+| 43 Gate-In (Security) | PASS | 200 |
+| 42a-d Examination, Final Release, Delivery (Terminal Manager) | PASS | 200 each |
+| 44 Gate-Out | PASS | 200 |
+| 45 Delivery closes job | PASS | status closed |
+| 46 Empty Gate-In / Gate-Out | PASS | 200 each |
+| 47 History | PASS | 23 audit entries with users |
+
+## 2026-12-21 21:02 WAT - Full live E2E test, Part G and Part H (steps 31-42, 48 early)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 31-35 Create, upload, edit, print containers | PASS | ids 41, 42 + 2 imported; edit kept; print opens |
+| 36 Verify + Documentation (PAAR, duty) | PASS | 200; job to Duty Payment |
+| 37 Lists, tasks, alerts | PASS | in desk lists; negative-profit alert |
+| 38-41 Transire, DO, TDO, Pullout | PASS | 200 each |
+| 48 (early) Duty payment 250,000 from Bank One | PASS | 200; auto-advanced; bank -212,500.50 (fix 18) |
+| 42 Terminal Manager / Gate-In | FAIL | 403 stage navigation; Gate-In disabled (fix 17) |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-gh-containers-desks.json`.
+
+## 2026-12-21 18:35 WAT - Full live E2E test, Part E-F (steps 26-30)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 26 Aging/reminder settings change and restore | PASS | 200/200; values back to 7,7,30,60,90 |
+| 27 VAT setup (read only) | PASS | config #1 approved; no change |
+| 28-29 Create/edit client | PASS | client id 13 Lagos; edit kept |
+| 30 Client page and statement | PASS | opens; statement has the made-up brand (fix 1) |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-ef-settings-clients.json`. Faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md`.
+
+## 2026-12-21 18:26 WAT - Full live E2E test, Part D (banks, steps 20-25)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 20-21 Create 2 banks (Lagos) | PASS | ids 7, 8; 201 |
+| 22 Add funds 50,000.00 | PASS | 201; duplicate reference refused 409 |
+| 23 Transfer 12,500.50 | PASS | 201; balances 37,499.50 / 12,500.50 |
+| 24-25 Statements | PASS | opening + in - out = closing on both |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-d-banks.json`. TEST ONLY book unchanged (check in Part N).
+
+## 2026-12-21 18:21 WAT - Full live E2E test, step 9 and Part C (steps 10-19)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 9 New branch in filters / All / comparison | PASS | branch data separate; both branches listed |
+| 10-16 Create 7 role users in UI | PASS | ids 19-25, all 201, correct branch and desks |
+| 17 Change desks | PASS | sidebar 4 -> 3 desks; removed desk URL redirects |
+| 18 Disable / enable user | PASS | login 401 while disabled, 200 after enable |
+| 19 Branch Admin scope | PASS | sees only Branch One; Branch Settings works for them |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-c-users.json`.
+
+## 2026-12-21 18:14 WAT - Full live E2E test, Part B (steps 5-8)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 5 Create branch 1 | PASS | UI, 201, id 4 FT1221A |
+| 6 Create branch 2 (Head Office senders) | PASS | UI, 201, id 5 FT1221B |
+| 7 Edit branch | PASS | phone saved, kept after reload |
+| 8 Branch Settings for chosen branch | FAIL (screen) | "No branch assigned"; page omits X-Branch-Id; server GET/PATCH 200 with header |
+| 9 Filters / All branches | NOT RUN | test paused after step 8 failure |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-b-branches.json`.
+
+## 2026-12-21 18:08 WAT - Full live E2E test, Part A (steps 1-4)
+| Step | Result | Evidence |
+| --- | --- | --- |
+| 1 Health and Owner login | PASS | healthz 200 ok; login 200 super_admin |
+| 2 Starting counts | PASS | branches 3, users 18, banks 5, clients 9, containers 22, invoices 17 |
+| 3 Bank balances | PASS | 5 banks recorded |
+| 4 TEST ONLY book totals | PASS | Dr = Cr 13,347.34; closing 10,905 balanced; profit 230.50 |
+
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-a-baseline.json`. Plan: `docs/FULL_E2E_TEST_PLAN_2026-12-21.md`. No records changed.
+
+## 2026-12-21 17:10 WAT - Full live UI review and staff access check
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Owner screens (46 main + 14 detail/print) | PASS, with 1 error screen | All load in about 2.5 to 3.5 s (VAT about 11.7 s); `/branch-settings` returns 400 `/api/my-branch`. |
+| Phone width 390 px (6 screens) | PASS (usability notes) | No page-level overflow; wide tables show only 2 columns. |
+| Create staff user via UI | PASS | CLAUDE TEST Operations Staff, Lagos test branch, Transire and Shipping, POST 201. |
+| Staff access control (17 routes) | PASS | Forbidden finance/admin routes redirect to `/workspace/transire`; sidebar limited to the 2 desks. Container directory is reachable and shows prices: owner to decide. |
+| Invoice print for written-off invoice | FAIL | INV-202610-008 prints "DRAFT"; the print code has no written_off label. |
+| Print branding | FAIL (launch blocker) | Four different generic company names; no Don Climax legal details. |
+
+Evidence: `docs/evidence/2026-12-21-app-review-walkthrough.json`. Only the test user was created; no other records changed.
+
+## 2026-12-21 16:51 WAT - Backup restore test PASS
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Nightly backups exist | PASS with gap | 126 bucket objects, 2026-06-01 to 2026-12-21; none from 2026-10-22 to 2026-12-20. |
+| Latest backup restores | PASS | The 2026-12-21 15:25 UTC archive was rebuilt into a throwaway local PG16 DB with no data errors; 77 tables. |
+| Restored financial figures | PASS | Book 1, 14 Oct: 75 lines/36 journals, Dr=Cr 13,322.84; 28 accounts in the chart; matches the live report. |
+
+Restore ran only in the cloud container and was deleted afterwards; no Railway, live-app or bucket changes. PG16 tools were used with compatibility edits, so use PG18 tools for any real recovery.
+
+## 2026-12-21 16:35 WAT - Post-restore live data check PASS (read-only)
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Railway restore | PASS | Production DBs `5ea63af5`/`265b9e26`/`cb3bd68a` and app `3ccce7c3` (commit `5f6caa1`) SUCCESS 2026-12-21; `/api/healthz` ok. |
+| Owner sign-in | PASS | super_admin user 1 via `/api/auth/login`; the login was owner-supplied and is not stored. |
+| GL / Trial Balance, book1, all branches, 14 Oct | PASS | 28 accounts, 75 entries, Dr=Cr 13,322.84, closing 10,900.00/10,900.00, difference 0, matches the accepted 2026-10-16 values. |
+| Management Accounts, same scope | PASS | Income 900.00, expenses 669.50, profit 230.50, matches the record. |
+
+Read-only API GETs only; nothing was created, changed or posted. The logout POST returned 403 (likely a CSRF or session-check rule); the local cookie was discarded. This was not investigated and no defect is claimed.
+
 ## 2026-10-16 15:39 WAT - Final native-print acceptance COMPLETE
 | Output | Final result | Actual evidence |
 | --- | --- | --- |

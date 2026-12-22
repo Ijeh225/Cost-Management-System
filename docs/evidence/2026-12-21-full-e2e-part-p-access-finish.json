@@ -1,0 +1,22 @@
+{
+  "test": "FULL E2E 2026-12-21, Part P (steps 83-89)",
+  "run_at_lagos": "2026-12-22 09:45-10:30",
+  "step83_access": {
+    "pages_tried": ["/users","/branches (wrong address; real one is /settings/branches)","/settings","/banks","/invoices","/accounting/trial-balance","/overhead-expenses","/approvals","/reports/branch-comparison","/duty-payments","/container-payments","/accounts-receivable","/reports"],
+    "api_tried": ["/api/users","/api/banks","/api/invoices","/api/overhead-expenses","/api/settings","/api/branches","/api/client-deposits","/api/reports/disbursement-reconciliation"],
+    "desk_users_docs_ops_tmanager_delivery_security": "every page redirected to own desk; every API 403",
+    "ft.accounts": {"open": ["/banks","/invoices","/accounting/trial-balance (page only; book data 403)","/duty-payments","/accounts-receivable","/reports"], "redirected": ["/users","/settings","/overhead-expenses","/approvals","/reports/branch-comparison","/container-payments"], "api": {"users":403,"banks":200,"invoices":200,"overhead-expenses":403,"settings":403,"branches":403,"client-deposits":200,"disbursement-reconciliation":200}},
+    "ft.badmin": {"open": ["/users","/banks","/invoices","/accounting/trial-balance","/duty-payments (says access required)","/accounts-receivable","/reports"], "redirected": ["/settings","/overhead-expenses","/approvals","/reports/branch-comparison","/container-payments"], "api": {"users":200,"banks":200,"invoices":200,"overhead-expenses":200,"settings":403,"branches":403,"client-deposits":200,"disbursement-reconciliation":200}, "fix_list": [32]}
+  },
+  "step84_branch_admin_scope": {"users": "1 row, branch 4", "banks_invoices_containers_clients_overhead_deposits_credit_notes_reconciliation": "0 rows", "duty_payments": 403, "forged_X-Branch-Id_2_invoices": 0, "lagos_container_41": 404, "lagos_bank_7_transactions": 404},
+  "step85_phone": {"device": "iPhone 13 emulation", "screens": ["owner dashboard","container 41","invoice 24","operations","accounts duty payments","accounts invoices","security gate"], "horizontal_overflow": "none", "result": "PASS"},
+  "step86_counts": {
+    "before": {"branches":3,"users":18,"banks":5,"clients":9,"containers":22,"invoices":17,"credit_notes":6,"overhead":8,"duty_rows":22,"payment_schedules":19,"approvals":4,"transfers":4,"container_payments_recent":4},
+    "after":  {"branches":5,"users":25,"banks":7,"clients":10,"containers":26,"invoices":19,"credit_notes":7,"overhead":10,"duty_rows":26,"payment_schedules":19,"approvals":6,"transfers":5,"container_payments_recent":6},
+    "old_banks_unchanged": {"2":42499997,"3":1593,"4":1,"5":10153.5,"6":25},
+    "new_banks": {"7":478749.5,"8":5000.5},
+    "book": "unchanged 13,347.34 / closing 10,905"
+  },
+  "step87_turn_off": {"users": {"19":200,"20":200,"21":200,"22":200,"23":200,"24":200,"25":200}, "turned_off_login": "ft.accounts 401", "branches": {"4": "deactivated 200", "5": "deactivated 200"}, "deleted": "nothing"},
+  "code_changed": false
+}

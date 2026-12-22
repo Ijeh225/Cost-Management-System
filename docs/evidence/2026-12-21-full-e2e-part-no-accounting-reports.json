@@ -1,0 +1,32 @@
+{
+  "test": "FULL E2E 2026-12-21, Part N-O (steps 66-82)",
+  "run_at_lagos": "2026-12-22 08:30-09:20",
+  "branch": "E2E-20260901-Lagos (id 2); book 1 STEP12 TEST ONLY (cutover 2026-10-14)",
+  "user": "Owner (user 1); read-only except nothing was written in this part",
+  "paper_totals_step66": {
+    "net_sales_ex_vat": 280000, "output_vat": 11250, "job_costs_container41": {"duty": 250000, "shipping": 80000, "terminal": 40000, "total": 370000},
+    "gross_profit": -90000, "overhead_paid": 7500, "bad_debt": 130000, "net_profit": -227500,
+    "bank_one_id7": {"in": 1111250, "out": 632500.50, "closing": 478749.50},
+    "bank_two_id8": {"in": 12500.50, "out": 7500, "closing": 5000.50},
+    "client13": {"invoiced_incl_vat": 311250, "credit_note": 20000, "written_off": 130000, "collected_bank": 111250, "applied_deposit": 50000, "owed": 0, "unused_deposit": 50000}
+  },
+  "step67_openings": {"versions": [{"id": 1, "state": "verified", "preparedBy": 15, "reviewedBy": 16, "createdAt": "2026-10-14"}], "result": "already set; not re-entered"},
+  "step68_69_posting": {
+    "result": "BLOCKED",
+    "owner_permissions": ["prepare", "post"], "ft_accounts_access": "403 on source-review, tax-configuration, manual, opening-balances (no accounting grant)",
+    "why": "maker-checker needs a different named poster; grants only via grantAccess() in code, no route/page (fix 28)",
+    "waiting_unposted_sources": ["client_deposit 7, 8", "invoice_payment 31, 32, 33", "credit_note 7", "invoice_writeoff 27", "overhead 16, 17", "expense_payment 14", "bank_funding 10, 11", "bank_transfer 5", "invoice 24, 25 (VAT review)", "duty_payment 11, 12, 13 and container_payment 5, 6 (VAT review)"]
+  },
+  "book_reports_steps70_73": {"trial_balance": {"debit": "13347.34", "credit": "13347.34", "closingDebit": "10905.00", "closingCredit": "10905.00", "balanced": true}, "same_as_part_a": true, "general_ledger_management_accounts_balance_sheet": "same totals, balanced"},
+  "reports": {
+    "75_pl_print": {"net_sales": 280000, "vat": 11250, "cost": 370000, "gross": -90000, "overhead": 7500, "net_after_bad_debt": -227500, "client13_pre_overhead": -220000, "matches_paper": true},
+    "76_cashflow": {"bank_one_print": {"in": 1111250, "out": 632500.50, "closing": 478749.50}, "all_banks_page": {"opening": 11672.50, "in": 1111250, "out": 627500, "closing": 495422.50}},
+    "77_vat_summary": {"subtotal": 280000, "vat": 11250, "total": 291250, "header_label": "VAT COLLECTED (4.0%)"},
+    "78_client_statement": "both invoices, 3 payments, credit note, owed 0, unallocated deposit 50,000",
+    "79_delivery_report": {"deliveries": 0, "container41": {"status": "closed", "deliveredAt": null, "deliveryStatus": "pending"}},
+    "80_branch_comparison": "5 branches incl. FULLTEST Branch One/Two; Lagos 280,000 / 370,000 / -90,000",
+    "81_disbursement_reconciliation_container41": {"shipping": [80002, 80000], "customs": [500002, 250000], "terminal": [40002, 40000], "delivery": [2, 0], "operations": [2, 0], "totals": {"budgeted": 620010, "disbursed": 370000}, "expected_budget": 370000},
+    "82_dashboards": "dashboard bank cards Bank One 478,749.50 / Bank Two 5,000.50; operations and analytics include FTCU1221001/002"
+  },
+  "code_changed": false
+}

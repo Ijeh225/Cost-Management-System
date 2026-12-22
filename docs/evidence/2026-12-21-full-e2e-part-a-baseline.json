@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-21",
+  "app": "https://donclimaxmanagementapp.com",
+  "release": "5f6caa1",
+  "part": "A (steps 1-4)",
+  "method": "Python HTTPS client against live API as Owner (super_admin); read only",
+  "health": "200 ok",
+  "owner_login": "200 super_admin, CSRF token issued",
+  "counts": {
+    "/branches": 3,
+    "/users": 18,
+    "/banks": 5,
+    "/clients": 9,
+    "/containers?limit=1000": 22,
+    "/invoices?limit=1000": 17,
+    "/credit-notes": 6,
+    "/overhead-expenses": 8,
+    "/duty-payments": 22,
+    "/payment-schedules": 19,
+    "/approvals": 4,
+    "/banks/transfers": 4,
+    "/container-expense-payments/recent": 4
+  },
+  "banks": [
+    {
+      "id": 2,
+      "name": "chris Bank",
+      "currentBalance": 42499997
+    },
+    {
+      "id": 3,
+      "name": "E2E-20260901 Lagos Test Bank",
+      "currentBalance": 1593
+    },
+    {
+      "id": 4,
+      "name": "E2E-20260903 Lagos Transfer Destination",
+      "currentBalance": 1
+    },
+    {
+      "id": 5,
+      "name": "STEP12 TEST ONLY Bank 20261014",
+      "currentBalance": 10153.5
+    },
+    {
+      "id": 6,
+      "name": "STEP12 TEST ONLY second bank20261014",
+      "currentBalance": 25
+    }
+  ],
+  "test_only_book": {
+    "id": 1,
+    "branches": [
+      "E2E-20260901-Lagos (2)",
+      "E2E-20260901-Abuja (3)"
+    ],
+    "range": "2026-10-14 to 2026-12-21",
+    "accounts": 28,
+    "movement_dr": "13347.34",
+    "movement_cr": "13347.34",
+    "closing_dr": "10905.00",
+    "closing_cr": "10905.00",
+    "balanced": true,
+    "income": "904.00",
+    "expense": "673.50",
+    "profit": "230.50"
+  }
+}

@@ -35,6 +35,7 @@ import {
   formatCurrency, getStatusColor, getStatusLabel,
   STAGE_SECTION,
   getApprovalStatusColor, getApprovalStatusLabel, canEditSectionGranular,
+  isChargeTotalField,
 } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -858,7 +859,7 @@ function ChargeSectionForm({
 
   const allFields = Object.keys(schema.shape);
   const fields = allFields.filter(f => !isBuiltInFieldHidden(sectionSettings, sectionKey, f));
-  const baseTotal = fields.reduce((sum, field) => sum + Number(initialData?.[field] || 0), 0);
+  const baseTotal = fields.filter(isChargeTotalField).reduce((sum, field) => sum + Number(initialData?.[field] || 0), 0);
 
   const ngnEquivalent =
     usdAmount && exchangeRate && parseFloat(usdAmount) > 0 && parseFloat(exchangeRate) > 0
@@ -3019,7 +3020,7 @@ export default function ContainerDetail() {
                         <div className="flex justify-between items-center">
                           <span className="text-[11px] text-muted-foreground">Disbursed (Paid Out)</span>
                           <span className={`font-mono text-xs font-semibold ${totalDisbursed > 0 ? "text-red-400" : "text-muted-foreground/50"}`}>
-                            {totalDisbursed > 0 ? `-${formatCurrency(totalDisbursed)}` : "—"}
+                            {totalDisbursed > 0 ? formatCurrency(totalDisbursed) : "—"}
                           </span>
                         </div>
                         {stillToDisburse > 0 ? (

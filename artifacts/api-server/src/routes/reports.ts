@@ -2027,23 +2027,16 @@ reportsRouter.get("/reports/disbursement-reconciliation", requireAuth, requireBr
         .from(containerExtraChargesTable).where(inArray(containerExtraChargesTable.containerId, allIds)),
     ]);
 
-    const EXCLUDE_KEYS = new Set(["id", "containerId", "updatedAt"]);
-    function sumRow(row: Record<string, unknown>): number {
-      return Object.entries(row).reduce((s, [k, v]) => {
-        if (EXCLUDE_KEYS.has(k)) return s;
-        const n = parseFloat(String(v ?? "0"));
-        return s + (isNaN(n) ? 0 : n);
-      }, 0);
-    }
-
+    // Budget = only the real cost fields (shared BUDGET_CHARGE_FIELDS). Summing every
+    // numeric column also added branchId and the duty paid/not paid split (fix 29).
     function buildRow(id: number, c: typeof allContainers[number] | undefined) {
       const extras = extraMap.get(id) ?? {};
       const budgeted: Record<string, number> = {
-        shipping:   (sMap.get(id) ? sumRow(sMap.get(id) as Record<string, unknown>) : 0) + (extras.shipping   ?? 0),
-        customs:    (cMap.get(id) ? sumRow(cMap.get(id) as Record<string, unknown>) : 0) + (extras.customs    ?? 0),
-        terminal:   (tMap.get(id) ? sumRow(tMap.get(id) as Record<string, unknown>) : 0) + (extras.terminal   ?? 0),
-        delivery:   (dMap.get(id) ? sumRow(dMap.get(id) as Record<string, unknown>) : 0) + (extras.delivery   ?? 0),
-        operations: (oMap.get(id) ? sumRow(oMap.get(id) as Record<string, unknown>) : 0) + (extras.operations ?? 0),
+        shipping:   (sMap.get(id) ? sumShipping(sMap.get(id)!) : 0) + (extras.shipping   ?? 0),
+        customs:    (cMap.get(id) ? sumCustoms(cMap.get(id)!) : 0) + (extras.customs    ?? 0),
+        terminal:   (tMap.get(id) ? sumTerminal(tMap.get(id)!) : 0) + (extras.terminal   ?? 0),
+        delivery:   (dMap.get(id) ? sumDelivery(dMap.get(id)!) : 0) + (extras.delivery   ?? 0),
+        operations: (oMap.get(id) ? sumOperations(oMap.get(id)!) : 0) + (extras.operations ?? 0),
       };
       const secDisb = disbMap.get(id) ?? new Map<string, number>();
       const disbursed: Record<string, number> = {

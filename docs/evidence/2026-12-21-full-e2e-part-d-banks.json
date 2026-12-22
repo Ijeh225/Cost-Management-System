@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-21",
+  "part": "D (steps 20-25)",
+  "method": "Playwright live UI as Owner with Lagos (2) picked in the switcher + API re-check",
+  "branch": "E2E-20260901-Lagos (2)",
+  "step20": {
+    "bank": "FULLTEST-20261221 Bank One",
+    "id": 7,
+    "http": 201,
+    "account": "0000001221",
+    "code": "999",
+    "note": "the Add Bank form has no opening-balance field; money enters through Add Funds"
+  },
+  "step21": {
+    "bank": "FULLTEST-20261221 Bank Two",
+    "id": 8,
+    "http": 201,
+    "account": "0000001222",
+    "code": "998"
+  },
+  "step22": {
+    "fund_addition": {
+      "bank": 7,
+      "amount": "50000.00",
+      "reference": "FT1221-DEP-001",
+      "http": 201
+    },
+    "duplicate_reference_check": {
+      "amount": "100",
+      "reference": "FT1221-DEP-001",
+      "http": 409,
+      "message": "A bank movement with reference already exists in this branch."
+    }
+  },
+  "step23": {
+    "transfer_id": 5,
+    "from": 7,
+    "to": 8,
+    "amount": "12500.50",
+    "reference": "FT1221-TRF-001",
+    "http": 201
+  },
+  "step24": {
+    "bank": 7,
+    "opening": "0.00",
+    "credits": "50000.00",
+    "debits": "12500.50",
+    "closing": "37499.50",
+    "transactions": 2,
+    "check": "0 + 50,000.00 - 12,500.50 = 37,499.50 OK",
+    "api_currentBalance": 37499.5
+  },
+  "step25": {
+    "bank": 8,
+    "opening": "0.00",
+    "credits": "12500.50",
+    "debits": "0.00",
+    "closing": "12500.50",
+    "transactions": 1,
+    "api_currentBalance": 12500.5
+  },
+  "accounting_note": "TEST ONLY book trial balance unchanged after these movements (closing 10,905.00 = 10,905.00). Bank fund additions and transfers do not post straight into the native book; to be checked in Part N (source review / bank GL mapping).",
+  "ui_errors": []
+}
