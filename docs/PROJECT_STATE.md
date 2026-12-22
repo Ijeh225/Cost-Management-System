@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:55 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 2 COMPLETE (steps 2.1-2.3) and fixes 37-45 live and retested (version `ea5aba0`). Next: the following item in `docs/FIX_PLAN_2026-12-22.md`, waiting for the owner. Retest owed: steps 68-73 after fix 28. Fix list: 45 items.
+**Next step.** Stage 2 complete (version `ea5aba0`). Stage 3 (fix 28, Accounting Access screen) checked and plan proposed; waiting for the owner's yes. Then retest owed steps 68-73. Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 23:55 WAT - Stage 3 (fix 28) checked; plan proposed
+- Found: accounting rights live in `accounting_grants` (per book, per branch, per person, per right). Rights: read, configure, prepare, post, reverse, close, reopen. `NativeAccounting.grantAccess` / `revokeAccess` (`lib/native-accounting.ts` ~99/115) already check the owner (super admin), stop a grant from widening a person's branch, need a written reason and record every change in `accounting_audit`. No route or page calls them. Live today (from the full test): book 1 "STEP12 TEST ONLY" for Lagos; owner has prepare + post; ft.accounts has none, so a second person cannot prepare and the owner cannot check-and-post (maker-checker).
+- Plan (no database change): new owner-only server routes `GET/POST /accounting/books/:bookId/access` (list rights + eligible people; give a right) and a remove route (with reason), all using the existing code; a new owner-only page "Accounting Access" in the accounting menu: pick book and branch, see who has which right, give rights with a reason, remove with a reason. Automated test; then go live; then step 3.2 live retest (give ft.accounts read + prepare on book 1 / Lagos, run steps 68-73: ft.accounts prepares, owner checks and posts, reports match the paper totals).
+- Next action: owner's yes.
 
 ## 2026-12-22 23:20 WAT - Step 2.3 (fix 3) LIVE and retested
 - PR 8 merged (merge `ea5aba0`), Railway deploy SUCCESS. Running version `ea5aba0`.
