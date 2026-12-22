@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 21:55 WAT: [Mark as Closed still showing](2026-12-21-railway-restore.md). Job page button; fix 45 proposed.
+
 - Latest 2026-12-22 21:40 WAT: [Fixes 43 + 44 live](2026-12-21-railway-restore.md). Stage Actions note now saves; retest PASS.
 
 - Latest 2026-12-22 21:20 WAT: [Fixes 43 + 44 built](2026-12-21-railway-restore.md). Going live.
