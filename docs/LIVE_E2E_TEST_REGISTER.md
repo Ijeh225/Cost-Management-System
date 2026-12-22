@@ -1,5 +1,13 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 09:25 WAT - Full live E2E test, Part N-O (steps 66-82)
+User: Owner, Lagos test branch (2), TEST ONLY book 1. Read-only.
+- 66 paper totals PASS. 67 opening balances already verified 14 Oct (not re-entered).
+- 68 manual journal and 69 posting of Part D-M items BLOCKED: maker-checker needs a second named accounting user; no grant screen (fix 28). ft.accounts gets 403 on accounting.
+- 70-73 Trial Balance, GL, Management Accounts, Balance Sheet open and balance (13,347.34; closing 10,905), unchanged from Part A.
+- 74 Statement of Affairs opens. 75 P&L print PASS (matches paper, net -227,500). 76 cash flow PASS (Bank One closing 478,749.50). 77 VAT summary PASS (fix 31). 78 client statement PASS. 79 delivery report print PASS but job missing (fix 30). 80 branch comparison PASS (new branches show). 81 disbursement reconciliation FAIL (budget 620,010 vs 370,000, fix 29). 82 dashboards PASS.
+Evidence: `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
 ## 2026-12-22 08:15 WAT - Full live E2E test, Part I-M (steps 49-65, 60a, 60b)
 Users: ft.accounts (Accounts) and the Owner, Lagos test branch (2), Bank One (7) / Bank Two (8).
 - 49 duty reversal PASS; 50 re-pay PASS; 51 container shipping/terminal payments PASS.

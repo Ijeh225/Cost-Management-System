@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 08:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 09:25 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Full live test in progress: Parts A-M done (three FAILs kept for fixing: Branch Settings for the Owner, jobs stuck before Gate-In, and duty not counted as paid out on the container money summary). Waiting for the owner before Part N-O (accounting and reports). All faults are in `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (27 items).
+**Next step.** Full live test: Parts A-O done. Kept for fixing: four FAILs (Branch Settings for the Owner; jobs stuck before Gate-In; duty not counted as paid out; reconciliation budget wrong). Accounting posting (steps 68-69) is BLOCKED: no screen to give a second user accounting rights. Waiting for the owner's choice on posting, then Part P. Faults: `docs/FIX_LIST_FROM_TESTS_2026-12-21.md` (31 items).
+
+## 2026-12-22 09:25 WAT - Full live test Part N-O (accounting and reports): reports PASS, step 81 FAIL, posting BLOCKED
+- **Owner instruction:** "Continue with the part N and O and fix step 52 later." Read-only in this part: nothing written to the app or the book. No code changed.
+- **Paper totals (66):** net sales 280,000, VAT 11,250, costs 370,000, gross -90,000, overhead 7,500, bad debt 130,000, net -227,500.
+- **Accounting book (67-73):** Lagos opening balances were already set and verified on 14 Oct (one per branch), so not re-entered. Nothing posts by itself: every Part D-M money item waits in Transaction Review for a preparer and a different reviewer (this explains fix 15). Posting is BLOCKED because there is no screen to give a second user accounting rights (fix 28, High); the Accounts test user gets 403. Book reports open and balance, unchanged from Part A (Dr = Cr 13,347.34, closing 10,905).
+- **Reports (74-82):** P&L matches paper exactly; Bank One cash flow matches the bank; VAT summary, client statement, branch comparison (new branches show) and dashboards all right.
+- **Faults:** step 81 FAIL, the disbursement reconciliation budget for container 1 is 620,010 instead of 370,000 (fix 29). The Delivery Report misses the delivered job because the desks never save a delivery date (fix 30). The VAT header shows an average "4.0%" (fix 31). Fix list: 31 items.
+- Evidence: `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+- Next action: the owner chooses how to finish posting (68-69): (A) give the old test user "STEP12 TEST ONLY Reviewer" (id 16, already has rights) a new password so it can be the second checker, or (B) leave posting until fix 28 is built. Then Part P.
 
 ## 2026-12-22 08:15 WAT - Full live test Part I-M (steps 49-65, 60a, 60b): all PASS except step 52 FAIL; waiting for owner
 - **Owner instruction:** "Proceed with part i-m". Lagos test branch (2), test users, Bank One (7) and Bank Two (8). No code changed.

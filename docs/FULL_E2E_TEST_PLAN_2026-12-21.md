@@ -1,6 +1,6 @@
 # Full Live End-to-End Test Plan (2026-12-21)
 
-Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M done: one FAIL (step 52, duty not counted as paid out), rest PASS. Waiting for owner before Part N-O. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+Status: IN PROGRESS. Parts A, C, D, E-F, G PASS; Part B one FAIL (step 8); Part H one FAIL (step 42, owner override used), rest PASS; step 48 done early. Part I-M done: one FAIL (step 52, duty not counted as paid out), rest PASS. Part N-O done: reports PASS except step 81 FAIL; book posting steps 68-69 BLOCKED (no way to give a second user accounting rights), 67 already done in October. Waiting for owner decision on posting. Money steps use the Lagos test branch (2). Faults: docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
 Owner decisions (2026-12-21):
 - A permanent test branch is fine. It will be turned OFF at the end.
@@ -88,23 +88,23 @@ Rules:
 | 63 | L. Credit/Write-off | Write off the rest of invoice 2; print it (expect DRAFT problem) | PASS (with known fault): the Owner wrote off 130,000 after a confirm box (201); status Written Off, owed 0; a non-cash 'Bad Debt' expense (id 16) was made. Print still says DRAFT (fix 2 seen live) and shows payment method 'credit_note' in raw form (fix 25). |
 | 64 | M. Expenses | Record an office (overhead) expense paid from Bank 2; check bank | PASS: the Owner recorded expense OHE-17 'FULLTEST-20261221 office expense test' 7,500 (201) and paid it from Bank Two (201). Bank Two 12,500.50 -> 5,000.50. |
 | 65 | M. Expenses | Print the expense | PASS (with known fault): the expense statement prints, all figures right, marked PAID. Header says 'Cost Management' (another name, fix 1). |
-| 66 | N. Accounting | Work out on paper the expected totals for every step above | |
-| 67 | N. Accounting | Enter opening balances for branch 1; send for review; approve | |
-| 68 | N. Accounting | Make a small manual journal; send for review; approve | |
-| 69 | N. Accounting | Check journals were made for each money step | |
-| 70 | N. Accounting | Trial balance: both sides equal and match paper | |
-| 71 | N. Accounting | General ledger: bank and client accounts match paper | |
-| 72 | N. Accounting | Management accounts: income, expenses, profit match paper | |
-| 73 | N. Accounting | Balance sheet matches paper | |
-| 74 | N. Accounting | Statement of affairs opens and makes sense | |
-| 75 | O. Reports | Profit and loss print | |
-| 76 | O. Reports | Cash flow report and print | |
-| 77 | O. Reports | VAT summary print | |
-| 78 | O. Reports | Client statement print | |
-| 79 | O. Reports | Delivery report print | |
-| 80 | O. Reports | Branch comparison report and print (new branch shows) | |
-| 81 | O. Reports | Disbursement reconciliation | |
-| 82 | O. Reports | Dashboard, Operations and Analytics numbers include the new work | |
+| 66 | N. Accounting | Work out on paper the expected totals for every step above | PASS: paper totals written (evidence file). Expected: net sales 280,000 (300,000 less credit note 20,000), output VAT 11,250, job costs 370,000, gross -90,000, overhead 7,500, bad debt 130,000, net -227,500; Bank One 478,749.50, Bank Two 5,000.50. |
+| 67 | N. Accounting | Enter opening balances for branch 1; send for review; approve | NOT DONE (already set): Lagos opening balances version 1 was prepared and verified on 14 Oct 2026; the book allows one opening per branch, so a new one cannot be entered. Viewed only. |
+| 68 | N. Accounting | Make a small manual journal; send for review; approve | BLOCKED: a manual journal needs two named accounting users (one prepares, a different one posts). The Owner has both rights but cannot post their own draft, and there is no screen to give accounting rights to another user (fix 28). Not attempted. |
+| 69 | N. Accounting | Check journals were made for each money step | BLOCKED (explains fix 15): nothing posts by itself. All 13 Part D-M money items wait in Transaction Review / VAT review with no journal (deposits, receipts, credit note, write-off, expenses, bank funding and transfer, invoices, duty and container payments). Posting needs a second accounting user (fix 28). |
+| 70 | N. Accounting | Trial balance: both sides equal and match paper | PASS (book only): Trial Balance opens and balances, Dr = Cr 13,347.34, closing 10,905, same as Part A. The new test work is not in it yet (step 69 blocked), so it cannot match the paper totals yet. |
+| 71 | N. Accounting | General ledger: bank and client accounts match paper | PASS (book only): General Ledger opens, balanced, unchanged from Part A. New bank and client entries not posted yet (step 69). |
+| 72 | N. Accounting | Management accounts: income, expenses, profit match paper | PASS (book only): Management Accounts open, balanced, unchanged. Not comparable with paper until posting is done. |
+| 73 | N. Accounting | Balance sheet matches paper | PASS (book only): Balance Sheet opens, balanced, unchanged. Not comparable with paper until posting is done. |
+| 74 | N. Accounting | Statement of affairs opens and makes sense | PASS: Statement of Affairs opens and asks for book and branch (separate from the posted Balance Sheet). No new valuation made. |
+| 75 | O. Reports | Profit and loss print | PASS: P&L print matches paper exactly: net sales 280,000, VAT 11,250 shown as liability, cost 370,000, gross -90,000, overhead 7,500, bad debt 130,000, net -227,500 (client-only view -220,000 before overheads). Header uses a made-up name (fix 1). |
+| 76 | O. Reports | Cash flow report and print | PASS: Cash flow print for Bank One: in 1,111,250, out 632,500.50, closing 478,749.50 = bank balance. All-banks page: in 1,111,250 (7), out 627,500 (5); internal transfer left out correctly. |
+| 77 | O. Reports | VAT summary print | PASS (small fault): VAT summary lists both invoices and the credit note; totals 280,000 + VAT 11,250 = 291,250. The header calls it 'VAT collected (4.0%)' (an average, not the 7.5% rate) (fix 31). |
+| 78 | O. Reports | Client statement print | PASS: client statement print shows both invoices, all three payments, the credit note, 0 owed and the 50,000 unused deposit. |
+| 79 | O. Reports | Delivery report print | PASS with fault: the print works but shows 0 deliveries. Container 1 was taken through Delivery and Closed, yet its 'date delivered' is empty, so no report counts it (fix 30). |
+| 80 | O. Reports | Branch comparison report and print (new branch shows) | PASS: Branch Comparison page and print show all 5 branches, including FULLTEST Branch One and Two (0 activity); Lagos 280,000 / 370,000 / -90,000. |
+| 81 | O. Reports | Disbursement reconciliation | FAIL: Disbursement reconciliation shows container 1 budget 620,010 instead of 370,000: customs counts Duty plus Duty Paid (500,002) and every section has an extra 2 (likely the branch number added in). Disbursed 370,000 is right. Fix 29. |
+| 82 | O. Reports | Dashboard, Operations and Analytics numbers include the new work | PASS: Dashboard shows the two new banks with right balances; Operations and Analytics include FTCU1221001/002. Operations still says '7 approved jobs' but '22 need attention' (fix 5 family). |
 | 83 | P. Access | Each desk user tries pages they should not open; must be blocked | |
 | 84 | P. Access | Branch Admin cannot see the other branches' data | |
 | 85 | P. Phone | Repeat 3 key steps on a phone-size screen | |

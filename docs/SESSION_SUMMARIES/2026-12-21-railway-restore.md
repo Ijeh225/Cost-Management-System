@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-22 09:25 WAT - Full live test Part N-O (accounting and reports)
+- Discussed: owner said continue with Part N-O and fix step 52 later. Confirmed done live, read-only; nothing proposed was built.
+- Results: 66, 70-80, 82 PASS (70-73 for the book as it stands); 81 FAIL (reconciliation budget 620,010 vs 370,000); 67 already done in October; 68-69 BLOCKED.
+- Decision needed: posting needs a second accounting user and there is no screen to grant rights (fix 28). Options (A) new password for old test user 16, or (B) wait for the fix.
+- Evidence limit: the book does not yet hold any Part D-M money, so "book matches paper" is not proven; the operational P&L and cash flow do match paper.
+- Next action: owner picks A or B; then Part P.
+
 ## 2026-12-22 08:15 WAT - Full live test Part I-M (payments, approvals, invoices, wallet, credit note, write-off, expenses)
 - Discussed: owner said "Proceed with part i-m". Confirmed done live; nothing proposed or changed in code.
 - Results: steps 49-51, 53-65, 60a, 60b PASS; step 52 FAIL (duty paid on the Duty page is not counted as paid out on the container money summary; staff view shows customs 500,000).
