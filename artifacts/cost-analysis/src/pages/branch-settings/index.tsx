@@ -8,20 +8,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Building2, Save } from "lucide-react";
 import type { Branch } from "@/pages/branches";
-import { getCsrfHeaders } from "@workspace/api-client-react";
+import { customFetch } from "@workspace/api-client-react";
+import { useBranchScope } from "@/components/layout/branch-provider";
 
-async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const method = (init?.method ?? "GET").toUpperCase();
-  const csrfHeaders = ["GET", "HEAD", "OPTIONS"].includes(method) ? {} : await getCsrfHeaders();
-  const res = await fetch(`/api${path}`, {
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...csrfHeaders, ...(init?.headers ?? {}) },
+// Fix 3 (step 2.3): use the app's shared request helper, which sends the branch
+// chosen at the top (X-Branch-Id) and the security token, like every other page.
+// The owner sees all branches, so the server needs to be told which one.
+function api<T>(path: string, init?: { method?: string; body?: string }): Promise<T> {
+  return customFetch<T>(`/api${path}`, {
     ...init,
+    headers: init?.body ? { "Content-Type": "application/json" } : undefined,
   });
-  const text = await res.text();
-  const body = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new Error(body?.error || body?.message || `Request failed (${res.status})`);
-  return body as T;
 }
 
 type FormState = {
@@ -49,9 +46,12 @@ const EMPTY: FormState = {
 export default function BranchSettingsPage() {
   const { toast } = useToast();
   const qc = useQueryClient();
+  const { activeBranchId, isSuperAdmin } = useBranchScope();
+  const needsBranchChoice = isSuperAdmin && activeBranchId === "all";
   const { data: branch, isLoading } = useQuery<Branch>({
-    queryKey: ["/api/my-branch"],
+    queryKey: ["/api/my-branch", activeBranchId],
     queryFn: () => api<Branch>("/my-branch"),
+    enabled: !needsBranchChoice,
   });
   const [form, setForm] = useState<FormState>(EMPTY);
 
@@ -98,6 +98,9 @@ export default function BranchSettingsPage() {
     onError: (err: any) => toast({ variant: "destructive", title: "Error", description: err.message }),
   });
 
+  if (needsBranchChoice) {
+    return <div className="p-8 text-sm text-muted-foreground" data-testid="branch-settings-pick-branch">Pick a branch at the top to see its settings.</div>;
+  }
   if (isLoading) {
     return (
       <div className="p-8 flex items-center justify-center">

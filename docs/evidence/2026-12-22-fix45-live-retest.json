@@ -1,0 +1,28 @@
+{
+ "title": "Fix 45 live retest (job page close button) + fix 42 delivery delay reason clicked live",
+ "time": "2026-12-22 22:30 WAT",
+ "version": "d2bdeeb (PR 7)",
+ "setup": "Owner moved test job FTCU1222003 (id 47) to Delivery: PAAR set, Transire/DO/TDO/Pull-out marked released, status delivery (TEST data)",
+ "browser_owner": {
+  "before": {
+   "button": "disabled",
+   "note": "Waiting for empty return to shipping line: enter the return date and container card (EIR) number in Delivery Execution."
+  },
+  "delaySave": 200,
+  "delayShown": "Delay: TEST truck breakdown on the way",
+  "returnSave": 200,
+  "after": {
+   "button": "enabled",
+   "note": 0
+  }
+ },
+ "notes": [
+  "For the owner (admin) the bottom card reads 'Advance to Next Stage' with button 'Closed'; Delivery users see 'Mark as Closed'. Both are the same button.",
+  "Job 47 left at Delivery with the return recorded (22 Dec 2026, from delivery place, FT-EIR-20261222-047) and a TEST delay reason; not closed."
+ ],
+ "result": {
+  "45_button_greyed_with_reason_before_return": "PASS",
+  "45_button_enabled_after_return": "PASS",
+  "42_delivery_delay_reason_saved_and_shown": "PASS"
+ }
+}
