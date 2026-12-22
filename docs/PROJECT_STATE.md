@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 12:40 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 13:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixing has started (plan `docs/FIX_PLAN_2026-12-22.md`). Step 1.1 (fix 26, duty not counted as paid out) is done in code on the work branch and passed the local checks, but it is **not live yet**. Next: the owner decides whether to put it live now or after steps 1.2 and 1.3 (suggested). Fix list: 35 items.
+**Next step.** Fixing has started (plan `docs/FIX_PLAN_2026-12-22.md`). Steps 1.1, 1.2 and 1.3 (fixes 26, 27, 29: money summary faults) are done in code on the work branch and passed the local checks, but are **not live yet**. Next: owner's yes to put them live (pull request to `master`), then a live retest. Still in Stage 1: 1.4 (fix 21) and 1.5 (fix 34). Fix list: 35 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 13:05 WAT - Steps 1.2 (fix 27) and 1.3 (fix 29) done in code on the work branch, not live yet
+- **Owner:** "Yes, continue with 1.2 and 1.3".
+- **Fix 27:** the Customs box total added "Duty Paid" and "Duty Not Paid" on top of the duty (duty counted twice). New helper `isChargeTotalField` in `artifacts/cost-analysis/src/lib/format.ts` skips them; used by `pages/containers/[id].tsx` and `pages/container-payments/index.tsx` (the same fault was on both pages). Same rule as the server's `BUDGET_CHARGE_FIELDS`. No screen test tool exists for the web app, so this is checked by typecheck/build now and by eye in the live retest.
+- **Fix 29:** the disbursement reconciliation report (`artifacts/api-server/src/routes/reports.ts`) added every number in a charge row, including the branch number and "Duty Paid". It now uses the shared cost-field sums (`sumShipping`, `sumCustoms`, ...). The automated test showed budget 500,148 without the fix (250,000 duty + 250,000 duty paid + branch id) and 250,000 with it.
+- **Test:** third check added to `container-duty-disbursed.integration.test.ts`.
+- **Checks (local throwaway database only):** typecheck PASS; unit tests 498 passed, 3 skipped; database tests 146 passed, 2 failed (the same old failures, fix 35); production build PASS.
+- **Not done:** not merged to `master`, live site unchanged, no live retest.
+- Next action: owner says yes to put Stage 1 (fixes 26, 27, 29) live: open a pull request to `master`, merge, check Railway deploys, then live retest of test steps 49-52 and 81. Step 1.4 (fix 21, check only) and 1.5 (fix 34, duty only on the Duty Payments page) remain in Stage 1.
 
 ## 2026-12-22 12:40 WAT - Owner approved; step 1.1 (fix 26) done in code on the work branch, not live yet
 - **Owner:** accepted the delivery/closing rule and the plan ("Yes, I accept"), so step 1.1 started. Owner asked whether everything is recorded: yes, in this file and the session summary.

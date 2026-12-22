@@ -35,6 +35,7 @@ import {
   formatCurrency, getStatusColor, getStatusLabel,
   STAGE_SECTION,
   getApprovalStatusColor, getApprovalStatusLabel, canEditSectionGranular,
+  isChargeTotalField,
 } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -858,7 +859,7 @@ function ChargeSectionForm({
 
   const allFields = Object.keys(schema.shape);
   const fields = allFields.filter(f => !isBuiltInFieldHidden(sectionSettings, sectionKey, f));
-  const baseTotal = fields.reduce((sum, field) => sum + Number(initialData?.[field] || 0), 0);
+  const baseTotal = fields.filter(isChargeTotalField).reduce((sum, field) => sum + Number(initialData?.[field] || 0), 0);
 
   const ngnEquivalent =
     usdAmount && exchangeRate && parseFloat(usdAmount) > 0 && parseFloat(exchangeRate) > 0

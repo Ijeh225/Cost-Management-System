@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 13:05 WAT: [Fixes 27 and 29 done in code](2026-12-21-railway-restore.md). Customs box no double duty; report budget counts real costs only. Not live yet.
+
 - Latest 2026-12-22 12:40 WAT: [Fix 26 done in code](2026-12-21-railway-restore.md). Duty payments now count as paid out on the container summary; new test passes; local checks pass. Not live yet.
 
 - Latest 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.

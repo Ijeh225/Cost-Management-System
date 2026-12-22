@@ -15,6 +15,8 @@ import { eq } from "drizzle-orm";
 
 // Fix 26 (2026-12-22 live test): duty paid on the Duty Payments page must count
 // as money paid out for the container's Customs section, net of reversals.
+// Fix 29: the disbursement reconciliation report budget must count only real cost
+// fields, not branchId or the duty paid / not paid split.
 
 const suffix = `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
 const password = "IntegrationPass123!";
@@ -52,6 +54,7 @@ beforeAll(async () => {
   containerId = container.id;
 
   await db.insert(customsChargesTable).values({
+    branchId,
     containerId,
     duty: "250000",
     dutyPaid: "250000",
@@ -98,5 +101,14 @@ describe("container money summary counts duty paid on the Duty Payments page", (
     const customs = res.body.sections.find((row: { section: string }) => row.section === "customs");
     expect(customs).toMatchObject({ budgeted: 250000, disbursed: 250000, variance: 0 });
     expect(res.body.totals).toMatchObject({ budgeted: 250000, disbursed: 250000, variance: 0 });
+  });
+
+  it("budgets the container in the disbursement reconciliation report from real cost fields only", async () => {
+    const res = await agent.get("/api/reports/disbursement-reconciliation").set("X-Branch-Id", String(branchId));
+    expect(res.status).toBe(200);
+    const row = res.body.rows.find((item: { containerId: number }) => item.containerId === containerId);
+    expect(row).toBeDefined();
+    expect(row.sections.customs).toMatchObject({ budgeted: 250000, disbursed: 250000, variance: 0 });
+    expect(row.totals).toMatchObject({ budgeted: 250000, disbursed: 250000, variance: 0 });
   });
 });

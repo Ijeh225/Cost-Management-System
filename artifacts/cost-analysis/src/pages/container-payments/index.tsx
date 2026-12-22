@@ -27,7 +27,7 @@ import {
 } from "@workspace/api-client-react";
 import { useAuth } from "@/components/layout/auth-provider";
 import { useToast } from "@/hooks/use-toast";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, isChargeTotalField } from "@/lib/format";
 import { BranchChip } from "@/components/layout/branch-chip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -100,7 +100,7 @@ function SectionPanel({
   const extraTotal = sectionExtras.reduce((s, r) => s + r.amount, 0);
 
   const fields = Object.keys(schema.shape).filter(f => !isBuiltInFieldHidden(sectionSettings, sectionKey, f));
-  const baseTotal = fields.reduce((sum, f) => sum + Number(initialData?.[f] || 0), 0);
+  const baseTotal = fields.filter(isChargeTotalField).reduce((sum, f) => sum + Number(initialData?.[f] || 0), 0);
   const chargedTotal = baseTotal + extraTotal;
 
   const paid = sectionPayment?.paid ?? 0;

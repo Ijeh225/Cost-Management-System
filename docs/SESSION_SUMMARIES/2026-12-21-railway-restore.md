@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 13:05 WAT - Steps 1.2 and 1.3 done in code
+- Owner said continue with 1.2 and 1.3.
+- Done: Customs box no longer adds Duty Paid / Not Paid (container page and Container Payments page); reconciliation report budget counts only real costs (was 500,148 instead of 250,000 in the test). Checks pass locally (same 2 old failures).
+- Not done: not live, no live retest.
+- Next action: owner's yes to put Stage 1 fixes 26, 27, 29 live, then live retest.
+
 ## 2026-12-22 12:40 WAT - Step 1.1 (fix 26) done in code
 - Owner approved the plan and the delivery/closing rule; asked if all is recorded (yes: PROJECT_STATE and this session summary).
 - Done: duty payments now count as Customs paid on the container summary and reconciliation; new automated test; typecheck, unit tests, database tests (2 old failures, not caused by this) and build checked locally.

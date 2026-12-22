@@ -98,6 +98,15 @@ export function getStatusLabel(status: string): string {
 
 export const PHASE1_STATUSES = WORKFLOW_STAGES;
 
+// Duty paid / not paid only show how the assessed duty is split. They are not
+// extra costs, so section totals must skip them (same rule as the server's
+// BUDGET_CHARGE_FIELDS). Counting them added the duty a second time.
+const DUTY_STATUS_FIELDS: ReadonlySet<string> = new Set(["dutyPaid", "dutyNotPaid"]);
+
+export function isChargeTotalField(field: string): boolean {
+  return !DUTY_STATUS_FIELDS.has(field);
+}
+
 export type DutyPaymentStatus = "paid" | "partial" | "unpaid" | "not_assessed";
 
 export function getDutyPaymentStatus(customs: {
