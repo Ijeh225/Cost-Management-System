@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-22 22:05 WAT - Fix 45 built
+- Owner said yes. Job page Mark as Closed greyed with the reason until return date + container card number. Going live.
+
 ## 2026-12-22 21:55 WAT - Mark as Closed still showing (fix 45)
 - Owner: the button still shows. Found on the job page (desk is greyed). Server already refuses. Proposed: grey it with the reason. Waiting for yes.
 

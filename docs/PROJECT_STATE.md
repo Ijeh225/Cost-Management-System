@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 21:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 37-44 live (version `fa55249`). Owner found the job page Mark as Closed button still active before the empty return: fix 45 proposed (screen only), waiting for yes; then step 2.3 (fix 3). Fix list: 45 items.
+**Next step.** Fix 45 (job page Mark as Closed greyed until the empty is returned) built; going live and retest; then step 2.3 (fix 3). Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 22:05 WAT - Fix 45 built (owner yes)
+- Job page bottom card: while the job is at Delivery and the return date or container card number is missing, "Mark as Closed" is greyed and the card says "Waiting for empty return to shipping line: enter the return date and container card (EIR) number in Delivery Execution." Screen only. Typecheck and build pass.
+- Next action: merge, deploy, live retest with a test job at Delivery.
 
 ## 2026-12-22 21:55 WAT - Owner: "Mark as Closed" button still showing (fix 45, check only)
 - Owner reported the Mark as Closed button still shows. Checked: the Delivery desk button is greyed (step 2.2b), but the **job page** (`pages/operations/[id].tsx`, bottom card) still shows "Mark as Closed" enabled with "This job is ready", even before the empty is returned. The server refuses it (409), so a job cannot really close, but the button is misleading.

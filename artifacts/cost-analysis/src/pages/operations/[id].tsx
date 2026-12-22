@@ -1524,6 +1524,9 @@ function OperationalForm({
           ? DEPT_SUBMIT_LABELS[deptRole]?.[container.status]
           : undefined;
         const isClose = container.status === "delivery";
+        // Fix 45: like the Delivery desk, closing waits for the empty's return to the
+        // shipping line (date + container card number). The server refuses it too.
+        const waitingForEmptyReturn = isClose && !(container.emptyReturnDate && emptyReturnInfo.emptyReturnEir?.trim());
         const isFinalDept = !!deptLabel;
         const cardBorder = isClose
           ? "border-emerald-500/30 bg-emerald-500/5"
@@ -1537,7 +1540,9 @@ function OperationalForm({
           : "";
         const buttonLabel = deptLabel ?? nextStageLabel;
         const cardTitle = deptLabel ?? "Advance to Next Stage";
-        const cardDesc = deptLabel
+        const cardDesc = waitingForEmptyReturn
+          ? "Waiting for empty return to shipping line: enter the return date and container card (EIR) number in Delivery Execution."
+          : deptLabel
           ? `This job is ready. Confirm to send it to the next department.`
           : (
             <>
@@ -1552,16 +1557,16 @@ function OperationalForm({
             </>
           );
         return (
-          <Card className={`backdrop-blur-sm ${cardBorder}`}>
+          <Card className={`backdrop-blur-sm ${waitingForEmptyReturn ? "border-amber-500/30 bg-amber-500/5" : cardBorder}`}>
             <CardContent className="pt-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold text-foreground">{cardTitle}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{cardDesc}</p>
+                  <p className={`text-xs mt-0.5 ${waitingForEmptyReturn ? "text-amber-400" : "text-muted-foreground"}`} data-testid={waitingForEmptyReturn ? "close-waiting-empty-return" : undefined}>{cardDesc}</p>
                 </div>
                 <Button
                   onClick={handleAdvance}
-                  disabled={advanceMutation.isPending}
+                  disabled={advanceMutation.isPending || waitingForEmptyReturn}
                   className={`gap-2 shrink-0 ${btnClass}`}
                 >
                   {advanceMutation.isPending ? (
