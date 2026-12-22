@@ -1,5 +1,11 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 20:55 WAT - Fixes 38-42 retest (Stage Actions box)
+- Version `9c55c85`. Test job FTCU1222002 (id 46) created; job 45 (closed), job 26 (documentation) used.
+- PASS: note cleared on stage change with history; closed job box hidden, note change refused 409, card correction 200; days in stage 111d after a save today.
+- Not clicked live: Delivery Execution delay reason. FAIL found (older): Stage Actions Save Changes saves nothing (fix 43).
+- Evidence: `docs/evidence/2026-12-22-fixes38-42-live-retest.json`.
+
 ## 2026-12-22 19:20 WAT - Fix 37 retest: document upload (container card)
 - Railway storage secret corrected (settings only). As the Delivery & Transport test user: container card upload to job 45 returned 201 (doc 16), opens 200 with the same file. PASS.
 - Limit: sent the same request as the button from the user's browser, because job 45 was already closed.

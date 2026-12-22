@@ -1,0 +1,84 @@
+{
+ "title": "Fixes 38-42 live retest",
+ "time": "2026-12-22 20:55 WAT",
+ "version": "9c55c85 (PR 5)",
+ "test_job_created": "FTCU1222002 (id 46), BL FIX38-RETEST-20261222, Lagos, TEST data; now at documentation",
+ "api_steps": [
+  {
+   "step": "owner verifies job 46",
+   "code": 200,
+   "detail": "registered"
+  },
+  {
+   "step": "owner writes follow-up note at registered",
+   "code": 200,
+   "detail": {
+    "stageOwner": "TEST Docs Officer",
+    "nextAction": "TEST chase PAAR",
+    "nextActionDueDate": "2026-12-23T00:00:00.000Z",
+    "delayReason": "TEST waiting for customs portal"
+   }
+  },
+  {
+   "step": "owner moves job to documentation",
+   "code": 200,
+   "detail": {
+    "status": "documentation",
+    "stageOwner": null,
+    "nextAction": null,
+    "nextActionDueDate": null,
+    "delayReason": null,
+    "stageEnteredAt": "2026-12-22T14:26:01.311Z"
+   }
+  },
+  {
+   "step": "history keeps old note",
+   "code": 200,
+   "detail": [
+    "Moved from registered to documentation; cleared delay reason \"TEST waiting for customs portal\", stage owner \"TEST Docs Officer\", next action \"TEST chase PAAR\""
+   ]
+  },
+  {
+   "step": "closed job 45: change delay reason",
+   "code": 409,
+   "detail": {
+    "error": "This job is closed. Stage owner, next action, due date and delay reason can no longer be changed.",
+    "code": "JOB_CLOSED"
+   }
+  },
+  {
+   "step": "closed job 45: re-save container card number (correction still allowed)",
+   "code": 200,
+   "detail": ""
+  },
+  {
+   "step": "job 26 stage entered (for days-in-stage check)",
+   "code": 200,
+   "detail": {
+    "status": "documentation",
+    "stageEnteredAt": "2026-09-01T15:45:45.265Z",
+    "updatedAt": "2026-09-01T16:08:34.753Z"
+   }
+  }
+ ],
+ "browser": {
+  "closed_job_45": {
+   "current_stage_actions_box": 0,
+   "save_changes_button": 0,
+   "container_closed_card": 1
+  },
+  "job_26_days_in_stage": "111d in stage after a save today (stage entered 2026-09-01; updatedAt 2026-12-22) - old count would show 0d"
+ },
+ "result": {
+  "38_closed_job_box_hidden": "PASS",
+  "38_closed_job_note_refused": "PASS (409 JOB_CLOSED); container card correction still 200",
+  "39_40_note_cleared_on_stage_change_with_history": "PASS",
+  "41_days_in_stage": "PASS",
+  "42_delivery_delay_reason": "NOT CLICKED LIVE (no open job at Delivery); server path proven by PATCH delayReason 200 and the automated tests",
+  "AI_label": "not checked live"
+ },
+ "new_findings": [
+  "Fix 43 (High, older fault): the Current Stage Actions Save Changes button sends the note with PUT /containers/:id, which ignores stage owner, next action, due date and delay reason; it shows 'Workflow updated' but saves nothing. Found when a typed note on job 26 did not stay (only an empty update_container history row was written).",
+  "Fix 44 (Low): the owner's Verify step (pending_verification -> registered) does not set the stage-entered time."
+ ]
+}

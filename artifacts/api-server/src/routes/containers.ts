@@ -1378,9 +1378,12 @@ router.post("/containers/:id/verify", requireAuth, async (req: AuthRequest, res)
         verifiedAt: new Date(),
         verifiedBy: req.user!.id,
         updatedAt: new Date(),
+        // Fix 44: verifying moves the job to Registered, so start that stage fresh.
+        ...freshStageFollowUp(),
       })
       .where(eq(containersTable.id, id))
       .returning();
+    await recordClearedFollowUp(db, existing, req.user!.id, "registered");
     await db.insert(auditLogTable).values({
       containerId: id,
       branchId: existing.branchId,

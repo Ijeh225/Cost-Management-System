@@ -115,6 +115,21 @@ describe("stage follow-up note (stage owner, next action, due date, delay reason
     expect(cleared?.reason).toContain("Docs Officer A");
   });
 
+  it("starts the Registered stage fresh when a job is verified (fix 44)", async () => {
+    const [created] = await db.insert(containersTable).values({
+      branchId, customerName: "Stage Followup QA", containerNumber: `ISFV${suffix.slice(-7)}`, blNumber: `ISF-VER-BL-${suffix}`,
+      status: "pending_verification", verificationOfficerIds: JSON.stringify([userIds[1]]),
+      stageEnteredAt: new Date("2026-11-01T00:00:00Z"), delayReason: "TEST waiting for customer papers",
+    }).returning({ id: containersTable.id });
+    containerIds.push(created.id);
+    const res = await send(admin, "post", `/api/containers/${created.id}/verify`);
+    expect(res.status).toBe(200);
+    const row = await job(created.id);
+    expect(row.status).toBe("registered");
+    expect(row.delayReason).toBeNull();
+    expect(new Date(row.stageEnteredAt!).getTime()).toBeGreaterThan(new Date("2026-12-01T00:00:00Z").getTime());
+  });
+
   it("refuses to change the follow-up note of a closed job but still allows delivery record corrections", async () => {
     const res = await send(admin, "patch", `/api/containers/${adminJobId}`, { delayReason: "late note" });
     expect(res.status).toBe(409);

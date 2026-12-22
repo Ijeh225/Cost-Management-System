@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import {
   useGetContainer,
-  useUpdateContainer,
   useAdvanceContainerStatus,
   useGetContainerAuditLog,
   useUpdatePaar,
   useUpdateDeliveryExecution,
+  useUpdateStageFollowUp,
   useStageAction,
   type Container,
 } from "@workspace/api-client-react";
@@ -514,7 +514,7 @@ function TerminalStageTracker({
   advanceMutation: ReturnType<typeof useAdvanceContainerStatus>;
   toast: ReturnType<typeof import("@/hooks/use-toast").useToast>["toast"];
 }) {
-  const updateMutation  = useUpdateContainer();
+  const updateMutation  = useUpdateStageFollowUp(); // fix 43: PATCH saves the note
   const stageActionMut  = useStageAction();
   const isFinalRelease  = container.status === "final_release";
 
@@ -826,7 +826,7 @@ function OperationalForm({
   deptScope: string | null;
 }) {
   const { toast } = useToast();
-  const updateMutation = useUpdateContainer();
+  const updateMutation = useUpdateStageFollowUp(); // fix 43: PATCH saves the note
   const advanceMutation = useAdvanceContainerStatus();
 
   const [stageOwner, setStageOwner] = useState(container.stageOwner ?? "");
