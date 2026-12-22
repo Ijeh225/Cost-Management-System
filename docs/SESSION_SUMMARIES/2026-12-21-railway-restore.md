@@ -1,5 +1,23 @@
 # Railway Outage and Restore
 
+## 2026-12-22 15:50 WAT - Step 2.1 done in code
+- Owner approved the 2.1 plan.
+- Done: desk list keeps the real stage; Terminal button "Move to Gate-In" uses the proper door; job listed once; Gate screen follows the server rule and names missing releases; new Terminal Manager test; local checks pass (same 2 old failures).
+- Not done: not live; live retest with a fresh test job.
+- Next action: owner's yes to go live.
+
+## 2026-12-22 15:20 WAT - Step 2.1 check
+- Owner said start Stage 2 with 2.1.
+- Found: desk list labels a released job "gate_in" while it is really at Transire, so the Terminal button asks to skip stages (refused); Gate screen rule stricter than the server's.
+- Proposed (not done): real status kept; "Move to Gate-In" button uses the proper server door; Gate screen follows the server rule and names missing releases.
+- Next action: owner's yes.
+
+## 2026-12-22 14:55 WAT - Steps 1.4 + 1.5 live; Stage 1 complete
+- Owner said put 1.4 and 1.5 live.
+- Done: pull request 2 merged (2f940ae), deployed; c26 repaired (not paid 1 -> 0); typed Duty Paid ignored live; notices and locks seen on both screens.
+- Stage 1 complete (fixes 26, 27, 29, 21, 34, 36).
+- Next action: owner's yes to start Stage 2, step 2.1.
+
 ## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 done in code
 - Owner approved the plan.
 - Done: server ignores typed Duty Paid / Not Paid and works Not Paid out; Customs payments no longer change Duty Paid; duty lines read-only with a link on both pages; 3 new tests (fail on old code, pass now); local checks pass (same 2 old failures).

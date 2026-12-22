@@ -1,5 +1,11 @@
 # Session Summaries
 
+- Latest 2026-12-22 15:50 WAT: [Step 2.1 done in code](2026-12-21-railway-restore.md). Released jobs can reach Gate-In from the desks. Not live yet.
+
+- Latest 2026-12-22 15:20 WAT: [Step 2.1 check done](2026-12-21-railway-restore.md). Cause of the stuck job found; plan waiting for yes.
+
+- Latest 2026-12-22 14:55 WAT: [Stage 1 complete](2026-12-21-railway-restore.md). Fixes 21, 34, 36 live and retested (2f940ae); c26 repaired.
+
 - Latest 2026-12-22 14:25 WAT: [Steps 1.4 + 1.5 done in code](2026-12-21-railway-restore.md). Duty paid changes only on the Duty Payments page. Not live yet.
 
 - Latest 2026-12-22 13:55 WAT: [Step 1.4 check done](2026-12-21-railway-restore.md). Duty Paid can be typed or changed by Customs payments (fix 36); plan for 1.4 + 1.5 waiting for yes.

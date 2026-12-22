@@ -30,6 +30,12 @@ const STAGE_SUBMIT_LABEL: Record<string, string> = {
   final_release: "Submit to Delivery",
 };
 
+// A pull-out-released job is listed under Gate-In before it really gets there.
+// Its real stage comes from `actualStatus`; the list's `status` is the group.
+function needsMoveToGateIn(c: { stage: string; status: string; actualStatus?: string }): boolean {
+  return c.stage === "gate_in" && (c.actualStatus ?? c.status) !== "gate_in";
+}
+
 const STAGE_NEXT_STATUS: Record<string, string> = {
   gate_in: "examination",
   examination: "final_release",
@@ -299,7 +305,7 @@ export default function TerminalWorkspace() {
   }, {});
 
   const handleSubmit = (container: (typeof filtered)[0]) => {
-    const targetStatus = container.stage === "gate_in" && container.status !== "gate_in"
+    const targetStatus = needsMoveToGateIn(container)
       ? "gate_in"
       : STAGE_NEXT_STATUS[container.stage] ?? container.stage;
     advance.mutate({ id: container.id, status: targetStatus }, {
@@ -415,7 +421,7 @@ export default function TerminalWorkspace() {
                                 disabled={advance.isPending}
                               >
                                 <SendHorizonal className="w-3 h-3" />
-                                {stage === "gate_in" && c.status !== "gate_in" ? "Move to Gate-In" : STAGE_SUBMIT_LABEL[stage]}
+                                {needsMoveToGateIn(c) ? "Move to Gate-In" : STAGE_SUBMIT_LABEL[stage]}
                               </Button>
                             </div>
                           </Card>

@@ -7,7 +7,10 @@ export type PipelineContainer = {
   containerNumber: string;
   blNumber: string;
   customerName: string;
+  /** Desk group the entry is listed under (may differ from the real stage). */
   status: string;
+  /** The container's real stage. */
+  actualStatus?: string;
   updatedAt: string;
   daysInStage: number;
   assignedStaffName: string | null;

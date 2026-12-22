@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 14:25 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:50 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `b61d6db` (Stage 1 fixes 26, 27, 29), deployed 2026-12-22. Site answers (200).
+- Running version: commit `2f940ae` (Stage 1 complete: fixes 26, 27, 29, 21, 34, 36), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,35 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 steps 1.1-1.3 are live and retested (version `b61d6db`). Steps 1.4 + 1.5 (fixes 21, 34, 36: duty paid changes only on the Duty Payments page) are done in code and passed local checks, **not live yet**. Next: owner's yes to put them live, then repair c26 and retest live. Fix list: 36 items.
+**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 step 2.1 (fixes 17, 19: released job stuck before Gate-In) is done in code and passed local checks, **not live yet**. Next: owner's yes to put it live, then a live retest with a fresh test job. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 15:50 WAT - Step 2.1 (fixes 17, 19) done in code on the work branch, not live yet
+- **Owner:** "Yes, I approve the plan for step 2.1, go ahead".
+- **Server (`routes/containers.ts`, desk list):** every entry now carries `actualStatus` (the real stage); the Gate-In group copy is added only while the real stage is before Gate-In, so a job is never listed twice. Client type `PipelineContainer.actualStatus` added in `lib/api-client-react/src/containers.ts`.
+- **Terminal desk (`pages/workspace/terminal.tsx`):** uses the real stage, so a released job not yet at Gate-In shows "Move to Gate-In" and is sent to Gate-In (the server's existing Terminal Manager door) instead of an illegal jump to Examination.
+- **Gate screen (`pages/gate/index.tsx`):** "Record Gate-In" follows the server rule (PAAR + four releases, no later gate events, not at delivery/closed) and shows "Gate-In not available yet. Waiting for: ..." when blocked.
+- **Test:** new `desk-gate-in.integration.test.ts` as a Terminal Manager (not Admin): job listed once with real stage; jump to Examination refused; Move to Gate-In 200; still listed once. Two checks fail on the old code (wrong stage label, listed twice) and all pass now.
+- **Checks (local throwaway database):** typecheck PASS; unit 498 passed, 3 skipped; database 153 passed, 2 failed (same old fix 35); build PASS. Screens have no automatic tester: checked in the live retest.
+- **Not done:** not live; live retest with a fresh test job through the desks.
+- Commit: `72151cd` (work branch).
+- Next action: owner's yes to put step 2.1 live.
+
+## 2026-12-22 15:20 WAT - Step 2.1 check done (fixes 17, 19); plan waiting for owner yes
+- **Owner:** "Yes, start Stage 2 with step 2.1".
+- **Cause found (read-only):** the server's desk list (`GET` pipeline in `routes/containers.ts`) copies a pull-out-released job into the Gate-In group and labels its status "gate_in" even when its real status is still e.g. "transire_processing". The Terminal desk (`pages/workspace/terminal.tsx`) therefore thinks it is already at Gate-In and asks to jump to Examination, which the server refuses as stage skipping (403). The server already has a proper door (Terminal Manager may move a pull-out-released, fully released job to Gate-In); the button just never uses it. The same copy can also show a job twice once it really is at Gate-In.
+- The Gate screen (`pages/gate/index.tsx`) allows Gate-In only for 5 statuses (not Transire or Terminal), while the server correctly allows it for any status before delivery once PAAR and the four releases are done.
+- **Proposed (not done):** keep the real status in the desk list; Terminal button says "Move to Gate-In" and uses the proper door for such jobs; no duplicate card; Gate screen follows the server rule and says which releases are still missing; automated tests; then owner's yes to go live and a live retest with a fresh test job.
+- Next action: owner's yes to this plan.
+
+## 2026-12-22 14:55 WAT - Steps 1.4 + 1.5 LIVE and retested; Stage 1 complete
+- **Owner:** "Yes, put steps 1.4 and 1.5 live now".
+- **Deploy:** pull request https://github.com/Ijeh225/Cost-Management-System/pull/2 merged as `2f940ae`; Railway SUCCESS; site 200.
+- **c26 repair (test data, owner approved in the plan):** re-saved its Customs box with the same values; stored Duty Not Paid 1 -> 0 (duty 100, paid 100); other fields unchanged; containers list now shows 0.
+- **Live retest:** typed Duty Paid 999,999 / Not Paid 5 sent on c26 were ignored (stored stays 100 / 0). Container page Customs shows the "Pay duty on the Duty Payments page" notice; Container Payments Customs shows the notice, Duty locked, Valuation still typeable. Duty Paid / Not Paid boxes are hidden by the company's section settings; if shown they are locked. Fix 36 (Customs payment no longer changes Duty Paid) proved by the automated test; no live Customs payment was made, to avoid adding test money records.
+- Result: fixes 21, 34, 36 PASS. **Stage 1 of the fix plan is complete.** Evidence `docs/evidence/2026-12-22-stage1-duty-rules-live-retest.json`.
+- Next action: Stage 2 (jobs that get stuck): 2.1 fixes 17+19 (released job cannot reach Gate-In without an Admin), 2.2 fix 30 (delivery date), 2.2b fix 33 (close only after empty return), 2.3 fix 3. Explain each and get the owner's yes before code changes.
 
 ## 2026-12-22 14:25 WAT - Steps 1.4 + 1.5 (fixes 21, 34, 36) done in code on the work branch, not live yet
 - **Owner:** "Yes, I approve the plan, go ahead".

@@ -50,7 +50,26 @@ type SelectedContainer = {
   gateOutDate: string | null;
   emptyGateInDate: string | null;
   emptyGateOutDate: string | null;
+  paarNumber: string | null;
+  paarReleasedAt: string | null;
+  transireReleasedAt: string | null;
+  doReleasedAt: string | null;
+  tdoReleasedAt: string | null;
+  pulloutReleasedAt: string | null;
 };
+
+// Same rule as the server's Gate-In check (getFinalWorkflowMissingStages and
+// gateEventError): PAAR plus the four releases, before delivery (fix 17).
+function missingGateInReleases(c: SelectedContainer): string[] {
+  const missing: string[] = [];
+  if (!c.paarNumber?.trim() || !c.paarReleasedAt) missing.push("Documentation / PAAR");
+  if (!c.transireReleasedAt) missing.push("Transire release");
+  if (!c.doReleasedAt) missing.push("Shipping / DO release");
+  if (!c.tdoReleasedAt) missing.push("Terminal / TDO release");
+  if (!c.pulloutReleasedAt) missing.push("Pullout release");
+  return missing;
+}
+const GATE_IN_TOO_LATE = new Set(["delivery", "empty_return", "closed"]);
 
 export default function GatePage() {
   const { isAdmin, isSecurityUser } = useAuth();
@@ -117,6 +136,12 @@ export default function GatePage() {
       gateOutDate: c.gateOutDate ?? null,
       emptyGateInDate: c.emptyGateInDate ?? null,
       emptyGateOutDate: c.emptyGateOutDate ?? null,
+      paarNumber: c.paarNumber ?? null,
+      paarReleasedAt: c.paarReleasedAt ?? null,
+      transireReleasedAt: c.transireReleasedAt ?? null,
+      doReleasedAt: c.doReleasedAt ?? null,
+      tdoReleasedAt: c.tdoReleasedAt ?? null,
+      pulloutReleasedAt: c.pulloutReleasedAt ?? null,
     });
     setSearch(c.containerNumber);
     setShowDropdown(false);
@@ -185,9 +210,17 @@ export default function GatePage() {
     window.open(`/api/containers/gate-log?${qs}`, "_blank");
   };
 
-  const canGateIn = selected
-    ? !selected.gateInDate && ["shipping", "pull_out", "gate_in", "examination", "final_release"].includes(selected.status)
-    : false;
+  const gateInMissing = selected ? missingGateInReleases(selected) : [];
+  const gateInBlockedReason = !selected || selected.gateInDate
+    ? null
+    : (selected.gateOutDate || selected.emptyGateInDate || selected.emptyGateOutDate)
+      ? "Later gate events already exist."
+      : GATE_IN_TOO_LATE.has(selected.status)
+        ? "This job has already moved to delivery or completion."
+        : gateInMissing.length
+          ? `Waiting for: ${gateInMissing.join(", ")}`
+          : null;
+  const canGateIn = !!selected && !selected.gateInDate && gateInBlockedReason === null;
   const canGateOut = selected ? !!selected.gateInDate && !selected.gateOutDate : false;
   // Empty gate events: only available after gate-out (container delivered and left)
   const canEmptyGateIn = selected ? !!selected.gateOutDate && !selected.emptyGateInDate : false;
@@ -366,6 +399,11 @@ export default function GatePage() {
               )}
 
               {/* Action buttons */}
+              {canOperate && gateInBlockedReason && (
+                <p className="text-xs text-amber-400" data-testid="gate-in-blocked-reason">
+                  Gate-In not available yet. {gateInBlockedReason}
+                </p>
+              )}
               {canOperate && (
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
                   <Button
