@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 19:45 WAT - Stage Actions box check
+- Owner asked if Stage Owner / Next Action / Due Date / Delay Reason fit the delivery work. Checked read-only.
+- Fits in principle; Delivery stage uses its own box. 5 faults proposed as fixes 38-42 (closed job still editable, delay reason carries over, shared stage owner name, days-in-stage resets on save, no delay reason in Delivery Execution). Nothing changed.
+- Next action: owner decisions on 38-42.
+
 ## 2026-12-22 19:20 WAT - Fix 37 done: uploads work again
 - Owner said yes. Storage secret on Railway replaced with the bucket's real one (not shown or saved). App restarted fine.
 - Retest: container card upload as the transport test user 201, file opens 200. PASS.

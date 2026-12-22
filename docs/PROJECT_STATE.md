@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 19:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 19:45 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,20 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Steps 2.2 + 2.2b and the container card upload are live and retested (version `e6458f5`); document uploads fixed (fix 37, Railway storage key). Next: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"), waiting for the owner's yes. Fix list: 37 items.
+**Next step.** Steps 2.2 + 2.2b, container card upload and fix 37 live and retested (version `e6458f5`). Owner asked whether the "Current Stage Actions" box fits the work: checked, 5 faults proposed as fixes 38-42 (not done); waiting for owner decisions, then step 2.3 (fix 3). Fix list: 42 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 19:45 WAT - Owner question: does the "Current Stage Actions" box fit the work? (check only, no change)
+- Box = Stage Owner, Next Action, Next Action Due Date, Delay Reason, on the job page (`pages/operations/[id].tsx`). Used by Job Overview (next action, owner, due date; delay reason shown as a blocker), the AI assistant and overdue alerts.
+- Fits: during the Delivery stage the page shows the Delivery Execution box instead (truck, driver, place, delivered date, empty return due date, date returned to shipping line, container card). For the other stages the four fields are a normal follow-up note.
+- Faults found (proposed fixes 38-42, not done, need owner decisions):
+  - 38: after a job is Closed the box still shows with Save Changes (and the server still accepts edits to a closed job).
+  - 39: Delay Reason is not cleared when the job moves to the next stage (Next Action and Due Date are), so an old reason follows the job and shows as a blocker.
+  - 40: Stage Owner has its own box only for Transire, Shipping, Terminal and Pull-out; Documentation, Gate-In, Examination, Final Release and Delivery share one, so an earlier person's name carries forward; the AI assistant also labels it "Berthing owner".
+  - 41: "days in stage" on the job page counts from the last save, not from when the job entered the stage (the desks count correctly), so typing a note resets it to 0.
+  - 42: Delivery Execution has no Delay Reason / next action of its own (e.g. truck breakdown, consignee not ready).
+- Next action: owner's decisions on 38-42; then step 2.3.
 
 ## 2026-12-22 19:20 WAT - Fix 37 done: document uploads work again (owner yes)
 - Owner approved fixing the storage key. On Railway (production, app service) `DOCUMENT_STORAGE_SECRET_ACCESS_KEY` was set to the `app-documents` bucket's current secret, copied server-to-server (never shown or written; fingerprint now matches the bucket). Railway redeployed (deployment 7a8d76c7) SUCCESS. No code change; running code still `e6458f5`.
