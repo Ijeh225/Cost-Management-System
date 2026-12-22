@@ -852,6 +852,7 @@ function OperationalForm({
     emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
     emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
     emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
+    delayReason: container.delayReason ?? "",
     deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
     deliveredAtEstimated: container.deliveredAtEstimated ?? false,
   });
@@ -879,6 +880,7 @@ function OperationalForm({
       emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
       emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
       emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
+      delayReason: container.delayReason ?? "",
       deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
       deliveredAtEstimated: container.deliveredAtEstimated ?? false,
     });
@@ -929,6 +931,7 @@ function OperationalForm({
       emptyReturnDate: container.emptyReturnDate ? container.emptyReturnDate.slice(0, 10) : "",
       emptyReturnFrom: (emptyReturnInfo.emptyReturnFrom ?? "") as "" | "terminal" | "delivery_place",
       emptyReturnEir: emptyReturnInfo.emptyReturnEir ?? "",
+      delayReason: container.delayReason ?? "",
       deliveredAt: container.deliveredAt ? container.deliveredAt.slice(0, 10) : "",
       deliveredAtEstimated: container.deliveredAtEstimated ?? false,
     });
@@ -951,6 +954,7 @@ function OperationalForm({
         emptyReturnDate: dex.emptyReturnDate || null,
         emptyReturnFrom: dex.emptyReturnFrom || null,
         emptyReturnEir: dex.emptyReturnEir.trim() || null,
+        delayReason: dex.delayReason.trim() || null,
         deliveredAt: dex.deliveredAt || null,
         deliveredAtEstimated: dex.deliveredAtEstimated,
       });
@@ -988,7 +992,8 @@ function OperationalForm({
 
   const isDeptUser = isOperationsUser || isDocumentationUser || isAccountsUser || isTerminalManager || isDeliveryUser || isShippingUser || isTerminalUser || isPullOutUser;
   const isEditable = isAdmin || isDeptUser;
-  const daysInStage = daysAgo(container.updatedAt);
+  // Fix 41: count from when the job entered this stage (as the desks do), not from the last save.
+  const daysInStage = daysAgo((container as typeof container & { stageEnteredAt?: string | null }).stageEnteredAt ?? container.updatedAt);
   const isOverdue =
     nextActionDueDate && new Date(nextActionDueDate) < new Date();
 
@@ -1194,6 +1199,10 @@ function OperationalForm({
                     <Input value={dex.emptyReturnEir} onChange={e => setDex(d => ({ ...d, emptyReturnEir: e.target.value }))} placeholder="From the shipping line's container card" className="h-8 text-xs" data-testid="empty-return-eir" />
                   </div>
                 </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground flex items-center gap-1.5"><AlertTriangle className="w-3 h-3" /> Delay reason (optional)</Label>
+                  <Input value={dex.delayReason} onChange={e => setDex(d => ({ ...d, delayReason: e.target.value }))} placeholder="e.g. truck breakdown, consignee not ready to receive" className="h-8 text-xs" data-testid="delivery-delay-reason" />
+                </div>
                 <ContainerCardUpload containerId={container.id} />
                 <p className="text-[11px] text-muted-foreground">The job can be closed only after the empty is returned to the shipping line: enter the date and the container card (EIR) number, and upload the card. An empty brought back to the terminal does not close the job.</p>
                 <div className="flex items-center gap-3">
@@ -1225,7 +1234,7 @@ function OperationalForm({
                     </span>
                   )}
                 </div>
-                {(dex.truckNumber || dex.driverName || dex.dispatchOfficer || dex.deliveryLocation || dex.emptyReturnDueDate || dex.emptyReturnDate || dex.deliveredAt) ? (
+                {(dex.truckNumber || dex.driverName || dex.dispatchOfficer || dex.deliveryLocation || dex.emptyReturnDueDate || dex.emptyReturnDate || dex.deliveredAt || dex.delayReason) ? (
                   <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs">
                     {dex.truckNumber && (
                       <div className="flex items-center gap-1.5 text-muted-foreground">
@@ -1260,6 +1269,12 @@ function OperationalForm({
                         {dex.emptyReturnDate && <span className="text-green-400 font-medium">· Returned {new Date(dex.emptyReturnDate).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span>}
                       </div>
                     )}
+                    {dex.delayReason && (
+                      <div className="col-span-2 flex items-center gap-1.5 text-amber-400" data-testid="delivery-delay-summary">
+                        <AlertTriangle className="w-3 h-3 shrink-0" />
+                        <span>Delay: {dex.delayReason}</span>
+                      </div>
+                    )}
                     {dex.emptyReturnDate && (
                       <div className="col-span-2 flex items-center gap-1.5 text-muted-foreground" data-testid="empty-return-summary">
                         <Package className="w-3 h-3 shrink-0 text-green-400" />
@@ -1287,7 +1302,8 @@ function OperationalForm({
             )}
           </CardContent>
         </Card>
-      ) : (
+      ) : container.status === "closed" ? null : (
+      // Fix 38: a closed job has no next stage, so the follow-up box is not shown.
       <Card className="border-border/50 bg-card/40 backdrop-blur-sm">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">

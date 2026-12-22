@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 19:45 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 20:25 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Steps 2.2 + 2.2b, container card upload and fix 37 live and retested (version `e6458f5`). Owner asked whether the "Current Stage Actions" box fits the work: checked, 5 faults proposed as fixes 38-42 (not done); waiting for owner decisions, then step 2.3 (fix 3). Fix list: 42 items.
+**Next step.** Fixes 38-42 (Stage Actions box) built and tested; going live now, then live retest; then step 2.3 (fix 3). Fix list: 42 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 20:25 WAT - Fixes 38-42 built (owner yes: fix all five, then go live)
+- 38: closed jobs no longer show the Current Stage Actions box; the server refuses changes to stage owner / next action / due date / delay reason on a closed job (409 `JOB_CLOSED`). Delivery record corrections (e.g. container card number) still allowed.
+- 39 + 40: every stage change (status route, Gate-In move, Gate-In event, container update route, full-review close) now starts the follow-up note fresh: next action, due date, delay reason and the shared stage owner are cleared and `stage_entered_at` is set. Old values are saved in the audit history (`stage_followup_cleared`). Department owner fields (Transire, Shipping, Terminal, Pull-out) unchanged. AI assistant label "Berthing owner" renamed "Current stage owner".
+- 41: job page "days in stage" now counts from `stage_entered_at` (falls back to last update for old rows), like the desks.
+- 42: Delivery Execution has an optional "Delay reason" (uses the job's delay reason; shows as a blocker in Job Overview; cleared with history when the job closes).
+- No database change. New test `stage-followup.integration.test.ts` (2 tests; both fail on the old code). Unit 500 passed / 3 skipped; integration 160 passed + same 2 old failures 6A/6C; typecheck and build pass.
+- Next action: merge to master, deploy, live retest.
 
 ## 2026-12-22 19:45 WAT - Owner question: does the "Current Stage Actions" box fit the work? (check only, no change)
 - Box = Stage Owner, Next Action, Next Action Due Date, Delay Reason, on the job page (`pages/operations/[id].tsx`). Used by Job Overview (next action, owner, due date; delay reason shown as a blocker), the AI assistant and overdue alerts.

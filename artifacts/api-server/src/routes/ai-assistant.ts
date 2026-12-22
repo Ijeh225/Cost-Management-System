@@ -969,7 +969,7 @@ async function runApprovedTool(toolId: ToolId, req: AuthRequest, body: Record<st
     result.facts = [
       { label: "Customer", value: row.customerName }, { label: "Workflow status", value: row.status.replace(/_/g, " ") },
       { label: "ETA", value: dateOnly(row.eta) }, { label: "Berthing", value: row.berthed ? "Confirmed" : "Not confirmed" },
-      { label: "Berthing owner", value: row.stageOwner ?? "Unassigned" }, { label: "PAAR", value: row.paarNumber ?? "Not recorded" },
+      { label: "Current stage owner", value: row.stageOwner ?? "Unassigned" }, { label: "PAAR", value: row.paarNumber ?? "Not recorded" },
       { label: "Transire owner", value: stageOwnerFor("transire_processing", row) ?? "Unassigned" },
       { label: "Shipping owner", value: stageOwnerFor("shipping", row) ?? "Unassigned" },
       { label: "Terminal owner", value: stageOwnerFor("terminal", row) ?? "Unassigned" },

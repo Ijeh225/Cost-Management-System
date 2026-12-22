@@ -196,6 +196,7 @@ export type DeliveryExecutionFields = {
   emptyReturnDate?: string | null;
   emptyReturnFrom?: "terminal" | "delivery_place" | null;
   emptyReturnEir?: string | null;
+  delayReason?: string | null;
   deliveredAt?: string | null;
   deliveredAtEstimated?: boolean;
 };

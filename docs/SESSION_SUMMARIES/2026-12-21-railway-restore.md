@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-22 20:25 WAT - Fixes 38-42 built
+- Owner: fix all five, then go live. Built: closed job box hidden + server lock; follow-up note cleared on stage change with history; AI label; days in stage from stage entry; delivery delay reason. Tests pass (same 2 old failures).
+- Next: go live and retest.
+
 ## 2026-12-22 19:45 WAT - Stage Actions box check
 - Owner asked if Stage Owner / Next Action / Due Date / Delay Reason fit the delivery work. Checked read-only.
 - Fits in principle; Delivery stage uses its own box. 5 faults proposed as fixes 38-42 (closed job still editable, delay reason carries over, shared stage owner name, days-in-stage resets on save, no delay reason in Delivery Execution). Nothing changed.

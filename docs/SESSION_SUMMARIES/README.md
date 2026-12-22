@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 20:25 WAT: [Fixes 38-42 built](2026-12-21-railway-restore.md). Going live.
+
 - Latest 2026-12-22 19:45 WAT: [Stage Actions box check](2026-12-21-railway-restore.md). 5 faults proposed (fixes 38-42), waiting for owner.
 
 - Latest 2026-12-22 19:20 WAT: [Fix 37 done](2026-12-21-railway-restore.md). Document uploads work again; container card upload retested PASS.

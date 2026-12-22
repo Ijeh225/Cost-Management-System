@@ -1173,6 +1173,38 @@ function canAdvanceFromStage(req: AuthRequest, stage: string): boolean {
   return false;
 }
 
+// Fixes 39 and 40 (owner 2026-12-22): when a job moves to another stage, its
+// follow-up note starts fresh. Next action, due date, delay reason and the shared
+// stage owner belong to the stage being left; the old values are kept in the audit
+// history. Department stages (Transire, Shipping, Terminal, Pull-out) keep their
+// own owner fields.
+function freshStageFollowUp(now = new Date()) {
+  return { stageEnteredAt: now, nextAction: null, nextActionDueDate: null, delayReason: null, stageOwner: null };
+}
+
+type FollowUpExecutor = { insert: typeof db.insert };
+async function recordClearedFollowUp(
+  executor: FollowUpExecutor,
+  existing: { id: number; branchId: number; status: string; delayReason: string | null; stageOwner: string | null; nextAction: string | null },
+  userId: number,
+  nextStatus: string,
+) {
+  const parts = [
+    existing.delayReason?.trim() && `delay reason "${existing.delayReason.trim()}"`,
+    existing.stageOwner?.trim() && `stage owner "${existing.stageOwner.trim()}"`,
+    existing.nextAction?.trim() && `next action "${existing.nextAction.trim()}"`,
+  ].filter(Boolean);
+  if (!parts.length) return;
+  await executor.insert(auditLogTable).values({
+    containerId: existing.id,
+    branchId: existing.branchId,
+    userId,
+    action: "stage_followup_cleared",
+    section: "basic_info",
+    reason: `Moved from ${existing.status} to ${nextStatus}; cleared ${parts.join(", ")}`,
+  });
+}
+
 // Owner rule (2026-12-22, fix 33): a job is closed only when its empty is returned
 // to the shipping line, proven by the date and the container card (EIR) number.
 // An empty brought back to the terminal does not count. Applies to everyone.
@@ -1220,9 +1252,10 @@ router.patch("/containers/:id/status", requireAuth, async (req: AuthRequest, res
       if (readinessError) return res.status(409).json(readinessError);
 
       const [updated] = await db.update(containersTable)
-        .set({ status: "gate_in", updatedAt: new Date(), stageEnteredAt: new Date(), nextAction: null, nextActionDueDate: null })
+        .set({ status: "gate_in", updatedAt: new Date(), ...freshStageFollowUp() })
         .where(eq(containersTable.id, id))
         .returning();
+      await recordClearedFollowUp(db, existing, req.user!.id, "gate_in");
 
       await db.insert(auditLogTable).values({
         containerId: id,
@@ -1280,9 +1313,10 @@ router.patch("/containers/:id/status", requireAuth, async (req: AuthRequest, res
       }
     }
     const [updated] = await db.update(containersTable)
-      .set({ status: nextStatus, updatedAt: new Date(), stageEnteredAt: new Date(), nextAction: null, nextActionDueDate: null })
+      .set({ status: nextStatus, updatedAt: new Date(), ...freshStageFollowUp() })
       .where(eq(containersTable.id, id))
       .returning();
+    await recordClearedFollowUp(db, existing, req.user!.id, nextStatus);
     await db.insert(auditLogTable).values({
       containerId: id,
       branchId: existing.branchId,
@@ -1678,6 +1712,8 @@ for (const event of Object.keys(GATE_EVENTS) as GateEvent[]) {
         };
         if (event === "gate-in" && !["gate_in", "examination", "final_release"].includes(existing.status)) {
           updates.status = "gate_in";
+          Object.assign(updates, freshStageFollowUp(now));
+          await recordClearedFollowUp(tx, existing, req.user!.id, "gate_in");
         }
         // Empty Gate-Out only records the empty leaving the terminal. It is not the
         // return to the shipping line, which Delivery records with the container
@@ -1886,6 +1922,10 @@ router.put("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
         }
       }
       updates.status = status;
+      if (status !== existing.status) {
+        Object.assign(updates, freshStageFollowUp());
+        await recordClearedFollowUp(db, existing, req.user!.id, status);
+      }
     }
     if (assignedStaffId !== undefined) updates.assignedStaffId = assignedStaffId;
     if (clearingCharges !== undefined) updates.clearingCharges = String(clearingCharges);
@@ -1946,6 +1986,10 @@ router.patch("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
           return res.status(400).json({ error: `Invalid ${field} — expected ISO 8601 date format` });
         }
       }
+    }
+    // Fix 38: a closed job has no next stage, so its follow-up note cannot change.
+    if (existing.status === "closed" && [stageOwner, nextAction, nextActionDueDate, delayReason].some(v => v !== undefined)) {
+      return res.status(409).json({ error: "This job is closed. Stage owner, next action, due date and delay reason can no longer be changed.", code: "JOB_CLOSED" });
     }
     const VALID_EMPTY_RETURN_FROM = ["terminal", "delivery_place"];
     if (emptyReturnFrom !== undefined && emptyReturnFrom !== null && emptyReturnFrom !== "" && !VALID_EMPTY_RETURN_FROM.includes(emptyReturnFrom)) {
@@ -2506,7 +2550,8 @@ router.post("/containers/:id/sections/:section/approve", requireBranchAdminOrAbo
     if (section === "container_review") {
       // Full container review approval — advance status to closed
       if (container && container.status !== "closed") {
-        await db.update(containersTable).set({ status: "closed", updatedAt: new Date() }).where(eq(containersTable.id, id));
+        await db.update(containersTable).set({ status: "closed", updatedAt: new Date(), ...freshStageFollowUp() }).where(eq(containersTable.id, id));
+        await recordClearedFollowUp(db, container, user.id, "closed");
       }
     } else {
       // Auto-lock the section after approval
