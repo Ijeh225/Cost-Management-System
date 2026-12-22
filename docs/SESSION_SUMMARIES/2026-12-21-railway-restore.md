@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 18:05 WAT - Container card upload added
+- Owner: transport users (Delivery & Transport role) key in and upload the container card.
+- Added "Container card (EIR)" document type and an upload button in Delivery Execution; tested.
+- Owner said go live after adding it. Next: merge, deploy, live retest.
+
 ## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built (not live)
 - Owner explained EIR = "container card" and approved the EIR number as required to close.
 - Built: auto delivery date; close refused until return date + container card number (admins too); Empty Gate-Out no longer counts as returned; two new optional columns; Delivery Execution boxes; desk button greyed with reason.

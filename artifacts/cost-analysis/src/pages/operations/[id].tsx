@@ -54,6 +54,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { ContainerCardUpload } from "@/components/containers/ContainerCardUpload";
 
 const PIPELINE_STAGES = WORKFLOW_STAGES.filter(
   (s) => s.value !== "pending_verification"
@@ -1193,7 +1194,8 @@ function OperationalForm({
                     <Input value={dex.emptyReturnEir} onChange={e => setDex(d => ({ ...d, emptyReturnEir: e.target.value }))} placeholder="From the shipping line's container card" className="h-8 text-xs" data-testid="empty-return-eir" />
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground">The job can be closed only after the empty is returned to the shipping line: enter the date and the container card (EIR) number. An empty brought back to the terminal does not close the job.</p>
+                <ContainerCardUpload containerId={container.id} />
+                <p className="text-[11px] text-muted-foreground">The job can be closed only after the empty is returned to the shipping line: enter the date and the container card (EIR) number, and upload the card. An empty brought back to the terminal does not close the job.</p>
                 <div className="flex items-center gap-3">
                   <Switch checked={dex.offloadingConfirmed} onCheckedChange={v => setDex(d => ({ ...d, offloadingConfirmed: v }))} id="ops-offloading-switch" />
                   <Label htmlFor="ops-offloading-switch" className="text-xs cursor-pointer">Offloading Confirmed</Label>
@@ -1266,6 +1268,9 @@ function OperationalForm({
                           {" · "}Container card (EIR): {dex.emptyReturnEir ? <span className="text-foreground font-medium">{dex.emptyReturnEir}</span> : <span className="text-orange-400">not entered</span>}
                         </span>
                       </div>
+                    )}
+                    {dex.emptyReturnDate && (
+                      <div className="col-span-2"><ContainerCardUpload containerId={container.id} /></div>
                     )}
                     {dex.deliveredAt && (
                       <div className="col-span-2 flex items-center gap-1.5 text-muted-foreground">

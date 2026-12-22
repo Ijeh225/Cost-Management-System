@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 17:40 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 complete; step 2.1 live (version `f2f0080`). Steps 2.2 + 2.2b (delivery date saved; close only after empty returned to shipping line with container card/EIR number) built and tested on the work branch, NOT live yet: waiting for the owner's yes. Owner also asked for a container card upload; proposal waiting for yes. Fix list: 36 items.
+**Next step.** Steps 2.2 + 2.2b + container card upload approved by the owner and being put live; then a live retest. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 18:05 WAT - Container card upload added (owner yes); going live with 2.2 + 2.2b
+- Owner: the Delivery & Transport users (transporters) key in the container card number and upload the card, because the driver hands the card to them after returning the empty to the shipping line. In the app this is the existing job role "Delivery & Transport" (jobFunction `delivery`, Delivery desk).
+- Added document type `container_card` ("Container card (EIR)") to the existing job Documents (no database change: the type is stored as text). Added an "Upload container card" button (photo or PDF, max 20 MB) inside the Delivery Execution box; uploaded cards show as links there and in the job's Documents tab.
+- Test added in `document-readiness-api.test.ts` (container card accepted; unknown type refused). Unit 500 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass.
+- Upload is encouraged, not required to close (the number is required), as proposed.
+- Next action: merge to master, watch Railway, live retest.
 
 ## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built on the work branch (fixes 30, 33); not live yet
 - Owner approved the corrected plan with the container card (EIR) number required to close. Owner calls the EIR the "container card".

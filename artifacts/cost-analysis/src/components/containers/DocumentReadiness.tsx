@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export const DOCUMENT_TYPES = { bill_of_lading: "B/L", assessment: "Assessment", release: "Release",
-  permit: "Permit", receipt: "Receipt", other: "Other" };
+  permit: "Permit", receipt: "Receipt", container_card: "Container card (EIR)", other: "Other" };
 type Fields = { identifier: string; amount: string; date: string; text: string };
 type Review = { id: number; documentId: number; status: string; documentType: string; issuer: string;
   expiresOn: string | null; acceptedFields: string; notes: string; createdAt: string };
