@@ -70,6 +70,7 @@ and update these records after every piece of work.
 - **Test:** new `desk-gate-in.integration.test.ts` as a Terminal Manager (not Admin): job listed once with real stage; jump to Examination refused; Move to Gate-In 200; still listed once. Two checks fail on the old code (wrong stage label, listed twice) and all pass now.
 - **Checks (local throwaway database):** typecheck PASS; unit 498 passed, 3 skipped; database 153 passed, 2 failed (same old fix 35); build PASS. Screens have no automatic tester: checked in the live retest.
 - **Not done:** not live; live retest with a fresh test job through the desks.
+- Commit: `72151cd` (work branch).
 - Next action: owner's yes to put step 2.1 live.
 
 ## 2026-12-22 15:20 WAT - Step 2.1 check done (fixes 17, 19); plan waiting for owner yes
