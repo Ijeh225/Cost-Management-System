@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.
+
 - Latest 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.
 
 - Latest 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.

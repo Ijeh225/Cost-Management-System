@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 11:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 12:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The full live test is FINISHED (2026-12-22): 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done (report `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`). A step-by-step fix plan for all 32 faults is written: `docs/FIX_PLAN_2026-12-22.md` (proposal; nothing changed yet). Next: the owner approves the plan, says "yes" to step 1.1 (fix 26, duty not counted as paid out), and answers decisions D1-D7.
+**Next step.** The full live test is FINISHED (2026-12-22; report `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`). The fix plan `docs/FIX_PLAN_2026-12-22.md` now holds the owner's decisions (Company Profile settings, flexible price visibility, duty only on the Duty Payments page, block bank overdrafts, close only after empty return). Fix list: 34 items. Next: the owner confirms the delivery/close proposal and the accounting procedure (`docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md`), then says "yes" to step 1.1.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure proposed
+- **Decided Q1:** duty is paid only on the Duty Payments page; remove duty from the Customs part of Container Payments (plan step 1.5, fix 34). Suggestion accepted in principle: show duty there read-only with a link.
+- **Decided D3:** block any payment that would take a bank below zero (fix 18, plan step 5.2).
+- **Owner rule D4:** a job closes only after the empty container is returned to the shipper (via the terminal or straight from the delivery place). Proposed: delivery date saved when the Delivery desk marks delivered (fix 30); closing refused until empty return is recorded (new fix 33; test job 41 was closed before its empty returned).
+- **Done D6 (owner left it to the developer):** old test user "CLAUDE TEST Operations Staff" (id 18) turned off (200). Can be turned back on.
+- **D7:** owner asked for the right procedure; written `docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md` (two keys; who does what; daily, weekly, monthly; corrections; launch steps). Proposal, waiting for approval.
+- Fix list now 34 items. No code changed.
+- Next action: owner confirms the D4 proposal and the accounting procedure, then says "yes" to step 1.1.
 
 ## 2026-12-22 11:35 WAT - Owner answers D1, D2, D5; asks for plain explanations of D3, D4, D6, D7
 - **Decided D1:** the app serves many companies; build a Company Profile in Settings (name, address, phone, email, RC number, logo, app name shown in the app) used by every print. Don Climax is the first test company.

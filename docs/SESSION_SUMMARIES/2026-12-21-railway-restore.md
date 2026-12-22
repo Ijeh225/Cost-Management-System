@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure
+- Decided: duty only on the Duty Payments page (fix 34); block bank overdrafts (fix 18); job closes only after empty return to the shipper (new fix 33); old test user 18 turned off (done).
+- Proposed, not yet approved: delivery date saved at Delivery desk; accounting "two keys" procedure (docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md).
+- Next action: owner confirms the proposals and says yes to step 1.1.
+
 ## 2026-12-22 11:35 WAT - Owner answers D1, D2, D5
 - Decided: Company Profile settings for all prints and app name (D1); prices for Admin, Terminal Manager and Accounts plus a tick option (D2); keep test deposit (D5).
 - Explained again in plain words: Q1, D3, D4, D6, D7 (not yet answered). Fix plan steps 4.1 and 5.3 updated. No code changed.
