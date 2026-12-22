@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 14:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** **Stage 1 of the fix plan is complete** (6 fixes live and retested, version `2f940ae`, 2026-12-22). Next: Stage 2, jobs that get stuck (fixes 17+19, 30, 33, 3), starting with step 2.1 after the owner's yes. Fix list: 36 items.
+**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 started: step 2.1 (fixes 17, 19, released job stuck before Gate-In) is checked; plan waiting for the owner's yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 15:20 WAT - Step 2.1 check done (fixes 17, 19); plan waiting for owner yes
+- **Owner:** "Yes, start Stage 2 with step 2.1".
+- **Cause found (read-only):** the server's desk list (`GET` pipeline in `routes/containers.ts`) copies a pull-out-released job into the Gate-In group and labels its status "gate_in" even when its real status is still e.g. "transire_processing". The Terminal desk (`pages/workspace/terminal.tsx`) therefore thinks it is already at Gate-In and asks to jump to Examination, which the server refuses as stage skipping (403). The server already has a proper door (Terminal Manager may move a pull-out-released, fully released job to Gate-In); the button just never uses it. The same copy can also show a job twice once it really is at Gate-In.
+- The Gate screen (`pages/gate/index.tsx`) allows Gate-In only for 5 statuses (not Transire or Terminal), while the server correctly allows it for any status before delivery once PAAR and the four releases are done.
+- **Proposed (not done):** keep the real status in the desk list; Terminal button says "Move to Gate-In" and uses the proper door for such jobs; no duplicate card; Gate screen follows the server rule and says which releases are still missing; automated tests; then owner's yes to go live and a live retest with a fresh test job.
+- Next action: owner's yes to this plan.
 
 ## 2026-12-22 14:55 WAT - Steps 1.4 + 1.5 LIVE and retested; Stage 1 complete
 - **Owner:** "Yes, put steps 1.4 and 1.5 live now".
