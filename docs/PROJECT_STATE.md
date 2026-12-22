@@ -71,6 +71,7 @@ and update these records after every piece of work.
 - **Credit note and write-off (61-63) PASS:** INV-202612-002 150,000, CN-202612-001 20,000, write-off 130,000 (makes a non-cash Bad Debt expense id 16). Written-off print says DRAFT (fix 2 seen live).
 - **Expenses (64-65) PASS:** OHE-17 7,500 paid from Bank Two (12,500.50 -> 5,000.50); statement prints.
 - Prints use three different made-up company names (fix 1). Fix list now 27 items. Evidence: `docs/evidence/2026-12-21-full-e2e-part-im-payments-invoices.json`.
+- Commit: `12e4abd` (records only).
 - Next action: owner says whether to continue to Part N-O (accounting and reports) with step 52 kept for fixing, and decides about the extra deposit.
 
 ## 2026-12-21 22:27 WAT - Full live test Part H finished (owner override at step 42); steps 43-47 PASS
