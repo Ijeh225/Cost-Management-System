@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built (not live)
+- Owner explained EIR = "container card" and approved the EIR number as required to close.
+- Built: auto delivery date; close refused until return date + container card number (admins too); Empty Gate-Out no longer counts as returned; two new optional columns; Delivery Execution boxes; desk button greyed with reason.
+- Tests: 5 new (fail on old code, pass now); 2 older tests updated to the new rule; same 2 old failures 6A/6C.
+- Owner asked for a container card file upload; proposed adding a "Container card (EIR)" type to the existing Documents tab. Waiting for yes.
+- Next action: owner's yes to go live; decide on the upload.
+
 ## 2026-12-22 16:55 WAT - Owner correction on closing
 - Owner: empty back at the terminal is not closing; only return to the shipper (shipping line) closes the job.
 - Plan corrected (not done): terminal empty gate events no longer count as returned; closing needs "returned to shipping line" date + EIR number recorded by Delivery.

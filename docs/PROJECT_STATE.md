@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 17:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 1 complete; step 2.1 live and retested (version `f2f0080`). Steps 2.2 + 2.2b plan corrected by the owner (a job closes only when the empty is returned to the shipping line, not to the terminal); waiting for the owner's yes. Fix list: 36 items.
+**Next step.** Stage 1 complete; step 2.1 live (version `f2f0080`). Steps 2.2 + 2.2b (delivery date saved; close only after empty returned to shipping line with container card/EIR number) built and tested on the work branch, NOT live yet: waiting for the owner's yes. Owner also asked for a container card upload; proposal waiting for yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 17:40 WAT - Steps 2.2 + 2.2b built on the work branch (fixes 30, 33); not live yet
+- Owner approved the corrected plan with the container card (EIR) number required to close. Owner calls the EIR the "container card".
+- **Server:** marking goods Delivered saves today's date when none is entered (fix 30). A job cannot move to Closed (status route, container update route, and full container review approval) until the date returned to the shipping line AND the container card (EIR) number are recorded; applies to admins too (fix 33, code `EMPTY_NOT_RETURNED_TO_SHIPPING_LINE`). Empty Gate-Out at the terminal no longer fills the empty return date. Jobs already closed are not changed.
+- **Database:** two optional columns `containers.empty_return_from` (terminal / delivery_place) and `containers.empty_return_eir`, added at startup with `ADD COLUMN IF NOT EXISTS` (`lib/empty-return-schema.ts`) before the server starts.
+- **Screens:** Delivery Execution box now has "Date returned to shipping line", "Empty returned from" (Terminal / Delivery place) and "Container card (EIR) number". Delivery desk "Mark as Closed" is greyed with "Waiting for empty return to shipping line" until both are recorded.
+- **Tests:** new `delivery-close.integration.test.ts` (5 tests, all fail on the old code, all pass now). Two older tests updated to the owner's rule (admin close needs the return; Empty Gate-Out no longer sets the return date). Unit 499 passed / 3 skipped; integration 158 passed, 2 old failures 6A/6C (fix 35, unchanged); typecheck and build pass.
+- **Owner asked (not done):** a place to upload the container card file for each container. The job page Documents tab already uploads files; proposed: add a "Container card (EIR)" document type. Waiting for the owner's yes.
+- Next action: owner's yes to put 2.2 + 2.2b live (and decide on the container card upload).
 
 ## 2026-12-22 16:55 WAT - Owner correction: closed only when the empty is returned to the shipper (shipping line)
 - **Owner:** an empty returned back to the terminal does NOT close the job; a job is closed only when that empty is returned to the shipper.

@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 17:40 WAT: [Steps 2.2 + 2.2b built](2026-12-21-railway-restore.md). Close only after empty returned to the shipping line with container card number; tested, not live.
+
 - Latest 2026-12-22 16:55 WAT: [Owner correction on closing](2026-12-21-railway-restore.md). Job closes only when the empty is returned to the shipping line. Corrected plan waiting for yes.
 
 - Latest 2026-12-22 16:45 WAT: [Steps 2.2 + 2.2b check done](2026-12-21-railway-restore.md). Plan for delivery date and closing rule waiting for yes.

@@ -16,5 +16,7 @@ const { ensureInvoicePaymentReversalSchema } = await import("../lib/invoice-paym
 await ensureInvoicePaymentReversalSchema(pool);
 const { ensurePaymentClassificationSchema } = await import("../lib/payment-classification-schema.js");
 await ensurePaymentClassificationSchema(pool);
+const { ensureEmptyReturnSchema } = await import("../lib/empty-return-schema.js");
+await ensureEmptyReturnSchema(pool);
 const { ensureShipmentSchema } = await import("../lib/shipment-schema.js");
 await ensureShipmentSchema(pool);
