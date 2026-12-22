@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 12:40 WAT: [Fix 26 done in code](2026-12-21-railway-restore.md). Duty payments now count as paid out on the container summary; new test passes; local checks pass. Not live yet.
+
 - Latest 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.
 
 - Latest 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.

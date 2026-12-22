@@ -3019,7 +3019,7 @@ export default function ContainerDetail() {
                         <div className="flex justify-between items-center">
                           <span className="text-[11px] text-muted-foreground">Disbursed (Paid Out)</span>
                           <span className={`font-mono text-xs font-semibold ${totalDisbursed > 0 ? "text-red-400" : "text-muted-foreground/50"}`}>
-                            {totalDisbursed > 0 ? `-${formatCurrency(totalDisbursed)}` : "—"}
+                            {totalDisbursed > 0 ? formatCurrency(totalDisbursed) : "—"}
                           </span>
                         </div>
                         {stillToDisburse > 0 ? (

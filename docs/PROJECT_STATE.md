@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 12:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 12:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** The full live test is FINISHED (2026-12-22; report `docs/FULL_E2E_TEST_REPORT_2026-12-21.md`). The fix plan `docs/FIX_PLAN_2026-12-22.md` now holds the owner's decisions (Company Profile settings, flexible price visibility, duty only on the Duty Payments page, block bank overdrafts, close only after empty return). Fix list: 34 items. Next: the owner confirms the delivery/close proposal and the accounting procedure (`docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md`), then says "yes" to step 1.1.
+**Next step.** Fixing has started (plan `docs/FIX_PLAN_2026-12-22.md`). Step 1.1 (fix 26, duty not counted as paid out) is done in code on the work branch and passed the local checks, but it is **not live yet**. Next: the owner decides whether to put it live now or after steps 1.2 and 1.3 (suggested). Fix list: 35 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 12:40 WAT - Owner approved; step 1.1 (fix 26) done in code on the work branch, not live yet
+- **Owner:** accepted the delivery/closing rule and the plan ("Yes, I accept"), so step 1.1 started. Owner asked whether everything is recorded: yes, in this file and the session summary.
+- **Change (fix 26):** `artifacts/api-server/src/routes/container-expenses.ts` now adds the net duty from `duty_payment_transactions` (payments minus reversals) to the Customs "paid" figure in the container section totals and the container reconciliation. `artifacts/cost-analysis/src/pages/containers/[id].tsx` shows "Disbursed (Paid Out)" without a minus sign.
+- **New automated test:** `artifacts/api-server/src/tests/container-duty-disbursed.integration.test.ts` (payment, reversal, payment again must show 250,000 paid once, 0 outstanding). It fails without the fix (paid 0) and passes with it.
+- **Checks (local only, throwaway test database, never the live one):** typecheck PASS; unit tests 498 passed, 3 skipped; database tests 145 passed, 2 failed. The same 2 fail on the original code too (accounting 6A, 6C, plus an older clean-up error), so they are not caused by this fix (new fix 35, to check). Full production build PASS.
+- **Not done:** not merged to `master`, so the live site is unchanged; no live retest yet.
+- Next action: owner chooses to put 1.1 live now, or to continue with 1.2 (fix 27) and 1.3 (fix 29) first and put Stage 1 live together (suggested).
 
 ## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure proposed
 - **Decided Q1:** duty is paid only on the Duty Payments page; remove duty from the Customs part of Container Payments (plan step 1.5, fix 34). Suggestion accepted in principle: show duty there read-only with a link.

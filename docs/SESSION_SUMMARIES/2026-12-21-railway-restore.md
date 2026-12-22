@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 12:40 WAT - Step 1.1 (fix 26) done in code
+- Owner approved the plan and the delivery/closing rule; asked if all is recorded (yes: PROJECT_STATE and this session summary).
+- Done: duty payments now count as Customs paid on the container summary and reconciliation; new automated test; typecheck, unit tests, database tests (2 old failures, not caused by this) and build checked locally.
+- Not done: not live yet (needs the owner's yes to merge into master), no live retest.
+- Next action: owner chooses live now or after 1.2 and 1.3.
+
 ## 2026-12-22 12:05 WAT - Owner decisions Q1, D3, D4, D6; accounting procedure
 - Decided: duty only on the Duty Payments page (fix 34); block bank overdrafts (fix 18); job closes only after empty return to the shipper (new fix 33); old test user 18 turned off (done).
 - Proposed, not yet approved: delivery date saved at Delivery desk; accounting "two keys" procedure (docs/ACCOUNTING_PROCEDURE_PROPOSAL_2026-12-22.md).
