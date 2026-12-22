@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:30 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:50 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 37-45 live and retested (version `d2bdeeb`); every Mark as Closed button now waits for the empty's return to the shipping line. Next: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"), waiting for the owner's yes. Fix list: 45 items.
+**Next step.** Fixes 37-45 live (version `d2bdeeb`). Step 2.3 (fix 3, Branch Settings) checked and plan proposed (screen only); waiting for the owner's yes. Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 22:50 WAT - Step 2.3 (fix 3) checked; plan proposed
+- Cause confirmed: `pages/branch-settings/index.tsx` uses its own fetch helper that does not send the chosen branch (`X-Branch-Id`). For the owner (super admin) the server reads the branch only from that header (`GET/PATCH /my-branch`, `routes/branches.ts` 72/92), so it answers "Select a specific branch first" and the page shows "No branch assigned". Branch Admins work because the server uses their own branch.
+- Plan (screen only, no server or database change): use the app's shared request helper (`customFetch`, which already sends the chosen branch and the security token) for loading and saving; when the owner is on "All branches", show "Pick a branch at the top to see its settings" instead of "No branch assigned". Switching branch already reloads all data.
+- Test plan: typecheck/build; live as owner: pick Lagos, page shows Lagos settings; save with the same values (no real change); switch to All branches, see the pick-a-branch message.
+- Next action: owner's yes.
 
 ## 2026-12-22 22:30 WAT - Fix 45 LIVE and retested; fix 42 now clicked live
 - PR 7 merged (merge `d2bdeeb`), Railway deploy SUCCESS. Running version `d2bdeeb`.

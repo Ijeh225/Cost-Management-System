@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-22 22:50 WAT - Step 2.3 checked
+- Branch Settings page doesn't tell the server which branch the owner picked, so it says "No branch assigned". Plan: use the shared request helper; clearer message on All branches. Waiting for yes.
+
 ## 2026-12-22 22:30 WAT - Fix 45 live and retested
 - Live (d2bdeeb). Test job 47 moved to Delivery: job page close button greyed with reason, turned on after return date + container card. Delivery delay reason saved and shown (fix 42). PASS.
 - Next action: owner's yes for step 2.3.
