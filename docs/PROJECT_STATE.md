@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:50 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,19 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 started: step 2.1 (fixes 17, 19, released job stuck before Gate-In) is checked; plan waiting for the owner's yes. Fix list: 36 items.
+**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 step 2.1 (fixes 17, 19: released job stuck before Gate-In) is done in code and passed local checks, **not live yet**. Next: owner's yes to put it live, then a live retest with a fresh test job. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 15:50 WAT - Step 2.1 (fixes 17, 19) done in code on the work branch, not live yet
+- **Owner:** "Yes, I approve the plan for step 2.1, go ahead".
+- **Server (`routes/containers.ts`, desk list):** every entry now carries `actualStatus` (the real stage); the Gate-In group copy is added only while the real stage is before Gate-In, so a job is never listed twice. Client type `PipelineContainer.actualStatus` added in `lib/api-client-react/src/containers.ts`.
+- **Terminal desk (`pages/workspace/terminal.tsx`):** uses the real stage, so a released job not yet at Gate-In shows "Move to Gate-In" and is sent to Gate-In (the server's existing Terminal Manager door) instead of an illegal jump to Examination.
+- **Gate screen (`pages/gate/index.tsx`):** "Record Gate-In" follows the server rule (PAAR + four releases, no later gate events, not at delivery/closed) and shows "Gate-In not available yet. Waiting for: ..." when blocked.
+- **Test:** new `desk-gate-in.integration.test.ts` as a Terminal Manager (not Admin): job listed once with real stage; jump to Examination refused; Move to Gate-In 200; still listed once. Two checks fail on the old code (wrong stage label, listed twice) and all pass now.
+- **Checks (local throwaway database):** typecheck PASS; unit 498 passed, 3 skipped; database 153 passed, 2 failed (same old fix 35); build PASS. Screens have no automatic tester: checked in the live retest.
+- **Not done:** not live; live retest with a fresh test job through the desks.
+- Next action: owner's yes to put step 2.1 live.
 
 ## 2026-12-22 15:20 WAT - Step 2.1 check done (fixes 17, 19); plan waiting for owner yes
 - **Owner:** "Yes, start Stage 2 with step 2.1".

@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-22 15:50 WAT - Step 2.1 done in code
+- Owner approved the 2.1 plan.
+- Done: desk list keeps the real stage; Terminal button "Move to Gate-In" uses the proper door; job listed once; Gate screen follows the server rule and names missing releases; new Terminal Manager test; local checks pass (same 2 old failures).
+- Not done: not live; live retest with a fresh test job.
+- Next action: owner's yes to go live.
+
 ## 2026-12-22 15:20 WAT - Step 2.1 check
 - Owner said start Stage 2 with 2.1.
 - Found: desk list labels a released job "gate_in" while it is really at Transire, so the Terminal button asks to skip stages (refused); Gate screen rule stricter than the server's.

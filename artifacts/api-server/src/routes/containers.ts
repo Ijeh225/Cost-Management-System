@@ -974,6 +974,9 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
         blNumber: c.blNumber,
         customerName: c.customerName,
         status: c.status,
+        // Desk groups below copy entries and relabel `status` with the group;
+        // `actualStatus` always keeps the container's real stage (fix 17).
+        actualStatus: c.status,
         updatedAt: c.updatedAt instanceof Date ? c.updatedAt.toISOString() : String(c.updatedAt),
         daysInStage,
         assignedStaffName: c.assignedStaffName ?? null,
@@ -1043,7 +1046,12 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
         });
       }
 
-      if (c.pulloutReleasedAt && !c.gateInDate) {
+      // A pull-out-released job waits in the Gate-In group until it really
+      // reaches Gate-In; once its real stage is Gate-In or later it is already
+      // listed under that stage, so copying it again would show it twice.
+      const realStageIdx = PIPELINE_STAGE_ORDER.indexOf(c.status);
+      const beforeGateIn = realStageIdx !== -1 && realStageIdx < PIPELINE_STAGE_ORDER.indexOf("gate_in");
+      if (c.pulloutReleasedAt && !c.gateInDate && beforeGateIn) {
         if (!stages.gate_in) stages.gate_in = [];
         stages.gate_in.push({ ...entry, status: "gate_in" });
       }
