@@ -67,6 +67,7 @@ and update these records after every piece of work.
 - **Reports (74-82):** P&L matches paper exactly; Bank One cash flow matches the bank; VAT summary, client statement, branch comparison (new branches show) and dashboards all right.
 - **Faults:** step 81 FAIL, the disbursement reconciliation budget for container 1 is 620,010 instead of 370,000 (fix 29). The Delivery Report misses the delivered job because the desks never save a delivery date (fix 30). The VAT header shows an average "4.0%" (fix 31). Fix list: 31 items.
 - Evidence: `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+- Commit: `0c9b55f` (records only).
 - Next action: the owner chooses how to finish posting (68-69): (A) give the old test user "STEP12 TEST ONLY Reviewer" (id 16, already has rights) a new password so it can be the second checker, or (B) leave posting until fix 28 is built. Then Part P.
 
 ## 2026-12-22 08:15 WAT - Full live test Part I-M (steps 49-65, 60a, 60b): all PASS except step 52 FAIL; waiting for owner
