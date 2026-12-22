@@ -69,6 +69,7 @@ and update these records after every piece of work.
 - **Test:** third check added to `container-duty-disbursed.integration.test.ts`.
 - **Checks (local throwaway database only):** typecheck PASS; unit tests 498 passed, 3 skipped; database tests 146 passed, 2 failed (the same old failures, fix 35); production build PASS.
 - **Not done:** not merged to `master`, live site unchanged, no live retest.
+- Commit: `90c8a5d` (work branch).
 - Next action: owner says yes to put Stage 1 (fixes 26, 27, 29) live: open a pull request to `master`, merge, check Railway deploys, then live retest of test steps 49-52 and 81. Step 1.4 (fix 21, check only) and 1.5 (fix 34, duty only on the Duty Payments page) remain in Stage 1.
 
 ## 2026-12-22 12:40 WAT - Owner approved; step 1.1 (fix 26) done in code on the work branch, not live yet
