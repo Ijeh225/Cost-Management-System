@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-22 16:20 WAT - Step 2.1 live and retested
+- Owner said put 2.1 live.
+- Done: pull request 3 merged (f2f0080), deployed. Fresh test job FTCU1222001 walked through the desks: Gate screen named the missing release, Terminal Manager's "Move to Gate-In" worked without an Admin, Security recorded Gate-In. Test users switched on for the retest, then off again.
+- Next action: owner's yes for 2.2 and 2.2b.
+
 ## 2026-12-22 15:50 WAT - Step 2.1 done in code
 - Owner approved the 2.1 plan.
 - Done: desk list keeps the real stage; Terminal button "Move to Gate-In" uses the proper door; job listed once; Gate screen follows the server rule and names missing releases; new Terminal Manager test; local checks pass (same 2 old failures).

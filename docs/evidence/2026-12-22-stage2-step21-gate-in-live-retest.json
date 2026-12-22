@@ -1,0 +1,86 @@
+{
+ "when": "2026-12-22 16:20 WAT",
+ "what": "Live deploy and retest of Stage 2 step 2.1 (fixes 17, 19)",
+ "deploy": {
+  "pull_request": "https://github.com/Ijeh225/Cost-Management-System/pull/3",
+  "merge_commit": "f2f0080",
+  "railway": "SUCCESS",
+  "site_http": 200
+ },
+ "test_job": {
+  "id": 45,
+  "number": "FTCU1222001",
+  "bl": "FIX17-RETEST-20261222",
+  "branch": "Lagos test branch 2",
+  "created_by": "Owner via API (test data, marked FIX17 RETEST)"
+ },
+ "users": "ft.docs, ft.ops, ft.tmanager, ft.security switched on for the retest, then switched off again (all 200)",
+ "steps": {
+  "a verify (Owner)": {
+   "ok": true,
+   "note": "verify 200 (first run)"
+  },
+  "b documentation desk (PAAR)": {
+   "ok": true,
+   "note": "save 200"
+  },
+  "c transire desk": {
+   "ok": true,
+   "note": "/workspace/transire 200"
+  },
+  "d shipping desk": {
+   "ok": true,
+   "note": "/workspace/shipping 200"
+  },
+  "e terminal (TDO) desk": {
+   "ok": true,
+   "note": "/workspace/terminal-ops 200"
+  },
+  "f gate screen before pull-out release (must be blocked and say why)": {
+   "ok": true,
+   "note": "{\"button\":\"disabled\",\"reason\":\"Gate-In not available yet. Waiting for: Pullout release\"}"
+  },
+  "g pull-out desk": {
+   "ok": true,
+   "note": "/workspace/pull-out 200"
+  },
+  "h gate screen after all releases (enabled, no waiting note)": {
+   "ok": true,
+   "note": "{\"button\":\"enabled\",\"reason\":null}"
+  },
+  "i terminal manager desk shows Move to Gate-In, job listed once with real stage": {
+   "ok": true,
+   "note": "{\"cards\":1,\"move\":true,\"submitExam\":false,\"gateInGroup\":[{\"status\":\"gate_in\",\"actualStatus\":\"duty_payment\"}]}"
+  },
+  "j terminal manager clicks Move to Gate-In (no Admin)": {
+   "ok": true,
+   "note": "status 200 -> gate_in"
+  },
+  "k terminal manager desk after move (listed once, now Submit to Examination)": {
+   "ok": true,
+   "note": "{\"cards\":1,\"move\":false,\"submitExam\":true,\"gateInGroup\":[{\"status\":\"gate_in\",\"actualStatus\":\"gate_in\"}]}"
+  },
+  "l gate security records Gate-In": {
+   "ok": true,
+   "note": "gate-in 200"
+  }
+ },
+ "final_state": {
+  "containerNumber": "FTCU1222001",
+  "status": "gate_in",
+  "verifiedAt": "2026-12-22T10:43:58.728Z",
+  "paarNumber": "PAAR/FIX17-RETEST/20261222/001",
+  "paarReleasedAt": "2026-12-22T00:00:00.000Z",
+  "transireReleasedAt": "2026-12-22T10:45:25.717Z",
+  "doReleasedAt": "2026-12-22T10:45:30.952Z",
+  "tdoReleasedAt": "2026-12-22T10:45:36.166Z",
+  "pulloutReleasedAt": "2026-12-22T10:45:52.879Z",
+  "gateInDate": "2026-12-22T10:46:23.880Z"
+ },
+ "note": "The job's real stage while waiting was duty_payment (verified jobs start desks in parallel); the Terminal Manager moved it to Gate-In without an Admin.",
+ "result": {
+  "fix_17": "PASS",
+  "fix_19": "PASS",
+  "full_test_step_42": "PASS on retest"
+ }
+}

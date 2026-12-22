@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 15:50 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 16:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `2f940ae` (Stage 1 complete: fixes 26, 27, 29, 21, 34, 36), deployed 2026-12-22. Site answers (200).
+- Running version: commit `f2f0080` (Stage 1 complete; Stage 2 step 2.1), deployed 2026-12-22. Site answers (200).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,22 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** **Stage 1 of the fix plan is complete** (version `2f940ae`). Stage 2 step 2.1 (fixes 17, 19: released job stuck before Gate-In) is done in code and passed local checks, **not live yet**. Next: owner's yes to put it live, then a live retest with a fresh test job. Fix list: 36 items.
+**Next step.** Stage 1 complete; Stage 2 step 2.1 (fixes 17, 19) is **live and passed the live retest** (version `f2f0080`, 2026-12-22). Next: steps 2.2 (fix 30, delivery date) and 2.2b (fix 33, close only after empty return), after the owner's yes. Fix list: 36 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 16:20 WAT - Step 2.1 (fixes 17, 19) LIVE and passed the live retest
+- **Owner:** "Yes, put step 2.1 live now".
+- **Deploy:** pull request https://github.com/Ijeh225/Cost-Management-System/pull/3 merged as `f2f0080`; Railway SUCCESS; site 200.
+- **Live retest (fresh test job FTCU1222001, id 45, BL FIX17-RETEST-20261222, Lagos branch 2, created by the Owner as test data):** test users ft.docs, ft.ops, ft.tmanager, ft.security were switched on for the retest and switched off again afterwards.
+  - Owner verified; Documentation saved PAAR; Operations released Transire, DO and TDO: all 200.
+  - Gate screen (Security) before pull-out release: Record Gate-In greyed, note "Gate-In not available yet. Waiting for: Pullout release". PASS.
+  - Pull-out released; Gate screen then enabled with no note. PASS.
+  - Terminal Manager desk: job listed once, real stage `duty_payment`, button "Move to Gate-In". Clicked: 200, status gate_in (no Admin). Desk then shows it once with "Submit to Examination". PASS.
+  - Security recorded Gate-In: 200; gate-in time saved.
+- Result: fixes 17, 19 PASS; full-test step 42 now PASS. Evidence `docs/evidence/2026-12-22-stage2-step21-gate-in-live-retest.json`.
+- Test data added: container 45 (left at Gate-In; to be tidied with the other test data later).
+- Next action: step 2.2 (fix 30, save the delivery date) and 2.2b (fix 33, close only after empty return): explain and get the owner's yes first.
 
 ## 2026-12-22 15:50 WAT - Step 2.1 (fixes 17, 19) done in code on the work branch, not live yet
 - **Owner:** "Yes, I approve the plan for step 2.1, go ahead".
