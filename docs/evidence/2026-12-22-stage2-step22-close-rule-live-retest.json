@@ -1,0 +1,106 @@
+{
+ "title": "Steps 2.2 + 2.2b and container card upload: live retest",
+ "time": "2026-12-22 18:40 WAT",
+ "version": "e6458f5 (PR 4, merge of 88124af)",
+ "test_job": "FTCU1222001 (id 45), Lagos branch 2, TEST data",
+ "actor": "ft.delivery@example.com (Delivery & Transport, switched on for the test and off again); owner for the admin check",
+ "api_steps": [
+  {
+   "step": "owner switches ft.delivery on",
+   "code": 200,
+   "detail": true
+  },
+  {
+   "step": "owner moves job 45 to examination",
+   "code": 200,
+   "detail": "examination"
+  },
+  {
+   "step": "owner moves job 45 to final_release",
+   "code": 200,
+   "detail": "final_release"
+  },
+  {
+   "step": "owner moves job 45 to delivery",
+   "code": 200,
+   "detail": "delivery"
+  },
+  {
+   "step": "delivery marks Delivered with no date",
+   "code": 200,
+   "detail": ""
+  },
+  {
+   "step": "saved delivery date",
+   "code": 200,
+   "detail": {
+    "deliveryStatus": "delivered",
+    "deliveredAt": "2026-12-22T13:45:10.172Z"
+   }
+  },
+  {
+   "step": "delivery presses Mark as Closed before empty return",
+   "code": 409,
+   "detail": {
+    "error": "This job cannot be closed yet. Record the date the empty container was returned to the shipping line and its container card (EIR) number in Delivery Execution first.",
+    "code": "EMPTY_NOT_RETURNED_TO_SHIPPING_LINE"
+   }
+  },
+  {
+   "step": "owner (admin) tries to close before empty return",
+   "code": 409,
+   "detail": {
+    "error": "This job cannot be closed yet. Record the date the empty container was returned to the shipping line and its container card (EIR) number in Delivery Execution first.",
+    "code": "EMPTY_NOT_RETURNED_TO_SHIPPING_LINE"
+   }
+  }
+ ],
+ "browser_steps": {
+  "deskBefore": {
+   "listed": true,
+   "button": "disabled",
+   "note": "Waiting for empty return to shipping line. Open View Job, Delivery Execution: enter the return date and container card (EIR) number."
+  },
+  "upload": {
+   "status": 500,
+   "body": "{\"error\":\"Document upload failed\"}"
+  },
+  "save": {
+   "status": 200
+  },
+  "summary": "Empty returned to shipping line: 22 Dec 2026 \u00b7 from Terminal \u00b7 Container card (EIR): FT-EIR-20261222-001",
+  "cardLinks": [],
+  "deskAfter": {
+   "listed": true,
+   "button": "enabled",
+   "note": null
+  },
+  "close": {
+   "status": 200,
+   "body": "{\"id\":45,\"customerName\":\"FULLTEST-20261221 Client\",\"containerNumber\":\"FTCU1222001\",\"blNumber\":\"FIX17-RETEST-20261222\",\"shipmentId\":28,\"equipmentId\":28,\"declaration\":\"FIX17-RETEST\",\"size\":\"40ft\",\"vesse"
+  },
+  "final": {
+   "status": "closed",
+   "deliveryStatus": "delivered",
+   "deliveredAt": "2026-12-22T00:00:00.000Z",
+   "emptyReturnDate": "2026-12-22T00:00:00.000Z",
+   "emptyReturnFrom": "terminal",
+   "emptyReturnEir": "FT-EIR-20261222-001"
+  },
+  "docs": []
+ },
+ "result": {
+  "fix30_delivery_date": "PASS",
+  "fix33_close_refused_delivery_user": "PASS (409)",
+  "fix33_close_refused_admin": "PASS (409)",
+  "desk_button_greyed_with_reason": "PASS",
+  "return_fields_saved": "PASS",
+  "close_after_return": "PASS (200, status closed)",
+  "container_card_upload": "FAIL (500) - document storage secret key on Railway does not match the bucket (SignatureDoesNotMatch); affects ALL document uploads; new fix 37"
+ },
+ "notes": [
+  "Container 45 is now closed (test data).",
+  "No secret values were read into files; only short fingerprints were compared.",
+  "Screenshots kept in the session scratchpad only."
+ ]
+}

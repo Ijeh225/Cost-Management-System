@@ -1,0 +1,26 @@
+{
+ "title": "Fix 37: document storage key corrected on Railway; container card upload retest",
+ "time": "2026-12-22 19:20 WAT",
+ "change": "Railway production, service Cost-Management-System: DOCUMENT_STORAGE_SECRET_ACCESS_KEY set to the app-documents bucket's current secret (copied server-to-server; value never displayed or written; fingerprints before b9483297 (wrong) / after 19d7b211 (matches bucket)). Redeploy 7a8d76c7 SUCCESS. No code change.",
+ "retest": {
+  "actor": "ft.delivery@example.com (Delivery & Transport), switched on then off",
+  "job": "FTCU1222001 (id 45, closed, test data)",
+  "upload_container_card": 201,
+  "document": {
+   "id": 16,
+   "type": "container_card",
+   "name": "test-container-card.png"
+  },
+  "open_document": {
+   "status": 200,
+   "type": "image/png",
+   "bytes": 31202
+  },
+  "source_file_bytes": 31202
+ },
+ "result": "PASS: upload 201 as document type container_card; file opens 200 image/png with identical size.",
+ "limits": [
+  "The upload was sent the same way the button sends it, from the logged-in Delivery user's browser, because job 45 was already closed and closed jobs no longer show the Delivery Execution box. Earlier the button itself was proven to send this request (it got the 500 before the fix).",
+  "Test file is marked TEST ONLY - NOT A REAL DOCUMENT (document id 16)."
+ ]
+}

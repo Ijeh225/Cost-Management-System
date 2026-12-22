@@ -1,5 +1,25 @@
 # Railway Outage and Restore
 
+## 2026-12-22 20:25 WAT - Fixes 38-42 built
+- Owner: fix all five, then go live. Built: closed job box hidden + server lock; follow-up note cleared on stage change with history; AI label; days in stage from stage entry; delivery delay reason. Tests pass (same 2 old failures).
+- Next: go live and retest.
+
+## 2026-12-22 19:45 WAT - Stage Actions box check
+- Owner asked if Stage Owner / Next Action / Due Date / Delay Reason fit the delivery work. Checked read-only.
+- Fits in principle; Delivery stage uses its own box. 5 faults proposed as fixes 38-42 (closed job still editable, delay reason carries over, shared stage owner name, days-in-stage resets on save, no delay reason in Delivery Execution). Nothing changed.
+- Next action: owner decisions on 38-42.
+
+## 2026-12-22 19:20 WAT - Fix 37 done: uploads work again
+- Owner said yes. Storage secret on Railway replaced with the bucket's real one (not shown or saved). App restarted fine.
+- Retest: container card upload as the transport test user 201, file opens 200. PASS.
+- Note: upload the card before Mark as Closed; closed jobs hide the Delivery Execution box.
+- Next action: owner's yes for step 2.3 (fix 3).
+
+## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b live and retested; fix 37 found
+- PR 4 merged (`e6458f5`), deployed. Live retest on job 45 as the Delivery & Transport test user: delivery date auto-saved, close refused (Delivery user and admin), desk button greyed, return details saved, close then worked. All PASS.
+- Container card upload failed 500: storage secret key on Railway does not match the bucket. All document uploads are affected. Recorded as fix 37 (High). Proposed: copy the bucket's real secret into the app's setting. Waiting for owner's yes.
+- Next action: owner's yes for fix 37.
+
 ## 2026-12-22 18:05 WAT - Container card upload added
 - Owner: transport users (Delivery & Transport role) key in and upload the container card.
 - Added "Container card (EIR)" document type and an upload button in Delivery Execution; tested.

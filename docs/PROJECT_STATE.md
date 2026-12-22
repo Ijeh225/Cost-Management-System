@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 18:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 20:25 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `f2f0080` (Stage 1 complete; Stage 2 step 2.1), deployed 2026-12-22. Site answers (200).
+- Running version: commit `e6458f5` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b and container card upload), deployed 2026-12-22. Site answers (200). Document storage key corrected 2026-12-22 (fix 37); uploads work.
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,48 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Steps 2.2 + 2.2b + container card upload approved by the owner and being put live; then a live retest. Fix list: 36 items.
+**Next step.** Fixes 38-42 (Stage Actions box) built and tested; going live now, then live retest; then step 2.3 (fix 3). Fix list: 42 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-22 20:25 WAT - Fixes 38-42 built (owner yes: fix all five, then go live)
+- 38: closed jobs no longer show the Current Stage Actions box; the server refuses changes to stage owner / next action / due date / delay reason on a closed job (409 `JOB_CLOSED`). Delivery record corrections (e.g. container card number) still allowed.
+- 39 + 40: every stage change (status route, Gate-In move, Gate-In event, container update route, full-review close) now starts the follow-up note fresh: next action, due date, delay reason and the shared stage owner are cleared and `stage_entered_at` is set. Old values are saved in the audit history (`stage_followup_cleared`). Department owner fields (Transire, Shipping, Terminal, Pull-out) unchanged. AI assistant label "Berthing owner" renamed "Current stage owner".
+- 41: job page "days in stage" now counts from `stage_entered_at` (falls back to last update for old rows), like the desks.
+- 42: Delivery Execution has an optional "Delay reason" (uses the job's delay reason; shows as a blocker in Job Overview; cleared with history when the job closes).
+- No database change. New test `stage-followup.integration.test.ts` (2 tests; both fail on the old code). Unit 500 passed / 3 skipped; integration 160 passed + same 2 old failures 6A/6C; typecheck and build pass.
+- Next action: merge to master, deploy, live retest.
+
+## 2026-12-22 19:45 WAT - Owner question: does the "Current Stage Actions" box fit the work? (check only, no change)
+- Box = Stage Owner, Next Action, Next Action Due Date, Delay Reason, on the job page (`pages/operations/[id].tsx`). Used by Job Overview (next action, owner, due date; delay reason shown as a blocker), the AI assistant and overdue alerts.
+- Fits: during the Delivery stage the page shows the Delivery Execution box instead (truck, driver, place, delivered date, empty return due date, date returned to shipping line, container card). For the other stages the four fields are a normal follow-up note.
+- Faults found (proposed fixes 38-42, not done, need owner decisions):
+  - 38: after a job is Closed the box still shows with Save Changes (and the server still accepts edits to a closed job).
+  - 39: Delay Reason is not cleared when the job moves to the next stage (Next Action and Due Date are), so an old reason follows the job and shows as a blocker.
+  - 40: Stage Owner has its own box only for Transire, Shipping, Terminal and Pull-out; Documentation, Gate-In, Examination, Final Release and Delivery share one, so an earlier person's name carries forward; the AI assistant also labels it "Berthing owner".
+  - 41: "days in stage" on the job page counts from the last save, not from when the job entered the stage (the desks count correctly), so typing a note resets it to 0.
+  - 42: Delivery Execution has no Delay Reason / next action of its own (e.g. truck breakdown, consignee not ready).
+- Next action: owner's decisions on 38-42; then step 2.3.
+
+## 2026-12-22 19:20 WAT - Fix 37 done: document uploads work again (owner yes)
+- Owner approved fixing the storage key. On Railway (production, app service) `DOCUMENT_STORAGE_SECRET_ACCESS_KEY` was set to the `app-documents` bucket's current secret, copied server-to-server (never shown or written; fingerprint now matches the bucket). Railway redeployed (deployment 7a8d76c7) SUCCESS. No code change; running code still `e6458f5`.
+- Live retest as the Delivery & Transport test user (switched on, then off): container card upload to job 45 returned 201 (document id 16, type `container_card`, TEST ONLY picture); opening it returned 200 with the identical file. PASS.
+- Learned: once a job is closed, the Delivery Execution box (with the upload button) is no longer shown, so transport users must upload the card **before** pressing Mark as Closed. After closing, the card stays in the job's Documents.
+- Evidence: `docs/evidence/2026-12-22-fix37-document-storage-key-retest.json`.
+- Next action: Stage 2 step 2.3 (fix 3, Branch Settings "No branch assigned"); owner's yes to start.
+
+## 2026-12-22 18:40 WAT - Steps 2.2 + 2.2b LIVE and retested; container card upload blocked by a storage key problem (new fix 37)
+- **Live:** PR 4 merged (merge `e6458f5`), Railway deploy SUCCESS. Running version `e6458f5`.
+- **Live retest on test job FTCU1222001 (id 45)** as `ft.delivery` (Delivery & Transport; switched on, then off again):
+  - Delivered with no date: date saved automatically (fix 30) PASS.
+  - Mark as Closed before the empty return: refused 409 for the Delivery user AND for the owner (admin) PASS.
+  - Delivery desk: Mark as Closed greyed with "Waiting for empty return to shipping line" PASS.
+  - Delivery Execution: date returned 22 Dec 2026, from Terminal, container card FT-EIR-20261222-001 saved and shown PASS.
+  - Desk button then enabled; Mark as Closed returned 200; job 45 is now **closed** (test data) PASS.
+  - **Upload container card: FAIL (500).** Railway logs: `SignatureDoesNotMatch` from document storage.
+- **New fix 37 (High, found in this retest):** the app's `DOCUMENT_STORAGE_SECRET_ACCESS_KEY` on Railway does not match the `app-documents` bucket's real secret (bucket name, endpoint, region and access key id all match; only the secret differs, compared by short fingerprints, no values written). So **every** document upload in the app fails today, not only the container card. Uploads worked in Sept 2026; likely changed around the Railway restore. Proposed fix: copy the bucket's current secret into the app's variable on Railway (no code change; the app restarts). Waiting for the owner's yes.
+- Evidence: `docs/evidence/2026-12-22-stage2-step22-close-rule-live-retest.json`.
+- Next action: owner's yes to fix the storage key (fix 37), then retest the container card upload.
 
 ## 2026-12-22 18:05 WAT - Container card upload added (owner yes); going live with 2.2 + 2.2b
 - Owner: the Delivery & Transport users (transporters) key in the container card number and upload the card, because the driver hands the card to them after returning the empty to the shipping line. In the app this is the existing job role "Delivery & Transport" (jobFunction `delivery`, Delivery desk).
