@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 23:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 00:20 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 2 complete (version `ea5aba0`). Stage 3 (fix 28, Accounting Access screen) checked and plan proposed; waiting for the owner's yes. Then retest owed steps 68-73. Fix list: 45 items.
+**Next step.** Stage 3.1 (fix 28, Accounting Access page) built and tested; going live, then step 3.2 (retest owed steps 68-73). Fix list: 45 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-23 00:20 WAT - Stage 3.1 (fix 28) built (owner yes)
+- New `routes/accounting-access.ts` (owner only via `requireSuperAdmin`): `GET /accounting/access` (books + branches, current rights, active people, last 100 grant/remove history rows), `POST /accounting/access/grant` and `POST /accounting/access/revoke` (book, branch, person, right, reason), both through the existing `NativeAccounting.grantAccess` / `revokeAccess`.
+- New owner-only page `pages/accounting/access.tsx` at `/accounting/access` ("Accounting Access" in the accounting menu): choose book and branch, table of who has which right (with reason), give rights with ticks and a required reason, remove with a reason, recent changes list. Only people in that branch or administrators can be chosen.
+- Test `accounting-access-api.test.ts` (5 tests: non-owner refused, list, give/remove call the safe code with the signed-in owner, missing reason/unknown right refused, book refusals passed on). Unit 505 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass. No database change.
+- Next action: merge, deploy, live check of the page; then step 3.2 (retest steps 68-73).
 
 ## 2026-12-22 23:55 WAT - Stage 3 (fix 28) checked; plan proposed
 - Found: accounting rights live in `accounting_grants` (per book, per branch, per person, per right). Rights: read, configure, prepare, post, reverse, close, reopen. `NativeAccounting.grantAccess` / `revokeAccess` (`lib/native-accounting.ts` ~99/115) already check the owner (super admin), stop a grant from widening a person's branch, need a written reason and record every change in `accounting_audit`. No route or page calls them. Live today (from the full test): book 1 "STEP12 TEST ONLY" for Lagos; owner has prepare + post; ft.accounts has none, so a second person cannot prepare and the owner cannot check-and-post (maker-checker).

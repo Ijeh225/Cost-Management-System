@@ -1,0 +1,166 @@
+import { useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { customFetch } from "@workspace/api-client-react";
+import { useToast } from "@/hooks/use-toast";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Loader2, KeyRound, Trash2 } from "lucide-react";
+
+// Fix 28 (owner approved 2026-12-22): owner-only screen to give and remove
+// named accounting rights. The server records every change with its reason.
+type Branch = { id: number; name: string };
+type Book = { id: number; name: string; currency: string; status: string; branches: Branch[] };
+type Grant = { bookId: number; branchId: number; userId: number; userName: string; userEmail: string; userActive: boolean; permission: string; reason: string; grantedByName: string };
+type Person = { id: number; name: string; email: string; branchId: number | null; authorityLevel: string; jobFunction: string };
+type History = { id: number; bookId: number; branchId: number | null; action: string; reason: string; createdAt: string; actorName: string };
+type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[] };
+
+const RIGHT_HELP: Record<string, string> = {
+  read: "See the book and its reports",
+  prepare: "Write entries (drafts) for someone else to check",
+  post: "Check another person's draft and put it into the book",
+  reverse: "Undo a posted entry with a correcting entry",
+  configure: "Set up accounts and tax settings",
+  close: "Lock a finished month",
+  reopen: "Unlock a locked month",
+};
+const field = "h-9 w-full rounded-md border bg-background px-2 text-sm";
+
+function describeHistory(h: History) {
+  try {
+    const r = JSON.parse(h.reason) as { targetUserId?: number; permission?: string; evidence?: string; reason?: string };
+    return { permission: r.permission ?? "", targetUserId: r.targetUserId, note: r.evidence ?? r.reason ?? "" };
+  } catch { return { permission: "", targetUserId: undefined, note: h.reason }; }
+}
+
+export default function AccountingAccessPage() {
+  const { toast } = useToast();
+  const qc = useQueryClient();
+  const { data, isLoading, error } = useQuery<AccessData>({
+    queryKey: ["/api/accounting/access"],
+    queryFn: () => customFetch<AccessData>("/api/accounting/access"),
+    retry: false,
+  });
+  const [bookId, setBookId] = useState<number | null>(null);
+  const [branchId, setBranchId] = useState<number | null>(null);
+  const [userId, setUserId] = useState<number | null>(null);
+  const [rights, setRights] = useState<string[]>([]);
+  const [reason, setReason] = useState("");
+
+  const book = data?.books.find(b => b.id === (bookId ?? data?.books[0]?.id)) ?? null;
+  const branch = book?.branches.find(b => b.id === (branchId ?? book?.branches[0]?.id)) ?? null;
+  const grants = useMemo(() => (data?.grants ?? []).filter(g => g.bookId === book?.id && g.branchId === branch?.id), [data, book, branch]);
+  const people = useMemo(() => (data?.users ?? []).filter(u => u.branchId === branch?.id || ["admin", "super_admin"].includes(u.authorityLevel)), [data, branch]);
+  const names = useMemo(() => new Map((data?.users ?? []).map(u => [u.id, u.name])), [data]);
+  const history = (data?.history ?? []).filter(h => h.bookId === book?.id && (h.branchId === null || h.branchId === branch?.id)).slice(0, 20);
+
+  const refresh = () => qc.invalidateQueries({ queryKey: ["/api/accounting/access"] });
+  const send = (path: string, body: object) => customFetch(path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
+
+  const give = useMutation({
+    mutationFn: async () => {
+      for (const permission of rights) await send("/api/accounting/access/grant", { bookId: book!.id, branchId: branch!.id, userId, permission, reason: reason.trim() });
+    },
+    onSuccess: () => { toast({ title: "Accounting rights given", description: rights.join(", ") }); setRights([]); setReason(""); refresh(); },
+    onError: (e: Error) => { toast({ variant: "destructive", title: "Could not give the right", description: e.message }); refresh(); },
+  });
+  const remove = useMutation({
+    mutationFn: (g: Grant & { why: string }) => send("/api/accounting/access/revoke", { bookId: g.bookId, branchId: g.branchId, userId: g.userId, permission: g.permission, reason: g.why }),
+    onSuccess: () => { toast({ title: "Accounting right removed" }); refresh(); },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Could not remove the right", description: e.message }),
+  });
+
+  if (isLoading) return <div className="p-8 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>;
+  if (error) return <div className="p-8 text-sm text-destructive">{(error as Error).message}</div>;
+  if (!data || data.status === "inactive") return <div className="p-8 text-sm text-muted-foreground">The account book is not switched on yet, so there are no accounting rights to manage.</div>;
+  if (!book) return <div className="p-8 text-sm text-muted-foreground">No accounting book has been set up yet.</div>;
+
+  const canGive = !!branch && !!userId && rights.length > 0 && reason.trim().length > 0 && !give.isPending;
+
+  return (
+    <div className="p-6 space-y-5 max-w-5xl">
+      <div className="flex items-center gap-2">
+        <KeyRound className="w-5 h-5 text-primary" />
+        <h1 className="text-xl font-semibold">Accounting Access</h1>
+      </div>
+      <p className="text-sm text-muted-foreground">Give or remove rights in the account book. Only the owner can do this. Every change needs a reason and is kept in the accounting history. The person who prepares an entry can never post the same entry.</p>
+
+      <Card className="p-4 grid gap-3 sm:grid-cols-2">
+        <label className="text-sm space-y-1">Accounting book
+          <select aria-label="Accounting book" className={field} value={book.id} onChange={e => { setBookId(Number(e.target.value)); setBranchId(null); setUserId(null); }}>
+            {data.books.map(b => <option key={b.id} value={b.id}>{b.name} ({b.currency}{b.status === "draft" ? ", draft" : ""})</option>)}
+          </select>
+        </label>
+        <label className="text-sm space-y-1">Branch
+          <select aria-label="Accounting branch" className={field} value={branch?.id ?? ""} onChange={e => { setBranchId(Number(e.target.value)); setUserId(null); }}>
+            {book.branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+          </select>
+        </label>
+      </Card>
+
+      <Card className="p-4 space-y-3">
+        <h2 className="text-sm font-semibold">Who has rights here</h2>
+        {grants.length === 0 ? <p className="text-sm text-muted-foreground">Nobody has rights in this book and branch yet.</p> : (
+          <table className="w-full text-sm" data-testid="accounting-grants">
+            <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">Person</th><th>Right</th><th>Reason</th><th>Given by</th><th /></tr></thead>
+            <tbody>
+              {grants.map(g => (
+                <tr key={`${g.userId}-${g.permission}`} className="border-t">
+                  <td className="py-2">{g.userName}<div className="text-xs text-muted-foreground">{g.userEmail}{g.userActive ? "" : " (switched off)"}</div></td>
+                  <td><span className="font-medium">{g.permission}</span><div className="text-xs text-muted-foreground">{RIGHT_HELP[g.permission]}</div></td>
+                  <td className="text-xs max-w-[16rem] break-words">{g.reason}</td>
+                  <td className="text-xs">{g.grantedByName}</td>
+                  <td className="text-right">
+                    <Button size="sm" variant="ghost" className="text-destructive gap-1" disabled={remove.isPending} aria-label={`Remove ${g.permission} from ${g.userName}`}
+                      onClick={() => { const why = window.prompt(`Why remove "${g.permission}" from ${g.userName}?`); if (why && why.trim()) remove.mutate({ ...g, why: why.trim() }); }}>
+                      <Trash2 className="w-3 h-3" /> Remove
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+
+      <Card className="p-4 space-y-3">
+        <h2 className="text-sm font-semibold">Give rights</h2>
+        <label className="text-sm space-y-1 block">Person
+          <select aria-label="Person" className={field} value={userId ?? ""} onChange={e => setUserId(e.target.value ? Number(e.target.value) : null)}>
+            <option value="">Choose a person</option>
+            {people.map(p => <option key={p.id} value={p.id}>{p.name} ({p.email})</option>)}
+          </select>
+          <span className="text-xs text-muted-foreground">Only people in this branch, or administrators, can be chosen.</span>
+        </label>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {data.permissions.map(p => (
+            <label key={p} className="flex items-start gap-2 text-sm">
+              <input type="checkbox" aria-label={`Right ${p}`} checked={rights.includes(p)} onChange={e => setRights(r => e.target.checked ? [...r, p] : r.filter(x => x !== p))} className="mt-1" />
+              <span><span className="font-medium">{p}</span><span className="block text-xs text-muted-foreground">{RIGHT_HELP[p]}</span></span>
+            </label>
+          ))}
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="access-reason" className="text-sm">Reason (required)</Label>
+          <Input id="access-reason" value={reason} onChange={e => setReason(e.target.value)} placeholder="e.g. New accountant for Lagos, approved by the owner on 22 Dec 2026" />
+        </div>
+        <Button onClick={() => give.mutate()} disabled={!canGive} className="gap-1.5">
+          {give.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />} Give rights
+        </Button>
+      </Card>
+
+      <Card className="p-4 space-y-2">
+        <h2 className="text-sm font-semibold">Recent changes</h2>
+        {history.length === 0 ? <p className="text-sm text-muted-foreground">No changes recorded yet.</p> : (
+          <ul className="text-xs space-y-1" data-testid="accounting-access-history">
+            {history.map(h => { const d = describeHistory(h); return (
+              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : "removed"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
+            ); })}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

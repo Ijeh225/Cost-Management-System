@@ -34,6 +34,7 @@ import { accountingOpeningsRouter } from "./accounting-openings.js";
 import { accountingTaxRouter } from "./accounting-tax.js";
 import { accountingSourceReviewRouter } from "./accounting-source-review.js";
 import { accountingAffairsRouter } from "./accounting-affairs.js";
+import { accountingAccessRouter } from "./accounting-access.js";
 
 const router: IRouter = Router();
 
@@ -70,6 +71,7 @@ router.use(accountingOpeningsRouter);
 router.use(accountingTaxRouter);
 router.use(accountingSourceReviewRouter);
 router.use(accountingAffairsRouter);
+router.use(accountingAccessRouter);
 router.use(accountingManualRouter);
 router.use(accountingReportsRouter);
 

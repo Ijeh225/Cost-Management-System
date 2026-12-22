@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 00:20 WAT - Stage 3.1 built
+- Owner said proceed. Accounting Access routes + owner-only page built and tested. Going live; then retest steps 68-73.
+
 ## 2026-12-22 23:55 WAT - Stage 3 checked
 - Rights code exists but no screen. Plan: owner-only routes + "Accounting Access" page to give/remove rights with a reason (all recorded). Then retest steps 68-73. Waiting for yes.
 
