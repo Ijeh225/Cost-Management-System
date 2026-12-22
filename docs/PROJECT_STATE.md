@@ -69,6 +69,7 @@ and update these records after every piece of work.
 - **Counts (86) PASS:** every count rose by exactly what the test added; the 5 older banks and the TEST ONLY book did not change.
 - **Clean-up (87) PASS:** test users 19-25 and test branches 4-5 turned off (owner agreed at the start); a turned-off user cannot sign in. Nothing was deleted; they can be turned back on for retests.
 - **Report (88):** `docs/FULL_E2E_TEST_REPORT_2026-12-21.md` lists results, top faults, open owner decisions and every test record. Fix list: 32 items. Evidence: `docs/evidence/2026-12-21-full-e2e-part-p-access-finish.json`.
+- Commit: `c152583` (records only).
 - Next action: owner reviews the report and chooses which fixes to start (suggested first: 26, 29, 17, 28, then 1 once company details arrive); each fix needs the owner's "yes" before code changes.
 
 ## 2026-12-22 09:40 WAT - Owner decision pending: posting may wait for fix 28; retest recorded so it is not forgotten
