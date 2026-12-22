@@ -1,5 +1,9 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 22:30 WAT - Fix 45 retest (+ fix 42 clicked live)
+- Version `d2bdeeb`. Test job FTCU1222003 (id 47) at Delivery. Job page close button greyed with reason before the return; enabled after return date + container card saved. Delivery delay reason saved and shown. PASS. Job 47 not closed.
+- Evidence: `docs/evidence/2026-12-22-fix45-live-retest.json`.
+
 ## 2026-12-22 21:40 WAT - Fixes 43 + 44 retest
 - Version `fa55249`. Job 46: note saved with PATCH 200, still there after reload, in history. PASS. New test job FTCU1222003 (id 47) verified: stage time set. PASS.
 - Evidence: `docs/evidence/2026-12-22-fixes43-44-live-retest.json`.

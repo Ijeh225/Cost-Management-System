@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 22:30 WAT: [Fix 45 live](2026-12-21-railway-restore.md). Job page close button waits for the empty return; retest PASS.
+
 - Latest 2026-12-22 22:05 WAT: [Fix 45 built](2026-12-21-railway-restore.md). Going live.
 
 - Latest 2026-12-22 21:55 WAT: [Mark as Closed still showing](2026-12-21-railway-restore.md). Job page button; fix 45 proposed.
