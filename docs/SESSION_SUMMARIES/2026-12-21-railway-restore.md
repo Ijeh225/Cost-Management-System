@@ -1,5 +1,15 @@
 # Railway Outage and Restore
 
+## 2026-12-22 22:05 WAT - Fix 45 built
+- Owner said yes. Job page Mark as Closed greyed with the reason until return date + container card number. Going live.
+
+## 2026-12-22 21:55 WAT - Mark as Closed still showing (fix 45)
+- Owner: the button still shows. Found on the job page (desk is greyed). Server already refuses. Proposed: grey it with the reason. Waiting for yes.
+
+## 2026-12-22 21:40 WAT - Fixes 43 + 44 live and retested
+- Live (fa55249). Note typed in the browser on job 46 stays after reload and is in the history. New test job 47 verified with the stage time set. Both PASS.
+- Next action: owner's yes for step 2.3.
+
 ## 2026-12-22 21:20 WAT - Fixes 43 + 44 built
 - Owner: fix 43 and 44, then go live. Save Changes now uses PATCH (saves the note); Verify sets the stage time. Tests pass. Going live.
 
