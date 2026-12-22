@@ -1,5 +1,7 @@
 # Session Summaries
 
+- Latest 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.
+
 - Latest 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
 
 - Latest 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.

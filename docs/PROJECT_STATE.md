@@ -62,6 +62,10 @@ and update these records after every piece of work.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
 
+## 2026-12-22 11:15 WAT - Owner asked for the developer's questions before fixing starts
+- Questions put to the owner (no answers yet): Q1 where duty should be paid (only on the Duty Payments page, or also in Container Payments "Customs"), needed for step 1.1; plus D1-D7 from the fix plan (company details, staff price visibility, bank overdraft rule, which moment counts as delivered, extra test deposit, old test user, real accountant and reviewer).
+- Next action: owner answers Q1 (needed before step 1.1) and the others when ready.
+
 ## 2026-12-22 11:05 WAT - Step-by-step fix plan written (proposal only)
 - Owner asked for a plan for all the fixing, to do step by step. Written: `docs/FIX_PLAN_2026-12-22.md`. **Proposed, not started; no code changed.**
 - The code behind the main faults was checked (read only) so the plan names the right places: fix 26 (container paid totals ignore duty payment rows), 29 (report adds every number column, including branch number and Duty Paid), 27 (staff box adds Duty Paid), 30 (delivery date only set by hand), 28 (grant/revoke code exists with audit, but no route or screen).
