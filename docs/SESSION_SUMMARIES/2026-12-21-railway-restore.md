@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 11:44 WAT - Fix 46 live; accounting retest mostly PASS
+- December 2026 opened from the page. 17 items posted by two people; reports match paper except invoice 25 (sales/bad debt; profit matches). Invoice 25 journal refused: 4000 and 6100 locked against manual journals. Waiting for owner choice.
+
 ## 2026-12-23 11:38 WAT - Step 3.3 built
 - Owner: proceed (yes to 3.3 + live; option (a) for fix 47). Accounting months routes + page section built, 9 tests pass. Going live.
 

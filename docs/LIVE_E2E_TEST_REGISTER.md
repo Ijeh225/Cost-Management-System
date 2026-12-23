@@ -1,5 +1,11 @@
 # Live End-to-End Test Register
 
+## 2026-12-23 11:44 WAT - Fix 46 and step 3.2 (steps 68-73) live retest
+- Fix 46 PASS: December 2026 opened from the owner page (201).
+- Steps 69-73: 17 sources posted with two people (ft.accounts prepares, owner posts). TB balanced (1,970,000.50). Banks, VAT, job costs, overhead, receivables, deposits and net profit (-227,500) match paper: PASS. Sales and bad debt differ by invoice 25 (130,000 each): OPEN (fix 47).
+- Step 68 (manual journal): refused PROTECTED_ACCOUNT for 4000/6100; waiting for owner choice.
+- Evidence `docs/evidence/2026-12-23-stage3-step32-accounting-retest.json`.
+
 ## 2026-12-22 22:45 WAT - Step 3.2 retest of steps 68-73: BLOCKED
 - ft.accounts dry run previews correct for 8 items. Real run refused at first prepare: no open December 2026 period (fix 46). Invoice 25 / credit note 7 / write-off 27 cannot be entered (fix 47). Nothing posted. Evidence `docs/evidence/2026-12-22-stage3-step32-accounting-retest-blocked.json`.
 

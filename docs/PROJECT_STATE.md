@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:38 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:44 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Step 3.3 (fix 46, open/close accounting months) built and tested; going live. Owner chose option (a) for fix 47. Then open December 2026 and resume step 3.2. Fix list: 47 items.
+**Next step.** Fixes 28 and 46 live (version `d7afc9b`). Step 3.2 retest: 17 items posted by two people; reports match paper except invoice 25 (sales and bad debt, 130,000 each; profit matches). Waiting for the owner's choice on entering invoice 25 (one-off unlock of two locked accounts). Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-23 11:44 WAT - Step 3.3 (fix 46) LIVE; step 3.2 retest mostly PASS; invoice 25 needs an owner choice
+- PR 10 merged as `d7afc9b`; Railway SUCCESS. Owner page: "Open next month" created **December 2026** (201), shown in the months table and history. Close/Reopen not clicked live (owner lacks the reopen right on book 1); covered by tests. Evidence `docs/evidence/2026-12-23-stage3-fix46-accounting-months-live-retest.json`.
+- **Step 3.2 (steps 68-73 retest):** 17 items posted with two people (ft.accounts prepares, owner checks and posts): invoice 24, deposits 7 and 8, receipts 31/32/33, bill 17 and its payment 14, funds 10 and 11, transfer 5, duty 11 / reversal 12 / duty 13, shipping 5, terminal 6 (journals 52-67). ft.accounts was given "reverse" from the new route for the duty reversal.
+- Reports for December: Trial Balance balanced (movement 1,970,000.50 each side); Bank One, Bank Two, output VAT 11,250, job costs 370,000, overhead 7,500, receivables 0, unused deposit 50,000 and **net profit -227,500 all match paper**. Sales 150,000 (paper 280,000) and bad debt 0 (paper 130,000) differ by invoice 25 only.
+- Fix 47 option (a): the one manual journal for invoice 25 (Dr 6100 bad debt 130,000 / Cr 4000 sales 130,000) was refused: those accounts are locked against manual journals by the reviewed chart classification (good control). Nothing created. Needs owner choice: one-off unlock of 4000 and 6100, post the single checked journal, lock again (all recorded); or leave invoice 25 out and test step 68 with a tiny TEST accrual on accounts already open for manual journals.
+- Evidence `docs/evidence/2026-12-23-stage3-step32-accounting-retest.json`. Left live: ft.accounts ON (read, prepare, reverse on book 1 / Lagos); December 2026 open.
+- Next action: owner's choice for invoice 25 / step 68.
 
 ## 2026-12-23 11:38 WAT - Step 3.3 (fix 46) built; owner chose option (a) for fix 47
 - **Owner:** "Proceed with your plans": yes to step 3.3 and going live, and option (a) for fix 47 (rule: every invoice is entered in the book before any credit note or write-off; invoice 25's story goes in as one checked manual journal, which is also test step 68).
