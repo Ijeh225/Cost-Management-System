@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:44 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 17:56 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 28 and 46 live (version `d7afc9b`). Step 3.2 retest: 17 items posted by two people; reports match paper except invoice 25 (sales and bad debt, 130,000 each; profit matches). Waiting for the owner's choice on entering invoice 25 (one-off unlock of two locked accounts). Fix list: 47 items.
+**Next step.** Fixes 28 and 46 live (`d7afc9b`). Accounting retest: 17 items posted, reports match paper except invoice 25. The approved unlock is not possible by design (classifications cannot be changed). Waiting for the owner: (A) leave invoice 25 out and test step 68 with a tiny accrual, or (B) build a reclassification workflow. Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-23 17:56 WAT - Owner said "unlock once"; not possible by design; nothing changed
+- **Owner:** yes to a one-off unlock of 4000 (sales) and 6100 (bad debt) to enter invoice 25.
+- **Check (read only):** `reviewManualAccounts` in `lib/native-accounting.ts` only adds rules for accounts not yet classified; it refuses any change to an existing classification ("Existing approved classifications cannot be silently changed"). No route or code can change 4000/6100 from protected. The only ways would be a direct database edit (skips checks and audit; not done) or new code.
+- Nothing was changed. Options put to the owner: (A) leave invoice 25 out of the test book (net profit already matches paper) and test step 68 with a tiny TEST 1.00 accrual on accounts already open for manual journals (6010 / 2310) plus its reversal; (B) build a new owner + accountant "change account classification" workflow (new code, new fix 48). Suggested (A); the real-life rule from fix 47 (enter every invoice before any credit note or write-off) prevents this case.
+- Next action: owner chooses A or B.
 
 ## 2026-12-23 11:44 WAT - Step 3.3 (fix 46) LIVE; step 3.2 retest mostly PASS; invoice 25 needs an owner choice
 - PR 10 merged as `d7afc9b`; Railway SUCCESS. Owner page: "Open next month" created **December 2026** (201), shown in the months table and history. Close/Reopen not clicked live (owner lacks the reopen right on book 1); covered by tests. Evidence `docs/evidence/2026-12-23-stage3-fix46-accounting-months-live-retest.json`.

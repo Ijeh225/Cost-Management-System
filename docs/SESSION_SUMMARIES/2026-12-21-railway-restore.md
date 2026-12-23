@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 17:56 WAT - Unlock not possible
+- Owner approved a one-off unlock of 4000/6100; the code allows no change to an approved classification. Nothing changed. Options A (leave invoice 25 out, tiny accrual for step 68) or B (new reclassification workflow) put to owner.
+
 ## 2026-12-23 11:44 WAT - Fix 46 live; accounting retest mostly PASS
 - December 2026 opened from the page. 17 items posted by two people; reports match paper except invoice 25 (sales/bad debt; profit matches). Invoice 25 journal refused: 4000 and 6100 locked against manual journals. Waiting for owner choice.
 
