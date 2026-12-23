@@ -1,5 +1,6 @@
 import { useGetVatSummary } from "@workspace/api-client-react";
 import { useMemo } from "react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -65,9 +66,12 @@ export default function VatSummaryPrint() {
     return "All Time";
   })();
 
-  const vatRate = totals.totalSubtotal > 0 && totals.totalVat > 0
-    ? ((totals.totalVat / totals.totalSubtotal) * 100).toFixed(1)
-    : null;
+  // Fix 31: show the rate on invoices that carry VAT, not an average that mixes in untaxed invoices.
+  const taxed = invoices.filter(inv => Number(inv.vatAmount ?? 0) > 0);
+  const untaxedCount = invoices.length - taxed.length;
+  const taxedSubtotal = taxed.reduce((sum, inv) => sum + Number(inv.subtotal ?? 0), 0);
+  const taxedVat = taxed.reduce((sum, inv) => sum + Number(inv.vatAmount ?? 0), 0);
+  const vatRate = taxedSubtotal > 0 && taxedVat > 0 ? ((taxedVat / taxedSubtotal) * 100).toFixed(1) : null;
 
   return (
     <>
@@ -120,8 +124,7 @@ export default function VatSummaryPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">VAT Summary Report</div>
@@ -137,7 +140,7 @@ export default function VatSummaryPrint() {
             <div className="val">{fmt(totals.totalSubtotal)}</div>
           </div>
           <div className="summary-card vat">
-            <div className="lbl">Total VAT Collected{vatRate ? ` (${vatRate}%)` : ""}</div>
+            <div className="lbl">Total VAT Collected</div>
             <div className="val">{fmt(totals.totalVat)}</div>
           </div>
           <div className="summary-card total">
@@ -153,7 +156,8 @@ export default function VatSummaryPrint() {
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.8px", color: "#1d4ed8", marginBottom: 2 }}>VAT Management Summary · Review Before Filing</div>
               <div style={{ fontSize: 12, color: "#475569" }}>
                 Period: <strong>{periodLabel}</strong>
-                {vatRate && <span style={{ marginLeft: 12 }}>Effective VAT rate: <strong>{vatRate}%</strong></span>}
+                {vatRate && <span style={{ marginLeft: 12 }}>VAT rate on invoices with VAT: <strong>{vatRate}%</strong></span>}
+                {untaxedCount > 0 && <span style={{ marginLeft: 12 }}>Invoices without VAT: <strong>{untaxedCount}</strong></span>}
               </div>
             </div>
             <div style={{ textAlign: "right", fontSize: 11, color: "#64748b" }}>
@@ -270,7 +274,7 @@ export default function VatSummaryPrint() {
         )}
 
         <div className="footer">
-          <p>Bonded Terminal Clearing · VAT Management Summary · Accountant review required before tax filing</p>
+          <p><CompanyName /> · VAT Management Summary · Accountant review required before tax filing</p>
           <p style={{ marginTop: 4 }}>{periodLabel} · Generated {new Date().toLocaleDateString("en-NG")}</p>
         </div>
       </div>

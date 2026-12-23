@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 19:11 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 22:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 3 complete. Stage 4 (printed papers, fixes 1, 2, 25, 31) checked and plan proposed; waiting for the owner's yes. Fix list: 47 items.
+**Next step.** Stage 4 (Company Profile and print fixes 1, 2, 25, 31) built and tested; going live, then retest prints. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 22:08 WAT - Stage 4 (fixes 1, 2, 25, 31) built (owner yes, incl. go live)
+- Server: new `lib/company-profile.ts` (checked fields; logo PNG/JPEG data up to 300 KB) and `routes/company-profile.ts`: `GET /api/company-profile/public` (no sign-in; only company name, app name, logo), `GET /api/company-profile` (signed in), `PUT /api/company-profile` (owner only). Stored as setting `companyProfile` in the existing `settings` table; no database change.
+- Browser: hook `hooks/use-company-profile.ts`; shared `components/company/CompanyBrand.tsx` (company block with logo, address, phone, email, RC, TIN; on-screen-only reminder when not set; `CompanyName` for footers; `CompanyBankDetails` payment block on invoices). All 11 prints now use it (invoice, credit note, overhead expense, container report, P&L, VAT summary, cash flow, client statement, invoice aging, branch comparison, delivery report). New owner "Company Profile" tab in Settings (`components/company/CompanyProfileSettings.tsx`). Sidebar, login page and browser tab show the app name (old names stay as fallback until set).
+- Fix 2: invoice print labels every status (WRITTEN OFF added; unknown values shown as words, never "DRAFT"). Fix 25: footer says "invoice"; payment words "Paid from client deposit", "Credit note", etc. Fix 31: VAT summary shows "VAT rate on invoices with VAT" and the number of invoices without VAT; the misleading "(4.0%)" is gone.
+- Tests: new `company-profile-api.test.ts` (5). Unit 514 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass.
+- Next action: merge, deploy, live retest of prints and the Company Profile tab.
 
 ## 2026-12-23 19:11 WAT - Stage 4 (printed papers) checked; plan proposed
 - **Owner:** yes to start Stage 4 with the check. No code changed.

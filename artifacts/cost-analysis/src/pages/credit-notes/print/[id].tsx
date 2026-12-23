@@ -1,6 +1,7 @@
 import { useParams } from "wouter";
 import { useGetCreditNoteById } from "@workspace/api-client-react";
 import { Loader2 } from "lucide-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "₦" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -72,8 +73,7 @@ export default function CreditNotePrintPage() {
       <div className="page">
         <div className="header">
           <div>
-            <p className="company-name">Bonded Terminal</p>
-            <p className="company-sub">Clearing &amp; Forwarding Services</p>
+            <CompanyBrand />
           </div>
           <div className="doc-meta">
             <p className="doc-type">Credit Note</p>

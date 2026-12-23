@@ -1,4 +1,5 @@
 import { useGetDeliveryAnalytics, type DeliveryAnalyticsResponse } from "@workspace/api-client-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -162,7 +163,7 @@ export default function DeliveryReportPrint() {
 
         {/* Footer */}
         <div style={{ marginTop: 40, borderTop: "1px solid #e2e8f0", paddingTop: 12, display: "flex", justifyContent: "space-between", fontSize: 11, color: "#94a3b8" }}>
-          <span>Bonded Terminal Clearing System — Delivery Report</span>
+          <span><CompanyName /> — Delivery Report</span>
           <span>Confidential</span>
         </div>
       </div>

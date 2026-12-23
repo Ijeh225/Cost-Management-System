@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 22:08 WAT - Stage 4 built
+- Owner said build and go live. Company Profile (Settings tab, owner only) feeds all 11 prints and the app name; written-off label, wording and VAT rate fixed. Tests pass. Going live.
+
 ## 2026-12-23 19:11 WAT - Stage 4 checked
 - 11 prints hard-code made-up names; no company details stored. Plan: Company Profile in Settings (owner), shared print header, app name everywhere; plus labels (written off), wording (receipt, deposit, credit note), real VAT rate. Waiting for yes.
 

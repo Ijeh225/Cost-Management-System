@@ -1,5 +1,6 @@
 import { useGetProfitLoss, type ProfitLossResponse } from "@workspace/api-client-react";
 import { PaymentClassificationNote } from "@/components/payment-classification-note";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -187,8 +188,7 @@ export default function ProfitLossPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">Profit &amp; Loss Statement</div>
@@ -361,7 +361,7 @@ export default function ProfitLossPrint() {
         )}
 
         <div className="footer">
-          <p>Bonded Terminal Clearing · Profit &amp; Loss Statement · {periodLabel} · {clientLabel}</p>
+          <p><CompanyName /> · Profit &amp; Loss Statement · {periodLabel} · {clientLabel}</p>
           <p style={{ marginTop: 4 }}>
             Net Profit: <strong style={{ color: netProfit < 0 ? "#dc2626" : "#059669" }}>{fmt(netProfit)}</strong>
             {" · "}Net Margin: <strong>{fmtPct(netMarginPct)}</strong>

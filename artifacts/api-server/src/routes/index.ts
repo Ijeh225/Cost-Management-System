@@ -35,11 +35,13 @@ import { accountingTaxRouter } from "./accounting-tax.js";
 import { accountingSourceReviewRouter } from "./accounting-source-review.js";
 import { accountingAffairsRouter } from "./accounting-affairs.js";
 import { accountingAccessRouter } from "./accounting-access.js";
+import { companyProfileRouter } from "./company-profile.js";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
 router.use(authRouter);
+router.use(companyProfileRouter);
 router.use(usersRouter);
 router.use(clientsRouter);
 router.use(containersRouter);

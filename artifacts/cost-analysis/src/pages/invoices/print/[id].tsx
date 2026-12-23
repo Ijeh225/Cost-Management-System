@@ -1,6 +1,7 @@
 import { useParams } from "wouter";
 import { useGetInvoice } from "@workspace/api-client-react";
 import { Loader2 } from "lucide-react";
+import { CompanyBrand, CompanyName, CompanyBankDetails } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "₦" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -13,7 +14,18 @@ const METHOD_LABEL: Record<string, string> = {
   cash: "Cash",
   cheque: "Cheque",
   pos: "POS",
+  bank: "Bank Transfer",
+  deposit: "Paid from client deposit",
+  credit_note: "Credit note",
+  write_off: "Written off",
+  writeoff: "Written off",
 };
+// Fix 2: a printed label for every invoice status (unknown values are shown as words, never as "DRAFT").
+const STATUS_LABEL: Record<string, string> = {
+  paid: "✓ PAID", partial: "PARTIALLY PAID", overdue: "OVERDUE", sent: "SENT", cancelled: "CANCELLED", draft: "DRAFT", written_off: "WRITTEN OFF",
+};
+const statusLabel = (status: string) => STATUS_LABEL[status] ?? status.replace(/_/g, " ").toUpperCase();
+const methodLabel = (method: string) => METHOD_LABEL[method] ?? method.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 
 export default function InvoicePrintPage() {
   const { id } = useParams<{ id: string }>();
@@ -73,6 +85,7 @@ export default function InvoicePrintPage() {
         .status-cancelled { background: #fef2f2; color: #991b1b; border: 2px solid #ef4444; }
         .status-draft { background: #f1f5f9; color: #475569; border: 2px solid #94a3b8; }
         .status-sent { background: #fef9c3; color: #854d0e; border: 2px solid #ca8a04; }
+        .status-written_off { background: #f5f3ff; color: #6d28d9; border: 2px solid #7c3aed; }
 
         .client-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 28px; display: flex; gap: 32px; }
         .client-block h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 600; margin: 0 0 8px 0; }
@@ -124,20 +137,14 @@ export default function InvoicePrintPage() {
         {/* Header */}
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div className="invoice-meta">
             <div className="invoice-number">{invoice.invoiceNumber}</div>
             <div className="invoice-date">Issued: {fmtDate(invoice.createdAt)}</div>
             <div>
               <span className={`status-stamp status-${invoice.status}`}>
-                {invoice.status === "paid" ? "✓ PAID"
-                  : invoice.status === "partial" ? "PARTIALLY PAID"
-                  : invoice.status === "overdue" ? "OVERDUE"
-                  : invoice.status === "sent" ? "SENT"
-                  : invoice.status === "cancelled" ? "CANCELLED"
-                  : "DRAFT"}
+                {statusLabel(invoice.status)}
               </span>
             </div>
           </div>
@@ -236,7 +243,7 @@ export default function InvoicePrintPage() {
                 {invoice.payments.map(p => (
                   <tr key={p.id}>
                     <td>{fmtDate(p.paidAt)}</td>
-                    <td>{METHOD_LABEL[p.paymentMethod] ?? p.paymentMethod}</td>
+                    <td>{methodLabel(p.paymentMethod)}</td>
                     <td style={{ fontFamily: "monospace", color: "#64748b" }}>{p.reference || "—"}</td>
                     <td>{fmt(p.amount)}</td>
                   </tr>
@@ -265,8 +272,10 @@ export default function InvoicePrintPage() {
           </div>
         )}
 
+        <CompanyBankDetails />
+
         <div className="footer">
-          <p>This is a computer-generated receipt from Bonded Terminal Clearing · Confidential</p>
+          <p>This is a computer-generated invoice from <CompanyName /> · Confidential</p>
           <p style={{ marginTop: 4 }}>{invoice.invoiceNumber} · Generated {new Date().toLocaleDateString("en-NG")}</p>
         </div>
       </div>

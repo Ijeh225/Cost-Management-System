@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PaymentClassificationNote } from "@/components/payment-classification-note";
 import type { PaymentClassificationSummary } from "@workspace/api-client-react";
 import { customFetch } from "@workspace/api-client-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -183,8 +184,7 @@ export default function BranchComparisonPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">Branch Comparison Report</div>
@@ -279,7 +279,7 @@ export default function BranchComparisonPrint() {
           <tfoot><tr><td>Total</td><td className="right">{fmt(totals.grossProfit)}</td><td className="right">{fmt(totals.overheads)}</td><td className="right">{fmt(totals.badDebts ?? 0)}</td><td className="right">{fmt(totals.otherIncome??0)}</td><td className="right">{fmt(totals.netProfit)}</td></tr></tfoot>
         </table>
         <div className="footer">
-          <p>Bonded Terminal Clearing System · Branch Comparison Report · {periodLabel} · All Branches</p>
+          <p><CompanyName /> · Branch Comparison Report · {periodLabel} · All Branches</p>
           <p style={{ marginTop: 4 }}>
             {rows.length} branch{rows.length !== 1 ? "es" : ""} · Total Revenue:{" "}
             <strong style={{ color: "#0f766e" }}>{fmt(totals.revenue)}</strong>

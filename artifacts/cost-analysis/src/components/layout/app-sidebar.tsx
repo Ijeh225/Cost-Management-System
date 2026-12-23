@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "./auth-provider";
 import { useTheme } from "./theme-provider";
@@ -26,6 +26,7 @@ import {
   Truck, Kanban, Banknote, Anchor, Ship, PackageOpen, ChevronDown, ShieldCheck,
   Sun, Moon, Landmark, TrendingDown, CreditCard, CalendarClock, Bot, KeyRound,
 } from "lucide-react";
+import { usePublicCompanyProfile } from "@/hooks/use-company-profile";
 
 type NavItem = {
   title: string;
@@ -153,12 +154,14 @@ export function AppSidebar() {
     {title:"Statement of Affairs",url:"/accounting/statement-of-affairs",icon:BookOpen},
     {title:"VAT / Direct Expenses",url:"/accounting/tax-configuration",icon:BookOpen});
 
+  const { data: companyProfile } = usePublicCompanyProfile();
+  useEffect(() => { const name = companyProfile?.appName || companyProfile?.companyName; if (name) document.title = name; }, [companyProfile?.appName, companyProfile?.companyName]);
   return (
     <Sidebar variant="sidebar" collapsible="icon" className="border-r border-border/50">
       <SidebarHeader className="flex flex-col items-stretch px-4 py-3 gap-2 border-b border-border/50">
         <div className="flex items-center gap-2 w-full font-bold text-lg text-primary tracking-tight overflow-hidden h-10">
           <Box className="w-6 h-6 shrink-0 text-primary" />
-          <span className="truncate group-data-[collapsible=icon]:hidden">COST</span>
+          <span className="truncate group-data-[collapsible=icon]:hidden">{companyProfile?.appName || "COST"}</span>
         </div>
         {isAuthenticated && (
           <div className="group-data-[collapsible=icon]:hidden">
