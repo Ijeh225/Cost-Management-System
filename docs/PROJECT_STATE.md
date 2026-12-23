@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 18:01 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 18:02 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -61,6 +61,10 @@ and update these records after every piece of work.
 **Next step.** Fixes 28 and 46 live (`d7afc9b`). Accounting retest: 17 items posted, reports match paper except invoice 25. The approved unlock is not possible by design (classifications cannot be changed). Waiting for the owner: (A) leave invoice 25 out and test step 68 with a tiny accrual, or (B) build a reclassification workflow. Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-23 18:02 WAT - Owner asked whether option A is the accounting standard
+- Explained: the rules behind A are standard practice (record invoices when issued, credit notes / write-offs as later linked entries; sales, receivables and bank filled from source documents, not manual journals; correct by new entries, never edit history; changing account controls is a rare owner + accountant decision). The 1.00 entry is only a test of step 68, not a standard. Locking sales against manual journals is good practice, not law; some firms allow it with senior approval.
+- Next action: owner's yes to option A.
 
 ## 2026-12-23 18:01 WAT - Owner asked which option; developer recommends A
 - Recommended (A): totals and profit already match paper; the classification lock protects key accounts (sales, bad debt, banks) and option B would weaken it; fix 47's rule (enter invoices before credit notes / write-offs) prevents the case; no new code before launch. B can be built later if ever needed.

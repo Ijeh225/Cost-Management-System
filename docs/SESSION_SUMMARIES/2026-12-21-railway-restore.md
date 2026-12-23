@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 18:02 WAT - Is option A the standard?
+- Explained: the rules behind A are standard practice; the 1.00 entry is only a test. Waiting for yes.
+
 ## 2026-12-23 18:01 WAT - Recommendation A
 - Owner asked A or B; recommended A (keep the lock; profit already matches; no new code). Waiting for yes.
 
