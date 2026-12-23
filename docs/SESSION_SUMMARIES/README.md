@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-23 22:19 WAT: [Stage 4 live, PASS](2026-12-21-railway-restore.md). Next: Stage 5.
+- Latest 2026-12-23 23:39 WAT: [Stage 5 checked](2026-12-21-railway-restore.md). Plan and 2 questions waiting.
+- 2026-12-23 22:19 WAT: [Stage 4 live, PASS](2026-12-21-railway-restore.md). Next: Stage 5.
 - 2026-12-23 22:08 WAT: [Stage 4 built](2026-12-21-railway-restore.md). Going live.
 - 2026-12-23 19:11 WAT: [Stage 4 checked](2026-12-21-railway-restore.md). Plan waiting for yes.
 - 2026-12-23 18:04 WAT: [Stage 3 complete](2026-12-21-railway-restore.md). Accounting retest done; next Stage 4.

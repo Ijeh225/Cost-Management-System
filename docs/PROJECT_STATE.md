@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 22:19 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 23:39 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,19 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 4 COMPLETE (version `e68d11a`): Company Profile feeds all prints; owner should type the real company details in Settings → Company Profile. Next: Stage 5 (safety rules and owner decisions): check, explain, ask for yes. Fix list: 47 items.
+**Next step.** Stage 4 complete. Stage 5 (safety rules: deposits, bank below zero, price visibility, Branch Admin access) checked and plan proposed; waiting for the owner's yes and answers to Q8/Q9 (Branch Admin access). Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 23:39 WAT - Stage 5 checked; plan proposed; two owner questions
+- **Owner:** "Proceed" (start Stage 5 with the check). No code changed.
+- 5.1 (fix 23): `POST /clients/:id/deposits` (`routes/clients.ts` ~489) has no repeated-reference check (bank screens use `lib/bank-reference-guard.ts`). Plan: refuse the same reference (trimmed, any letter case) in the same branch, checked inside a locked transaction so two fast clicks cannot both save; lock the Save button while saving. Test deposits 7 and 8 stay (both are in the book now).
+- 5.2 (fix 18, D3): balances are only calculated for the Banks page (`routes/banks.ts` ~28-75: receipts + deposits + transfers in + funds added - transfers out - bill payments - container payments - duty payments - schedule payments); no check before money goes out. Plan: one shared balance check with the same sum, bank row locked during the check, used before duty payments, container payments, bill (expense) payments, schedule payments and bank transfers out; refuse "Not enough money in <bank>: balance N, payment M". Cash payments and reversals are not checked.
+- 5.3 (fix 14, D2): no price-visibility rule exists; clearing charges are sent by containers, my-tasks, job-overview, intelligence, notifications, analytics, reports, clients and invoices routes; the frontend only hides finance pages. Plan: new user option "Can see container prices" (new `users.can_see_container_prices` column, added at startup like earlier columns); allowed by default: Owner/Admin, Terminal Managers, Accounts; everyone else only if ticked. The server blanks prices for others on container/task/overview/alert screens; screens show "Hidden". Every route will be checked during the build.
+- 5.4 (fix 32): Duty Payments: server allows Admin or Accounts only, page guard (FinanceGuard) also lets Branch Admin in, so the page opens and then says "access required". Overhead Expenses: server allows Branch Admin. Plan: make page and server agree.
+- 5.5 (fixes 9, 10): stop screens from calling things the user may not see (Branch Admin -> `/api/branches`; desk staff and Accounts on container pages -> clients, invoices, settings).
+- **Questions for the owner:** (Q8) Should a Branch Admin see Duty Payments and Overhead Expenses for their own branch? (suggest yes to both). (Q9) Should a Branch Admin see container prices by default? (suggest yes, they run the branch).
+- Next action: owner's answers and yes.
 
 ## 2026-12-23 22:19 WAT - Stage 4 LIVE and retested: PASS; Stage 4 COMPLETE
 - PR 11 merged as `65abe92`; follow-up PR 12 (`e68d11a`) hides the greyed-out page Save button on the Company Profile tab (two buttons had the same name). Railway SUCCESS both.

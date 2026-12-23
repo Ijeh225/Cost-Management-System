@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 23:39 WAT - Stage 5 checked
+- Plan for 5.1-5.5 written. Questions Q8 (Branch Admin sees Duty Payments / Overhead?) and Q9 (Branch Admin sees prices?). Waiting for owner.
+
 ## 2026-12-23 22:19 WAT - Stage 4 live: PASS
 - All 12 prints use the Company Profile; WRITTEN OFF, wording and VAT rate fixed; app name in menu, tab and login. Duplicate Save button found and fixed (PR 12). TEST profile cleared. Owner to type real details. Next: Stage 5.
 
