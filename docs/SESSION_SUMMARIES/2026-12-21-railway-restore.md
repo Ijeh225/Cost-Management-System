@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 11:38 WAT - Step 3.3 built
+- Owner: proceed (yes to 3.3 + live; option (a) for fix 47). Accounting months routes + page section built, 9 tests pass. Going live.
+
 ## 2026-12-22 22:45 WAT - Step 3.2 blocked
 - Dry run good for most items; real run stopped: no open December month. New fix 46 (no screen to open/close months) and fix 47 (changed invoices cannot be entered). Nothing posted. Proposed step 3.3 for fix 46; fix 47 needs owner choice.
 

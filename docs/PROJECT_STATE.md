@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-22 22:45 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:38 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fix 28 is live (`9d0e3da`). Step 3.2 retest is BLOCKED by new fix 46 (no screen to open a new accounting month; December has no period) and fix 47 (invoices changed before entry cannot be posted). Waiting for the owner's yes to step 3.3 (fix 46) and a choice for fix 47. Fix list: 47 items.
+**Next step.** Step 3.3 (fix 46, open/close accounting months) built and tested; going live. Owner chose option (a) for fix 47. Then open December 2026 and resume step 3.2. Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+
+## 2026-12-23 11:38 WAT - Step 3.3 (fix 46) built; owner chose option (a) for fix 47
+- **Owner:** "Proceed with your plans": yes to step 3.3 and going live, and option (a) for fix 47 (rule: every invoice is entered in the book before any credit note or write-off; invoice 25's story goes in as one checked manual journal, which is also test step 68).
+- Change: `routes/accounting-access.ts` adds owner-only `POST /accounting/access/periods/open-next` (works out the next month itself: day after the last month ends to the end of that calendar month, name like "December 2026"; no gaps or overlaps) and `POST /accounting/access/periods/:id/close|reopen` (reason required; close also needs both confirmations: all money items reviewed, banks reconciled). Both use the existing `createPeriod` / `changePeriod` (rights: configure / close / reopen on every branch of the book; close refuses waiting drafts; all audited). `GET /accounting/access` now also lists months, and history includes month actions.
+- Page: "Accounting months" section on Accounting Access (list, Open next month, Close / Reopen).
+- Tests: `accounting-access-api.test.ts` now 9 tests. Unit 509 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass. No database change.
+- Next action: go live, open December 2026 on book 1, then resume step 3.2.
 
 ## 2026-12-22 22:45 WAT - Step 3.2 retest started; BLOCKED by two new faults (46, 47); nothing posted
 - Mapping plan (same as the October test postings): Bank One id 7 -> 1010 Bank accounts, Bank Two id 8 -> 1011 second own bank, deposits -> 2100 Unapplied client deposits, receipts against 1100 Trade receivables, added funds -> 3000 Owner capital, bill -> 6000 Overheads / 2000 Payables, invoices -> 4000 Clearing revenue (+ 2210 output VAT for invoice 24, code STD 7.5%), duty/shipping/terminal -> their job-cost lines (code EXEMPT).

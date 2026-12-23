@@ -44,9 +44,11 @@ accountingAccessRouter.get("/accounting/access", async (_req: AuthRequest, res) 
     const users = (await pool.query(`SELECT id, name, email, branch_id AS "branchId", authority_level AS "authorityLevel", job_function AS "jobFunction"
       FROM users WHERE is_active ORDER BY name`)).rows;
     const history = (await pool.query(`SELECT a.id, a.book_id AS "bookId", a.branch_id AS "branchId", a.action, a.reason, a.created_at AS "createdAt", u.name AS "actorName"
-      FROM accounting_audit a JOIN users u ON u.id = a.actor_id WHERE a.action IN ('access_granted', 'access_revoked')
+      FROM accounting_audit a JOIN users u ON u.id = a.actor_id WHERE a.action IN ('access_granted', 'access_revoked', 'period_created', 'period_closed', 'period_reopened')
       ORDER BY a.id DESC LIMIT 100`)).rows;
-    return res.json({ status: "active", permissions: ACCOUNTING_PERMISSIONS, books, grants, users, history });
+    const periods = (await pool.query(`SELECT id, book_id AS "bookId", name, starts_on::text AS "from", ends_on::text AS "to", status
+      FROM accounting_periods ORDER BY book_id, starts_on, id`)).rows;
+    return res.json({ status: "active", permissions: ACCOUNTING_PERMISSIONS, books, grants, users, history, periods });
   } catch (error) { return failed(res, error); }
 });
 
@@ -62,6 +64,45 @@ accountingAccessRouter.post("/accounting/access/revoke", async (req: AuthRequest
   try {
     const body = change.parse(req.body);
     await engine.revokeAccess(body.bookId, body.branchId, req.user!.id, body.userId, body.permission, body.reason);
+    return res.json({ ok: true });
+  } catch (error) { return failed(res, error); }
+});
+
+// Fix 46 (owner approved 2026-12-23): open the next accounting month, and close or
+// reopen a month, through the existing createPeriod / changePeriod code (rights,
+// close checks and the accounting audit stay there). The next month's dates are
+// worked out here so months never overlap or leave gaps.
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export function nextPeriodDates(lastEnd: string) {
+  const [y, m, d] = lastEnd.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, d + 1));
+  const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0));
+  const iso = (x: Date) => x.toISOString().slice(0, 10);
+  return { startsOn: iso(start), endsOn: iso(end), name: `${MONTHS[start.getUTCMonth()]} ${start.getUTCFullYear()}` };
+}
+const openNext = z.object({ bookId: positive, branchId: positive }).strict();
+const periodChange = z.object({ bookId: positive, reason: z.string().trim().min(1).max(2000),
+  allItemsReviewed: z.boolean().optional(), banksReconciled: z.boolean().optional() }).strict();
+
+accountingAccessRouter.post("/accounting/access/periods/open-next", async (req: AuthRequest, res) => {
+  try {
+    const body = openNext.parse(req.body);
+    const last = (await pool.query(`SELECT max(ends_on)::text AS "lastEnd" FROM accounting_periods WHERE book_id=$1`, [body.bookId])).rows[0]?.lastEnd;
+    if (!last) return res.status(400).json({ error: "This book has no first month yet; it is set up with the book itself.", code: "NO_FIRST_PERIOD" });
+    const next = nextPeriodDates(last);
+    const id = await engine.createPeriod(body.bookId, body.branchId, req.user!.id, next.name, next.startsOn, next.endsOn);
+    return res.status(201).json({ id, ...next });
+  } catch (error) { return failed(res, error); }
+});
+
+for (const action of ["close", "reopen"] as const) accountingAccessRouter.post(`/accounting/access/periods/:periodId/${action}`, async (req: AuthRequest, res) => {
+  try {
+    const periodId = positive.parse(Number(req.params.periodId));
+    const body = periodChange.parse(req.body);
+    if (action === "close" && !(body.allItemsReviewed && body.banksReconciled))
+      return res.status(400).json({ error: "Before closing, confirm every money item is reviewed and the banks are reconciled.", code: "CLOSE_REVIEW_REQUIRED" });
+    await engine.changePeriod(body.bookId, req.user!.id, periodId, action, { evidence: body.reason,
+      sourceCoverageComplete: body.allItemsReviewed === true, reconciled: body.banksReconciled === true, unresolvedMappings: body.allItemsReviewed ? 0 : 1 });
     return res.json({ ok: true });
   } catch (error) { return failed(res, error); }
 });

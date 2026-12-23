@@ -15,7 +15,8 @@ type Book = { id: number; name: string; currency: string; status: string; branch
 type Grant = { bookId: number; branchId: number; userId: number; userName: string; userEmail: string; userActive: boolean; permission: string; reason: string; grantedByName: string };
 type Person = { id: number; name: string; email: string; branchId: number | null; authorityLevel: string; jobFunction: string };
 type History = { id: number; bookId: number; branchId: number | null; action: string; reason: string; createdAt: string; actorName: string };
-type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[] };
+type Period = { id: number; bookId: number; name: string; from: string; to: string; status: "open" | "closed" };
+type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[]; periods?: Period[] };
 
 const RIGHT_HELP: Record<string, string> = {
   read: "See the book and its reports",
@@ -66,6 +67,24 @@ export default function AccountingAccessPage() {
     onSuccess: () => { toast({ title: "Accounting rights given", description: rights.join(", ") }); setRights([]); setReason(""); refresh(); },
     onError: (e: Error) => { toast({ variant: "destructive", title: "Could not give the right", description: e.message }); refresh(); },
   });
+  const periods = (data?.periods ?? []).filter(p => p.bookId === book?.id);
+  const openNext = useMutation({
+    mutationFn: () => customFetch<{ name: string }>("/api/accounting/access/periods/open-next", { method: "POST", body: JSON.stringify({ bookId: book!.id, branchId: branch!.id }), headers: { "Content-Type": "application/json" } }),
+    onSuccess: r => { toast({ title: "Month opened", description: r.name }); refresh(); },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Could not open the month", description: e.message }),
+  });
+  const changeMonth = useMutation({
+    mutationFn: (v: { period: Period; action: "close" | "reopen"; reason: string }) => send(`/api/accounting/access/periods/${v.period.id}/${v.action}`,
+      v.action === "close" ? { bookId: book!.id, reason: v.reason, allItemsReviewed: true, banksReconciled: true } : { bookId: book!.id, reason: v.reason }),
+    onSuccess: (_r, v) => { toast({ title: v.action === "close" ? "Month closed" : "Month reopened", description: v.period.name }); refresh(); },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Could not change the month", description: e.message }),
+  });
+  const askClose = (p: Period) => {
+    if (!window.confirm(`Close ${p.name}?\n\nOnly close when:\n- every money item for this month has been reviewed and posted, and\n- the bank balances match the bank statements.\n\nAfter closing, nothing more can be posted into this month until it is reopened.`)) return;
+    const why = window.prompt(`Reason for closing ${p.name}:`); if (why && why.trim()) changeMonth.mutate({ period: p, action: "close", reason: why.trim() });
+  };
+  const askReopen = (p: Period) => { const why = window.prompt(`Why reopen ${p.name}?`); if (why && why.trim()) changeMonth.mutate({ period: p, action: "reopen", reason: why.trim() }); };
+
   const remove = useMutation({
     mutationFn: (g: Grant & { why: string }) => send("/api/accounting/access/revoke", { bookId: g.bookId, branchId: g.branchId, userId: g.userId, permission: g.permission, reason: g.why }),
     onSuccess: () => { toast({ title: "Accounting right removed" }); refresh(); },
@@ -151,12 +170,40 @@ export default function AccountingAccessPage() {
         </Button>
       </Card>
 
+      <Card className="p-4 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">Accounting months</h2>
+          <Button size="sm" variant="outline" disabled={openNext.isPending || !branch} onClick={() => openNext.mutate()} data-testid="open-next-month">
+            {openNext.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : null} Open next month
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">Entries can only be posted into an open month. Open the next month when it starts; close a month when its work is finished and checked. Closing and reopening need their own rights and a reason.</p>
+        {periods.length === 0 ? <p className="text-sm text-muted-foreground">No months yet.</p> : (
+          <table className="w-full text-sm" data-testid="accounting-months">
+            <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">Month</th><th>From</th><th>To</th><th>Status</th><th /></tr></thead>
+            <tbody>
+              {periods.map(p => (
+                <tr key={p.id} className="border-t">
+                  <td className="py-2">{p.name}</td><td>{p.from}</td><td>{p.to}</td>
+                  <td><span className={p.status === "open" ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}>{p.status === "open" ? "Open" : "Closed"}</span></td>
+                  <td className="text-right">
+                    {p.status === "open"
+                      ? <Button size="sm" variant="ghost" disabled={changeMonth.isPending} onClick={() => askClose(p)} aria-label={`Close ${p.name}`}>Close</Button>
+                      : <Button size="sm" variant="ghost" disabled={changeMonth.isPending} onClick={() => askReopen(p)} aria-label={`Reopen ${p.name}`}>Reopen</Button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+
       <Card className="p-4 space-y-2">
         <h2 className="text-sm font-semibold">Recent changes</h2>
         {history.length === 0 ? <p className="text-sm text-muted-foreground">No changes recorded yet.</p> : (
           <ul className="text-xs space-y-1" data-testid="accounting-access-history">
             {history.map(h => { const d = describeHistory(h); return (
-              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : "removed"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
+              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : h.action === "access_revoked" ? "removed" : h.action === "period_created" ? "opened a month" : h.action === "period_closed" ? "closed a month" : "reopened a month"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
             ); })}
           </ul>
         )}
