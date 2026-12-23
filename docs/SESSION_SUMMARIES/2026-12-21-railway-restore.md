@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-23 18:04 WAT - Step 68 PASS; Stage 3 complete
+- Owner chose A. Tiny accrual by two people, then reversal: PASS. Accounting retest 68-73 done (invoice 25 left out). ft.accounts off. Next: Stage 4.
+
 ## 2026-12-23 18:02 WAT - Is option A the standard?
 - Explained: the rules behind A are standard practice; the 1.00 entry is only a test. Waiting for yes.
 

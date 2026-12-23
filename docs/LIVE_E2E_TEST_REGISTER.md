@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-23 18:04 WAT - Step 68 manual journal retest: PASS
+- TEST 1.00 accrual prepared by ft.accounts, posted by owner (journal 68); reversal the same way (journal 69); accounts back to 0; TB balanced. Steps 68-73 retest complete (invoice 25 left out by owner choice). Evidence `docs/evidence/2026-12-23-stage3-step68-manual-journal-retest.json`.
+
 ## 2026-12-23 11:44 WAT - Fix 46 and step 3.2 (steps 68-73) live retest
 - Fix 46 PASS: December 2026 opened from the owner page (201).
 - Steps 69-73: 17 sources posted with two people (ft.accounts prepares, owner posts). TB balanced (1,970,000.50). Banks, VAT, job costs, overhead, receivables, deposits and net profit (-227,500) match paper: PASS. Sales and bad debt differ by invoice 25 (130,000 each): OPEN (fix 47).

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 18:02 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 18:04 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Fixes 28 and 46 live (`d7afc9b`). Accounting retest: 17 items posted, reports match paper except invoice 25. The approved unlock is not possible by design (classifications cannot be changed). Waiting for the owner: (A) leave invoice 25 out and test step 68 with a tiny accrual, or (B) build a reclassification workflow. Fix list: 47 items.
+**Next step.** Stage 3 COMPLETE (fixes 28, 46 live at `d7afc9b`; accounting retest steps 68-73 done; invoice 25 left out by owner choice). Next: Stage 4 (printed papers): check, explain, ask for yes. Fix list: 47 items.
 
-**Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+**Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 18:04 WAT - Step 68 retest PASS (option A); Stage 3 COMPLETE
+- **Owner:** yes to option A.
+- ft.accounts prepared a TEST 1.00 accrual (Dr 6010 / Cr 2310, journal 68); its own post attempt was refused (no post right); owner checked and posted. ft.accounts prepared the reversal (journal 69); owner posted. 6010 and 2310 back to 0; Trial Balance balanced (December movement 1,970,002.50 each side).
+- Steps 68-73 retest results: 68 PASS; 69 PASS (every Dec test item posted except invoice 25 / credit note 7 / write-off 27, left out by owner choice, and overhead 16, the copy of write-off 27); 70-73 PASS for banks, VAT, job costs, overhead, receivables, deposits and net profit; sales and bad debt differ from paper by 130,000 each (invoice 25 only, accepted).
+- ft.accounts switched off again (200). Evidence `docs/evidence/2026-12-23-stage3-step68-manual-journal-retest.json`.
+- **Stage 3 is complete** (fixes 28, 46 live; fix 47 handled by the owner's rule: enter every invoice before any credit note or write-off).
+- Next action: Stage 4 of `docs/FIX_PLAN_2026-12-22.md` (printed papers): check first, explain, ask for yes.
 
 ## 2026-12-23 18:02 WAT - Owner asked whether option A is the accounting standard
 - Explained: the rules behind A are standard practice (record invoices when issued, credit notes / write-offs as later linked entries; sales, receivables and bank filled from source documents, not manual journals; correct by new entries, never edit history; changing account controls is a rare owner + accountant decision). The 1.00 entry is only a test of step 68, not a standard. Locking sales against manual journals is good practice, not law; some firms allow it with senior approval.
