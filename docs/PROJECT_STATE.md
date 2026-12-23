@@ -58,7 +58,7 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 5 built and tested locally (deposit repeat block, bank below zero block, container price tick, Branch Admin access, hidden 403s). Going live, then live retest. Fix list: 47 items.
+**Next step.** Stage 5 built, tested locally and pushed to the work branch (commit 7ddef7f). NOT live yet: the merge to master was held by a safety check and needs the owner's allow. Then live retest of 5.1-5.5. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
 
@@ -71,7 +71,8 @@ and update these records after every piece of work.
 - 5.5 fixes 9, 10: branch list only asked for by the Owner (users page); clients/invoices only for finance users and settings only for Admins on container, new-container, upload, delivery, container payments and edit-sections screens (hooks now accept `enabled`).
 - OpenAPI spec and client type: `canSeeContainerPrices` added by hand (the code generator already fails on unrelated invoice-recovery spec errors; noted for Stage 7).
 - Tests: new `stage5-safety.integration.test.ts` (13 pass). Old tests that paid from an empty test bank now fund the bank first (accounting-cash ACCT-006 x4 groups now end at 0; sensitive-workflows schedule test funded 500). Unit 514 passed / 3 skipped; integration 174 passed + 2 known old failures (6A/6C, fix 35); typecheck and build pass.
-- Next action: go live (PR to master), then live retest of 5.1-5.5.
+- Commit 7ddef7f on the work branch. The go-live call (PR + merge to master) was held by a safety check; waiting for the owner to allow it. Not live.
+- Next action: owner allows the go-live; then live retest of 5.1-5.5.
 
 ## 2026-12-23 23:39 WAT - Stage 5 checked; plan proposed; two owner questions
 - **Owner:** "Proceed" (start Stage 5 with the check). No code changed.
