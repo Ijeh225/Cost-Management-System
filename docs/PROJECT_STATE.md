@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 22:08 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 22:19 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 4 (Company Profile and print fixes 1, 2, 25, 31) built and tested; going live, then retest prints. Fix list: 47 items.
+**Next step.** Stage 4 COMPLETE (version `e68d11a`): Company Profile feeds all prints; owner should type the real company details in Settings → Company Profile. Next: Stage 5 (safety rules and owner decisions): check, explain, ask for yes. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 22:19 WAT - Stage 4 LIVE and retested: PASS; Stage 4 COMPLETE
+- PR 11 merged as `65abe92`; follow-up PR 12 (`e68d11a`) hides the greyed-out page Save button on the Company Profile tab (two buttons had the same name). Railway SUCCESS both.
+- Live (owner, browser): Company Profile filled with clearly marked TEST details and a test logo, saved 200. All 12 prints (invoices 24 and 25, credit note 7, overhead 17, container 41, client statement, P&L, VAT summary, cash flow, invoice aging, delivery report, branch comparison) show the company name, logo (except the delivery report, which has only a footer), and no old made-up names. Invoice 24: "Paid from client deposit", "Bank Transfer", payment details block, footer "computer-generated invoice". Invoice 25: **WRITTEN OFF**. VAT summary: "VAT rate on invoices with VAT: 7.5%", "Invoices without VAT: 1", no "(4.0%)". Sidebar, browser tab and login page show the app name.
+- Clean-up: Company Profile emptied again (200); prints show the on-screen reminder until the owner types the real Don Climax details.
+- Evidence `docs/evidence/2026-12-23-stage4-printed-papers-live-retest.json`. Fixes 1, 2, 25, 31 fixed and live-retested.
+- Next action: owner types the real company details in Settings → Company Profile (or sends them); then Stage 5 (safety rules and owner decisions: D2 price visibility / fix 14, fix 18 overdraft block D3, ...): check, explain, ask for yes.
 
 ## 2026-12-23 22:08 WAT - Stage 4 (fixes 1, 2, 25, 31) built (owner yes, incl. go live)
 - Server: new `lib/company-profile.ts` (checked fields; logo PNG/JPEG data up to 300 KB) and `routes/company-profile.ts`: `GET /api/company-profile/public` (no sign-in; only company name, app name, logo), `GET /api/company-profile` (signed in), `PUT /api/company-profile` (owner only). Stored as setting `companyProfile` in the existing `settings` table; no database change.

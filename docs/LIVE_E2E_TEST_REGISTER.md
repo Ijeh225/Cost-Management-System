@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-23 22:19 WAT - Stage 4 printed papers live retest: PASS
+- Versions 65abe92 / e68d11a. Company Profile saved from Settings; 12 prints show it with no old names; WRITTEN OFF stamp; friendly payment words; bank details; VAT rate 7.5% on taxed invoices; app name in sidebar, tab and login. TEST profile emptied afterwards. Evidence `docs/evidence/2026-12-23-stage4-printed-papers-live-retest.json`.
+
 ## 2026-12-23 18:04 WAT - Step 68 manual journal retest: PASS
 - TEST 1.00 accrual prepared by ft.accounts, posted by owner (journal 68); reversal the same way (journal 69); accounts back to 0; TB balanced. Steps 68-73 retest complete (invoice 25 left out by owner choice). Evidence `docs/evidence/2026-12-23-stage3-step68-manual-journal-retest.json`.
 
