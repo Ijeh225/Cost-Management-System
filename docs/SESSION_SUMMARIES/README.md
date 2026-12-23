@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-23 17:56 WAT: [Unlock not possible](2026-12-21-railway-restore.md). Owner to choose A or B.
+- Latest 2026-12-23 18:01 WAT: [Recommended option A](2026-12-21-railway-restore.md). Waiting for yes.
+- 2026-12-23 17:56 WAT: [Unlock not possible](2026-12-21-railway-restore.md). Owner to choose A or B.
 - 2026-12-23 11:44 WAT: [Fix 46 live; accounting retest mostly PASS](2026-12-21-railway-restore.md). Invoice 25 choice pending.
 - 2026-12-23 11:38 WAT: [Step 3.3 built](2026-12-21-railway-restore.md). Going live.
 - 2026-12-22 22:45 WAT: [Step 3.2 blocked by fixes 46, 47](2026-12-21-railway-restore.md). Waiting for owner.
