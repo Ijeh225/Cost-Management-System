@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-23 18:04 WAT: [Stage 3 complete](2026-12-21-railway-restore.md). Accounting retest done; next Stage 4.
+- Latest 2026-12-23 19:11 WAT: [Stage 4 checked](2026-12-21-railway-restore.md). Plan waiting for yes.
+- 2026-12-23 18:04 WAT: [Stage 3 complete](2026-12-21-railway-restore.md). Accounting retest done; next Stage 4.
 - 2026-12-23 18:02 WAT: [Option A explained as standard practice](2026-12-21-railway-restore.md). Waiting for yes.
 - 2026-12-23 18:01 WAT: [Recommended option A](2026-12-21-railway-restore.md). Waiting for yes.
 - 2026-12-23 17:56 WAT: [Unlock not possible](2026-12-21-railway-restore.md). Owner to choose A or B.

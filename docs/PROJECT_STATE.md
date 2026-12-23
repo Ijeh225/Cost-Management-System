@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 18:04 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 19:11 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 3 COMPLETE (fixes 28, 46 live at `d7afc9b`; accounting retest steps 68-73 done; invoice 25 left out by owner choice). Next: Stage 4 (printed papers): check, explain, ask for yes. Fix list: 47 items.
+**Next step.** Stage 3 complete. Stage 4 (printed papers, fixes 1, 2, 25, 31) checked and plan proposed; waiting for the owner's yes. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 19:11 WAT - Stage 4 (printed papers) checked; plan proposed
+- **Owner:** yes to start Stage 4 with the check. No code changed.
+- Found 4.1 (fix 1): 11 print pages hard-code names: "Bonded Terminal Clearing / Nigerian Port Clearing Services" (invoice, branch comparison, cash flow, client statement, invoice aging, P&L, VAT summary), "Bonded Terminal / Clearing & Forwarding Services" (credit note), "Cost Management" (overhead expense), "Cost Analysis System" (container report), "Bonded Terminal Clearing System" (delivery report footer). App name also hard-coded: sidebar "COST", login "Cost Analysis System", browser tab "Cost Analysis Per Container". No company details stored anywhere. A key/value `settings` table already exists (`GET /settings` admin only, `PATCH` owner only), so no database change is needed.
+- Found 4.2 (fix 2): invoice print status falls to "DRAFT" for anything not listed, including written_off. 4.3 (fix 25): footer says "computer-generated receipt"; method labels miss "deposit" and "credit_note" (shown raw). 4.4 (fix 31): VAT summary shows "(4.0%)" = total VAT / total subtotal across taxed and untaxed invoices.
+- Plan 4.1: store a "companyProfile" setting (company name, short line, address, phone, email, RC number, TIN/VAT number, bank name / account name / account number, app name, logo as a small PNG or JPEG up to 300 KB). Routes: `GET /api/company-profile` (any signed-in user, for prints), `GET /api/company-profile/public` (only app name, company name, logo, for the login page and tab title), `PUT /api/company-profile` (owner only, checked). New owner-only "Company Profile" tab in Settings. One shared print header and footer used by all 11 prints; sidebar, login page and tab title show the app name. Until the profile is filled, prints show a reminder on screen (not printed). One profile per installation (the app today is one company with many branches).
+- Plan 4.2: add "WRITTEN OFF" and labels for every invoice status. 4.3: footer says "invoice"; friendly names "Paid from client deposit", "Credit note". 4.4: show the VAT rate on invoices that carry VAT (7.5% in the test) and label the share without VAT clearly.
+- Tests, then go live, then retest prints (invoice paid and written off, credit note, client statement, P&L, VAT summary, expense statement).
+- Next action: owner's yes.
 
 ## 2026-12-23 18:04 WAT - Step 68 retest PASS (option A); Stage 3 COMPLETE
 - **Owner:** yes to option A.
