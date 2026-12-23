@@ -29,6 +29,7 @@ import { deleteDocument, documentExists, getDocument, saveDocument } from "../li
 import { exceedsApprovedPaymentBalance, exceedsOverheadPaymentBalance, isScheduleReadyToComplete } from "../lib/payment-rules.js";
 import { getPaymentScheduleBucket, startOfLocalDay } from "../lib/payment-schedule-buckets.js";
 import { loadStandalonePayments, summarizeStandalonePayments, parsePaymentClassification } from "../lib/payment-classification.js";
+import { assertBankHasFunds, bankFundsErrorResponse } from "../lib/bank-balance.js";
 
 export const paymentSchedulesRouter = Router();
 
@@ -622,6 +623,9 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/pay", requireAuth, async (r
         if (exceedsOverheadPaymentBalance(amount, toNumber(expense.amount), toNumber(paidRow?.total))) throw new Error("PAYMENT_EXCEEDS_OVERHEAD");
       }
 
+      // Fix 18 (owner D3): refuse a payment that would take the bank below zero.
+      if (paymentMethod === "bank" && bankId) await assertBankHasFunds(tx, Number(bankId), amount);
+
       const nextPaid = currentPaid + amount;
       const nextStatus = nextPaid >= approved ? "paid" : schedule.status;
       const [updatedSchedule] = await tx.update(paymentSchedulesTable).set({
@@ -666,6 +670,8 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/pay", requireAuth, async (r
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_paid", message: `Payment recorded for ${updated.vendorBeneficiary}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
     return res.json(formatSchedule(updated));
   } catch (err) {
+    const funds = bankFundsErrorResponse(err);
+    if (funds) return res.status(funds.status).json(funds.body);
     const code = err instanceof Error ? err.message : "";
     const errorMessages: Record<string, string> = {
       PAYMENT_SCHEDULE_NOT_FOUND: "Payment schedule not found",

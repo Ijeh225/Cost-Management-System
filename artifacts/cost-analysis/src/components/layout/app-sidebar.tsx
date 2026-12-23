@@ -74,7 +74,7 @@ export function AppSidebar() {
 
   // Duty Payments is available to administrative users and the Accounts workspace.
   // Users without either access profile capability do not see this navigation item.
-  const canSeeDutyPayments = isAdmin || isSuperAdmin || isAccountsUser;
+  const canSeeDutyPayments = isAdmin || isSuperAdmin || isBranchAdmin || isAccountsUser;
 
   const mainNav: NavItem[] = [
     { title: "Dashboard",       url: "/",               icon: LayoutDashboard },

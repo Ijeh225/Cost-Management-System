@@ -514,15 +514,27 @@ clientsRouter.post("/clients/:id/deposits", requireBranchAdminOrAbove, async (re
         return res.status(400).json({ error: "Selected bank belongs to a different branch than the client." });
       }
     }
-    const [deposit] = await db.insert(clientDepositsTable).values({
-      clientId,
-      amount: receiptAmount.toFixed(2),
-      paymentMethod,
-      reference: reference ?? null,
-      notes: notes ?? null,
-      bankId: bankId ?? null,
-      branchId: client.branchId,
-    }).returning();
+    // Fix 23 (owner approved 2026-12-23): refuse a repeated deposit reference in the same
+    // branch (like the bank screens), checked under a branch lock so a double click cannot save twice.
+    const cleanReference = typeof reference === "string" && reference.trim() ? reference.trim() : null;
+    const deposit = await db.transaction(async (tx) => {
+      if (cleanReference) {
+        await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`client_deposit_reference:${client.branchId}`}))`);
+        const existing = await tx.execute(sql`SELECT id FROM client_deposits WHERE branch_id = ${client.branchId} AND lower(trim(reference)) = lower(${cleanReference}) LIMIT 1`);
+        if (existing.rows.length > 0) return null;
+      }
+      const [row] = await tx.insert(clientDepositsTable).values({
+        clientId,
+        amount: receiptAmount.toFixed(2),
+        paymentMethod,
+        reference: cleanReference,
+        notes: notes ?? null,
+        bankId: bankId ?? null,
+        branchId: client.branchId,
+      }).returning();
+      return row;
+    });
+    if (!deposit) return res.status(409).json({ error: `A deposit with reference "${cleanReference}" already exists in this branch.`, code: "DUPLICATE_DEPOSIT_REFERENCE" });
     let bankName: string | null = null;
     if (deposit.bankId) {
       const [bank] = await db.select({ name: banksTable.name }).from(banksTable).where(eq(banksTable.id, deposit.bankId));

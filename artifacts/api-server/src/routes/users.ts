@@ -3,6 +3,7 @@ import { db, usersTable, clientsTable, userClientAssignmentsTable, branchesTable
 import { eq, and, asc } from "drizzle-orm";
 import { requireAuth, requireSuperAdmin, requireBranchAdminOrAbove, AuthRequest, hashPassword, isStrongPassword, STRONG_PASSWORD_MESSAGE, getBranchScope, userCanAccessBranch } from "../lib/auth.js";
 import { hasAuthority, resolveAccessProfile, summarizeAccessProfileMigration, validateAccessProfileUpdate } from "../lib/authorization.js";
+import { effectiveCanSeeContainerPrices, seesContainerPricesByDefault } from "../lib/price-visibility.js";
 
 // Roles a branch_admin is permitted to assign to users they create/edit (Task #75).
 // Explicitly excludes super_admin, admin, and branch_admin itself — branch admins
@@ -22,6 +23,7 @@ const userFields = {
   workspaceAccess: usersTable.workspaceAccess,
   accessProfileMigratedAt: usersTable.accessProfileMigratedAt,
   canUpload: usersTable.canUpload,
+  canSeeContainerPrices: usersTable.canSeeContainerPrices,
   isActive: usersTable.isActive,
   createdAt: usersTable.createdAt,
   branchId: usersTable.branchId,
@@ -40,6 +42,7 @@ type UserRow = {
   workspaceAccess: string | null;
   accessProfileMigratedAt: Date | null;
   canUpload: boolean;
+  canSeeContainerPrices: boolean;
   isActive: boolean;
   createdAt: Date;
   branchId: number;
@@ -59,6 +62,10 @@ const formatUser = (u: UserRow) => {
     accessProfileMigratedAt: u.accessProfileMigratedAt instanceof Date ? u.accessProfileMigratedAt.toISOString() : u.accessProfileMigratedAt ?? null,
     accessProfile,
     canUpload: hasAuthority(accessProfile, "admin") ? true : (u.canUpload ?? false),
+    // Fix 14: the stored tick, plus whether the user's role already shows prices.
+    canSeeContainerPrices: u.canSeeContainerPrices ?? false,
+    seesContainerPricesByDefault: seesContainerPricesByDefault(accessProfile),
+    effectiveCanSeeContainerPrices: effectiveCanSeeContainerPrices(accessProfile, u.canSeeContainerPrices),
     createdAt: u.createdAt instanceof Date ? u.createdAt.toISOString() : u.createdAt,
   };
 };
@@ -98,6 +105,7 @@ router.get("/users/rbac-migration-audit", requireSuperAdmin, async (_req: AuthRe
         workspaceAccess: usersTable.workspaceAccess,
         accessProfileMigratedAt: usersTable.accessProfileMigratedAt,
         canUpload: usersTable.canUpload,
+        canSeeContainerPrices: usersTable.canSeeContainerPrices,
         createdAt: usersTable.createdAt,
       })
       .from(usersTable)
@@ -190,7 +198,7 @@ router.put("/users/:id/access-profile", requireSuperAdmin, async (req: AuthReque
 
 router.post("/users", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
   try {
-    const { email, name, password, authorityLevel, jobFunction, workspaceAccess, canUpload, branchId } = req.body;
+    const { email, name, password, authorityLevel, jobFunction, workspaceAccess, canUpload, canSeeContainerPrices, branchId } = req.body;
     if (!email || !name || !password) {
       return res.status(400).json({ error: "All fields required" });
     }
@@ -248,6 +256,7 @@ router.post("/users", requireBranchAdminOrAbove, async (req: AuthRequest, res) =
       workspaceAccess: JSON.stringify(validated.value.workspaceAccess),
       accessProfileMigratedAt: new Date(),
       canUpload: validated.value.authorityLevel === "admin" || validated.value.authorityLevel === "super_admin" ? true : (canUpload === true),
+      canSeeContainerPrices: canSeeContainerPrices === true,
       isActive: true,
       branchId: resolvedBranchId,
     }).returning();
@@ -281,7 +290,7 @@ router.put("/users/:id", requireBranchAdminOrAbove, async (req: AuthRequest, res
     if (isNaN(id)) { res.status(400).json({ error: "Invalid user ID" }); return; }
     const [_target] = await db.select(userFields).from(usersTable).where(eq(usersTable.id, id));
     if (!_target || !userCanAccessBranch(req, _target.branchId)) { res.status(404).json({ error: "User not found" }); return; }
-    const { name, isActive, password, canUpload, branchId } = req.body;
+    const { name, isActive, password, canUpload, canSeeContainerPrices, branchId } = req.body;
     if (["role", "roles", "sectionPermission", "sectionPermissions"].some((field) => req.body?.[field] !== undefined)) {
       return res.status(400).json({ error: "Legacy role and section-permission fields have been retired. Use Access Profile settings instead." });
     }
@@ -312,6 +321,7 @@ router.put("/users/:id", requireBranchAdminOrAbove, async (req: AuthRequest, res
     if (isActive !== undefined) updates.isActive = isActive;
     if (password) updates.passwordHash = await hashPassword(password);
     if (canUpload !== undefined) updates.canUpload = hasAuthority(targetProfile, "admin") ? true : (canUpload === true);
+    if (canSeeContainerPrices !== undefined) updates.canSeeContainerPrices = canSeeContainerPrices === true;
     if (branchId !== undefined) {
       const parsed = Number(branchId);
       if (!Number.isInteger(parsed)) {

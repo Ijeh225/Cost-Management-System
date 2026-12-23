@@ -9,7 +9,7 @@ vi.mock("../lib/auth.js",async()=>({...await vi.importActual<typeof import("../l
   requireAuth:(req:import("../lib/auth.js").AuthRequest,_res:unknown,next:()=>void)=>{
     req.user={id:1,branchId:2,role:"super_admin",roles:["super_admin"],email:"fixture@example.test",name:"QA owner",
       sectionPermission:null,sectionPermissions:null,authorityLevel:"super_admin",jobFunction:"general_staff",workspaceAccess:"[]",
-      accessProfileMigratedAt:new Date(),canUpload:false,
+      accessProfileMigratedAt:new Date(),canUpload:false,canSeeContainerPrices:true,
       accessProfile:{source:"modern",authorityLevel:"super_admin",jobFunction:"general_staff",workspaces:[],errors:[]}};
     next();
   }}));

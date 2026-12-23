@@ -569,7 +569,7 @@ export default function ContainerPaymentsPage() {
 
   const { data: searchResults = [], isLoading: searchLoading } = useContainerSearch(searchQuery);
   const { data: banks = [] } = useActiveBanks();
-  const { data: sectionSettings } = useGetSettings();
+  const { data: sectionSettings } = useGetSettings({ enabled: isAdmin }); // Fix 9: /settings is Admin-only
   const { data: recentPayments, isLoading: recentPaymentsLoading } = useGetRecentContainerExpensePayments(15);
   const visibleRecentPayments = recentPayments ?? [];
 

@@ -8,6 +8,7 @@ import {
 } from "@workspace/db";
 import { eq, desc, inArray, sql } from "drizzle-orm";
 import { requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
+import { assertBankHasFunds, bankFundsErrorResponse, InsufficientBankFundsError } from "../lib/bank-balance.js";
 
 export const containerExpensesRouter = Router();
 
@@ -246,6 +247,8 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireBranchA
     }
 
     const inserted = await db.transaction(async (tx) => {
+      // Fix 18 (owner D3): refuse payments that would take the bank below zero.
+      if (resolvedBankId) await assertBankHasFunds(tx, resolvedBankId, items.reduce((sum, item) => sum + Number(item.amount), 0));
       const payments = await tx.insert(containerExpensePaymentsTable).values(
         items.map(item => ({
           containerId: Number(item.containerId),
@@ -308,6 +311,8 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireBranchA
       createdAt: p.createdAt instanceof Date ? p.createdAt.toISOString() : String(p.createdAt),
     }))});
   } catch (err) {
+    const funds = bankFundsErrorResponse(err);
+    if (funds) return res.status(funds.status).json(funds.body);
     console.error("POST /container-expense-payments/batch error:", err);
     return res.status(500).json({ error: "Server error" });
   }

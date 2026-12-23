@@ -716,7 +716,7 @@ function FinancialDashboardView({
 }
 
 export default function Dashboard() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, canSeeContainerPrices } = useAuth();
   const { isSuperAdmin: scopeIsSuperAdmin, activeBranchId, branches } = useBranchScope();
   const branchLabel = scopeIsSuperAdmin
     ? (activeBranchId === "all"
@@ -835,6 +835,8 @@ export default function Dashboard() {
           branchLabel={branchLabel}
           tooltip="Configured container charges across shipping, customs, terminal, delivery, and operations. This is a budgeted cost estimate, not a cash-payment ledger."
         />
+        {/* Fix 14: price, profit and invoice totals only for users with container price access. */}
+        {canSeeContainerPrices && <>
         <StatCard
           title="Budgeted Clearing Charges"
           value={stats.totalClearingCharges}
@@ -871,6 +873,7 @@ export default function Dashboard() {
           colorClass={(stats.totalOutstanding ?? 0) > 0 ? "text-amber-400" : "text-muted-foreground"}
           branchLabel={branchLabel}
         />
+        </>}
         {/* Containers in Terminal KPI — clickable drill-down */}
         <button type="button" className="text-left w-full" onClick={() => setTerminalDrillOpen(true)}>
           <Card className="border-emerald-500/30 bg-emerald-500/5 backdrop-blur-sm overflow-hidden relative group hover:bg-emerald-500/10 transition-colors h-full cursor-pointer">
@@ -1039,7 +1042,7 @@ export default function Dashboard() {
       )}
 
       {/* Monthly Revenue vs Cost Trend */}
-      {(stats.monthlyTrend ?? []).length > 0 && (
+      {canSeeContainerPrices && (stats.monthlyTrend ?? []).length > 0 && (
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-base font-semibold flex items-center gap-2">
@@ -1105,6 +1108,7 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
+{canSeeContainerPrices && (
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-base font-semibold">Top Customers by Clearing Charges</CardTitle>
@@ -1127,6 +1131,7 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+        )}
       </div>
 
       {/* Recent Containers Table */}
@@ -1184,8 +1189,8 @@ export default function Dashboard() {
                           </span>
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <span className={`font-mono font-semibold ${c.grossProfit < 0 ? "text-destructive" : "text-emerald-400"}`}>
-                            {formatCurrency(c.grossProfit)}
+                          <span className={`font-mono font-semibold ${!canSeeContainerPrices ? "text-muted-foreground" : c.grossProfit < 0 ? "text-destructive" : "text-emerald-400"}`}>
+                            {canSeeContainerPrices ? formatCurrency(c.grossProfit) : "Hidden"}
                           </span>
                         </td>
                       </tr>

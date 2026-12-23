@@ -16,6 +16,7 @@ import {
   STRONG_PASSWORD_MESSAGE,
 } from "../lib/auth.js";
 import { hasAuthority, resolveAccessProfile } from "../lib/authorization.js";
+import { effectiveCanSeeContainerPrices } from "../lib/price-visibility.js";
 
 const router = Router();
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,6 +41,7 @@ function formatAuthenticatedUser(user: typeof usersTable.$inferSelect, branchNam
       : user.accessProfileMigratedAt ?? null,
     accessProfile,
     canUpload: isElevated ? true : (user.canUpload ?? false),
+    canSeeContainerPrices: effectiveCanSeeContainerPrices(accessProfile, user.canSeeContainerPrices),
     isActive: user.isActive,
     createdAt: user.createdAt.toISOString(),
     branchId: user.branchId,

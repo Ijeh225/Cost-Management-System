@@ -1463,6 +1463,8 @@ export default function ContainerDetail() {
     isPullOutUser,
     isShippingTerminalUser,
     user,
+    canSeeContainerPrices,
+    canAccessFinance,
   } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -1529,9 +1531,10 @@ export default function ContainerDetail() {
   const rejectSectionMutation = useRejectSection();
   const lockSectionMutation = useLockSection();
   const unlockSectionMutation = useUnlockSection();
-  const { data: clientsList } = useListClients();
+  // Fix 9: only ask for data this user may see (avoids hidden "access denied" answers).
+  const { data: clientsList } = useListClients(undefined, { enabled: canAccessFinance });
   const linkContainerMutation = useLinkContainerToClient();
-  const { data: allInvoices } = useListInvoices();
+  const { data: allInvoices } = useListInvoices({ enabled: canAccessFinance });
   const containerInvoices = (allInvoices ?? []).filter(inv => {
     if (inv.containerId === containerId) return true;
     if (inv.items && inv.items.some(it => it.containerId === containerId)) return true;
@@ -1545,7 +1548,7 @@ export default function ContainerDetail() {
   const revokeEarlyStart = useRevokeEarlyStart();
   const { data: customSectionsRaw } = useGetCustomSections({ containerId });
   const { data: customValuesData } = useGetCustomFieldValues(containerId);
-  const { data: sectionSettings } = useGetSettings();
+  const { data: sectionSettings } = useGetSettings({ enabled: isAdmin });
   const { data: builtinExtrasMap = {} } = useGetBuiltinExtras();
   const { data: sectionPaymentsData = [] } = useGetContainerExpensePaymentsBySection(isAdmin ? containerId : null);
 
@@ -3047,6 +3050,12 @@ export default function ContainerDetail() {
                       </div>
                     )}
                   </div>
+                  {/* Fix 14 (owner D2): price and profit only for users with container price access. */}
+                  {!canSeeContainerPrices ? (
+                    <div className="rounded-lg border border-border/50 bg-secondary/20 px-3 py-2 text-sm text-muted-foreground" data-testid="container-price-hidden">
+                      Clearing charges and profit: <span className="font-medium text-foreground">Hidden</span>
+                    </div>
+                  ) : <>
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <p className="text-sm font-medium text-muted-foreground">
@@ -3113,6 +3122,7 @@ export default function ContainerDetail() {
                       );
                     })()}
                   </div>
+                  </>}
                   {containerInvoices.length > 0 && (() => {
                     const totalInvoiced = containerInvoices.reduce((s, inv) => s + (inv.total ?? 0), 0);
                     const totalCollected = containerInvoices.reduce((s, inv) => s + (inv.totalPaid ?? 0), 0);

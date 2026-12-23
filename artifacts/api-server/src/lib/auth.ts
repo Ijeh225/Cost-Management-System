@@ -6,6 +6,7 @@ import { db, usersTable, branchesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { hasAuthority, hasCapability, resolveAccessProfile, type Capability, type ResolvedAccessProfile } from "./authorization.js";
 import type { AuthorityLevel } from "./access-policy.js";
+import { effectiveCanSeeContainerPrices } from "./price-visibility.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_ISSUER = "cost-management-system";
@@ -114,6 +115,7 @@ export interface AuthRequest extends Request {
     accessProfileMigratedAt: Date | null;
     accessProfile: ResolvedAccessProfile;
     canUpload: boolean;
+    canSeeContainerPrices: boolean;
     branchId: number;
   };
 }
@@ -205,6 +207,7 @@ export async function requireAuth(req: AuthRequest, res: Response, next: NextFun
       accessProfileMigratedAt: user.accessProfileMigratedAt ?? null,
       accessProfile,
       canUpload: isElevated ? true : (user.canUpload ?? false),
+      canSeeContainerPrices: effectiveCanSeeContainerPrices(accessProfile, user.canSeeContainerPrices),
       branchId: user.branchId,
     };
     next();

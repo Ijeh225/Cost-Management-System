@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Loader2, Pencil } from "lucide-react";
+import { useAuth } from "@/components/layout/auth-provider";
 
 const SIZE_OPTIONS = ["20FT", "40FT", "40HC", "45HC"];
 const NO_SIZE = "__none__";
@@ -50,6 +51,7 @@ export function EditContainerDetailsDialog({
   container,
   onSaved,
 }: EditContainerDetailsDialogProps) {
+  const { canSeeContainerPrices } = useAuth();
   const { toast } = useToast();
   const updateMutation = useUpdateContainer();
 
@@ -100,7 +102,7 @@ export function EditContainerDetailsDialog({
           vessel: form.vessel.trim(),
           size: form.size === NO_SIZE ? "" : form.size,
           declaration: form.declaration.trim(),
-          clearingCharges: charges,
+          ...(canSeeContainerPrices ? { clearingCharges: charges } : {}),
           eta: form.eta || null,
           consignee: form.consignee.trim() || null,
         },
@@ -208,7 +210,7 @@ export function EditContainerDetailsDialog({
             />
           </div>
 
-          <div className="space-y-1.5">
+          {canSeeContainerPrices && <div className="space-y-1.5">
             <Label htmlFor="edit-clearingCharges">Agreed Clearing Charges (₦)</Label>
             <Input
               id="edit-clearingCharges"
@@ -220,7 +222,7 @@ export function EditContainerDetailsDialog({
               placeholder="0.00"
               className="font-mono"
             />
-          </div>
+          </div>}
 
           <DialogFooter className="pt-2">
             <Button

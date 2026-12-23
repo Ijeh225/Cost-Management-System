@@ -607,6 +607,8 @@ describe("sensitive workflow integration", () => {
   });
 
   it("records a standalone schedule payment in the bank, financial ledger, and cash flow", async () => {
+    // Fix 18 (Stage 5): a bank payment may not take the bank below zero, so put the money in first.
+    await db.insert(bankFundAdditionsTable).values({ bankId: collectionBankId, branchId: branchAId, amount: "500.00", reference: `integration-schedule-funding-${suffix}` });
     const paid = await admin.agent
       .patch(`/api/payment-schedules/${standaloneScheduleId}/pay`)
       .set("X-CSRF-Token", admin.csrf)

@@ -36,6 +36,7 @@ import { accountingSourceReviewRouter } from "./accounting-source-review.js";
 import { accountingAffairsRouter } from "./accounting-affairs.js";
 import { accountingAccessRouter } from "./accounting-access.js";
 import { companyProfileRouter } from "./company-profile.js";
+import { containerPriceGuard } from "../lib/price-visibility.js";
 
 const router: IRouter = Router();
 
@@ -44,6 +45,8 @@ router.use(authRouter);
 router.use(companyProfileRouter);
 router.use(usersRouter);
 router.use(clientsRouter);
+// Fix 14: blank container prices for users without price access (containers, my-tasks, dashboard stats).
+router.use(containerPriceGuard);
 router.use(containersRouter);
 router.use(approvalsRouter);
 router.use(myTasksRouter);

@@ -13,6 +13,7 @@ import { hasAuthority, hasWorkspace } from "../lib/authorization.js";
 import { FINANCIAL_BASIS } from "../lib/financial-reporting.js";
 import { loadStandalonePayments } from "../lib/payment-classification.js";
 import { shipmentWriteError } from "../lib/shipment-schema.js";
+import { canSeeContainerPrices, stripPriceFromBody } from "../lib/price-visibility.js";
 
 const router = Router();
 const VERIFICATION_OFFICER_SETTING_KEY = "verificationOfficerUserId";
@@ -559,6 +560,7 @@ router.get("/containers", requireAuth, async (req: AuthRequest, res) => {
 
 router.post("/containers", requireAuth, async (req: AuthRequest, res) => {
   try {
+    stripPriceFromBody(req, req.body); // Fix 14: only price-allowed users may set the price.
     const { customerName, containerNumber, blNumber, command, declaration, size, vessel, clearingCharges, clientId, eta, consignee } = req.body;
     const trimmedCustomer = typeof customerName === "string" ? customerName.trim() : "";
     const parsedClientId = clientId ? Number(clientId) : null;
@@ -748,7 +750,7 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
           declaration: row.declaration ?? "",
           size: row.size ?? "",
           vessel: row.vessel ?? "",
-          clearingCharges: String(row.clearingCharges ?? 0),
+          clearingCharges: canSeeContainerPrices(req) ? String(row.clearingCharges ?? 0) : "0",
           clientId: linkedClientId,
           eta: etaDate,
           consignee: row.consignee ?? null,
@@ -1897,6 +1899,7 @@ router.put("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
       return res.status(403).json({ error: "Container is locked" });
     }
     const isAdmin = hasAuthority(req.user!.accessProfile, "admin");
+    stripPriceFromBody(req, req.body); // Fix 14: a user who cannot see the price cannot change or wipe it.
     const { customerName, containerNumber, blNumber, declaration, size, vessel, status, assignedStaffId, clearingCharges, deliveredAt, eta, consignee } = req.body;
     const updates: Record<string, unknown> = { updatedAt: new Date() };
     if (customerName !== undefined) updates.customerName = customerName;
@@ -2366,6 +2369,7 @@ router.put("/containers/:id/charges", requireAuth, async (req: AuthRequest, res)
     if (c.isLocked) {
       return res.status(403).json({ error: "Container is locked" });
     }
+    stripPriceFromBody(req, req.body); // Fix 14
     const { section, clearingCharges, reason } = req.body;
     let { shipping, customs, terminal, delivery, operations } = req.body;
 

@@ -3,11 +3,13 @@ import { useGetContainer } from "@workspace/api-client-react";
 import { formatCurrency } from "@/lib/format";
 import { Loader2 } from "lucide-react";
 import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
+import { useAuth } from "@/components/layout/auth-provider";
 
 export default function ContainerPrintPage() {
   const { id } = useParams<{ id: string }>();
   const containerId = parseInt(id);
   const { data: container, isLoading } = useGetContainer(containerId);
+  const { canSeeContainerPrices } = useAuth();
 
   if (isLoading) return (
     <div className="flex items-center justify-center min-h-screen">
@@ -125,7 +127,7 @@ export default function ContainerPrintPage() {
           <div className="summary-grid">
             <div className="summary-item">
               <label>Clearing Charges (Revenue)</label>
-              <div className="amount">{formatCurrency(clearingCharges)}</div>
+              <div className="amount">{canSeeContainerPrices ? formatCurrency(clearingCharges) : "Hidden"}</div>
             </div>
             <div className="summary-item">
               <label>Budgeted Total Cost</label>
@@ -133,7 +135,7 @@ export default function ContainerPrintPage() {
             </div>
             <div className="summary-item">
               <label>Budgeted Gross Profit / Loss</label>
-              <div className="amount" style={{ color: grossProfit >= 0 ? "#6ee7b7" : "#fca5a5" }}>{formatCurrency(grossProfit)}</div>
+              <div className="amount" style={{ color: grossProfit >= 0 ? "#6ee7b7" : "#fca5a5" }}>{canSeeContainerPrices ? formatCurrency(grossProfit) : "Hidden"}</div>
             </div>
           </div>
         </div>

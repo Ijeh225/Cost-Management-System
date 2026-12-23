@@ -635,6 +635,10 @@ async function runStartupMigrations() {
       `);
       await pool.query(`CREATE INDEX IF NOT EXISTS containers_verification_officer_idx ON containers(verification_officer_id)`);
     });
+    await runMigration("user_can_see_container_prices_v1", async () => {
+      // Fix 14 (owner D2): per-user "Can see container prices" tick.
+      await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS can_see_container_prices BOOLEAN NOT NULL DEFAULT false`);
+    });
     await runMigration("container_berthing_officer_v1", async () => {
       await pool.query(`
         ALTER TABLE containers

@@ -997,7 +997,7 @@ export function EditSectionsTab({ containerId, isAdmin }: { containerId: number;
   const qc = useQueryClient();
   const SECTIONS_QUERY_KEY = getGetCustomSectionsQueryKey({ containerId });
   const { data: sections = [], isLoading } = useGetCustomSections({ containerId });
-  const { data: settings = {} } = useGetSettings();
+  const { data: settings = {} } = useGetSettings({ enabled: isAdmin }); // Fix 9: /settings is Admin-only
   const updateSettingsMutation = useUpdateSettings();
   const createMutation = useCreateCustomSection();
 

@@ -1371,6 +1371,7 @@ export interface User {
   sectionPermissions?: string | null;
   isActive: boolean;
   canUpload: boolean;
+  canSeeContainerPrices?: boolean;
   branchId?: number | null;
   branchName?: string | null;
   createdAt: string;
@@ -1413,6 +1414,7 @@ export interface CreateUserRequest {
   workspaceAccess?: string[];
   branchId?: number | null;
   canUpload?: boolean;
+  canSeeContainerPrices?: boolean;
 }
 
 export interface UpdateUserRequest {
@@ -1421,6 +1423,7 @@ export interface UpdateUserRequest {
   password?: string;
   status?: string;
   canUpload?: boolean;
+  canSeeContainerPrices?: boolean;
   branchId?: number | null;
 }
 

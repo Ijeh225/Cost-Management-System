@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 23:39 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 00:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,20 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 4 complete. Stage 5 (safety rules: deposits, bank below zero, price visibility, Branch Admin access) checked and plan proposed; waiting for the owner's yes and answers to Q8/Q9 (Branch Admin access). Fix list: 47 items.
+**Next step.** Stage 5 built and tested locally (deposit repeat block, bank below zero block, container price tick, Branch Admin access, hidden 403s). Going live, then live retest. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 00:05 WAT - Stage 5 built and tested locally (going live)
+- **Owner:** "Yes, approve Stage 5 with yes to both" (Q8 yes: Branch Admin uses Duty Payments and Overhead for own branch; Q9 yes: Branch Admin sees prices by default).
+- 5.1 fix 23: `POST /clients/:id/deposits` refuses a repeated reference in the same branch (trimmed, any letter case) under a branch lock (409 DUPLICATE_DEPOSIT_REFERENCE); deposit Save button ignores double clicks and shows the server message.
+- 5.2 fix 18 (D3): new `lib/bank-balance.ts` (same sum as the Banks page; locks the bank row). Used before duty payments, container payments, bill payments, schedule payments and bank transfers out: 409 INSUFFICIENT_BANK_FUNDS "Not enough money in <bank>: balance N, payment M". Cash and reversals not checked.
+- 5.3 fix 14 (D2/Q9): new `users.can_see_container_prices` (startup step `user_can_see_container_prices_v1`). Sees prices: Owner/Admin, Branch Admin, Terminal Manager, Accounts, or ticked user. `lib/price-visibility.ts` blanks price/profit/revenue/invoice-total keys on `/containers*`, `/my-tasks`, `/dashboard/stats`; drops profit/margin alerts on `/intelligence/alerts`; a user without the right cannot change or wipe the price (create, edit, section edit, upload). Sign-in info carries `canSeeContainerPrices`. Users page: "Can see container prices" switch (add and edit). Screens show "Hidden" (container list/detail/print, dashboard, job overview); price field hidden in add/edit container.
+- 5.4 fix 32: Duty Payments server, page and sidebar now allow Branch Admin (own branch only). Overhead page shows a plain "access required" message for users the server refuses.
+- 5.5 fixes 9, 10: branch list only asked for by the Owner (users page); clients/invoices only for finance users and settings only for Admins on container, new-container, upload, delivery, container payments and edit-sections screens (hooks now accept `enabled`).
+- OpenAPI spec and client type: `canSeeContainerPrices` added by hand (the code generator already fails on unrelated invoice-recovery spec errors; noted for Stage 7).
+- Tests: new `stage5-safety.integration.test.ts` (13 pass). Old tests that paid from an empty test bank now fund the bank first (accounting-cash ACCT-006 x4 groups now end at 0; sensitive-workflows schedule test funded 500). Unit 514 passed / 3 skipped; integration 174 passed + 2 known old failures (6A/6C, fix 35); typecheck and build pass.
+- Next action: go live (PR to master), then live retest of 5.1-5.5.
 
 ## 2026-12-23 23:39 WAT - Stage 5 checked; plan proposed; two owner questions
 - **Owner:** "Proceed" (start Stage 5 with the check). No code changed.

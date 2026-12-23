@@ -3,12 +3,15 @@ import { db, containersTable, customsChargesTable, auditLogTable, banksTable, du
 import { eq, and, gte, lte, ilike, or, desc, sql, type SQL } from "drizzle-orm";
 import { requireAuth, AuthRequest, getBranchScope, userCanAccessBranch } from "../lib/auth.js";
 import { hasAuthority } from "../lib/authorization.js";
+import { assertBankHasFunds, bankFundsErrorResponse, InsufficientBankFundsError } from "../lib/bank-balance.js";
 
 export const dutyPaymentsRouter = Router();
 
 function canAccessDutyPayments(req: AuthRequest): boolean {
   const profile = req.user?.accessProfile;
-  return Boolean(profile && (hasAuthority(profile, "admin") || profile.jobFunction === "accounts"));
+  // Fix 32 (owner Q8, 2026-12-23): Branch Admins also work Duty Payments, for their own
+  // branch only (every query below is limited by getBranchScope / userCanAccessBranch).
+  return Boolean(profile && (hasAuthority(profile, "branch_admin") || profile.jobFunction === "accounts"));
 }
 
 function deriveDutyStatus(duty: number, paid: number, outstanding: number): "paid" | "partial" | "unpaid" | "not_assessed" {
@@ -289,6 +292,9 @@ dutyPaymentsRouter.patch("/duty-payments/:containerId", requireAuth, async (req:
         if (!bank || !bank.isActive || bank.branchId !== container.branchId || !userCanAccessBranch(req, bank.branchId)) {
           return { error: { code: 400, message: "Selected bank account is unavailable for this container branch" } } as const;
         }
+        // Fix 18 (owner D3): refuse a payment that would take the bank below zero.
+        try { await assertBankHasFunds(tx, bankId, amt); }
+        catch (err) { if (err instanceof InsufficientBankFundsError) return { error: { code: 409, message: err.message } } as const; throw err; }
       }
 
       // Lock or insert the customs row to prevent concurrent duplicate writes.
