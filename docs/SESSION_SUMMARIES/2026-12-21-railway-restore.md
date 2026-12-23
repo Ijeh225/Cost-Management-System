@@ -1,9 +1,18 @@
 # Railway Outage and Restore
 
-## 2026-12-23 00:20 WAT - Stage 3.1 built
+## 2026-12-23 11:38 WAT - Step 3.3 built
+- Owner: proceed (yes to 3.3 + live; option (a) for fix 47). Accounting months routes + page section built, 9 tests pass. Going live.
+
+## 2026-12-22 22:45 WAT - Step 3.2 blocked
+- Dry run good for most items; real run stopped: no open December month. New fix 46 (no screen to open/close months) and fix 47 (changed invoices cannot be entered). Nothing posted. Proposed step 3.3 for fix 46; fix 47 needs owner choice.
+
+## 2026-12-22 22:20 WAT - Fix 28 live: PASS
+- Accounting Access page live (9d0e3da). Owner gave ft.accounts read + prepare on the Lagos test book from the page (201, 201; shown in history). Time labels in records had drifted ahead of the real clock; corrected newest two and added a note (git commit times are true). Next: step 3.2 retest of 68-73.
+
+## 2026-12-22 21:58 WAT - Stage 3.1 built
 - Owner said proceed. Accounting Access routes + owner-only page built and tested. Going live; then retest steps 68-73.
 
-## 2026-12-22 23:55 WAT - Stage 3 checked
+## 2026-12-22 16:29 WAT - Stage 3 checked
 - Rights code exists but no screen. Plan: owner-only routes + "Accounting Access" page to give/remove rights with a reason (all recorded). Then retest steps 68-73. Waiting for yes.
 
 ## 2026-12-22 23:20 WAT - Step 2.3 live and retested

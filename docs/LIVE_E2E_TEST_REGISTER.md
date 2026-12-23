@@ -1,5 +1,11 @@
 # Live End-to-End Test Register
 
+## 2026-12-22 22:45 WAT - Step 3.2 retest of steps 68-73: BLOCKED
+- ft.accounts dry run previews correct for 8 items. Real run refused at first prepare: no open December 2026 period (fix 46). Invoice 25 / credit note 7 / write-off 27 cannot be entered (fix 47). Nothing posted. Evidence `docs/evidence/2026-12-22-stage3-step32-accounting-retest-blocked.json`.
+
+## 2026-12-22 22:20 WAT - Fix 28 Accounting Access live retest: PASS
+- Version 9d0e3da. Owner menu link, book/branch pickers, rights table, give read + prepare to ft.accounts on book 1 / Lagos (201, 201), history updated. Evidence `docs/evidence/2026-12-22-stage3-fix28-accounting-access-live-retest.json`.
+
 ## 2026-12-22 23:20 WAT - Step 8 retest (fix 3, Branch Settings)
 - Version `ea5aba0`. Owner, Lagos picked: settings shown; save 200 with branch sent; All branches shows pick-a-branch message. RETEST PASS.
 - Step 79: Delivery Report lists FTCU1222001 delivered 22 Dec 2026. RETEST PASS. Stage 2 batch retest complete.

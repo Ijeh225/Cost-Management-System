@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 00:20 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:38 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,17 +58,42 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 3.1 (fix 28, Accounting Access page) built and tested; going live, then step 3.2 (retest owed steps 68-73). Fix list: 45 items.
+**Next step.** Step 3.3 (fix 46, open/close accounting months) built and tested; going live. Owner chose option (a) for fix 47. Then open December 2026 and resume step 3.2. Fix list: 47 items.
 
 **Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
 
-## 2026-12-23 00:20 WAT - Stage 3.1 (fix 28) built (owner yes)
+## 2026-12-23 11:38 WAT - Step 3.3 (fix 46) built; owner chose option (a) for fix 47
+- **Owner:** "Proceed with your plans": yes to step 3.3 and going live, and option (a) for fix 47 (rule: every invoice is entered in the book before any credit note or write-off; invoice 25's story goes in as one checked manual journal, which is also test step 68).
+- Change: `routes/accounting-access.ts` adds owner-only `POST /accounting/access/periods/open-next` (works out the next month itself: day after the last month ends to the end of that calendar month, name like "December 2026"; no gaps or overlaps) and `POST /accounting/access/periods/:id/close|reopen` (reason required; close also needs both confirmations: all money items reviewed, banks reconciled). Both use the existing `createPeriod` / `changePeriod` (rights: configure / close / reopen on every branch of the book; close refuses waiting drafts; all audited). `GET /accounting/access` now also lists months, and history includes month actions.
+- Page: "Accounting months" section on Accounting Access (list, Open next month, Close / Reopen).
+- Tests: `accounting-access-api.test.ts` now 9 tests. Unit 509 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass. No database change.
+- Next action: go live, open December 2026 on book 1, then resume step 3.2.
+
+## 2026-12-22 22:45 WAT - Step 3.2 retest started; BLOCKED by two new faults (46, 47); nothing posted
+- Mapping plan (same as the October test postings): Bank One id 7 -> 1010 Bank accounts, Bank Two id 8 -> 1011 second own bank, deposits -> 2100 Unapplied client deposits, receipts against 1100 Trade receivables, added funds -> 3000 Owner capital, bill -> 6000 Overheads / 2000 Payables, invoices -> 4000 Clearing revenue (+ 2210 output VAT for invoice 24, code STD 7.5%), duty/shipping/terminal -> their job-cost lines (code EXEMPT).
+- Dry run as ft.accounts (preview only): invoice 24, deposits 7 and 8, receipts 31 and 33, bill 17, funds 10 and 11, transfer 5 all preview correctly; the rest wait for earlier items. My first dry run misread one VAT field for the duty/cost items; corrected, no data effect.
+- Real run stopped at the first prepare: **no open December period**. Nothing was saved.
+- **New fix 46 (High, launch blocker):** no screen to open a new accounting month, or to close/reopen one. `createPeriod` / `changePeriod` exist in `lib/native-accounting.ts` but no route or page uses them. Only Oct and Nov 2026 exist.
+- **New fix 47 (High, owner decision):** an invoice that gets a credit note or write-off before it is entered in the book can never be entered (by design: "do not reconstruct it from guesses"), so invoice 25, credit note 7 and write-off 27 cannot be posted. Options: (a) rule + procedure: post every invoice into the book before any credit note or write-off (and enter invoice 25's story by one reviewed manual journal, which is also test step 68); (b) a new reviewed route to enter changed invoices from their full history.
+- Overhead record 16 (130,000) is the cash-side copy of write-off 27; left out on purpose to avoid counting bad debt twice.
+- Proposed step 3.3 (fix 46): owner-only "Accounting months" section on the Accounting Access page: list months with status; "Open next month" (1st to last day, name like "December 2026"); Close and Reopen with a reason and the checks the code already demands (no waiting drafts, all items reviewed, reconciled). New routes use the existing `createPeriod` / `changePeriod`. No database change.
+- Evidence `docs/evidence/2026-12-22-stage3-step32-accounting-retest-blocked.json`. Fix list: 47 items.
+- Next action: owner's yes for step 3.3 (fix 46) and a choice for fix 47; then resume step 3.2.
+
+## 2026-12-22 22:20 WAT - Stage 3.1 (fix 28) LIVE and retested: PASS
+- PR 9 merged as `9d0e3da` (first merge try was refused "base branch was modified"; a plain retry worked, nothing else changed). Railway deploy SUCCESS 9d0e3da.
+- Live browser check as owner: "Accounting Access" in the menu; book 1 with branches Abuja and Lagos; current rights table shows the earlier 14 Oct rights. On Lagos, ft.accounts was offered (on Abuja it correctly was not). Gave ft.accounts read + prepare with a TEST reason: both 201; table and history show them. Evidence `docs/evidence/2026-12-22-stage3-fix28-accounting-access-live-retest.json`.
+- Left live: ft.accounts (id 21) switched ON with read + prepare on book 1 / Lagos, for step 3.2.
+- Record time correction: from about midday on 22 Dec the time labels on entries in these records ran ahead of the real clock (up to about 8 hours; one entry was even dated 23 Dec). The true times are the git commit times (`git log`). The two newest labels were corrected; older labels are left as written, and this note is the correction.
+- Next action: step 3.2, the owed retest of steps 68-73 (ft.accounts prepares, owner checks and posts; reports must match the paper totals).
+
+## 2026-12-22 21:58 WAT - Stage 3.1 (fix 28) built (owner yes)
 - New `routes/accounting-access.ts` (owner only via `requireSuperAdmin`): `GET /accounting/access` (books + branches, current rights, active people, last 100 grant/remove history rows), `POST /accounting/access/grant` and `POST /accounting/access/revoke` (book, branch, person, right, reason), both through the existing `NativeAccounting.grantAccess` / `revokeAccess`.
 - New owner-only page `pages/accounting/access.tsx` at `/accounting/access` ("Accounting Access" in the accounting menu): choose book and branch, table of who has which right (with reason), give rights with ticks and a required reason, remove with a reason, recent changes list. Only people in that branch or administrators can be chosen.
 - Test `accounting-access-api.test.ts` (5 tests: non-owner refused, list, give/remove call the safe code with the signed-in owner, missing reason/unknown right refused, book refusals passed on). Unit 505 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass. No database change.
 - Next action: merge, deploy, live check of the page; then step 3.2 (retest steps 68-73).
 
-## 2026-12-22 23:55 WAT - Stage 3 (fix 28) checked; plan proposed
+## 2026-12-22 16:29 WAT - Stage 3 (fix 28) checked; plan proposed
 - Found: accounting rights live in `accounting_grants` (per book, per branch, per person, per right). Rights: read, configure, prepare, post, reverse, close, reopen. `NativeAccounting.grantAccess` / `revokeAccess` (`lib/native-accounting.ts` ~99/115) already check the owner (super admin), stop a grant from widening a person's branch, need a written reason and record every change in `accounting_audit`. No route or page calls them. Live today (from the full test): book 1 "STEP12 TEST ONLY" for Lagos; owner has prepare + post; ft.accounts has none, so a second person cannot prepare and the owner cannot check-and-post (maker-checker).
 - Plan (no database change): new owner-only server routes `GET/POST /accounting/books/:bookId/access` (list rights + eligible people; give a right) and a remove route (with reason), all using the existing code; a new owner-only page "Accounting Access" in the accounting menu: pick book and branch, see who has which right, give rights with a reason, remove with a reason. Automated test; then go live; then step 3.2 live retest (give ft.accounts read + prepare on book 1 / Lagos, run steps 68-73: ft.accounts prepares, owner checks and posts, reports match the paper totals).
 - Next action: owner's yes.
