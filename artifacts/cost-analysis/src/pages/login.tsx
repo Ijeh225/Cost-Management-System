@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useToast } from "@/hooks/use-toast";
+import { usePublicCompanyProfile } from "@/hooks/use-company-profile";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -27,6 +28,8 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>;
 
 export default function Login() {
+  const { data: companyProfile } = usePublicCompanyProfile();
+  useEffect(() => { const name = companyProfile?.appName || companyProfile?.companyName; if (name) document.title = name; }, [companyProfile?.appName, companyProfile?.companyName]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const loginMutation = useLogin();
@@ -47,7 +50,7 @@ export default function Login() {
           queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
           toast({
             title: "Authentication successful",
-            description: "Welcome to Cost Analysis System.",
+            description: `Welcome to ${companyProfile?.appName || companyProfile?.companyName || "Cost Analysis System"}.`,
           });
           // AuthProvider will catch the user state change and redirect
         },
@@ -87,7 +90,7 @@ export default function Login() {
             <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
               <Box className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground mb-2">Cost Analysis System</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground mb-2">{companyProfile?.appName || companyProfile?.companyName || "Cost Analysis System"}</h1>
             <p className="text-sm text-muted-foreground max-w-[280px]">
               Enterprise container clearing and logistics management portal.
             </p>

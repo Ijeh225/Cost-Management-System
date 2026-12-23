@@ -1,171 +1,178 @@
 # Session Summaries
 
-- Latest 2026-12-23 11:38 WAT: [Step 3.3 built](2026-12-21-railway-restore.md). Going live.
+- Latest 2026-12-23 22:08 WAT: [Stage 4 built](2026-12-21-railway-restore.md). Going live.
+- 2026-12-23 19:11 WAT: [Stage 4 checked](2026-12-21-railway-restore.md). Plan waiting for yes.
+- 2026-12-23 18:04 WAT: [Stage 3 complete](2026-12-21-railway-restore.md). Accounting retest done; next Stage 4.
+- 2026-12-23 18:02 WAT: [Option A explained as standard practice](2026-12-21-railway-restore.md). Waiting for yes.
+- 2026-12-23 18:01 WAT: [Recommended option A](2026-12-21-railway-restore.md). Waiting for yes.
+- 2026-12-23 17:56 WAT: [Unlock not possible](2026-12-21-railway-restore.md). Owner to choose A or B.
+- 2026-12-23 11:44 WAT: [Fix 46 live; accounting retest mostly PASS](2026-12-21-railway-restore.md). Invoice 25 choice pending.
+- 2026-12-23 11:38 WAT: [Step 3.3 built](2026-12-21-railway-restore.md). Going live.
 - 2026-12-22 22:45 WAT: [Step 3.2 blocked by fixes 46, 47](2026-12-21-railway-restore.md). Waiting for owner.
 - 2026-12-22 22:20 WAT: [Fix 28 live, PASS](2026-12-21-railway-restore.md). Next: retest steps 68-73.
 - 2026-12-22 21:58 WAT: [Stage 3.1 built](2026-12-21-railway-restore.md). Accounting Access page; going live.
 
 - 2026-12-22 16:29 WAT: [Stage 3 checked](2026-12-21-railway-restore.md). Accounting Access plan waiting for yes.
 
-- Latest 2026-12-22 23:20 WAT: [Step 2.3 live](2026-12-21-railway-restore.md). Branch Settings works for the owner; retest PASS.
+- 2026-12-22 23:20 WAT: [Step 2.3 live](2026-12-21-railway-restore.md). Branch Settings works for the owner; retest PASS.
 
-- Latest 2026-12-22 23:05 WAT: [Step 2.3 built](2026-12-21-railway-restore.md). Going live.
+- 2026-12-22 23:05 WAT: [Step 2.3 built](2026-12-21-railway-restore.md). Going live.
 
-- Latest 2026-12-22 22:50 WAT: [Step 2.3 checked](2026-12-21-railway-restore.md). Plan for Branch Settings waiting for yes.
+- 2026-12-22 22:50 WAT: [Step 2.3 checked](2026-12-21-railway-restore.md). Plan for Branch Settings waiting for yes.
 
-- Latest 2026-12-22 22:30 WAT: [Fix 45 live](2026-12-21-railway-restore.md). Job page close button waits for the empty return; retest PASS.
+- 2026-12-22 22:30 WAT: [Fix 45 live](2026-12-21-railway-restore.md). Job page close button waits for the empty return; retest PASS.
 
-- Latest 2026-12-22 22:05 WAT: [Fix 45 built](2026-12-21-railway-restore.md). Going live.
+- 2026-12-22 22:05 WAT: [Fix 45 built](2026-12-21-railway-restore.md). Going live.
 
-- Latest 2026-12-22 21:55 WAT: [Mark as Closed still showing](2026-12-21-railway-restore.md). Job page button; fix 45 proposed.
+- 2026-12-22 21:55 WAT: [Mark as Closed still showing](2026-12-21-railway-restore.md). Job page button; fix 45 proposed.
 
-- Latest 2026-12-22 21:40 WAT: [Fixes 43 + 44 live](2026-12-21-railway-restore.md). Stage Actions note now saves; retest PASS.
+- 2026-12-22 21:40 WAT: [Fixes 43 + 44 live](2026-12-21-railway-restore.md). Stage Actions note now saves; retest PASS.
 
-- Latest 2026-12-22 21:20 WAT: [Fixes 43 + 44 built](2026-12-21-railway-restore.md). Going live.
+- 2026-12-22 21:20 WAT: [Fixes 43 + 44 built](2026-12-21-railway-restore.md). Going live.
 
-- Latest 2026-12-22 20:55 WAT: [Fixes 38-42 live](2026-12-21-railway-restore.md). Retest PASS; older fault found: Stage Actions box never saved (fix 43).
+- 2026-12-22 20:55 WAT: [Fixes 38-42 live](2026-12-21-railway-restore.md). Retest PASS; older fault found: Stage Actions box never saved (fix 43).
 
-- Latest 2026-12-22 20:25 WAT: [Fixes 38-42 built](2026-12-21-railway-restore.md). Going live.
+- 2026-12-22 20:25 WAT: [Fixes 38-42 built](2026-12-21-railway-restore.md). Going live.
 
-- Latest 2026-12-22 19:45 WAT: [Stage Actions box check](2026-12-21-railway-restore.md). 5 faults proposed (fixes 38-42), waiting for owner.
+- 2026-12-22 19:45 WAT: [Stage Actions box check](2026-12-21-railway-restore.md). 5 faults proposed (fixes 38-42), waiting for owner.
 
-- Latest 2026-12-22 19:20 WAT: [Fix 37 done](2026-12-21-railway-restore.md). Document uploads work again; container card upload retested PASS.
+- 2026-12-22 19:20 WAT: [Fix 37 done](2026-12-21-railway-restore.md). Document uploads work again; container card upload retested PASS.
 
-- Latest 2026-12-22 18:40 WAT: [Steps 2.2 + 2.2b live](2026-12-21-railway-restore.md). Close rule retested PASS; document uploads broken by a wrong storage key (fix 37).
+- 2026-12-22 18:40 WAT: [Steps 2.2 + 2.2b live](2026-12-21-railway-restore.md). Close rule retested PASS; document uploads broken by a wrong storage key (fix 37).
 
-- Latest 2026-12-22 18:05 WAT: [Container card upload added](2026-12-21-railway-restore.md). Going live with steps 2.2 + 2.2b.
+- 2026-12-22 18:05 WAT: [Container card upload added](2026-12-21-railway-restore.md). Going live with steps 2.2 + 2.2b.
 
-- Latest 2026-12-22 17:40 WAT: [Steps 2.2 + 2.2b built](2026-12-21-railway-restore.md). Close only after empty returned to the shipping line with container card number; tested, not live.
+- 2026-12-22 17:40 WAT: [Steps 2.2 + 2.2b built](2026-12-21-railway-restore.md). Close only after empty returned to the shipping line with container card number; tested, not live.
 
-- Latest 2026-12-22 16:55 WAT: [Owner correction on closing](2026-12-21-railway-restore.md). Job closes only when the empty is returned to the shipping line. Corrected plan waiting for yes.
+- 2026-12-22 16:55 WAT: [Owner correction on closing](2026-12-21-railway-restore.md). Job closes only when the empty is returned to the shipping line. Corrected plan waiting for yes.
 
-- Latest 2026-12-22 16:45 WAT: [Steps 2.2 + 2.2b check done](2026-12-21-railway-restore.md). Plan for delivery date and closing rule waiting for yes.
+- 2026-12-22 16:45 WAT: [Steps 2.2 + 2.2b check done](2026-12-21-railway-restore.md). Plan for delivery date and closing rule waiting for yes.
 
-- Latest 2026-12-22 16:20 WAT: [Step 2.1 live and retested](2026-12-21-railway-restore.md). Released jobs reach Gate-In without an Admin (f2f0080). Step 42 now passes.
+- 2026-12-22 16:20 WAT: [Step 2.1 live and retested](2026-12-21-railway-restore.md). Released jobs reach Gate-In without an Admin (f2f0080). Step 42 now passes.
 
-- Latest 2026-12-22 15:50 WAT: [Step 2.1 done in code](2026-12-21-railway-restore.md). Released jobs can reach Gate-In from the desks. Not live yet.
+- 2026-12-22 15:50 WAT: [Step 2.1 done in code](2026-12-21-railway-restore.md). Released jobs can reach Gate-In from the desks. Not live yet.
 
-- Latest 2026-12-22 15:20 WAT: [Step 2.1 check done](2026-12-21-railway-restore.md). Cause of the stuck job found; plan waiting for yes.
+- 2026-12-22 15:20 WAT: [Step 2.1 check done](2026-12-21-railway-restore.md). Cause of the stuck job found; plan waiting for yes.
 
-- Latest 2026-12-22 14:55 WAT: [Stage 1 complete](2026-12-21-railway-restore.md). Fixes 21, 34, 36 live and retested (2f940ae); c26 repaired.
+- 2026-12-22 14:55 WAT: [Stage 1 complete](2026-12-21-railway-restore.md). Fixes 21, 34, 36 live and retested (2f940ae); c26 repaired.
 
-- Latest 2026-12-22 14:25 WAT: [Steps 1.4 + 1.5 done in code](2026-12-21-railway-restore.md). Duty paid changes only on the Duty Payments page. Not live yet.
+- 2026-12-22 14:25 WAT: [Steps 1.4 + 1.5 done in code](2026-12-21-railway-restore.md). Duty paid changes only on the Duty Payments page. Not live yet.
 
-- Latest 2026-12-22 13:55 WAT: [Step 1.4 check done](2026-12-21-railway-restore.md). Duty Paid can be typed or changed by Customs payments (fix 36); plan for 1.4 + 1.5 waiting for yes.
+- 2026-12-22 13:55 WAT: [Step 1.4 check done](2026-12-21-railway-restore.md). Duty Paid can be typed or changed by Customs payments (fix 36); plan for 1.4 + 1.5 waiting for yes.
 
-- Latest 2026-12-22 13:30 WAT: [Fixes 26, 27, 29 live and retested](2026-12-21-railway-restore.md). Running version b61d6db; steps 52 and 81 now pass.
+- 2026-12-22 13:30 WAT: [Fixes 26, 27, 29 live and retested](2026-12-21-railway-restore.md). Running version b61d6db; steps 52 and 81 now pass.
 
-- Latest 2026-12-22 13:05 WAT: [Fixes 27 and 29 done in code](2026-12-21-railway-restore.md). Customs box no double duty; report budget counts real costs only. Not live yet.
+- 2026-12-22 13:05 WAT: [Fixes 27 and 29 done in code](2026-12-21-railway-restore.md). Customs box no double duty; report budget counts real costs only. Not live yet.
 
-- Latest 2026-12-22 12:40 WAT: [Fix 26 done in code](2026-12-21-railway-restore.md). Duty payments now count as paid out on the container summary; new test passes; local checks pass. Not live yet.
+- 2026-12-22 12:40 WAT: [Fix 26 done in code](2026-12-21-railway-restore.md). Duty payments now count as paid out on the container summary; new test passes; local checks pass. Not live yet.
 
-- Latest 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.
+- 2026-12-22 12:05 WAT: [Owner decisions Q1, D3, D4, D6](2026-12-21-railway-restore.md). Duty only on Duty page; block overdrafts; close only after empty return; test user 18 off. Accounting procedure proposed. Fix list 34.
 
-- Latest 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.
+- 2026-12-22 11:35 WAT: [Owner answers D1, D2, D5](2026-12-21-railway-restore.md). Company Profile settings and flexible price visibility become new features in the plan. Q1, D3, D4, D6, D7 explained again.
 
-- Latest 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.
+- 2026-12-22 11:15 WAT: [Questions before fixing](2026-12-21-railway-restore.md). Q1 (where duty is paid) needed before fix 26; D1-D7 for later steps. Waiting for answers.
 
-- Latest 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
+- 2026-12-22 11:05 WAT: [Fix plan written](2026-12-21-railway-restore.md). All 32 faults put in 8 stages with a 7-step recipe per fix (docs/FIX_PLAN_2026-12-22.md). Proposal only; waiting for the owner's yes to step 1.1.
 
-- Latest 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.
+- 2026-12-22 10:35 WAT: [Full live test finished](2026-12-21-railway-restore.md). 84 PASS, 4 FAIL, 2 BLOCKED, 1 not done. Access, phone and before/after counts PASS; test users and branches turned off. Report: docs/FULL_E2E_TEST_REPORT_2026-12-21.md.
 
-- Latest 2026-12-22 09:40 WAT: [Posting retest recorded](2026-12-21-railway-restore.md). If posting waits for fix 28, the retest of steps 68-73 is now written in START HERE, the fix list and the test plan.
+- 2026-12-22 09:40 WAT: [Posting retest recorded](2026-12-21-railway-restore.md). If posting waits for fix 28, the retest of steps 68-73 is now written in START HERE, the fix list and the test plan.
 
-- Latest 2026-12-22 09:25 WAT: [Part N-O done](2026-12-21-railway-restore.md). Reports match paper (P&L net -227,500; Bank One 478,749.50). Step 81 FAIL (reconciliation budget wrong). Book posting BLOCKED: no screen to give a second user accounting rights. Fix list 31 items.
+- 2026-12-22 09:25 WAT: [Part N-O done](2026-12-21-railway-restore.md). Reports match paper (P&L net -227,500; Bank One 478,749.50). Step 81 FAIL (reconciliation budget wrong). Book posting BLOCKED: no screen to give a second user accounting rights. Fix list 31 items.
 
-- Latest 2026-12-22 08:15 WAT: [Part I-M done](2026-12-21-railway-restore.md). Payments, approvals, two invoices, client wallet, credit note, write-off and expense all worked live; step 52 FAIL: duty paid is not counted as paid out on the container summary. Fix list 27 items.
+- 2026-12-22 08:15 WAT: [Part I-M done](2026-12-21-railway-restore.md). Payments, approvals, two invoices, client wallet, credit note, write-off and expense all worked live; step 52 FAIL: duty paid is not counted as paid out on the container summary. Fix list 27 items.
 
-- Latest 2026-12-21 22:27 WAT: [Part H finished](2026-12-21-railway-restore.md). After the Owner override, gate, Terminal Manager, delivery and empty return all passed; container 1 is closed with full history.
+- 2026-12-21 22:27 WAT: [Part H finished](2026-12-21-railway-restore.md). After the Owner override, gate, Terminal Manager, delivery and empty return all passed; container 1 is closed with full history.
 
-- Latest 2026-12-21 21:02 WAT: [Full test paused at step 42](2026-12-21-railway-restore.md). Containers and desks 31-41 PASS; duty paid early. A fully released job cannot reach Gate-In without an Admin (FAIL, fix 17). Bank went below zero (fix 18).
+- 2026-12-21 21:02 WAT: [Full test paused at step 42](2026-12-21-railway-restore.md). Containers and desks 31-41 PASS; duty paid early. A fully released job cannot reach Gate-In without an Admin (FAIL, fix 17). Bank went below zero (fix 18).
 
-- Latest 2026-12-21 18:35 WAT: [Full test Part E-F PASS; fix list started](2026-12-21-railway-restore.md). Settings changed and restored; VAT viewed; test client created and edited. 16 faults are now kept in docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
+- 2026-12-21 18:35 WAT: [Full test Part E-F PASS; fix list started](2026-12-21-railway-restore.md). Settings changed and restored; VAT viewed; test client created and edited. 16 faults are now kept in docs/FIX_LIST_FROM_TESTS_2026-12-21.md.
 
-- Latest 2026-12-21 18:26 WAT: [Full test Part D PASS](2026-12-21-railway-restore.md). 2 test banks, 50,000 added, 12,500.50 moved; statements add up; duplicate reference refused. The book did not change (check in Part N).
+- 2026-12-21 18:26 WAT: [Full test Part D PASS](2026-12-21-railway-restore.md). 2 test banks, 50,000 added, 12,500.50 moved; statements add up; duplicate reference refused. The book did not change (check in Part N).
 
-- Latest 2026-12-21 18:21 WAT: [Full test Part C PASS](2026-12-21-railway-restore.md). 7 test users created; desk change, disable/enable and branch-admin limits all work. The Branch Settings bug is Owner-only.
+- 2026-12-21 18:21 WAT: [Full test Part C PASS](2026-12-21-railway-restore.md). 7 test users created; desk change, disable/enable and branch-admin limits all work. The Branch Settings bug is Owner-only.
 
-- Latest 2026-12-21 18:14 WAT: [Full test Part B paused at step 8](2026-12-21-railway-restore.md). Two test branches created and edited (PASS). The Branch Settings screen does not send the chosen branch for the Owner (FAIL; server OK). Waiting for the owner.
+- 2026-12-21 18:14 WAT: [Full test Part B paused at step 8](2026-12-21-railway-restore.md). Two test branches created and edited (PASS). The Branch Settings screen does not send the chosen branch for the Owner (FAIL; server OK). Waiting for the owner.
 
-- Latest 2026-12-21 18:08 WAT: [Full test Part A PASS](2026-12-21-railway-restore.md). Starting counts, bank balances and TEST ONLY book totals recorded. Found that the book covers only the Lagos and Abuja test branches.
+- 2026-12-21 18:08 WAT: [Full test Part A PASS](2026-12-21-railway-restore.md). Starting counts, bank balances and TEST ONLY book totals recorded. Found that the book covers only the Lagos and Abuja test branches.
 
-- Latest 2026-12-21 17:58 WAT: [89-step test list](2026-12-21-railway-restore.md). The owner answered the three questions (test branch OK, email/WhatsApp/AI later, TEST ONLY book). The test list was written to docs/FULL_E2E_TEST_PLAN_2026-12-21.md. Not started.
+- 2026-12-21 17:58 WAT: [89-step test list](2026-12-21-railway-restore.md). The owner answered the three questions (test branch OK, email/WhatsApp/AI later, TEST ONLY book). The test list was written to docs/FULL_E2E_TEST_PLAN_2026-12-21.md. Not started.
 
-- Latest 2026-12-21 17:43 WAT: [Detailed full test plan](2026-12-21-railway-restore.md). The owner said banks, funds and branches were missing, so the plan was rewritten in 16 parts covering every module. Waiting for approval.
+- 2026-12-21 17:43 WAT: [Detailed full test plan](2026-12-21-railway-restore.md). The owner said banks, funds and branches were missing, so the plan was rewritten in 16 parts covering every module. Waiting for approval.
 
-- Latest 2026-12-21 17:30 WAT: [Was the review live? Full test plan](2026-12-21-railway-restore.md). Confirmed the review was a live read-only walk-through. A 13-step full end-to-end test plan was proposed and is waiting for owner approval.
+- 2026-12-21 17:30 WAT: [Was the review live? Full test plan](2026-12-21-railway-restore.md). Confirmed the review was a live read-only walk-through. A 13-step full end-to-end test plan was proposed and is waiting for owner approval.
 
-- Latest 2026-12-21 17:10 WAT: [Full app review and launch checklist](2026-12-21-railway-restore.md). 66 live screens checked as Owner and phone; a test staff user was created and access control passed. 12 problems found (High: no Don Climax details on prints; Medium: written-off invoice prints DRAFT); 7 design proposals. Report and checklist are Claude docs. No code changed.
+- 2026-12-21 17:10 WAT: [Full app review and launch checklist](2026-12-21-railway-restore.md). 66 live screens checked as Owner and phone; a test staff user was created and access control passed. 12 problems found (High: no Don Climax details on prints; Medium: written-off invoice prints DRAFT); 7 design proposals. Report and checklist are Claude docs. No code changed.
 
-- Latest 2026-12-21 16:56 WAT: [Goal: finish for launch](2026-12-21-railway-restore.md). The owner left the site down on purpose while the client lost interest; the client is interested again. New objective: finish everything needed for launch. The alarm is now optional; a launch checklist is proposed.
+- 2026-12-21 16:56 WAT: [Goal: finish for launch](2026-12-21-railway-restore.md). The owner left the site down on purpose while the client lost interest; the client is interested again. New objective: finish everything needed for launch. The alarm is now optional; a launch checklist is proposed.
 
-- Latest 2026-12-21 16:55 WAT: [Alarm options re-explained](2026-12-21-railway-restore.md). Simple explanation of option A (free outside monitor, no code) and option B (GitHub check, needs code permission). Owner to choose; nothing done.
+- 2026-12-21 16:55 WAT: [Alarm options re-explained](2026-12-21-railway-restore.md). Simple explanation of option A (free outside monitor, no code) and option B (GitHub check, needs code permission). Owner to choose; nothing done.
 
-- Latest 2026-12-21 16:51 WAT: [Backup restore test PASS](2026-12-21-railway-restore.md). The latest bucket backup was rebuilt into a throwaway local DB: 77 tables, 14 Oct Dr=Cr 13,322.84, 75 lines. New finding: nightly backups were missing from 22 Oct to 20 Dec. Everything was deleted afterwards and nothing on Railway changed. Next: site-down alarm, password, docs PR to master.
+- 2026-12-21 16:51 WAT: [Backup restore test PASS](2026-12-21-railway-restore.md). The latest bucket backup was rebuilt into a throwaway local DB: 77 tables, 14 Oct Dr=Cr 13,322.84, 75 lines. New finding: nightly backups were missing from 22 Oct to 20 Dec. Everything was deleted afterwards and nothing on Railway changed. Next: site-down alarm, password, docs PR to master.
 
-- Latest 2026-12-21 16:44 WAT: [Backup and billing check](2026-12-21-railway-restore.md). The nightly backup targets the live DB and today's startup backup succeeded (156 kB, uploaded), but no restore test has been done yet. Billing is active with a card on file and no November invoice. Proposed: restore test and site-down alarm. Owner to change the password.
+- 2026-12-21 16:44 WAT: [Backup and billing check](2026-12-21-railway-restore.md). The nightly backup targets the live DB and today's startup backup succeeded (156 kB, uploaded), but no restore test has been done yet. Billing is active with a card on file and no November invoice. Proposed: restore test and site-down alarm. Owner to change the password.
 
-- Latest 2026-12-21 16:41 WAT: [Recommended next steps](2026-12-21-railway-restore.md). Proposal only: (1) password change, billing, backup check and a site-down alert; (2) docs-only PR to bring the owner rules and records to master; (3) then launch prep or new work. Owner to choose.
+- 2026-12-21 16:41 WAT: [Recommended next steps](2026-12-21-railway-restore.md). Proposal only: (1) password change, billing, backup check and a site-down alert; (2) docs-only PR to bring the owner rules and records to master; (3) then launch prep or new work. Owner to choose.
 
-- Latest 2026-12-21 16:39 WAT: [Start Here status added](2026-12-21-railway-restore.md). A plain-language START HERE box now sits at the top of PROJECT_STATE (app, live version 5f6caa1, test-only status, accounting switches true, launch gaps, risks, rules). Four stale "Current" headings were relabelled "Historical", with no history deleted. Docs only.
+- 2026-12-21 16:39 WAT: [Start Here status added](2026-12-21-railway-restore.md). A plain-language START HERE box now sits at the top of PROJECT_STATE (app, live version 5f6caa1, test-only status, accounting switches true, launch gaps, risks, rules). Four stale "Current" headings were relabelled "Historical", with no history deleted. Docs only.
 
-- Latest 2026-12-21 16:35 WAT: [Owner rules set; records audited; data check PASS](2026-12-21-railway-restore.md). Five owner rules were added to AGENTS.md. The records audit found no secrets and no broken links, but the records are oversized, hard to read and have stale "Current" sections; a cleanup was proposed, not done. After the restore, the TEST ONLY book1 for 14 Oct still shows 28 accounts, 75 entries, Dr=Cr 13,322.84 and profit 230.50; read-only.
+- 2026-12-21 16:35 WAT: [Owner rules set; records audited; data check PASS](2026-12-21-railway-restore.md). Five owner rules were added to AGENTS.md. The records audit found no secrets and no broken links, but the records are oversized, hard to read and have stale "Current" sections; a cleanup was proposed, not done. After the restore, the TEST ONLY book1 for 14 Oct still shows 28 accounts, 75 entries, Dr=Cr 13,322.84 and profit 230.50; read-only.
 
-- Latest 2026-12-21 16:29 WAT: [Railway outage found and live app restored](2026-12-21-railway-restore.md). All account deployments were REMOVED on 12 Nov (likely billing lapse); the plan is active again since 20 Dec. Volumes were intact. Three production DBs and app `5f6caa1` were redeployed (SUCCESS, health ok). Owner sign-in and TEST ONLY data spot-check are next; no code or data changes.
+- 2026-12-21 16:29 WAT: [Railway outage found and live app restored](2026-12-21-railway-restore.md). All account deployments were REMOVED on 12 Nov (likely billing lapse); the plan is active again since 20 Dec. Volumes were intact. Three production DBs and app `5f6caa1` were redeployed (SUCCESS, health ok). Owner sign-in and TEST ONLY data spot-check are next; no code or data changes.
 
-- Latest 2026-10-16 15:39 WAT: [Final native Affairs PASS; native-print checks complete](2026-10-15-step12-status.md). Actual2page Chrome output matches approved1/book1/branch2/14Oct/100.01assets/20liabilities/80.01net, retained UI/evidence/warnings/audits; both pages individually rendered/reviewed. GL andManagement stay accepted, not repeated. No native-output checks remain in this continuation; real-company launch approvals/openings/history/reconciliation/training remain separate. No app/data/gate changes or new valuation; final evidence/3records/matrix updated for publication.
+- 2026-10-16 15:39 WAT: [Final native Affairs PASS; native-print checks complete](2026-10-15-step12-status.md). Actual2page Chrome output matches approved1/book1/branch2/14Oct/100.01assets/20liabilities/80.01net, retained UI/evidence/warnings/audits; both pages individually rendered/reviewed. GL andManagement stay accepted, not repeated. No native-output checks remain in this continuation; real-company launch approvals/openings/history/reconciliation/training remain separate. No app/data/gate changes or new valuation; final evidence/3records/matrix updated for publication.
 
-- Latest 2026-10-16 15:08 WAT: [Only native Affairs PDF pending](2026-10-15-step12-status.md). Management native10page/92row output PASS, GL remains CLOSED. Actual original approved Affairs1/book1/Lagos2/14Oct UI100.01assets/20liabilities/80.01net/evidence/unknown-book warning/two audit events intact. No new valuation or posting. Prepared Chrome tab2003695602; one owner native Save as PDF request active because native-control guard cannot safely identify print URL. Do not bypass guard or substitute direct export. Next inspect actual Affairs PDF and all rendered pages, no repeated Management/GL/finance tests.
+- 2026-10-16 15:08 WAT: [Only native Affairs PDF pending](2026-10-15-step12-status.md). Management native10page/92row output PASS, GL remains CLOSED. Actual original approved Affairs1/book1/Lagos2/14Oct UI100.01assets/20liabilities/80.01net/evidence/unknown-book warning/two audit events intact. No new valuation or posting. Prepared Chrome tab2003695602; one owner native Save as PDF request active because native-control guard cannot safely identify print URL. Do not bypass guard or substitute direct export. Next inspect actual Affairs PDF and all rendered pages, no repeated Management/GL/finance tests.
 
-- Latest 2026-10-16 15:04 WAT: [Native Management PASS; Affairs1 next](2026-10-15-step12-status.md). Actual10page Chrome output:92table rows/24cash sources once/13warnings preserved, all10pages individually inspected. Profit230.50/cash10177.50/DrCr13322.84, correct14Oct wholebook. GL remains CLOSED; only approved Affairs1 native output pending. No app/data changes or repeated completed tests; local records/evidence updated before continuation.
+- 2026-10-16 15:04 WAT: [Native Management PASS; Affairs1 next](2026-10-15-step12-status.md). Actual10page Chrome output:92table rows/24cash sources once/13warnings preserved, all10pages individually inspected. Profit230.50/cash10177.50/DrCr13322.84, correct14Oct wholebook. GL remains CLOSED; only approved Affairs1 native output pending. No app/data changes or repeated completed tests; local records/evidence updated before continuation.
 
-- Latest 2026-10-16 13:26 WAT: [Native GL accepted; PRINT001 CLOSED](2026-10-15-step12-status.md). Actual26page ChromePDF has75 unchanged transactions/28 single summaries/zero header-only blocks; all pages rendered/reviewed,8 detailed checks. Source04e3a7c and equivalent-code7cf518f exact Railway releases SUCCESS/healthok. No app/finance changes or duplicate fixtures. Only separate native nonzeroManagement/Affairs output checks remain in this output scope; real-company launch gates are distinct.
+- 2026-10-16 13:26 WAT: [Native GL accepted; PRINT001 CLOSED](2026-10-15-step12-status.md). Actual26page ChromePDF has75 unchanged transactions/28 single summaries/zero header-only blocks; all pages rendered/reviewed,8 detailed checks. Source04e3a7c and equivalent-code7cf518f exact Railway releases SUCCESS/healthok. No app/finance changes or duplicate fixtures. Only separate native nonzeroManagement/Affairs output checks remain in this output scope; real-company launch gates are distinct.
 
-- Latest 2026-10-16 13:18 WAT: [Print release complete; native heading check pending](2026-10-15-step12-status.md). `04e3a7c` / Railway `8f048055` SUCCESS/health ok, 16 focused/full-build PASS. Totals already native PASS (28 summaries/75 rows); explicit populated-account page starts deployed after Chrome ignored keep-together hints. Fresh post-release PDF requested, not yet supplied; old 13:01 file is not proof. Exact next inspection retained, no financial retests or false PRINT001 closure.
+- 2026-10-16 13:18 WAT: [Print release complete; native heading check pending](2026-10-15-step12-status.md). `04e3a7c` / Railway `8f048055` SUCCESS/health ok, 16 focused/full-build PASS. Totals already native PASS (28 summaries/75 rows); explicit populated-account page starts deployed after Chrome ignored keep-together hints. Fresh post-release PDF requested, not yet supplied; old 13:01 file is not proof. Exact next inspection retained, no financial retests or false PRINT001 closure.
 
-- Latest 2026-10-16 13:04 WAT: [Explicit populated-account print starts](2026-10-15-step12-status.md). Secondnative16pagePDF still shows2headingorphans despitekeep-together hints;75rows/28totals continuePASS. Added fresh-page start forpopulatedaccounts only, compactempty/longcontinuation retained, morepagestradeoffdisclosed.16testsPASS/fullbuildrunning; exactrelease/newnativeoutput next, PRINT001notclosed. Bothpartialoutputsretained/nofinancialchanges.
+- 2026-10-16 13:04 WAT: [Explicit populated-account print starts](2026-10-15-step12-status.md). Secondnative16pagePDF still shows2headingorphans despitekeep-together hints;75rows/28totals continuePASS. Added fresh-page start forpopulatedaccounts only, compactempty/longcontinuation retained, morepagestradeoffdisclosed.16testsPASS/fullbuildrunning; exactrelease/newnativeoutput next, PRINT001notclosed. Bothpartialoutputsretained/nofinancialchanges.
 
-- Latest 2026-10-16 13:00 WAT: [Both print corrections deployed; final native check pending](2026-10-15-step12-status.md). First freshChromePDF proved28single totals/75unchangedrows, but2populatedheadersstillorphan;6cc54b6/Railwaya58574e6 SUCCESSrefineswhole short-account grouping.16focused/fulltypes/buildPASS/nofinancechanges. Owner requestedNEWpost-refinementPDF; latestfile12:46stillold. Exactnextnativeinspection, notrepeatfinance or falsePRINT001closure. Final records/evidence accompany publication.
+- 2026-10-16 13:00 WAT: [Both print corrections deployed; final native check pending](2026-10-15-step12-status.md). First freshChromePDF proved28single totals/75unchangedrows, but2populatedheadersstillorphan;6cc54b6/Railwaya58574e6 SUCCESSrefineswhole short-account grouping.16focused/fulltypes/buildPASS/nofinancechanges. Owner requestedNEWpost-refinementPDF; latestfile12:46stillold. Exactnextnativeinspection, notrepeatfinance or falsePRINT001closure. Final records/evidence accompany publication.
 
-- Latest 2026-10-16 12:49 WAT: [Native totals pass; residual populated-heading case](2026-10-15-step12-status.md). Owner's19page post-releaseChromePDF has75unchangedrows/28summarycopies PASS;1011p4/1120p6 still orphan. Existing grouping extended to populated short accounts, no new exporter/financial changes;16testsPASS/fullbuild running. Refined release/native check next; PRINT001 still partial, earlier successful deploy not false full closure.
+- 2026-10-16 12:49 WAT: [Native totals pass; residual populated-heading case](2026-10-15-step12-status.md). Owner's19page post-releaseChromePDF has75unchangedrows/28summarycopies PASS;1011p4/1120p6 still orphan. Existing grouping extended to populated short accounts, no new exporter/financial changes;16testsPASS/fullbuild running. Refined release/native check next; PRINT001 still partial, earlier successful deploy not false full closure.
 
-- Latest 2026-10-16 12:44 WAT: [Native print fix deployed; live structure PASS](2026-10-15-step12-status.md).7ad1f97/Railwaycc519eae SUCCESS/healthok,16focused/fullbuildPASS. Owner actualbook1/wholebook/14Oct shows28accounts/75rows/28single final summaries/0tfoot/compactempty guards/unchangedDrCr13322.84. No finance/API/data changes. Fresh Chrome PDF requested once; actual pagination pending, PRINT001 not CLOSED. Final evidence publication retained; no duplicate test records.
+- 2026-10-16 12:44 WAT: [Native print fix deployed; live structure PASS](2026-10-15-step12-status.md).7ad1f97/Railwaycc519eae SUCCESS/healthok,16focused/fullbuildPASS. Owner actualbook1/wholebook/14Oct shows28accounts/75rows/28single final summaries/0tfoot/compactempty guards/unchangedDrCr13322.84. No finance/API/data changes. Fresh Chrome PDF requested once; actual pagination pending, PRINT001 not CLOSED. Final evidence publication retained; no duplicate test records.
 
-- Latest 2026-10-16 12:35 WAT: [Print correction implemented and locally verified](2026-10-15-step12-status.md). ExistingGL final normally grouped summary replaces repeatingfooter, compact empty accounts kept together/long continuation headers retained.16focused tests/fulltypes/build PASS, no finance/API/data changes; publishing now. Exact deployment/liveDOM/nativePDF still separate pending; PRINT001 not falsely closed. Evidence2026-10-16-step12-print-fix.json.
+- 2026-10-16 12:35 WAT: [Print correction implemented and locally verified](2026-10-15-step12-status.md). ExistingGL final normally grouped summary replaces repeatingfooter, compact empty accounts kept together/long continuation headers retained.16focused tests/fulltypes/build PASS, no finance/API/data changes; publishing now. Exact deployment/liveDOM/nativePDF still separate pending; PRINT001 not falsely closed. Evidence2026-10-16-step12-print-fix.json.
 
-- Latest 2026-10-16 12:22 WAT: [Native General Ledger received and reviewed](2026-10-15-step12-status.md). Correct18page ChromePDF/14Oct/75rows/28account values/DrCr13322.84PASS; nativeprint FAIL remains:36total copies for28accounts and detached header-only blocks. No-file blocker superseded, no false closure. Next narrow print-only pagination correction/reprint; native nonzeroManagement/Affairs still pending. Review/continuity-only, no application writes or deployment; local records uncommitted.
+- 2026-10-16 12:22 WAT: [Native General Ledger received and reviewed](2026-10-15-step12-status.md). Correct18page ChromePDF/14Oct/75rows/28account values/DrCr13322.84PASS; nativeprint FAIL remains:36total copies for28accounts and detached header-only blocks. No-file blocker superseded, no false closure. Next narrow print-only pagination correction/reprint; native nonzeroManagement/Affairs still pending. Review/continuity-only, no application writes or deployment; local records uncommitted.
 
-- Latest 2026-10-15 20:14 WAT: [Remaining corrections deployed and live accepted](2026-10-15-step12-status.md). Allocation/dependent four actual15/16 posts PASS; minimal bank-only recovery/reversal source8/9 and native50/51 PASS, unchanged invoice/VAT/no doublecash. Same scan15 OCR42 ->94%/originalbytes preserved/owner UI PASS. Final book profit230.50/cash10178.50/DrCr13347.34/49posted/0currentmissing; historical completeness warnings remain. Native Print001 still awaits actual browser-generated output; no duplicate fixtures or re-downloads. This entry accompanies the final evidence-only publication.
+- 2026-10-15 20:14 WAT: [Remaining corrections deployed and live accepted](2026-10-15-step12-status.md). Allocation/dependent four actual15/16 posts PASS; minimal bank-only recovery/reversal source8/9 and native50/51 PASS, unchanged invoice/VAT/no doublecash. Same scan15 OCR42 ->94%/originalbytes preserved/owner UI PASS. Final book profit230.50/cash10178.50/DrCr13347.34/49posted/0currentmissing; historical completeness warnings remain. Native Print001 still awaits actual browser-generated output; no duplicate fixtures or re-downloads. This entry accompanies the final evidence-only publication.
 
-- Latest 2026-10-15 19:50 WAT: [Remaining fixes isolated acceptance and release continuation](2026-10-15-step12-status.md). Allocation/credit guard, linked bank recovery/reversal and bounded scan orientation implemented;498unit/API,4networkDB,6OCR,3printcontracts/types/build PASS; new private backup full77table restore PASS. Release/live retained-source tests pending; native print requires actual browser-generated output, not directPDF. No duplicate fixtures/grants/gates.
+- 2026-10-15 19:50 WAT: [Remaining fixes isolated acceptance and release continuation](2026-10-15-step12-status.md). Allocation/credit guard, linked bank recovery/reversal and bounded scan orientation implemented;498unit/API,4networkDB,6OCR,3printcontracts/types/build PASS; new private backup full77table restore PASS. Release/live retained-source tests pending; native print requires actual browser-generated output, not directPDF. No duplicate fixtures/grants/gates.
 
-- Latest 2026-10-15 19:06 WAT: [Remaining Step12 results and exact continuation](2026-10-15-step12-status.md). Seven new staff UI posts and browser rejection refresh PASS; new High allocation mapping/hash gap blocks allocation28/CN6/credit30/writeoff22. Partial totals explicitly reconciled, old14Oct unchanged. Upright scan PASS/rotated low-confidence limitation; recovery unimplemented/native Print blocked. Owner restored, all IDs retained, no product changes/deployment; records local/uncommitted. Resume root fix and four retained cases only.
+- 2026-10-15 19:06 WAT: [Remaining Step12 results and exact continuation](2026-10-15-step12-status.md). Seven new staff UI posts and browser rejection refresh PASS; new High allocation mapping/hash gap blocks allocation28/CN6/credit30/writeoff22. Partial totals explicitly reconciled, old14Oct unchanged. Upright scan PASS/rotated low-confidence limitation; recovery unimplemented/native Print blocked. Owner restored, all IDs retained, no product changes/deployment; records local/uncommitted. Resume root fix and four retained cases only.
 
-- Latest 2026-10-15 18:28 WAT: [Remaining Step12 verification batch](2026-10-15-step12-status.md). Owner authorises continuous outstanding coverage only; clean Git, dd2d8db already published/deployed. Missing initial staff-source writes/browser rejection/debt-recovery boundary/bounded cargo-role-scan checks in progress, native print capability separate. No repeated accepted fixtures or new result claimed yet.
+- 2026-10-15 18:28 WAT: [Remaining Step12 verification batch](2026-10-15-step12-status.md). Owner authorises continuous outstanding coverage only; clean Git, dd2d8db already published/deployed. Missing initial staff-source writes/browser rejection/debt-recovery boundary/bounded cargo-role-scan checks in progress, native print capability separate. No repeated accepted fixtures or new result claimed yet.
 
-- Latest 2026-10-15 17:56 WAT: [Download PDF deployed/live accepted](2026-10-15-step12-status.md). f72262e/Railway1fabec5e SUCCESS/healthok; five real IAB downloads,51pages inspected, GL75rows/28totals/TB/BS/Management/Affairs reconcile. ACCT-PDF-001 CLOSED; no finance writes/duplicate libraries or backend. Final evidence publication follows. Native PRINT001 remains separate awaiting browser Print output; actual-company launch gates unchanged.
+- 2026-10-15 17:56 WAT: [Download PDF deployed/live accepted](2026-10-15-step12-status.md). f72262e/Railway1fabec5e SUCCESS/healthok; five real IAB downloads,51pages inspected, GL75rows/28totals/TB/BS/Management/Affairs reconcile. ACCT-PDF-001 CLOSED; no finance writes/duplicate libraries or backend. Final evidence publication follows. Native PRINT001 remains separate awaiting browser Print output; actual-company launch gates unchanged.
 
-- Latest 2026-10-15 17:40 WAT: [Direct accounting PDF implementation/local acceptance](2026-10-15-step12-status.md). Owner approved; reused installed exporter for five applied snapshots, no finance writes/duplicate backend.8new+3existing contracts/490API/fullbuild PASS, five actual fixture PDFs content/layout inspected. Release/live IAB downloads pending; native PRINT001 remains distinct and OPEN. Exact continuation retainedbook1/Oct14/Affairs1, no replacement fixtures.
+- 2026-10-15 17:40 WAT: [Direct accounting PDF implementation/local acceptance](2026-10-15-step12-status.md). Owner approved; reused installed exporter for five applied snapshots, no finance writes/duplicate backend.8new+3existing contracts/490API/fullbuild PASS, five actual fixture PDFs content/layout inspected. Release/live IAB downloads pending; native PRINT001 remains distinct and OPEN. Exact continuation retainedbook1/Oct14/Affairs1, no replacement fixtures.
 
-- Latest 2026-10-15 17:10 WAT: [No print window; direct PDF proposal only](2026-10-15-step12-status.md). Owner confirms no IAB window; retained GL readable/logs empty, no PDF or repeated print. Source has CSV/browser print, no direct PDF. Download PDF proposed pending approval, not implemented; separate export would not prove native print pagination. Original fixes closed/PRINT001 awaiting proof; notes local/uncommitted.
+- 2026-10-15 17:10 WAT: [No print window; direct PDF proposal only](2026-10-15-step12-status.md). Owner confirms no IAB window; retained GL readable/logs empty, no PDF or repeated print. Source has CSV/browser print, no direct PDF. Download PDF proposed pending approval, not implemented; separate export would not prove native print pagination. Original fixes closed/PRINT001 awaiting proof; notes local/uncommitted.
 
-- Latest 2026-10-15 17:07 WAT: [IAB restored and actual print attempt](2026-10-15-step12-status.md). User-selected in-appbrowser works: Ownerlogin/retainedGLbook1Oct14/28theadcontextsPASS. Newtab2visible/handoff; existingRailwayuntouched. PrintSnapshotattempttimesout,nativewindow/fileunobserved; askwhetherSavewindowappeared. No financialwrites; correctedGL/nonzeroManagement/AffairsPDFpending; noteslocal/uncommitted.
+- 2026-10-15 17:07 WAT: [IAB restored and actual print attempt](2026-10-15-step12-status.md). User-selected in-appbrowser works: Ownerlogin/retainedGLbook1Oct14/28theadcontextsPASS. Newtab2visible/handoff; existingRailwayuntouched. PrintSnapshotattempttimesout,nativewindow/fileunobserved; askwhetherSavewindowappeared. No financialwrites; correctedGL/nonzeroManagement/AffairsPDFpending; noteslocal/uncommitted.
 
-- Latest 2026-10-15 16:57 WAT: [Reconnection acknowledged; tool policy still unavailable](2026-10-15-step12-status.md). Inventory retry and fresh CUA reset still cannot load browser policy before app access; no newPDF/print/data changes. Do not keep asking owner to reconnect or invent an app bug. Resume from actual three outputs when browser works/files arrive; local notes uncommitted, previous releases retained.
+- 2026-10-15 16:57 WAT: [Reconnection acknowledged; tool policy still unavailable](2026-10-15-step12-status.md). Inventory retry and fresh CUA reset still cannot load browser policy before app access; no newPDF/print/data changes. Do not keep asking owner to reconnect or invent an app bug. Resume from actual three outputs when browser works/files arrive; local notes uncommitted, previous releases retained.
 
-- Latest 2026-10-15 16:51 WAT: [Output continuation needs Chrome reconnect](2026-10-15-step12-status.md).183a480/Railwayf91aef28 SUCCESS confirmed; no newer PDF than13:51. Previous Chrome session unavailable/new connection no accessible tabs; print never clicked/no app writes. Owner reconnect required, then resume retained three output checks; PRINT001 not CLOSED. New notes local/uncommitted.
+- 2026-10-15 16:51 WAT: [Output continuation needs Chrome reconnect](2026-10-15-step12-status.md).183a480/Railwayf91aef28 SUCCESS confirmed; no newer PDF than13:51. Previous Chrome session unavailable/new connection no accessible tabs; print never clicked/no app writes. Owner reconnect required, then resume retained three output checks; PRINT001 not CLOSED. New notes local/uncommitted.
 
-- Latest 2026-10-15 14:09 WAT: [Robust print release and exact output handoff](2026-10-15-step12-status.md).515182b/Railway13083454 SUCCESS/healthok; freshGL28theadcontexts/DrCr13322.84PASS, nativepaginationnotclosed. ApprovedAffairs1UI/CSV80.01netPASS, no replacement. Await three nativePDFs frompreparedGL/Oct14Management/Affairs; user-onlySavecontrols, no financialwrites.
+- 2026-10-15 14:09 WAT: [Robust print release and exact output handoff](2026-10-15-step12-status.md).515182b/Railway13083454 SUCCESS/healthok; freshGL28theadcontexts/DrCr13322.84PASS, nativepaginationnotclosed. ApprovedAffairs1UI/CSV80.01netPASS, no replacement. Await three nativePDFs frompreparedGL/Oct14Management/Affairs; user-onlySavecontrols, no financialwrites.
 
-- Latest 2026-10-15 13:59 WAT: [Actual PDF results and robust GL table header](2026-10-15-step12-status.md). Native TB/BS/Management carry-forward PDFs accepted for actualOct15scope; nonzeroManagement still pending. Latest15page day14GL amounts28accounts/DrCr13322.84PASS but orphan context persists; not false CLOSED/caching claim. Accountcontext moved into repeatingthead;3durable checks/fullbuildPASS. Publish/deploy/native output next; no financial writes.
+- 2026-10-15 13:59 WAT: [Actual PDF results and robust GL table header](2026-10-15-step12-status.md). Native TB/BS/Management carry-forward PDFs accepted for actualOct15scope; nonzeroManagement still pending. Latest15page day14GL amounts28accounts/DrCr13322.84PASS but orphan context persists; not false CLOSED/caching claim. Accountcontext moved into repeatingthead;3durable checks/fullbuildPASS. Publish/deploy/native output next; no financial writes.
 
-- Latest 2026-10-15 13:39 WAT: [Print release verified; native output handoff](2026-10-15-step12-status.md). a1158b4/Railway3e5942f1 SUCCESS, healthok/live print rules confirmed. Owner asked to save four prepared PDF snapshots; new pagination issue awaits actual reprint, not CLOSED. Affairs output separately pending, extension UI blocks its selection. No financial writes; original seven fixes stay CLOSED.
+- 2026-10-15 13:39 WAT: [Print release verified; native output handoff](2026-10-15-step12-status.md). a1158b4/Railway3e5942f1 SUCCESS, healthok/live print rules confirmed. Owner asked to save four prepared PDF snapshots; new pagination issue awaits actual reprint, not CLOSED. Affairs output separately pending, extension UI blocks its selection. No financial writes; original seven fixes stay CLOSED.
 
-- Latest 2026-10-15 13:29 WAT: [Actual PDF inspected; print-only correction ready](2026-10-15-step12-status.md). User-saved8page GL PDF found/full-content/all-page visual checks accepted; new Low STEP12-PRINT-001 orphan account headings/table pagination found and narrow print-only fix locally verified (types/4CSScontracts/fullbuild). Exact release/new native PDF still required; earlier no-file blocker superseded. Original seven fixes stay CLOSED, no financial writes.
+- 2026-10-15 13:29 WAT: [Actual PDF inspected; print-only correction ready](2026-10-15-step12-status.md). User-saved8page GL PDF found/full-content/all-page visual checks accepted; new Low STEP12-PRINT-001 orphan account headings/table pagination found and narrow print-only fix locally verified (types/4CSScontracts/fullbuild). Exact release/new native PDF still required; earlier no-file blocker superseded. Original seven fixes stay CLOSED, no financial writes.
 
-- Latest 2026-10-15 13:22 WAT: [Pending Step12 checks resumed](2026-10-15-step12-status.md). Current management UI/15438byte CSV accepted, Dr=Cr13322.84/profit230.50/cash10177.50. Eleven posted selections across ten source families read-only, no duplicate preparation/writes; three normal-suite network skips already separately passed in prior CAP02 run. Native print/PDF still blocked pending owner's actual PDF; acknowledged ok, no file yet. Actual company launch requirements/coverage limits retained.
+- 2026-10-15 13:22 WAT: [Pending Step12 checks resumed](2026-10-15-step12-status.md). Current management UI/15438byte CSV accepted, Dr=Cr13322.84/profit230.50/cash10177.50. Eleven posted selections across ten source families read-only, no duplicate preparation/writes; three normal-suite network skips already separately passed in prior CAP02 run. Native print/PDF still blocked pending owner's actual PDF; acknowledged ok, no file yet. Actual company launch requirements/coverage limits retained.
 
-- Latest 2026-10-15 12:04 WAT: [Step12 deployment and completion status](2026-10-15-step12-status.md). Latest e60adcc / Railway da710d6a SUCCESS and public health=ok verified. All seven confirmed defects/gap CLOSED; native print/PDF verification and explicit coverage limits remain, with actual company launch prerequisites separate. Read-only check, no repeated financial records or flag changes. Older entries below are historical.
+- 2026-10-15 12:04 WAT: [Step12 deployment and completion status](2026-10-15-step12-status.md). Latest e60adcc / Railway da710d6a SUCCESS and public health=ok verified. All seven confirmed defects/gap CLOSED; native print/PDF verification and explicit coverage limits remain, with actual company launch prerequisites separate. Read-only check, no repeated financial records or flag changes. Older entries below are historical.
 
 - Current19:40 WAT: seven confirmed Step12 defects/gap deployed/live CLOSED.6dc7df1/Railway824c31ee SUCCESS; real staff selected-review lifecycle/retries/role controls, restored Owner/mobile390px/exact lookup/a11y observation accepted. Final28controls/34posted/zero pending or new missing-draft-stale;230.50profit/10177.50cash/bank5/6 unchanged. Publish final evidence/records, no repeated source3/4 or reviews1/2/3/native35/36. Native ON TEST ONLY; print-layout and actual company history/approvals/training/launch gates remain distinct. [Coverage and training](../STEP12_LIVE_ACCEPTANCE.md).
 

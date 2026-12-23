@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { useGetClientStatement } from "@workspace/api-client-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -118,8 +119,7 @@ export default function ClientStatementPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">Client Statement</div>
@@ -221,7 +221,7 @@ export default function ClientStatementPrint() {
         </div>
 
         <div className="footer">
-          <p>Bonded Terminal Clearing · Client Statement · Confidential</p>
+          <p><CompanyName /> · Client Statement · Confidential</p>
           <p style={{ marginTop: 4 }}>{client.name} · {periodLabel}</p>
         </div>
       </div>

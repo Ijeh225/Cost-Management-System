@@ -1,5 +1,26 @@
 # Railway Outage and Restore
 
+## 2026-12-23 22:08 WAT - Stage 4 built
+- Owner said build and go live. Company Profile (Settings tab, owner only) feeds all 11 prints and the app name; written-off label, wording and VAT rate fixed. Tests pass. Going live.
+
+## 2026-12-23 19:11 WAT - Stage 4 checked
+- 11 prints hard-code made-up names; no company details stored. Plan: Company Profile in Settings (owner), shared print header, app name everywhere; plus labels (written off), wording (receipt, deposit, credit note), real VAT rate. Waiting for yes.
+
+## 2026-12-23 18:04 WAT - Step 68 PASS; Stage 3 complete
+- Owner chose A. Tiny accrual by two people, then reversal: PASS. Accounting retest 68-73 done (invoice 25 left out). ft.accounts off. Next: Stage 4.
+
+## 2026-12-23 18:02 WAT - Is option A the standard?
+- Explained: the rules behind A are standard practice; the 1.00 entry is only a test. Waiting for yes.
+
+## 2026-12-23 18:01 WAT - Recommendation A
+- Owner asked A or B; recommended A (keep the lock; profit already matches; no new code). Waiting for yes.
+
+## 2026-12-23 17:56 WAT - Unlock not possible
+- Owner approved a one-off unlock of 4000/6100; the code allows no change to an approved classification. Nothing changed. Options A (leave invoice 25 out, tiny accrual for step 68) or B (new reclassification workflow) put to owner.
+
+## 2026-12-23 11:44 WAT - Fix 46 live; accounting retest mostly PASS
+- December 2026 opened from the page. 17 items posted by two people; reports match paper except invoice 25 (sales/bad debt; profit matches). Invoice 25 journal refused: 4000 and 6100 locked against manual journals. Waiting for owner choice.
+
 ## 2026-12-23 11:38 WAT - Step 3.3 built
 - Owner: proceed (yes to 3.3 + live; option (a) for fix 47). Accounting months routes + page section built, 9 tests pass. Going live.
 

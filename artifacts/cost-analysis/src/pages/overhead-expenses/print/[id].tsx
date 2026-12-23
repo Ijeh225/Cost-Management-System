@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useParams } from "wouter";
 import { useGetOverheadExpenses, type OverheadExpense } from "@workspace/api-client-react";
 import { Loader2 } from "lucide-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (amount: number) =>
   new Intl.NumberFormat("en-NG", {
@@ -145,7 +146,7 @@ export default function OverheadExpensePrintPage() {
       <main className="page">
         <header className="header">
           <div>
-            <div className="brand">Cost Management</div>
+            <CompanyBrand nameClass="brand" />
             <div className="sub">Overhead expense payment statement</div>
           </div>
           <div className="meta">

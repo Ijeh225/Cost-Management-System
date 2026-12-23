@@ -2,6 +2,7 @@ import { useParams } from "wouter";
 import { useGetContainer } from "@workspace/api-client-react";
 import { formatCurrency } from "@/lib/format";
 import { Loader2 } from "lucide-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 export default function ContainerPrintPage() {
   const { id } = useParams<{ id: string }>();
@@ -92,7 +93,7 @@ export default function ContainerPrintPage() {
         {/* Header */}
         <div className="header">
           <div>
-            <div className="logo">Cost Analysis System</div>
+            <CompanyBrand nameClass="logo" />
             <p className="subtitle">Container Clearing Cost Report</p>
           </div>
           <div style={{ textAlign: "right" }}>
@@ -241,7 +242,7 @@ export default function ContainerPrintPage() {
         )}
 
         <div className="footer">
-          <p>This is a system-generated report from the Cost Analysis System · Confidential</p>
+          <p>This is a system-generated report from <CompanyName /> · Confidential</p>
           <p style={{ marginTop: "4px" }}>{c.containerNumber} · {c.customerName} · {new Date().toLocaleDateString("en-NG")}</p>
         </div>
       </div>

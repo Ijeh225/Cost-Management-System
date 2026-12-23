@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 11:38 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-23 22:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,55 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Step 3.3 (fix 46, open/close accounting months) built and tested; going live. Owner chose option (a) for fix 47. Then open December 2026 and resume step 3.2. Fix list: 47 items.
+**Next step.** Stage 4 (Company Profile and print fixes 1, 2, 25, 31) built and tested; going live, then retest prints. Fix list: 47 items.
 
-**Retest owed (do not forget).** When fix 28 (screen to give accounting rights) is built, rerun full-test steps 68-73: post every waiting test money item with two different users, then check the book reports against the paper totals in `docs/evidence/2026-12-21-full-e2e-part-no-accounting-reports.json`.
+**Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-23 22:08 WAT - Stage 4 (fixes 1, 2, 25, 31) built (owner yes, incl. go live)
+- Server: new `lib/company-profile.ts` (checked fields; logo PNG/JPEG data up to 300 KB) and `routes/company-profile.ts`: `GET /api/company-profile/public` (no sign-in; only company name, app name, logo), `GET /api/company-profile` (signed in), `PUT /api/company-profile` (owner only). Stored as setting `companyProfile` in the existing `settings` table; no database change.
+- Browser: hook `hooks/use-company-profile.ts`; shared `components/company/CompanyBrand.tsx` (company block with logo, address, phone, email, RC, TIN; on-screen-only reminder when not set; `CompanyName` for footers; `CompanyBankDetails` payment block on invoices). All 11 prints now use it (invoice, credit note, overhead expense, container report, P&L, VAT summary, cash flow, client statement, invoice aging, branch comparison, delivery report). New owner "Company Profile" tab in Settings (`components/company/CompanyProfileSettings.tsx`). Sidebar, login page and browser tab show the app name (old names stay as fallback until set).
+- Fix 2: invoice print labels every status (WRITTEN OFF added; unknown values shown as words, never "DRAFT"). Fix 25: footer says "invoice"; payment words "Paid from client deposit", "Credit note", etc. Fix 31: VAT summary shows "VAT rate on invoices with VAT" and the number of invoices without VAT; the misleading "(4.0%)" is gone.
+- Tests: new `company-profile-api.test.ts` (5). Unit 514 passed / 3 skipped; integration same 2 old failures 6A/6C; typecheck and build pass.
+- Next action: merge, deploy, live retest of prints and the Company Profile tab.
+
+## 2026-12-23 19:11 WAT - Stage 4 (printed papers) checked; plan proposed
+- **Owner:** yes to start Stage 4 with the check. No code changed.
+- Found 4.1 (fix 1): 11 print pages hard-code names: "Bonded Terminal Clearing / Nigerian Port Clearing Services" (invoice, branch comparison, cash flow, client statement, invoice aging, P&L, VAT summary), "Bonded Terminal / Clearing & Forwarding Services" (credit note), "Cost Management" (overhead expense), "Cost Analysis System" (container report), "Bonded Terminal Clearing System" (delivery report footer). App name also hard-coded: sidebar "COST", login "Cost Analysis System", browser tab "Cost Analysis Per Container". No company details stored anywhere. A key/value `settings` table already exists (`GET /settings` admin only, `PATCH` owner only), so no database change is needed.
+- Found 4.2 (fix 2): invoice print status falls to "DRAFT" for anything not listed, including written_off. 4.3 (fix 25): footer says "computer-generated receipt"; method labels miss "deposit" and "credit_note" (shown raw). 4.4 (fix 31): VAT summary shows "(4.0%)" = total VAT / total subtotal across taxed and untaxed invoices.
+- Plan 4.1: store a "companyProfile" setting (company name, short line, address, phone, email, RC number, TIN/VAT number, bank name / account name / account number, app name, logo as a small PNG or JPEG up to 300 KB). Routes: `GET /api/company-profile` (any signed-in user, for prints), `GET /api/company-profile/public` (only app name, company name, logo, for the login page and tab title), `PUT /api/company-profile` (owner only, checked). New owner-only "Company Profile" tab in Settings. One shared print header and footer used by all 11 prints; sidebar, login page and tab title show the app name. Until the profile is filled, prints show a reminder on screen (not printed). One profile per installation (the app today is one company with many branches).
+- Plan 4.2: add "WRITTEN OFF" and labels for every invoice status. 4.3: footer says "invoice"; friendly names "Paid from client deposit", "Credit note". 4.4: show the VAT rate on invoices that carry VAT (7.5% in the test) and label the share without VAT clearly.
+- Tests, then go live, then retest prints (invoice paid and written off, credit note, client statement, P&L, VAT summary, expense statement).
+- Next action: owner's yes.
+
+## 2026-12-23 18:04 WAT - Step 68 retest PASS (option A); Stage 3 COMPLETE
+- **Owner:** yes to option A.
+- ft.accounts prepared a TEST 1.00 accrual (Dr 6010 / Cr 2310, journal 68); its own post attempt was refused (no post right); owner checked and posted. ft.accounts prepared the reversal (journal 69); owner posted. 6010 and 2310 back to 0; Trial Balance balanced (December movement 1,970,002.50 each side).
+- Steps 68-73 retest results: 68 PASS; 69 PASS (every Dec test item posted except invoice 25 / credit note 7 / write-off 27, left out by owner choice, and overhead 16, the copy of write-off 27); 70-73 PASS for banks, VAT, job costs, overhead, receivables, deposits and net profit; sales and bad debt differ from paper by 130,000 each (invoice 25 only, accepted).
+- ft.accounts switched off again (200). Evidence `docs/evidence/2026-12-23-stage3-step68-manual-journal-retest.json`.
+- **Stage 3 is complete** (fixes 28, 46 live; fix 47 handled by the owner's rule: enter every invoice before any credit note or write-off).
+- Next action: Stage 4 of `docs/FIX_PLAN_2026-12-22.md` (printed papers): check first, explain, ask for yes.
+
+## 2026-12-23 18:02 WAT - Owner asked whether option A is the accounting standard
+- Explained: the rules behind A are standard practice (record invoices when issued, credit notes / write-offs as later linked entries; sales, receivables and bank filled from source documents, not manual journals; correct by new entries, never edit history; changing account controls is a rare owner + accountant decision). The 1.00 entry is only a test of step 68, not a standard. Locking sales against manual journals is good practice, not law; some firms allow it with senior approval.
+- Next action: owner's yes to option A.
+
+## 2026-12-23 18:01 WAT - Owner asked which option; developer recommends A
+- Recommended (A): totals and profit already match paper; the classification lock protects key accounts (sales, bad debt, banks) and option B would weaken it; fix 47's rule (enter invoices before credit notes / write-offs) prevents the case; no new code before launch. B can be built later if ever needed.
+- Next action: owner's yes to A (1.00 TEST accrual on 6010 / 2310 by two people, then its reversal; invoice 25 stays out of the test book).
+
+## 2026-12-23 17:56 WAT - Owner said "unlock once"; not possible by design; nothing changed
+- **Owner:** yes to a one-off unlock of 4000 (sales) and 6100 (bad debt) to enter invoice 25.
+- **Check (read only):** `reviewManualAccounts` in `lib/native-accounting.ts` only adds rules for accounts not yet classified; it refuses any change to an existing classification ("Existing approved classifications cannot be silently changed"). No route or code can change 4000/6100 from protected. The only ways would be a direct database edit (skips checks and audit; not done) or new code.
+- Nothing was changed. Options put to the owner: (A) leave invoice 25 out of the test book (net profit already matches paper) and test step 68 with a tiny TEST 1.00 accrual on accounts already open for manual journals (6010 / 2310) plus its reversal; (B) build a new owner + accountant "change account classification" workflow (new code, new fix 48). Suggested (A); the real-life rule from fix 47 (enter every invoice before any credit note or write-off) prevents this case.
+- Next action: owner chooses A or B.
+
+## 2026-12-23 11:44 WAT - Step 3.3 (fix 46) LIVE; step 3.2 retest mostly PASS; invoice 25 needs an owner choice
+- PR 10 merged as `d7afc9b`; Railway SUCCESS. Owner page: "Open next month" created **December 2026** (201), shown in the months table and history. Close/Reopen not clicked live (owner lacks the reopen right on book 1); covered by tests. Evidence `docs/evidence/2026-12-23-stage3-fix46-accounting-months-live-retest.json`.
+- **Step 3.2 (steps 68-73 retest):** 17 items posted with two people (ft.accounts prepares, owner checks and posts): invoice 24, deposits 7 and 8, receipts 31/32/33, bill 17 and its payment 14, funds 10 and 11, transfer 5, duty 11 / reversal 12 / duty 13, shipping 5, terminal 6 (journals 52-67). ft.accounts was given "reverse" from the new route for the duty reversal.
+- Reports for December: Trial Balance balanced (movement 1,970,000.50 each side); Bank One, Bank Two, output VAT 11,250, job costs 370,000, overhead 7,500, receivables 0, unused deposit 50,000 and **net profit -227,500 all match paper**. Sales 150,000 (paper 280,000) and bad debt 0 (paper 130,000) differ by invoice 25 only.
+- Fix 47 option (a): the one manual journal for invoice 25 (Dr 6100 bad debt 130,000 / Cr 4000 sales 130,000) was refused: those accounts are locked against manual journals by the reviewed chart classification (good control). Nothing created. Needs owner choice: one-off unlock of 4000 and 6100, post the single checked journal, lock again (all recorded); or leave invoice 25 out and test step 68 with a tiny TEST accrual on accounts already open for manual journals.
+- Evidence `docs/evidence/2026-12-23-stage3-step32-accounting-retest.json`. Left live: ft.accounts ON (read, prepare, reverse on book 1 / Lagos); December 2026 open.
+- Next action: owner's choice for invoice 25 / step 68.
 
 ## 2026-12-23 11:38 WAT - Step 3.3 (fix 46) built; owner chose option (a) for fix 47
 - **Owner:** "Proceed with your plans": yes to step 3.3 and going live, and option (a) for fix 47 (rule: every invoice is entered in the book before any credit note or write-off; invoice 25's story goes in as one checked manual journal, which is also test step 68).

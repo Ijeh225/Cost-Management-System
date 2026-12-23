@@ -1,4 +1,5 @@
 import { useGetCashFlow, type CashFlowTxn } from "@workspace/api-client-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -159,8 +160,7 @@ export default function CashFlowPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">Cash Flow Statement</div>
@@ -409,7 +409,7 @@ export default function CashFlowPrint() {
         </div>
 
         <div className="footer">
-          <p>Bonded Terminal Clearing · Cash Flow Statement · {periodLabel} · {bankLabel}</p>
+          <p><CompanyName /> · Cash Flow Statement · {periodLabel} · {bankLabel}</p>
           <p style={{ marginTop: 4 }}>Net Cash Position: <strong style={{ color: totals.netCashFlow < 0 ? "#dc2626" : "#0f766e" }}>{fmt(totals.netCashFlow)}</strong></p>
           <p className="note">Note: Duty payments recorded after the payment-ledger upgrade include their source and appear in bank-filtered cash flow. Earlier duty balance snapshots remain outside the transaction ledger.</p>
         </div>

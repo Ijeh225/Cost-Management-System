@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, Save, Clock, AlertTriangle, ShieldAlert, Mail, Send, CalendarClock, CheckCircle2, KeyRound, ShieldCheck, Anchor, X, Users, FolderOpen, Plus, Trash2, Bot, LockKeyhole, WalletCards, DatabaseZap } from "lucide-react";
+import { CompanyProfileSettings } from "@/components/company/CompanyProfileSettings";
 
 const DEFAULTS = {
   agingInactivityDays: "7",
@@ -27,9 +28,10 @@ const DEFAULTS = {
 };
 
 type DocumentSection = { id: string; label: string };
-type SettingsTab = "general" | "aging" | "documentation" | "email" | "notifications" | "workflow" | "ai_governance" | "other";
+type SettingsTab = "company" | "general" | "aging" | "documentation" | "email" | "notifications" | "workflow" | "ai_governance" | "other";
 
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string }> = [
+  { id: "company", label: "Company Profile" },
   { id: "general", label: "General" },
   { id: "aging", label: "Container Aging" },
   { id: "documentation", label: "Documentation" },
@@ -810,6 +812,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>}
 
+      {activeTab === "company" && <CompanyProfileSettings />}
       {activeTab === "general" && (
         <Card className="rounded-xl border-border/60 bg-card shadow-sm">
           <CardHeader className="p-6 pb-0">

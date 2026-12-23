@@ -1,4 +1,5 @@
 import { useGetInvoiceAging, type AgingRow } from "@workspace/api-client-react";
+import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
 const fmt = (n: number) =>
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -124,8 +125,7 @@ export default function InvoiceAgingPrint() {
       <div className="page">
         <div className="header">
           <div>
-            <div className="company-name">Bonded Terminal Clearing</div>
-            <div className="company-sub">Nigerian Port Clearing Services</div>
+            <CompanyBrand />
           </div>
           <div>
             <div className="report-title">Invoice Aging Report</div>
@@ -163,7 +163,7 @@ export default function InvoiceAgingPrint() {
         ))}
 
         <div className="footer">
-          <p>Bonded Terminal Clearing · Invoice Aging Report · Snapshot as at {fmtDate(generatedAt)}</p>
+          <p><CompanyName /> · Invoice Aging Report · Snapshot as at {fmtDate(generatedAt)}</p>
           <p style={{ marginTop: 4 }}>All amounts in Nigerian Naira (₦) · Confidential</p>
         </div>
       </div>

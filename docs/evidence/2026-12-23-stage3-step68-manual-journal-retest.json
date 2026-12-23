@@ -1,0 +1,82 @@
+{
+ "title": "Step 68 retest: manual journal by two people (option A)",
+ "when": "2026-12-23 18:04 WAT",
+ "version": "d7afc9b",
+ "entry": "TEST ONLY accrual 1.00: Dr 6010 Test accrued overhead / Cr 2310 Test adjustment accrual (both open for manual journals), dated 2026-12-22",
+ "steps": {
+  "prepare(ft.accounts)": [
+   200,
+   {
+    "id": 68
+   }
+  ],
+  "preparer cannot post own entry (expect refusal)": [
+   403,
+   {
+    "error": "Explicit post accounting grant required",
+    "code": "FORBIDDEN"
+   }
+  ],
+  "submit(ft.accounts)": [
+   200,
+   {
+    "id": 68
+   }
+  ],
+  "post(owner)": [
+   200,
+   {
+    "id": 68
+   }
+  ],
+  "reversal prepare(ft.accounts)": [
+   200,
+   {
+    "id": 69
+   }
+  ],
+  "reversal submit(ft.accounts)": [
+   200,
+   {
+    "id": 69
+   }
+  ],
+  "reversal post(owner)": [
+   200,
+   {
+    "id": 69
+   }
+  ],
+  "tb_after": {
+   "totals": {
+    "openingDebit": "10905.00",
+    "openingCredit": "10905.00",
+    "debit": "1970002.50",
+    "credit": "1970002.50",
+    "closingDebit": "872155.00",
+    "closingCredit": "872155.00",
+    "openingDifference": "0.00",
+    "movementDifference": "0.00",
+    "closingDifference": "0.00"
+   },
+   "balanced": true,
+   "6010_2310": {
+    "2310": [
+     "1.00",
+     "1.00",
+     "0.00"
+    ],
+    "6010": [
+     "1.00",
+     "1.00",
+     "0.00"
+    ]
+   }
+  }
+ },
+ "journals": "68 (accrual, prepared ft.accounts, posted owner), 69 (reversal, prepared ft.accounts, posted owner)",
+ "note": "The preparer's own post attempt was refused 403 because ft.accounts holds no post right; the separate rule that a poster cannot post their own draft was seen earlier (owner, step 68 of the full test).",
+ "result": "PASS: 6010 and 2310 back to 0.00; Trial Balance balanced (December movement 1,970,002.50 each side)",
+ "after": "ft.accounts switched off again (PUT /users/21 isActive false, 200); its grants (read, prepare, reverse on book 1 / Lagos) are kept but inactive users have no access",
+ "invoice25": "left out of the test book by owner choice (option A); sales and bad debt lines differ from paper by 130,000 each, net profit matches"
+}
