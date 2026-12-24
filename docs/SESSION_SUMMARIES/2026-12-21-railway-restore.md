@@ -1,5 +1,17 @@
 # Railway Outage and Restore
 
+## 2026-12-24 18:30 WAT - Stage 6 built
+- Owner approved all fixes plus auto-fill. Built 6.1-6.4 and 6.8; all local tests pass (179/179 integration). Waiting for go-live yes.
+
+## 2026-12-24 16:32 WAT - Stage 6 checked
+- 3 real faults (6.1, 6.2, 6.3), 1 owner choice (6.4), 3 no-change (6.5-6.7), test-only fix (6.8). Plan proposed; waiting for owner.
+
+## 2026-12-24 16:05 WAT - Stage 5 Branch Admin retest passed
+- Branch One switched on briefly with owner's yes, then off again. Branch Admin: Duty Payments, Overhead, prices all pass; no hidden 403s. Stage 5 fully retested. Next: Stage 6 check.
+
+## 2026-12-24 10:32 WAT - Stage 5 live and retested
+- PR 13 merged (2a8b482), Railway SUCCESS. Live: 5.1, 5.2, 5.3, 5.5 (desk) pass. 5.4 Branch Admin not testable (its branch is off). My retest mistake created a ₦1 TEST transfer (id 6). Waiting for owner on both.
+
 ## 2026-12-24 00:05 WAT - Stage 5 built
 - Owner approved Stage 5 with Q8/Q9 yes. All five parts built; local tests pass (13 new). Old tests that paid from empty test banks now fund them first. Commit 7ddef7f. Go-live held by a safety check; waiting for the owner's allow.
 

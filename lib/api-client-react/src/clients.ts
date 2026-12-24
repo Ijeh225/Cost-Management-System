@@ -226,6 +226,9 @@ export type CreateDepositBody = {
 export type ClientWalletSummary = {
   totalDeposited: number;
   totalExpenses: number;
+  /** Fix 24: what the client still owes on active invoices, after all payments, credit notes and write-offs. */
+  stillOwed?: number;
+  /** Fix 24: unused deposits + credit balance - still owed (negative = client owes us). */
   balance: number;
   walletResetAt: string | null;
   unallocatedDeposits: number;

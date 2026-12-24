@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 00:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 18:30 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `ea5aba0` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, 2.3, container card upload; fixes 37-45), deployed 2026-12-22. Site answers (200).
+- Running version: `2a8b482` (Stage 5, PR 13, 2026-12-24).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,49 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 5 built, tested locally and pushed to the work branch (commit 7ddef7f). NOT live yet: the merge to master was held by a safety check and needs the owner's allow. Then live retest of 5.1-5.5. Fix list: 47 items.
+**Next step.** Stage 6 fixes (6.1 overdue card, 6.2 stuck count, 6.3 wallet balance, 6.4 auto-fill client rate, 6.8 old tests) built and all local tests pass (integration 179/179). Waiting for owner's yes to go live. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 18:30 WAT - Stage 6 fixes built and tested locally (not live)
+- **Owner:** "Yes, fix all and auto-fill the client rate".
+- 6.1 fix 4: `payment-schedules.ts` "paid" no longer counts as open/overdue; the card uses the same "overdue" bucket as the tab.
+- 6.2 fix 5: Operations page counts each stuck container once (unique ids).
+- 6.3 fix 24: wallet summary adds `stillOwed` (active invoice totals minus all recorded payments, the same sum as the client list) and `balance` = unused deposits + credit - still owed. Client page label: "(Client owes)" with a line explaining the sum.
+- 6.4 fix 20: New Container fills the price box with the client's agreed rate when the box is empty (editable; price-allowed users only).
+- 6.8 fix 35: test 6A accepts BOOK_NOT_APPROVED or OPENING_REQUIRED (both refuse); test 6C builds its old-style index over its own book only.
+- Tests: new `stage6-counts.integration.test.ts` (3 pass). Unit 514 passed / 3 skipped; integration **179 passed, 0 failed** (6A/6C now pass); typecheck and build pass.
+- Not live yet. Next action: owner yes to go live, then live retest (overdue card 16 -> 2, stuck 49 -> 13, FULLTEST client wallet no longer -61,250, auto-fill).
+
+## 2026-12-24 16:32 WAT - Stage 6 checked (read-only); plan proposed
+- **Owner:** "Proceed" (Stage 6 check). Nothing changed. Live numbers: `docs/evidence/2026-12-24-stage6-check-live-numbers.json`.
+- 6.1 fix 4 REAL: Payment Schedule card counts "paid" schedules with a past date as overdue (`OPEN_STATUSES` includes "paid"); the tab puts them in Completed. Live: card 16 (14 paid + 2 approved) vs tab 2. Plan: card uses the same rule as the tab; no overdue badge on paid rows.
+- 6.2 fix 5 REAL: Operations "stuck" counts each copy of a container (a container sits in several desk columns), "approved jobs" counts each once. Live: 17 jobs, 49 counted stuck, really 13 containers. Plan: count each container once.
+- 6.3 fix 24 REAL: wallet Net Balance = deposits - all invoices ever issued; ignores direct bank/cash payments, credit notes and write-offs. Live: FULLTEST client -61,250 (deposited 100,000, invoiced 161,250). Plan: Net = unused deposits + credit balance - amount still owed on invoices; clear labels.
+- 6.4 fix 20 GAP (owner choice): choosing a client in New Container fills only the name, not the price; container list/dashboard then show 0 price/profit though invoices use the client's agreed rate. Plan option: fill the price box with the client's agreed rate when empty (still editable; price-allowed users only).
+- 6.5 fix 22 BY DESIGN: bell shows open problems only; older ones are kept in Notifications > History (Resolved filter). No change.
+- 6.6 fix 16 NOT A FAULT: the old 403 came from my own test script (no CSRF header). Real browser logout: 200, back to /login. No change.
+- 6.7 fix 8 FINE NOW: VAT / Direct Expenses page loads in ~1.3 s (3 tries), no slow calls. No change.
+- 6.8 fix 35 TESTS ONLY: 6A expects "book not approved" but the engine now first says "opening balances required" (still refused); 6C builds an old-style index that fails when earlier tests left data in the shared test database (passes alone). Plan: update both tests; no app change.
+- Next action: owner yes for 6.1, 6.2, 6.3, 6.8, and choice on 6.4.
+
+## 2026-12-24 16:05 WAT - Stage 5 Branch Admin live retest passed
+- Owner: "Yes, switch Branch One on briefly and retest". Branch One (id 4) switched on, ft.badmin (19) on, retest, then both switched off again (branch 4 isActive=false confirmed).
+- 5.4 PASS: Branch Admin opens Duty Payments (API 200; page shows the table, not "access required"; sidebar link present); Overhead Expenses 200; sees container prices; "Can see container prices" switch shown in Add User.
+- 5.5 PASS: no 403 responses in the browser for Branch Admin (dashboard, duty, overhead, users, containers); `/branches` itself stays Owner-only (403 when asked directly).
+- Stage 5 fully live-retested. Still open: TEST transfer 6 (₦1, my retest mistake) for owner decision in tidy-up.
+- Next action: Stage 6 (TO CHECK items, fix 35 old tests 6A/6C) with a read-only check first.
+
+## 2026-12-24 10:32 WAT - Stage 5 live (PR 13, merge 2a8b482) and live retest
+- Owner allowed the go-live command; PR 13 merged (`2a8b482`); Railway SUCCESS 2a8b482. Running version is now `2a8b482`.
+- Live retest (evidence `docs/evidence/2026-12-24-stage5-safety-live-retest.json`):
+  - 5.1 PASS: repeating deposit reference FT1221-DEPO-001 (with spaces, lower case) refused 409, nothing saved.
+  - 5.2 PASS: transfer of 1.00 from a bank holding 0.00 refused 409 "Not enough money ...", balance unchanged. **Mistake to report:** my first attempt assumed a Lagos bank was still below zero (none is now); the script picked bank 4 (balance 1.00) and moved 1.00 to bank 3. That exact-fit transfer was rightly allowed and is now a real TEST transfer (id 6, ref S5-LIVE-TR-1). Left in place for the owner to decide.
+  - 5.3 PASS: desk user ft.ops gets no price/profit on container list (22 x "Hidden"), detail, dashboard; owner's tick on shows the price, tick off hides it again; owner sees prices.
+  - 5.5 PASS for desk user: no hidden 403 on container list/detail pages.
+  - 5.4 and the Branch Admin part of 5.5 NOT tested live: ft.badmin's branch (FULLTEST-20261221 Branch One, id 4) is switched off, so sign-in is refused. Needs owner OK to switch that branch on briefly, or a later retest. Local tests cover it.
+- Test users ft.ops (22) and ft.badmin (19) switched off again (200).
+- Next action: owner decides (a) whether to switch Branch One on briefly for the Branch Admin retest, (b) what to do with TEST transfer 6 (keep or reverse later in tidy-up). Then Stage 6.
 
 ## 2026-12-24 00:05 WAT - Stage 5 built and tested locally (going live)
 - **Owner:** "Yes, approve Stage 5 with yes to both" (Q8 yes: Branch Admin uses Duty Payments and Overhead for own branch; Q9 yes: Branch Admin sees prices by default).

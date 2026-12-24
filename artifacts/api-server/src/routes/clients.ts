@@ -720,10 +720,27 @@ clientsRouter.get("/clients/:id/wallet-summary", requireAuth, async (req: AuthRe
 
     const creditBalance = parseFloat(clientRow.creditBalance ?? "0");
 
+    // Fix 24 (owner approved 2026-12-24): the old balance was "deposits minus every invoice
+    // issued", which ignored direct bank/cash payments, credit notes and write-offs, so a
+    // fully paid client looked overdrawn. Use the same "still owed" sum as the client list:
+    // each active invoice's total minus everything recorded against it.
+    const clientInvoices = await db.select({ id: invoicesTable.id, total: invoicesTable.total, status: invoicesTable.status })
+      .from(invoicesTable).where(eq(invoicesTable.clientId, clientId));
+    const activeInvoices = clientInvoices.filter((invoice) => isInvoiceFinanciallyActive(invoice.status));
+    const invoicePayments = activeInvoices.length
+      ? await db.select({ invoiceId: invoicePaymentsTable.invoiceId, amount: invoicePaymentsTable.amount })
+          .from(invoicePaymentsTable).where(inArray(invoicePaymentsTable.invoiceId, activeInvoices.map((invoice) => invoice.id)))
+      : [];
+    const paidByInvoice = new Map<number, number>();
+    for (const payment of invoicePayments) paidByInvoice.set(payment.invoiceId, (paidByInvoice.get(payment.invoiceId) ?? 0) + parseFloat(payment.amount ?? "0"));
+    const stillOwed = Math.round(activeInvoices.reduce((total, invoice) =>
+      total + Math.max(0, parseFloat(invoice.total ?? "0") - (paidByInvoice.get(invoice.id) ?? 0)), 0) * 100) / 100;
+
     return res.json({
       totalDeposited,
       totalExpenses,
-      balance: totalDeposited - totalExpenses,
+      stillOwed,
+      balance: Math.round((unallocatedDeposits + creditBalance - stillOwed) * 100) / 100,
       walletResetAt: resetAt ? resetAt.toISOString() : null,
       unallocatedDeposits,
       creditBalance,

@@ -53,3 +53,14 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 | 45 | Owner review | Medium | On the job page, "Mark as Closed" still shows active with "This job is ready" before the empty is returned to the shipping line (the desk button is greyed; the server refuses with 409). | Grey the job page button with the waiting reason until the return date and container card number are recorded. **FIXED AND LIVE-RETESTED 2026-12-22 (d2bdeeb).** |
 | 46 | Step 3.2 retest | High | No screen to open a new accounting month, or to close / reopen one. `createPeriod` and `changePeriod` exist in `lib/native-accounting.ts` but no route or page uses them. Book 1 has only Oct and Nov 2026, so nothing dated after 30 Nov 2026 can be posted. | Accounting periods (`accounting_periods`) | **FIXED AND LIVE-RETESTED 2026-12-23 (d7afc9b): December 2026 opened from the owner page.** |
 | 47 | Step 3.2 retest | High | An invoice that gets a credit note or write-off before it is entered in the book can never be entered (safety rule), so its credit note and write-off cannot be posted either (invoice 25, CN-202612-001, write-off 27). | `invoiceDraft` in `lib/native-accounting.ts` | **CLOSED 2026-12-23 by owner rule:** enter every invoice before any credit note / write-off. Invoice 25 left out of the test book (locked accounts cannot be unlocked by design; owner chose option A). |
+
+
+## Update 2026-12-24 10:32 WAT - Stage 5 live (2a8b482)
+- Fixed and live-retested: 23 (repeat deposit reference), 18 (bank below zero), 14 (container price access), 9 (desk hidden 403s).
+- Fixed, local tests only, live retest owed: 32 (Branch Admin Duty Payments / Overhead page), 10 (Branch Admin branch-list call). Reason: the Branch Admin test user's branch is switched off.
+
+- 2026-12-24 16:05 WAT: 32 and 10 now live-retested and PASS (Branch One switched on briefly with owner's yes, then off).
+
+
+## Update 2026-12-24 16:32 WAT - Stage 6 check
+- 4, 5, 24: real faults, fix proposed. 20: owner choice. 22: by design (history keeps old messages). 16: not an app fault (my script). 8: fine now (~1.3 s). 35: test-only fixes proposed.

@@ -1377,7 +1377,9 @@ describe("Step6A-6F inactive native accounting foundation", () => {
   it("6A requires complete approval evidence, and unapproved books cannot accept journals", async () => {
     const f = await fixture(false);
     await expect(service.approveBook(f.book, f.branch, f.owner, { policy: {}, version: "v1", ownerEvidence: "test", accountantEvidence: "test" })).rejects.toThrow();
-    await expect(service.prepareJournal(f.preparer, input(f))).rejects.toMatchObject({ code: "BOOK_NOT_APPROVED" });
+    // Fix 35 (2026-12-24): the engine now checks verified opening balances before book
+    // approval, so an unapproved book is refused with either reason. Both block the journal.
+    await expect(service.prepareJournal(f.preparer, input(f))).rejects.toMatchObject({ code: expect.stringMatching(/^(BOOK_NOT_APPROVED|OPENING_REQUIRED)$/) });
     await expect(sql("UPDATE accounting_books SET status='approved' WHERE id=$1", [f.book])).rejects.toThrow();
   });
   it("6C remains disabled regardless of an approved book or Super Admin authority", async () => {
@@ -1466,7 +1468,9 @@ describe("Step6A-6F inactive native accounting foundation", () => {
     const f = await fixture(); const original = await posted(f);
     const first = await service.prepareReversal(f.book, f.branch, f.preparer, original.id, "2026-10-11", "Dummy reversal awaiting correction");
     await service.cancelDraft(f.book, f.branch, f.preparer, first.id, "Wrong dummy reversal date; keep cancelled evidence");
-    await sql("CREATE UNIQUE INDEX accounting_one_reversal ON accounting_journals(reversal_of) WHERE reversal_of IS NOT NULL");
+    // Fix 35 (2026-12-24): build the old-style index only over this test's own book, so data
+    // left by earlier tests in the shared test database cannot stop it being created.
+    await sql(`CREATE UNIQUE INDEX accounting_one_reversal ON accounting_journals(reversal_of) WHERE reversal_of IS NOT NULL AND book_id = ${Number(f.book)}`);
     await ensureAccountingFoundationSchema(database as Pick<typeof pool, "connect">);
     await ensureAccountingFoundationSchema(database as Pick<typeof pool, "connect">);
     const replacements = await Promise.all([1, 2].map(() => service.prepareReversal(f.book, f.branch, f.preparer,
