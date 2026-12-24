@@ -96,7 +96,7 @@ function getConflictReason(status: RowStatus): string {
 export default function UploadPage() {
   const queryClient = useQueryClient();
   const { activeBranchId } = useBranchScope();
-  const { isAdmin, user } = useAuth();
+  const { isAdmin, user, canAccessFinance } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -118,7 +118,7 @@ export default function UploadPage() {
 
   const uploadMutation = useUploadContainers();
   const checkDupsMutation = useCheckContainerDuplicates();
-  const { data: clients = [] } = useListClients();
+  const { data: clients = [] } = useListClients(undefined, { enabled: canAccessFinance }); // Fix 9
 
   if (!isAdmin && !(user?.canUpload ?? false)) {
     setLocation("/");

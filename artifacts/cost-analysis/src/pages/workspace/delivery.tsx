@@ -232,7 +232,7 @@ function DeliveryChargesPanel({ containerId }: { containerId: number }) {
   const queryClient = useQueryClient();
   const { isAdmin } = useAuth();
   const { data: containerData, isLoading } = useGetContainer(containerId);
-  const { data: settings } = useGetSettings();
+  const { data: settings } = useGetSettings({ enabled: isAdmin }); // Fix 9: /settings is Admin-only
   const { data: allExtra = [] } = useGetContainerExtraCharges(containerId);
   const updateMutation = useUpdateContainerCharges();
 

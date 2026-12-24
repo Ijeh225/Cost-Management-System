@@ -4,6 +4,7 @@ import { eq, lt, inArray, and, gte } from "drizzle-orm";
 import { requireAuth, requireBranchMemberOrAbove, AuthRequest, getBranchScope } from "../lib/auth.js";
 import { calcTotalCost, sumTerminal, sumDelivery, sumCustoms } from "../lib/calculations.js";
 import { sendWhatsAppText, assertBranchWhatsAppSenderSupported, toE164Nigerian } from "../lib/whatsapp.js";
+import { canSeeContainerPrices } from "../lib/price-visibility.js";
 
 export const intelligenceRouter = Router();
 
@@ -122,6 +123,15 @@ intelligenceRouter.get("/intelligence/alerts", requireAuth, requireBranchMemberO
     insights.push({ type: "total_unpaid_duty", value: totalUnpaidDuty });
     insights.push({ type: "avg_profit_margin", value: totals.revenue > 0 ? Math.round(((totals.revenue - totals.cost) / totals.revenue) * 100) : 0 });
 
+    // Fix 14: profit and margin alerts reveal container prices.
+    if (!canSeeContainerPrices(req)) {
+      const priceAlertTypes = new Set(["negative_profit", "low_margin"]);
+      const priceInsightTypes = new Set(["negative_profit_count", "low_margin_count", "avg_profit_margin"]);
+      return res.json({
+        alerts: alerts.filter((alert) => !priceAlertTypes.has(alert.type)).slice(0, 50),
+        insights: insights.filter((insight) => !priceInsightTypes.has(insight.type)),
+      });
+    }
     return res.json({ alerts: alerts.slice(0, 50), insights });
   } catch (err) {
     console.error(err);

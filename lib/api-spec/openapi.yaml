@@ -2862,6 +2862,8 @@ components:
           type: boolean
         canUpload:
           type: boolean
+        canSeeContainerPrices:
+          type: boolean
         branchId:
           type: integer
           nullable: true
@@ -2896,6 +2898,8 @@ components:
           nullable: true
         canUpload:
           type: boolean
+        canSeeContainerPrices:
+          type: boolean
       required: [email, name, password, authorityLevel, jobFunction]
 
     UpdateUserRequest:
@@ -2910,6 +2914,8 @@ components:
         status:
           type: string
         canUpload:
+          type: boolean
+        canSeeContainerPrices:
           type: boolean
         branchId:
           type: integer

@@ -15,6 +15,8 @@ export type AuthContextType = {
   isAdminOrAbove: boolean;
   isBranchMember: boolean;
   canAccessFinance: boolean;
+  /** Fix 14: may see container prices (clearing charges, profit). Server decides. */
+  canSeeContainerPrices: boolean;
   userRole: string | null;
   userRoles: string[];
   isDepartmentUser: boolean;
@@ -71,6 +73,7 @@ const AuthContext = createContext<AuthContextType>({
   isAdminOrAbove: false,
   isBranchMember: false,
   canAccessFinance: false,
+  canSeeContainerPrices: false,
 });
 
 async function checkSetupRequired(): Promise<{ required: boolean }> {
@@ -201,6 +204,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAdminOrAbove,
         isBranchMember,
         canAccessFinance,
+        canSeeContainerPrices: Boolean((user as { canSeeContainerPrices?: boolean } | null)?.canSeeContainerPrices),
         userRole: authorityLevel,
         userRoles: authorityLevel ? [authorityLevel] : [],
         isDocumentationUser: hasModernWorkspace("documentation"),

@@ -1,5 +1,14 @@
 # Railway Outage and Restore
 
+## 2026-12-24 00:05 WAT - Stage 5 built
+- Owner approved Stage 5 with Q8/Q9 yes. All five parts built; local tests pass (13 new). Old tests that paid from empty test banks now fund them first. Commit 7ddef7f. Go-live held by a safety check; waiting for the owner's allow.
+
+## 2026-12-23 23:39 WAT - Stage 5 checked
+- Plan for 5.1-5.5 written. Questions Q8 (Branch Admin sees Duty Payments / Overhead?) and Q9 (Branch Admin sees prices?). Waiting for owner.
+
+## 2026-12-23 22:19 WAT - Stage 4 live: PASS
+- All 12 prints use the Company Profile; WRITTEN OFF, wording and VAT rate fixed; app name in menu, tab and login. Duplicate Save button found and fixed (PR 12). TEST profile cleared. Owner to type real details. Next: Stage 5.
+
 ## 2026-12-23 22:08 WAT - Stage 4 built
 - Owner said build and go live. Company Profile (Settings tab, owner only) feeds all 11 prints and the app name; written-off label, wording and VAT rate fixed. Tests pass. Going live.
 

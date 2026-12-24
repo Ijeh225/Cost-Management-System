@@ -17,6 +17,7 @@ export const usersTable = pgTable("users", {
   workspaceAccess: text("workspace_access"),
   accessProfileMigratedAt: timestamp("access_profile_migrated_at"),
   canUpload: boolean("can_upload").notNull().default(false),
+  canSeeContainerPrices: boolean("can_see_container_prices").notNull().default(false),
   isActive: boolean("is_active").notNull().default(true),
   sessionToken: text("session_token"),
   createdAt: timestamp("created_at").notNull().defaultNow(),

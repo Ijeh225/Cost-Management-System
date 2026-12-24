@@ -106,8 +106,9 @@ export const BUILT_IN_SECTIONS = [
   { key: "operations", defaultTitle: "Operations & Misc." },
 ];
 
-export function useGetSettings() {
+export function useGetSettings(options?: { enabled?: boolean }) {
   return useQuery({
+    enabled: options?.enabled ?? true,
     queryKey: SETTINGS_QUERY_KEY,
     queryFn: () => customFetch<Record<string, string>>("/api/settings"),
   });

@@ -123,8 +123,9 @@ function exportRowsToPdf(rows: DutyPaymentRow[]) {
 }
 
 export default function DutyPaymentsPage() {
-  const { isAdmin, isAccountsUser, isAuthenticated } = useAuth();
-  const allowed = isAdmin || isAccountsUser;
+  const { isAdmin, isBranchAdmin, isAccountsUser, isAuthenticated } = useAuth();
+  // Fix 32: matches the server (Admin, Branch Admin for own branch, or Accounts).
+  const allowed = isAdmin || isBranchAdmin || isAccountsUser;
   const { toast } = useToast();
   const qc = useQueryClient();
   const [, setLocation] = useLocation();

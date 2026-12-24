@@ -50,6 +50,8 @@ type UserRow = {
     errors: string[];
   };
   canUpload?: boolean;
+  canSeeContainerPrices?: boolean;
+  seesContainerPricesByDefault?: boolean;
   branchId?: number | null;
   isActive: boolean; createdAt: string;
 };
@@ -609,9 +611,11 @@ function RetiredLegacyEditUserDialog({ user, onClose }: { user: UserRow; onClose
 function CreateUserDialog() {
   const [open, setOpen] = useState(false);
   const [canUpload, setCanUpload] = useState(false);
+  const [canSeePrices, setCanSeePrices] = useState(false);
   const [workspaces, setWorkspaces] = useState<string[]>([]);
-  const { user: currentUser, isBranchAdmin } = useAuth();
-  const { data: branches } = useBranches();
+  const { user: currentUser, isBranchAdmin, isSuperAdmin } = useAuth();
+  // Fix 10: the branch list is Owner-only on the server; do not ask for it otherwise.
+  const { data: branches } = useBranches({ enabled: isSuperAdmin });
   const [branchId, setBranchId] = useState<number | null>(currentUser?.branchId ?? null);
   const createMutation = useCreateUser();
   const queryClient = useQueryClient();
@@ -634,6 +638,7 @@ function CreateUserDialog() {
       ...data,
       workspaceAccess: data.jobFunction === "operations" ? workspaces : FIXED_WORKSPACES[data.jobFunction],
       canUpload,
+      canSeeContainerPrices: canSeePrices,
       ...(branchId != null ? { branchId } : {}),
     } }, {
       onSuccess: () => {
@@ -642,6 +647,7 @@ function CreateUserDialog() {
         setOpen(false);
         form.reset();
         setCanUpload(false);
+        setCanSeePrices(false);
         setWorkspaces([]);
       },
       onError: (error: Error) => toast({ variant: "destructive", title: "User was not created", description: error.message }),
@@ -667,25 +673,43 @@ function CreateUserDialog() {
           : <p className="rounded-lg border border-border/50 bg-secondary/20 px-3 py-2 text-sm text-muted-foreground">{FIXED_WORKSPACES[jobFunction].length ? FIXED_WORKSPACES[jobFunction].map((workspace) => WORKSPACE_OPTIONS.find((option) => option.value === workspace)?.label).join(", ") : "No specialist workspace"}</p>}
         </div>
         <div className="flex items-center justify-between rounded-lg border border-border/50 bg-secondary/20 px-4 py-3"><div><p className="text-sm font-medium">Upload Access</p><p className="text-xs text-muted-foreground">Allow bulk container-data upload.</p></div><Switch checked={canUpload} onCheckedChange={setCanUpload} /></div>
+        <ContainerPriceSwitch checked={canSeePrices} onChange={setCanSeePrices} byDefault={form.watch("authorityLevel") !== "staff" || ["terminal_manager", "accounts"].includes(jobFunction)} />
         <div className="flex justify-end gap-3 pt-2"><Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancel</Button><Button type="submit" disabled={createMutation.isPending}>{createMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Create User</Button></div>
       </form></Form>
     </DialogContent>
   </Dialog>;
 }
 
+// Fix 14 (owner D2): "Can see container prices" tick. Owner/Admin, Branch Admin, Terminal
+// Managers and Accounts already see prices; for everyone else this tick decides.
+function ContainerPriceSwitch({ checked, onChange, byDefault }: { checked: boolean; onChange: (value: boolean) => void; byDefault: boolean }) {
+  return <div className="flex items-center justify-between rounded-lg border border-border/50 bg-secondary/20 px-4 py-3" data-testid="container-price-access">
+    <div>
+      <p className="text-sm font-medium">Can see container prices</p>
+      <p className="text-xs text-muted-foreground">{byDefault
+        ? "This role already sees clearing charges and profit."
+        : "Show clearing charges and profit on container screens."}</p>
+    </div>
+    <Switch checked={byDefault || checked} disabled={byDefault} onCheckedChange={onChange} aria-label="Can see container prices" />
+  </div>;
+}
+
 function EditUserDialog({ user, onClose }: { user: UserRow; onClose: () => void }) {
   const updateMutation = useUpdateUser();
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const { data: branches } = useBranches();
-  const { isBranchAdmin, user: currentUser } = useAuth();
+  const { isBranchAdmin, isSuperAdmin, user: currentUser } = useAuth();
+  // Fix 10: the branch list is Owner-only on the server; do not ask for it otherwise.
+  const { data: branches } = useBranches({ enabled: isSuperAdmin });
   const [branchId, setBranchId] = useState<number | null>(user.branchId ?? null);
   const [canUpload, setCanUpload] = useState(user.canUpload ?? false);
+  const [canSeePrices, setCanSeePrices] = useState(user.canSeeContainerPrices ?? false);
   const form = useForm({ resolver: zodResolver(editSchema), defaultValues: { name: user.name, password: "" } });
   const isSelf = currentUser?.id === user.id;
   const onSubmit = (data: z.infer<typeof editSchema>) => updateMutation.mutate({ id: user.id, data: {
     name: data.name,
     canUpload,
+    canSeeContainerPrices: canSeePrices,
     ...(data.password ? { password: data.password } : {}),
     ...(!isSelf && branchId != null && branchId !== user.branchId ? { branchId } : {}),
   } }, {
@@ -700,6 +724,7 @@ function EditUserDialog({ user, onClose }: { user: UserRow; onClose: () => void 
       <div className="rounded-lg border border-border/50 bg-secondary/20 px-3 py-2 text-sm text-muted-foreground">Access Profile: <span className="font-medium text-foreground">{user.accessProfile?.authorityLevel ?? "Not configured"} / {user.accessProfile?.jobFunction ?? "Not configured"}</span></div>
       {!isBranchAdmin && <BranchSelectField branches={branches} value={branchId} onChange={setBranchId} disabled={isSelf} />}
       <div className="flex items-center justify-between rounded-lg border border-border/50 bg-secondary/20 px-4 py-3"><div><p className="text-sm font-medium">Upload Access</p><p className="text-xs text-muted-foreground">Allow bulk container-data upload.</p></div><Switch checked={canUpload} onCheckedChange={setCanUpload} /></div>
+      <ContainerPriceSwitch checked={canSeePrices} onChange={setCanSeePrices} byDefault={user.seesContainerPricesByDefault === true} />
       <FormField control={form.control} name="password" render={({ field }) => <FormItem><FormLabel>New Password <span className="font-normal text-muted-foreground">(leave blank to keep current)</span></FormLabel><FormControl><PasswordInput autoComplete="new-password" {...field} /></FormControl><FormMessage /></FormItem>} />
       <div className="flex justify-end gap-3 pt-2"><Button type="button" variant="outline" onClick={onClose}>Cancel</Button><Button type="submit" disabled={updateMutation.isPending}>{updateMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save Changes</Button></div>
     </form></Form>

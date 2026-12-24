@@ -453,7 +453,24 @@ function SchedulePaymentDialog({ expense, onOpenChange, onSubmit, isPending }: {
   );
 }
 
+// Fix 32: the server allows Overhead Expenses for Branch Admin and above only, so the page
+// says so plainly instead of opening and failing with hidden "access denied" answers.
 export default function OverheadExpensesPage() {
+  const { isAdminOrAbove } = useAuth();
+  if (!isAdminOrAbove) {
+    return (
+      <div className="p-6 max-w-md mx-auto" data-testid="overhead-access-required">
+        <div className="rounded-xl border border-border/60 bg-card p-8 text-center space-y-2">
+          <h1 className="text-lg font-semibold">Overhead Expenses access required</h1>
+          <p className="text-sm text-muted-foreground">Only a Branch Admin, Admin or the Owner can open Overhead Expenses. Ask your admin if you need it.</p>
+        </div>
+      </div>
+    );
+  }
+  return <OverheadExpensesPageContent />;
+}
+
+function OverheadExpensesPageContent() {
   const { isAdmin } = useAuth();
   const { activeBranchId, isSuperAdmin } = useBranchScope();
   const showBranchColumn = isSuperAdmin && activeBranchId === "all";

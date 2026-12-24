@@ -52,7 +52,7 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
 
 export default function Containers() {
   const [, setLocation] = useLocation();
-  const { isAdmin, isBranchMember } = useAuth();
+  const { isAdmin, isBranchMember, canSeeContainerPrices } = useAuth();
   const qc = useQueryClient();
   const { toast } = useToast();
 
@@ -349,7 +349,7 @@ export default function Containers() {
                 className="overflow-hidden"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t border-border/40 mt-1">
-                  <div className="space-y-1">
+                  {canSeeContainerPrices && <div className="space-y-1">
                     <label className="text-xs text-muted-foreground font-medium">Profit Status</label>
                     <Select value={profitFilter} onValueChange={(v) => { setProfitFilter(v); setPage(1); }}>
                       <SelectTrigger className="h-8 text-xs bg-background border-border/60"><SelectValue /></SelectTrigger>
@@ -360,7 +360,7 @@ export default function Containers() {
                         <SelectItem value="loss">Loss-Making</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
+                  </div>}
                   <div className="space-y-1">
                     <label className="text-xs text-muted-foreground font-medium">PAAR Status</label>
                     <Select value={paarFilter} onValueChange={(v) => { setPaarFilter(v); setPage(1); }}>
@@ -642,15 +642,19 @@ export default function Containers() {
                         })()}
                       </td>
                       <td className="px-4 py-4 text-right">
-                        <span className="font-mono text-sm text-foreground">{formatCurrency(container.clearingCharges)}</span>
+                        {canSeeContainerPrices
+                          ? <span className="font-mono text-sm text-foreground">{formatCurrency(container.clearingCharges)}</span>
+                          : <span className="text-xs text-muted-foreground" title="You do not have container price access">Hidden</span>}
                       </td>
                       <td className="px-4 py-4 text-right">
                         <span className="font-mono text-sm text-muted-foreground">{formatCurrency(container.totalCost)}</span>
                       </td>
                       <td className="px-4 py-4 text-right">
+                        {canSeeContainerPrices ? (
                         <span className={`font-mono font-semibold ${container.grossProfit < 0 ? "text-destructive" : container.grossProfit > 0 ? "text-emerald-400" : "text-muted-foreground"}`}>
                           {formatCurrency(container.grossProfit)}
                         </span>
+                        ) : <span className="text-xs text-muted-foreground" title="You do not have container price access">Hidden</span>}
                       </td>
                     </tr>
                   );

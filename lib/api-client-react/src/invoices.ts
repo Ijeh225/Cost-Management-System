@@ -130,8 +130,9 @@ export type RecordPaymentBody = {
 
 export const INVOICES_QUERY_KEY = ["/api/invoices"];
 
-export function useListInvoices() {
+export function useListInvoices(options?: { enabled?: boolean }) {
   return useQuery({
+    enabled: options?.enabled ?? true,
     queryKey: INVOICES_QUERY_KEY,
     queryFn: () => customFetch<Invoice[]>("/api/invoices"),
   });

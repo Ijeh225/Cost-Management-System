@@ -1,0 +1,122 @@
+{
+ "title": "Stage 4 printed papers live retest (fixes 1, 2, 25, 31)",
+ "when": "2026-12-23 22:19 WAT",
+ "version": "65abe92 (PR 11, code d3cdf5c) then e68d11a (PR 12, code d8e430e)",
+ "before_profile": {
+  "reminder": true,
+  "placeholder": true,
+  "oldName": false
+ },
+ "profile_saved_in_browser": [
+  200
+ ],
+ "test_values": "clearly marked TEST ONLY company, TEST bank 0000000000, TEST logo 120x40 PNG",
+ "app_name": {
+  "sidebar": "TEST Clearing App",
+  "tab_title": "TEST Clearing App",
+  "login_page": "TEST Clearing App (checked after waiting for the page to load)"
+ },
+ "prints": {
+  "invoice24": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1,
+   "bank": true,
+   "footer": true,
+   "methods": "Bank Transfer,Bank Transfer,Paid from client deposit",
+   "stamp": "\u2713 PAID"
+  },
+  "invoice25": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1,
+   "stamp": "WRITTEN OFF"
+  },
+  "creditNote7": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "overhead17": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "container41": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "clientStatement13": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "pl": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "vat": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1,
+   "rate": "VAT rate on invoices with VAT: 7.5%",
+   "untaxed": "Invoices without VAT: 1",
+   "old4": false
+  },
+  "cashflow": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "aging": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  },
+  "delivery": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 0
+  },
+  "branches": {
+   "name": true,
+   "oldName": false,
+   "reminder": false,
+   "logo": 1
+  }
+ },
+ "found_and_fixed": "Company Profile tab showed two 'Save Company Profile' buttons (page Save greyed out); page Save hidden on that tab (PR 12); live check: 1 button",
+ "after": {
+  "loginTitleWithTest": "Cost Analysis System",
+  "saveButtons": 1,
+  "clearSave": [
+   200
+  ],
+  "publicAfter": {
+   "companyName": "",
+   "appName": "",
+   "logoDataUrl": ""
+  },
+  "invoiceReminderBack": true,
+  "loginTitleAfter": "Cost Analysis System"
+ },
+ "cleanup": "Company Profile emptied again (200) so the owner can type the real details; prints show the on-screen reminder again",
+ "notes": [
+  "Delivery report has no company header block (it never had one); its footer shows the company name.",
+  "Screenshots shots22/17, 18, 19-print-* (scratchpad)."
+ ],
+ "result": "PASS"
+}

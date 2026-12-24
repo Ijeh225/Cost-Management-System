@@ -95,8 +95,9 @@ export type ClientReceivables = {
 
 export const CLIENTS_QUERY_KEY = ["/api/clients"];
 
-export function useListClients(search?: string) {
+export function useListClients(search?: string, options?: { enabled?: boolean }) {
   return useQuery({
+    enabled: options?.enabled ?? true,
     queryKey: [...CLIENTS_QUERY_KEY, search ?? ""],
     queryFn: async () => {
       const url = search ? `/api/clients?search=${encodeURIComponent(search)}` : "/api/clients";

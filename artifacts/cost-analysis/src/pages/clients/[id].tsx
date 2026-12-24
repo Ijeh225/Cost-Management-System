@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { useParams, Link } from "wouter";
 import {
   useGetClient, useUpdateClient, useGetClientReceivables,
@@ -193,7 +193,9 @@ function RecordDepositDialog({
     bankId: null as number | null,
   });
 
+  const submitting = useRef(false);
   const handleSubmit = async () => {
+    if (submitting.current || createDeposit.isPending) return;
     const amount = parseFloat(form.amount);
     if (isNaN(amount) || amount <= 0) {
       toast({ variant: "destructive", title: "Enter a valid amount" });
@@ -203,6 +205,7 @@ function RecordDepositDialog({
       toast({ variant: "destructive", title: "Select a payment method" });
       return;
     }
+    submitting.current = true;
     try {
       await createDeposit.mutateAsync({
         amount,
@@ -214,8 +217,11 @@ function RecordDepositDialog({
       toast({ title: "Deposit recorded successfully" });
       setForm({ amount: "", paymentMethod: "", reference: "", notes: "", bankId: null });
       onOpenChange(false);
-    } catch {
-      toast({ variant: "destructive", title: "Failed to record deposit" });
+    } catch (err) {
+      const message = err instanceof Error && err.message ? err.message : "Please try again.";
+      toast({ variant: "destructive", title: "Failed to record deposit", description: message });
+    } finally {
+      submitting.current = false;
     }
   };
 

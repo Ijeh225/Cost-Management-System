@@ -60,6 +60,12 @@ type Fixture = Awaited<ReturnType<typeof fixture>>;
 function patch(f: Fixture, path: string, body: object) {
   return agent.patch(`/api${path}`).set("X-Branch-Id", String(f.branch.id)).set("X-CSRF-Token", csrf).send(body);
 }
+// Fix 18 (Stage 5): a bank payment may not take the bank below zero, so tests that pay
+// from the bank put the money in first (a client deposit), and the bank ends at 0.
+async function fundBank(f: Fixture, amount = 25) {
+  await db.insert(clientDepositsTable).values({ clientId: f.client.id, branchId: f.branch.id, bankId: f.bank.id, amount: amount.toFixed(2),
+    paymentMethod: "Bank Transfer", reference: `ACCT-FUND-${f.branch.id}` });
+}
 async function standalone(f: Fixture, amount = 25) {
   const result = await pool.query(`INSERT INTO payment_schedules(branch_id,schedule_date,vendor_beneficiary,description,amount_requested,amount_approved,status)
     VALUES($1,now(),'ACCT evidence supplier','Controlled classification evidence',$2,$2,'approved') RETURNING id`, [f.branch.id, amount]);
@@ -120,7 +126,7 @@ describe("accounting cash source regressions", () => {
   });
 
   it.each(["asset", "advance", "loan_repayment", "other_non_expense", "unclassified"])("ACCT-006 keeps %s in cash but not profit expenses", async classification => {
-    const f = await fixture(); const id = await standalone(f);
+    const f = await fixture(); await fundBank(f); const id = await standalone(f);
     expect((await patch(f, `/payment-schedules/${id}/pay`, { amount: 25, paymentMethod: "bank", bankId: f.bank.id,
       classification, classificationReason: classification === "unclassified" ? undefined : "Controlled source agreement identifies non-expense use" })).status).toBe(200);
     const review = await get(f, "/payment-schedules/accounting-review");
@@ -129,11 +135,11 @@ describe("accounting cash source regressions", () => {
     const pl = await get(f, "/reports/pl?costBasis=actual_paid");
     expect(pl.body.overheads.total).toBe(0); expect(pl.body.netProfit).toBe(1000);
     expect(pl.body.paymentClassification.totals[classification]).toBe(25);
-    await assertCash(f, -25);
+    await assertCash(f, 0);
   });
 
   it("ACCT-006 recognises reviewed expenses once in their payment period across P&L and branch totals", async () => {
-    const f = await fixture(); const id = await standalone(f);
+    const f = await fixture(); await fundBank(f); const id = await standalone(f);
     const pay = await patch(f, `/payment-schedules/${id}/pay`, { amount: 25, paymentMethod: "bank", bankId: f.bank.id,
       paidAt: "2020-01-15", classification: "operating_expense", expenseHead: "Office supplies", classificationReason: "Consumed stationery receipt" });
     expect(pay.status, JSON.stringify(pay.body)).toBe(200);
@@ -148,7 +154,7 @@ describe("accounting cash source regressions", () => {
     expect(stats.status).toBe(200); expect(stats.body.totalOverheadPaid).toBe(25);
     expect(stats.body.totalNetProfitAfterOverhead).toBe(stats.body.totalGrossProfit - 25);
     expect((await pool.query("SELECT count(*) AS n FROM expense_payments WHERE branch_id=$1", [f.branch.id])).rows[0].n).toBe("0");
-    await assertCash(f, -25);
+    await assertCash(f, 0);
     const detail = await get(f, `/payment-schedules/${id}`);
     const fact = detail.body.payments[0];
     expect((await patch(f, `/payment-schedules/${id}/payments/${fact.id}/classification`, {
@@ -156,11 +162,11 @@ describe("accounting cash source regressions", () => {
     })).status).toBe(200);
     expect((await get(f, "/dashboard/stats")).body.totalOverheadPaid).toBe(0);
     expect((await get(f, "/reports/pl?costBasis=actual_paid")).body.netProfit).toBe(1000);
-    await assertCash(f, -25);
+    await assertCash(f, 0);
   });
 
   it("ACCT-006 refuses missing evidence, wrong scope and stale concurrent reviews without touching cash", async () => {
-    const f = await fixture(); const wrong = await fixture(); const id = await standalone(f);
+    const f = await fixture(); const wrong = await fixture(); await fundBank(f); const id = await standalone(f);
     for (const classification of ["operating_expense", "asset", "nonsense"]) {
       expect((await patch(f, `/payment-schedules/${id}/pay`, { amount: 25, paymentMethod: "bank", bankId: f.bank.id, classification })).status).toBe(400);
     }
@@ -178,11 +184,11 @@ describe("accounting cash source regressions", () => {
     const next = await patch(f, path, { expectedVersion: 1, classification: "operating_expense", expenseHead: "Supplies", classificationReason: "Updated actual receipt", amount: 500 });
     expect(next.status).toBe(200); expect(next.body.amount).toBe(25);
     expect((await get(f, "/reports/pl")).body.overheads.total).toBe(25);
-    await assertCash(f, -25);
+    await assertCash(f, 0);
   });
 
   it("ACCT-006 protects paid overhead metadata and keeps linked schedules out of standalone expenses", async () => {
-    const f = await fixture();
+    const f = await fixture(); await fundBank(f);
     const expense = await post(f, "/overhead-expenses", { branchId: f.branch.id, category: "Rent", description: "Accounting evidence", amount: 25 });
     expect(expense.status).toBe(201);
     const id = await standalone(f);
@@ -192,7 +198,7 @@ describe("accounting cash source regressions", () => {
     expect((await get(f, "/reports/pl")).body.overheads.total).toBe(25);
     expect((await patch(f, `/overhead-expenses/${expense.body.id}`, { category: "Equipment" })).status).toBe(409);
     expect((await agent.delete(`/api/overhead-expenses/${expense.body.id}`).set("X-Branch-Id", String(f.branch.id)).set("X-CSRF-Token", csrf)).status).toBe(409);
-    await assertCash(f, -25);
+    await assertCash(f, 0);
   });
 
   it("ACCT-006 upgrades legacy facts idempotently without guessing or changing their amounts", async () => {

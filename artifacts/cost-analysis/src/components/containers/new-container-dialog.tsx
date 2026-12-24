@@ -40,8 +40,8 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const createMutation = useCreateContainer();
-  const { data: clients } = useListClients();
-  const { isSuperAdmin, user } = useAuth();
+  const { isSuperAdmin, user, canSeeContainerPrices, canAccessFinance } = useAuth();
+  const { data: clients } = useListClients(undefined, { enabled: canAccessFinance }); // Fix 9
   const { activeBranchId } = useBranchScope();
   const { data: branches } = useBranches({ enabled: isSuperAdmin });
   const [branchId, setBranchId] = useState<number | null>(user?.branchId ?? null);
@@ -131,7 +131,7 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
           ...(form.declaration.trim() && { declaration: form.declaration.trim() }),
           ...(form.size && { size: form.size }),
           ...(form.vessel.trim() && { vessel: form.vessel.trim() }),
-          ...(charges && { clearingCharges: charges }),
+          ...(charges && canSeeContainerPrices ? { clearingCharges: charges } : {}),
           clientId: form.clientId !== NO_CLIENT ? Number(form.clientId) : null,
           ...(form.eta && { eta: form.eta }),
           ...(form.consignee.trim() && { consignee: form.consignee.trim() }),
@@ -306,7 +306,7 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
               />
             </div>
 
-            <div className="space-y-1.5">
+            {canSeeContainerPrices && <div className="space-y-1.5">
               <Label htmlFor="clearingCharges">Agreed Clearing Charges (₦)</Label>
               <Input
                 id="clearingCharges"
@@ -318,7 +318,7 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
                 onChange={(e) => set("clearingCharges")(e.target.value)}
                 className="font-mono"
               />
-            </div>
+            </div>}
 
             <div className="space-y-1.5">
               <Label htmlFor="client">Link to Client</Label>

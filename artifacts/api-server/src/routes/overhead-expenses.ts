@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db, overheadExpensesTable, overheadExpenseTopupsTable, expenseCategoriesTable, expensePaymentsTable, banksTable, usersTable, branchesTable, paymentSchedulesTable, paymentScheduleEventsTable, workflowNotificationsTable } from "@workspace/db";
 import { eq, desc, and, gte, lte, inArray, sql } from "drizzle-orm";
 import { requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
+import { assertBankHasFunds, bankFundsErrorResponse } from "../lib/bank-balance.js";
 
 export const overheadExpensesRouter = Router();
 
@@ -552,6 +553,8 @@ overheadExpensesRouter.post("/overhead-expenses/:id/payments", requireBranchAdmi
         .from(expensePaymentsTable).where(eq(expensePaymentsTable.expenseId, expenseId));
       const outstanding = Math.max(0, Number(lockedExpense.amount) - Number(paidRow?.total ?? 0));
       if (Number(amount) > outstanding + 0.005) throw new Error("PAYMENT_EXCEEDS_EXPENSE");
+      // Fix 18 (owner D3): refuse a payment that would take the bank below zero.
+      if (paymentMethod === "bank" && bankId) await assertBankHasFunds(tx, Number(bankId), Number(amount));
 
       const [createdPayment] = await tx.insert(expensePaymentsTable).values({
         expenseId,
@@ -575,6 +578,8 @@ overheadExpensesRouter.post("/overhead-expenses/:id/payments", requireBranchAdmi
     const [updatedExpense] = await buildExpensesWithPayments([refreshedExpense]);
     return res.status(201).json({ payment, expense: updatedExpense });
   } catch (err) {
+    const funds = bankFundsErrorResponse(err);
+    if (funds) return res.status(funds.status).json(funds.body);
     const code = err instanceof Error ? err.message : "";
     const errorMessages: Record<string, string> = {
       EXPENSE_NOT_FOUND: "Expense not found",

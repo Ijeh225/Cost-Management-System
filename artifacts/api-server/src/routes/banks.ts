@@ -4,6 +4,7 @@ import { eq, desc, and, gte, lte, or, SQL, sum, isNotNull, sql } from "drizzle-o
 import { requireAuth, requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
 import { hasExistingBankReference, normaliseBankReference } from "../lib/bank-reference-guard.js";
 import { invoiceCashCondition } from "../lib/invoice-cash.js";
+import { assertBankHasFunds, bankFundsErrorResponse } from "../lib/bank-balance.js";
 
 export const banksRouter = Router();
 
@@ -740,6 +741,8 @@ banksRouter.post("/banks/transfers", requireBranchAdminOrAbove, async (req: Auth
         }
       }
 
+      // Fix 18 (owner D3): a transfer may not take the sending bank below zero.
+      await assertBankHasFunds(tx, Number(fromBankId), Number(amount));
       const [created] = await tx.insert(bankTransfersTable).values({
         fromBankId,
         toBankId,
@@ -772,6 +775,8 @@ banksRouter.post("/banks/transfers", requireBranchAdminOrAbove, async (req: Auth
       createdAt: transfer.createdAt instanceof Date ? transfer.createdAt.toISOString() : transfer.createdAt,
     });
   } catch (err) {
+    const funds = bankFundsErrorResponse(err);
+    if (funds) return res.status(funds.status).json(funds.body);
     if (err instanceof DuplicateBankReferenceError) {
       return res.status(409).json({ error: err.message });
     }

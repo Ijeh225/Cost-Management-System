@@ -10,7 +10,7 @@ import { useAuth, type WorkspaceKey } from "@/components/layout/auth-provider";
 
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos" }) : "Not recorded";
 export function JobOverviewPanel({ containerId, children }: { containerId: number; children?: ReactNode }) {
-  const { isAdminOrAbove, accessProfile } = useAuth();
+  const { isAdminOrAbove, accessProfile, canSeeContainerPrices } = useAuth();
   const { data, isPending, isError, isFetching, refetch } = useJobOverview(containerId);
   return <Card id="job-overview" className="overflow-hidden border-border/60 shadow-sm">
     <details key={containerId} className="group/overview">
@@ -76,7 +76,7 @@ export function JobOverviewPanel({ containerId, children }: { containerId: numbe
         </section>
         </div>
         {data.finance && <section className="space-y-4 border-t border-border/60 pt-6"><h3 className="font-semibold">Financial context</h3>
-          <div className="grid gap-3 md:grid-cols-3">{[["Budgeted clearing", data.finance.clearingBudget], ["Budgeted cost", data.finance.costBudget], ["Actual paid cost", data.finance.actualPaidCost]].map(([label, amount]) => <div key={label} className="rounded-xl bg-muted/60 p-4 min-w-0"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-2 text-xl font-semibold tracking-tight tabular-nums break-all">{formatCurrency(Number(amount))}</p></div>)}</div>
+          <div className="grid gap-3 md:grid-cols-3">{[...(canSeeContainerPrices ? [["Budgeted clearing", data.finance.clearingBudget]] : []), ["Budgeted cost", data.finance.costBudget], ["Actual paid cost", data.finance.actualPaidCost]].map(([label, amount]) => <div key={label} className="rounded-xl bg-muted/60 p-4 min-w-0"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-2 text-xl font-semibold tracking-tight tabular-nums break-all">{formatCurrency(Number(amount))}</p></div>)}</div>
           <p className="text-sm text-muted-foreground">Linked invoices show their full value, which may cover multiple containers. Do not add these values across visits.</p>
           <details className="text-xs text-muted-foreground"><summary className="cursor-pointer py-1 font-medium">How these figures are calculated</summary><p className="mt-2 leading-relaxed">{data.finance.note}</p></details>
           {data.finance.invoices.length === 0 && <p className="text-sm">No linked invoice.</p>}
