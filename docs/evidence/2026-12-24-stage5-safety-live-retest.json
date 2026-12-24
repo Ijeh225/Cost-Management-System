@@ -86,20 +86,35 @@
    "verdict": "PASS (desk sees no price/profit on list, detail, dashboard; tick on/off works; owner sees prices)"
   },
   "5.4_branch_admin_duty": {
+   "time": "2026-12-24 16:05 WAT",
+   "owner_approval": "Yes, switch Branch One on briefly and retest",
+   "steps": "Branch 4 reactivated (200), ft.badmin on (200), checks, ft.badmin off (200), branch 4 deactivated (200); branch 4 isActive after = false",
    "result": {
-    "on": 200,
-    "login": 401,
-    "me_canSeePrices": null,
-    "duty_payments": 401,
-    "overhead": 401,
-    "branches_list_403_expected": 401,
-    "off": 200
+    "branch_on": 200,
+    "user_on": 200,
+    "login": 200,
+    "me_canSeePrices": true,
+    "api_duty_payments": 200,
+    "duty_rows_branches": [],
+    "api_overhead": 200,
+    "api_branches_list(owner only, 403 expected)": 403,
+    "browser": {
+     "denied": [],
+     "sidebarHasDuty": 1,
+     "dutyAccessRequired": 0,
+     "overheadAccessRequired": 0,
+     "priceSwitchInAddUser": 1,
+     "containerListHidden": 0
+    },
+    "user_off": 200,
+    "branch_off": 200,
+    "branch4_isActive_after": false
    },
-   "verdict": "NOT TESTED LIVE: ft.badmin's branch (FULLTEST-20261221 Branch One, id 4) is switched off, so sign-in is refused. Covered by local integration test only."
+   "verdict": "PASS: Branch Admin opens Duty Payments (API 200, page shows table, sidebar link present), Overhead Expenses 200, sees prices, price tick shown in Add User; branch list stays Owner-only (403) and the screens no longer ask for it (no 403 seen in the browser). Branch One has no duty rows, so the page is empty."
   },
   "5.5_hidden_403": {
    "desk_container_pages_403s": [],
-   "verdict": "PASS for desk user (no 403 on /containers and /containers/26). Branch Admin users page not tested live (same reason as 5.4)."
+   "verdict": "PASS for desk user and Branch Admin (no 403 responses seen in the browser)."
   }
  }
 }

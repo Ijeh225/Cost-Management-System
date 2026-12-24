@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-24 16:05 WAT - Stage 5 Branch Admin retest passed
+- Branch One switched on briefly with owner's yes, then off again. Branch Admin: Duty Payments, Overhead, prices all pass; no hidden 403s. Stage 5 fully retested. Next: Stage 6 check.
+
 ## 2026-12-24 10:32 WAT - Stage 5 live and retested
 - PR 13 merged (2a8b482), Railway SUCCESS. Live: 5.1, 5.2, 5.3, 5.5 (desk) pass. 5.4 Branch Admin not testable (its branch is off). My retest mistake created a ₦1 TEST transfer (id 6). Waiting for owner on both.
 

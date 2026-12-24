@@ -58,3 +58,5 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 ## Update 2026-12-24 10:32 WAT - Stage 5 live (2a8b482)
 - Fixed and live-retested: 23 (repeat deposit reference), 18 (bank below zero), 14 (container price access), 9 (desk hidden 403s).
 - Fixed, local tests only, live retest owed: 32 (Branch Admin Duty Payments / Overhead page), 10 (Branch Admin branch-list call). Reason: the Branch Admin test user's branch is switched off.
+
+- 2026-12-24 16:05 WAT: 32 and 10 now live-retested and PASS (Branch One switched on briefly with owner's yes, then off).

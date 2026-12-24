@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 10:32 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 16:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 5 is live (2a8b482) and retested: 5.1, 5.2, 5.3 and desk part of 5.5 pass. Branch Admin check (5.4) waits because its test branch is switched off; owner to decide on switching it on briefly. A ₦1 TEST transfer (id 6) was made by my retest mistake; owner to decide. Then Stage 6. Fix list: 47 items.
+**Next step.** Stage 5 live (2a8b482) and fully retested (5.1-5.5 pass). Open: ₦1 TEST transfer 6 from my retest mistake (owner to decide in tidy-up). Next: Stage 6 check (fix 35 old tests 6A/6C and other TO CHECK items). Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 16:05 WAT - Stage 5 Branch Admin live retest passed
+- Owner: "Yes, switch Branch One on briefly and retest". Branch One (id 4) switched on, ft.badmin (19) on, retest, then both switched off again (branch 4 isActive=false confirmed).
+- 5.4 PASS: Branch Admin opens Duty Payments (API 200; page shows the table, not "access required"; sidebar link present); Overhead Expenses 200; sees container prices; "Can see container prices" switch shown in Add User.
+- 5.5 PASS: no 403 responses in the browser for Branch Admin (dashboard, duty, overhead, users, containers); `/branches` itself stays Owner-only (403 when asked directly).
+- Stage 5 fully live-retested. Still open: TEST transfer 6 (₦1, my retest mistake) for owner decision in tidy-up.
+- Next action: Stage 6 (TO CHECK items, fix 35 old tests 6A/6C) with a read-only check first.
 
 ## 2026-12-24 10:32 WAT - Stage 5 live (PR 13, merge 2a8b482) and live retest
 - Owner allowed the go-live command; PR 13 merged (`2a8b482`); Railway SUCCESS 2a8b482. Running version is now `2a8b482`.
