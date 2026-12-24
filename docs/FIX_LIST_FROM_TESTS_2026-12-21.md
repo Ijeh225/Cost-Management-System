@@ -66,3 +66,5 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 - 4, 5, 24: real faults, fix proposed. 20: owner choice. 22: by design (history keeps old messages). 16: not an app fault (my script). 8: fine now (~1.3 s). 35: test-only fixes proposed.
 
 - 2026-12-24 18:38 WAT: 4, 5, 24, 20 fixed and live-retested PASS (8553ac3). 35 fixed (tests only; 179/179). 8, 16, 22 closed with no change (fine now / not an app fault / by design).
+
+- 2026-12-24 19:15 WAT Stage 7 check: 6 partly (minus sign wraps), 7 still untidy labels, 11 by design (no change), 12 partly (empty Save button), 13 real. Fixes proposed.

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 18:38 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 19:15 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 6 live (8553ac3) and retested: all pass. Next: Stage 7 small tidy-ups (fixes 6, 7, 11, 12, 13), check first. Open: ₦1 TEST transfer 6 (tidy-up). Fix list: 47 items.
+**Next step.** Stage 7 checked: small fixes proposed for 7.1 (minus sign line break), 7.2 (chart labels), 7.4 (hide empty Save), 7.5 (2-line declarations); 7.3 needs no change. Waiting for owner's yes. Open: ₦1 TEST transfer 6. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 19:15 WAT - Stage 7 checked (read-only); plan proposed
+- **Owner:** "Proceed". Nothing changed. Evidence `docs/evidence/2026-12-24-stage7-check.json` (screenshots taken, not stored).
+- 7.1 fix 6 PARTLY: Dashboard cards fit on one line at desktop width; Branch Comparison "Net Profit after Overhead" breaks the minus sign onto its own line ("-" then "₦15,935,043.00"). Plan: keep the sign with the number (no line break) and shrink long figures slightly.
+- 7.2 fix 7 STILL UNTIDY: axis labels are `₦x.xM` with one decimal, so small values show ₦0.0M / ₦0.1M / ₦0.3M (uneven, rounded). Plan: short money labels (₦125K, ₦1.5M).
+- 7.3 fix 11 BY DESIGN: `/workspace/terminal` (Terminal Manager) and `/workspace/terminal-ops` (terminal desk staff) are different pages for different jobs; `/workspace/operations` and `/workspace/shipping-terminal` just send old links to the right desk. No change.
+- 7.4 fix 12 PARTLY: General tab now explains it has nothing yet, but a "Save General" button still shows. Plan: hide the Save button on that tab.
+- 7.5 fix 13 REAL: long declaration text makes container rows up to 161 px tall. Plan: show at most 2 lines; full text on hover.
+- Next action: owner yes for 7.1, 7.2, 7.4, 7.5 (7.3 no change).
 
 ## 2026-12-24 18:38 WAT - Stage 6 live (PR 14, merge 8553ac3) and live retest PASS
 - Owner: "Yes, put Stage 6 live and retest". PR 14 merged (`8553ac3`); Railway SUCCESS. Running version is now `8553ac3`.
