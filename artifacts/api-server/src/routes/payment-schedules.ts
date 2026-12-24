@@ -37,7 +37,9 @@ paymentSchedulesRouter.use("/payment-schedules", requireFinanceAccess);
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
 const FINAL_STATUSES = new Set(["completed", "rejected", "cancelled"]);
-const OPEN_STATUSES = new Set(["pending_approval", "partially_approved", "approved", "paid"]);
+// Fix 4 (owner approved 2026-12-24): "paid" means fully paid, so it is never overdue.
+// Only schedules still waiting for approval or payment can be overdue (same rule as the tabs).
+const OPEN_STATUSES = new Set(["pending_approval", "partially_approved", "approved"]);
 const PRIORITIES = new Set(["low", "normal", "urgent"]);
 
 function startOfDay(date: Date) {
@@ -317,7 +319,7 @@ paymentSchedulesRouter.get("/payment-schedules", requireAuth, async (req: AuthRe
         const updated = startOfDay(new Date(s.updatedAt));
         return updated.getTime() === today.getTime();
       }).length,
-      overdueSchedules: scopedSchedules.filter((s) => s.overdueDays > 0).length,
+      overdueSchedules: scopedSchedules.filter((s) => s.bucket === "overdue").length,
       bucketCounts,
     };
 

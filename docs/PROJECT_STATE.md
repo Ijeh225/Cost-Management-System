@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 16:32 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 18:30 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,19 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 6 checked: real faults 6.1 (overdue card), 6.2 (stuck count), 6.3 (wallet balance); 6.4 is an owner choice (auto-fill price from client rate); 6.5-6.7 need no change; 6.8 test-only fixes. Waiting for owner's yes. Fix list: 47 items.
+**Next step.** Stage 6 fixes (6.1 overdue card, 6.2 stuck count, 6.3 wallet balance, 6.4 auto-fill client rate, 6.8 old tests) built and all local tests pass (integration 179/179). Waiting for owner's yes to go live. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 18:30 WAT - Stage 6 fixes built and tested locally (not live)
+- **Owner:** "Yes, fix all and auto-fill the client rate".
+- 6.1 fix 4: `payment-schedules.ts` "paid" no longer counts as open/overdue; the card uses the same "overdue" bucket as the tab.
+- 6.2 fix 5: Operations page counts each stuck container once (unique ids).
+- 6.3 fix 24: wallet summary adds `stillOwed` (active invoice totals minus all recorded payments, the same sum as the client list) and `balance` = unused deposits + credit - still owed. Client page label: "(Client owes)" with a line explaining the sum.
+- 6.4 fix 20: New Container fills the price box with the client's agreed rate when the box is empty (editable; price-allowed users only).
+- 6.8 fix 35: test 6A accepts BOOK_NOT_APPROVED or OPENING_REQUIRED (both refuse); test 6C builds its old-style index over its own book only.
+- Tests: new `stage6-counts.integration.test.ts` (3 pass). Unit 514 passed / 3 skipped; integration **179 passed, 0 failed** (6A/6C now pass); typecheck and build pass.
+- Not live yet. Next action: owner yes to go live, then live retest (overdue card 16 -> 2, stuck 49 -> 13, FULLTEST client wallet no longer -61,250, auto-fill).
 
 ## 2026-12-24 16:32 WAT - Stage 6 checked (read-only); plan proposed
 - **Owner:** "Proceed" (Stage 6 check). Nothing changed. Live numbers: `docs/evidence/2026-12-24-stage6-check-live-numbers.json`.

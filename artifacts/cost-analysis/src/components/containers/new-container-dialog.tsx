@@ -82,6 +82,12 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
         if (picked && !prev.customerName.trim()) {
           next.customerName = picked.name;
         }
+        // Fix 20 (owner approved 2026-12-24): fill the price with the client's agreed rate
+        // when the box is empty. It stays editable; only price-allowed users see it.
+        const rate = picked?.agreedClearingRate;
+        if (canSeeContainerPrices && rate != null && Number(rate) > 0 && !prev.clearingCharges.trim()) {
+          next.clearingCharges = String(rate);
+        }
       }
       return next;
     });

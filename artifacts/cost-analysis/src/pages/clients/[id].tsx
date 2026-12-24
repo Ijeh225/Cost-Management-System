@@ -562,10 +562,11 @@ export default function ClientDetailPage() {
               <p className="text-xs text-muted-foreground mb-1 flex items-center justify-center gap-1">
                 <CreditCard className="w-3 h-3" /> Net Balance
               </p>
-              <p className={`font-mono font-bold text-base ${isOverdrawn ? "text-red-400" : "text-emerald-400"}`}>
+              <p className={`font-mono font-bold text-base ${isOverdrawn ? "text-red-400" : "text-emerald-400"}`} data-testid="wallet-net-balance">
                 {formatCurrency(Math.abs(balance))}
-                {isOverdrawn ? " (Overdrawn)" : ""}
+                {isOverdrawn ? " (Client owes)" : ""}
               </p>
+              <p className="text-[10px] text-muted-foreground/60 mt-0.5">Unused deposits + credit − still owed ({formatCurrency(walletSummary?.stillOwed ?? 0)})</p>
             </div>
             {/* Unallocated Deposits */}
             <div className="text-center border-r border-border/40">
@@ -592,7 +593,7 @@ export default function ClientDetailPage() {
           {isOverdrawn && (
             <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2 mb-4 text-xs text-red-400">
               <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
-              Outstanding liability of {formatCurrency(Math.abs(balance))} — expenses exceed deposited funds.
+              The client still owes {formatCurrency(Math.abs(balance))} after using their unused deposits and credit.
             </div>
           )}
 

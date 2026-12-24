@@ -243,7 +243,9 @@ export default function OperationsPage() {
 
   const rawStages = data?.stages ?? {};
   const total = data?.total ?? 0;
-  const totalStuck = Object.values(rawStages).flat().filter(c => c.daysInStage > 7).length;
+  // Fix 5 (owner approved 2026-12-24): a container can sit in several desk columns at once,
+  // so count each stuck container once, the same way "approved jobs" is counted.
+  const totalStuck = new Set(Object.values(rawStages).flat().filter(c => c.daysInStage > 7).map(c => c.id)).size;
 
   const searchLower = search.toLowerCase();
   const stages: typeof rawStages = {};

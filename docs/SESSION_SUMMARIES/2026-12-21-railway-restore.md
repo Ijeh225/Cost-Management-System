@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-24 18:30 WAT - Stage 6 built
+- Owner approved all fixes plus auto-fill. Built 6.1-6.4 and 6.8; all local tests pass (179/179 integration). Waiting for go-live yes.
+
 ## 2026-12-24 16:32 WAT - Stage 6 checked
 - 3 real faults (6.1, 6.2, 6.3), 1 owner choice (6.4), 3 no-change (6.5-6.7), test-only fix (6.8). Plan proposed; waiting for owner.
 
