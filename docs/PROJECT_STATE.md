@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 00:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 10:32 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: commit `ea5aba0` (Stage 1; Stage 2 steps 2.1, 2.2, 2.2b, 2.3, container card upload; fixes 37-45), deployed 2026-12-22. Site answers (200).
+- Running version: `2a8b482` (Stage 5, PR 13, 2026-12-24).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,20 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 5 built, tested locally and pushed to the work branch (commit 7ddef7f). NOT live yet: the merge to master was held by a safety check and needs the owner's allow. Then live retest of 5.1-5.5. Fix list: 47 items.
+**Next step.** Stage 5 is live (2a8b482) and retested: 5.1, 5.2, 5.3 and desk part of 5.5 pass. Branch Admin check (5.4) waits because its test branch is switched off; owner to decide on switching it on briefly. A ₦1 TEST transfer (id 6) was made by my retest mistake; owner to decide. Then Stage 6. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 10:32 WAT - Stage 5 live (PR 13, merge 2a8b482) and live retest
+- Owner allowed the go-live command; PR 13 merged (`2a8b482`); Railway SUCCESS 2a8b482. Running version is now `2a8b482`.
+- Live retest (evidence `docs/evidence/2026-12-24-stage5-safety-live-retest.json`):
+  - 5.1 PASS: repeating deposit reference FT1221-DEPO-001 (with spaces, lower case) refused 409, nothing saved.
+  - 5.2 PASS: transfer of 1.00 from a bank holding 0.00 refused 409 "Not enough money ...", balance unchanged. **Mistake to report:** my first attempt assumed a Lagos bank was still below zero (none is now); the script picked bank 4 (balance 1.00) and moved 1.00 to bank 3. That exact-fit transfer was rightly allowed and is now a real TEST transfer (id 6, ref S5-LIVE-TR-1). Left in place for the owner to decide.
+  - 5.3 PASS: desk user ft.ops gets no price/profit on container list (22 x "Hidden"), detail, dashboard; owner's tick on shows the price, tick off hides it again; owner sees prices.
+  - 5.5 PASS for desk user: no hidden 403 on container list/detail pages.
+  - 5.4 and the Branch Admin part of 5.5 NOT tested live: ft.badmin's branch (FULLTEST-20261221 Branch One, id 4) is switched off, so sign-in is refused. Needs owner OK to switch that branch on briefly, or a later retest. Local tests cover it.
+- Test users ft.ops (22) and ft.badmin (19) switched off again (200).
+- Next action: owner decides (a) whether to switch Branch One on briefly for the Branch Admin retest, (b) what to do with TEST transfer 6 (keep or reverse later in tidy-up). Then Stage 6.
 
 ## 2026-12-24 00:05 WAT - Stage 5 built and tested locally (going live)
 - **Owner:** "Yes, approve Stage 5 with yes to both" (Q8 yes: Branch Admin uses Duty Payments and Overhead for own branch; Q9 yes: Branch Admin sees prices by default).

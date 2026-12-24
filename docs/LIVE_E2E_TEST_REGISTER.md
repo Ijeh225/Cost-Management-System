@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-24 10:32 WAT - Stage 5 safety rules live retest (2a8b482)
+- 5.1 repeat deposit reference: PASS (409). 5.2 bank below zero: PASS (409, balance unchanged); note TEST transfer 6 (₦1) created by my first, mistaken attempt. 5.3 container prices: PASS (desk hidden, tick works). 5.5 desk hidden 403s: PASS. 5.4 Branch Admin Duty Payments: NOT TESTED LIVE (test branch switched off). Evidence: docs/evidence/2026-12-24-stage5-safety-live-retest.json
+
 ## 2026-12-23 22:19 WAT - Stage 4 printed papers live retest: PASS
 - Versions 65abe92 / e68d11a. Company Profile saved from Settings; 12 prints show it with no old names; WRITTEN OFF stamp; friendly payment words; bank details; VAT rate 7.5% on taxed invoices; app name in sidebar, tab and login. TEST profile emptied afterwards. Evidence `docs/evidence/2026-12-23-stage4-printed-papers-live-retest.json`.
 

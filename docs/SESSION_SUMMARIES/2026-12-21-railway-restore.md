@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-24 10:32 WAT - Stage 5 live and retested
+- PR 13 merged (2a8b482), Railway SUCCESS. Live: 5.1, 5.2, 5.3, 5.5 (desk) pass. 5.4 Branch Admin not testable (its branch is off). My retest mistake created a ₦1 TEST transfer (id 6). Waiting for owner on both.
+
 ## 2026-12-24 00:05 WAT - Stage 5 built
 - Owner approved Stage 5 with Q8/Q9 yes. All five parts built; local tests pass (13 new). Old tests that paid from empty test banks now fund them first. Commit 7ddef7f. Go-live held by a safety check; waiting for the owner's allow.
 

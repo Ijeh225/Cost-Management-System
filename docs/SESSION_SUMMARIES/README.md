@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-24 00:05 WAT: [Stage 5 built and tested locally](2026-12-21-railway-restore.md). Not live yet: go-live waiting for owner's allow.
+- Latest 2026-12-24 10:32 WAT: [Stage 5 live (2a8b482) and retested](2026-12-21-railway-restore.md). Branch Admin check and ₦1 test transfer await owner.
+- 2026-12-24 00:05 WAT: [Stage 5 built and tested locally](2026-12-21-railway-restore.md). Not live yet: go-live waiting for owner's allow.
 - 2026-12-23 23:39 WAT: [Stage 5 checked](2026-12-21-railway-restore.md). Plan and 2 questions waiting.
 - 2026-12-23 22:19 WAT: [Stage 4 live, PASS](2026-12-21-railway-restore.md). Next: Stage 5.
 - 2026-12-23 22:08 WAT: [Stage 4 built](2026-12-21-railway-restore.md). Going live.

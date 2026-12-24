@@ -1,0 +1,105 @@
+{
+ "title": "Stage 5 live retest (fixes 23, 18, 14, 32, 9/10)",
+ "time": "2026-12-24 10:32 WAT",
+ "live_version": "2a8b482 (PR 13)",
+ "method": "Owner API session plus temporary sign-in of test users ft.ops (22) and ft.badmin (19); both switched off again (200).",
+ "results": {
+  "5.1_repeat_deposit_reference": {
+   "existing": {
+    "clientId": 13,
+    "depositId": 8,
+    "reference": "FT1221-DEPO-001"
+   },
+   "retry_with_spaces_lowercase": [
+    409,
+    {
+     "error": "A deposit with reference \"ft1221-depo-001\" already exists in this branch.",
+     "code": "DUPLICATE_DEPOSIT_REFERENCE"
+    }
+   ],
+   "verdict": "PASS (409, nothing saved)"
+  },
+  "5.2_bank_below_zero": {
+   "note": "First attempt was a script mistake: no Lagos bank was below zero any more; the script chose bank 4 (balance 1.00) and moved 1.00 to bank 3. That exact-fit transfer was correctly allowed and is now real TEST transfer id 6 (reference S5-LIVE-TR-1). Left in place pending owner decision.",
+   "proper_check": {
+    "bank4_balance_before": 0,
+    "transfer_1_00": [
+     409,
+     {
+      "error": "Not enough money in E2E-20260903 Lagos Transfer Destination: balance \u20a60.00, payment \u20a61.00.",
+      "code": "INSUFFICIENT_BANK_FUNDS"
+     }
+    ],
+    "bank4_balance_after": 0
+   },
+   "verdict": "PASS (409 when payment exceeds balance; balance unchanged)"
+  },
+  "5.3_container_prices": {
+   "desk_user_ft.ops": {
+    "me_canSeePrices": false,
+    "list_status": 200,
+    "list_prices": [
+     "None"
+    ],
+    "sample_container": 47,
+    "detail_prices": [
+     null,
+     null,
+     null
+    ],
+    "duty_payments": 403,
+    "tick_on": 200,
+    "detail_prices_ticked": [
+     0,
+     0
+    ],
+    "tick_off": 200,
+    "detail_prices_after_off": [
+     null,
+     null
+    ],
+    "priced_check": {
+     "on": 200,
+     "login": 200,
+     "container": 26,
+     "status": 200,
+     "price_seen_by_desk": [
+      null,
+      null
+     ],
+     "profit_seen_by_desk": [
+      null,
+      null
+     ],
+     "dashboard_totalClearingCharges": null,
+     "dashboard_totalGrossProfit": null,
+     "off": 200
+    }
+   },
+   "owner_canSeeContainerPrices": true,
+   "browser": {
+    "denied": [],
+    "listHiddenCount": 22,
+    "detailHiddenBox": 0,
+    "detailShowsPriceNumber": false
+   },
+   "verdict": "PASS (desk sees no price/profit on list, detail, dashboard; tick on/off works; owner sees prices)"
+  },
+  "5.4_branch_admin_duty": {
+   "result": {
+    "on": 200,
+    "login": 401,
+    "me_canSeePrices": null,
+    "duty_payments": 401,
+    "overhead": 401,
+    "branches_list_403_expected": 401,
+    "off": 200
+   },
+   "verdict": "NOT TESTED LIVE: ft.badmin's branch (FULLTEST-20261221 Branch One, id 4) is switched off, so sign-in is refused. Covered by local integration test only."
+  },
+  "5.5_hidden_403": {
+   "desk_container_pages_403s": [],
+   "verdict": "PASS for desk user (no 403 on /containers and /containers/26). Branch Admin users page not tested live (same reason as 5.4)."
+  }
+ }
+}
