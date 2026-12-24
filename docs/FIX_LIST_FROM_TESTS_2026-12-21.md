@@ -60,3 +60,7 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 - Fixed, local tests only, live retest owed: 32 (Branch Admin Duty Payments / Overhead page), 10 (Branch Admin branch-list call). Reason: the Branch Admin test user's branch is switched off.
 
 - 2026-12-24 16:05 WAT: 32 and 10 now live-retested and PASS (Branch One switched on briefly with owner's yes, then off).
+
+
+## Update 2026-12-24 16:32 WAT - Stage 6 check
+- 4, 5, 24: real faults, fix proposed. 20: owner choice. 22: by design (history keeps old messages). 16: not an app fault (my script). 8: fine now (~1.3 s). 35: test-only fixes proposed.

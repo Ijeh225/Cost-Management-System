@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-24 16:32 WAT - Stage 6 checked
+- 3 real faults (6.1, 6.2, 6.3), 1 owner choice (6.4), 3 no-change (6.5-6.7), test-only fix (6.8). Plan proposed; waiting for owner.
+
 ## 2026-12-24 16:05 WAT - Stage 5 Branch Admin retest passed
 - Branch One switched on briefly with owner's yes, then off again. Branch Admin: Duty Payments, Overhead, prices all pass; no hidden 403s. Stage 5 fully retested. Next: Stage 6 check.
 

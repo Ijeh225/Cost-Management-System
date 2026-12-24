@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 16:05 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 16:32 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,21 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 5 live (2a8b482) and fully retested (5.1-5.5 pass). Open: ₦1 TEST transfer 6 from my retest mistake (owner to decide in tidy-up). Next: Stage 6 check (fix 35 old tests 6A/6C and other TO CHECK items). Fix list: 47 items.
+**Next step.** Stage 6 checked: real faults 6.1 (overdue card), 6.2 (stuck count), 6.3 (wallet balance); 6.4 is an owner choice (auto-fill price from client rate); 6.5-6.7 need no change; 6.8 test-only fixes. Waiting for owner's yes. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-24 16:32 WAT - Stage 6 checked (read-only); plan proposed
+- **Owner:** "Proceed" (Stage 6 check). Nothing changed. Live numbers: `docs/evidence/2026-12-24-stage6-check-live-numbers.json`.
+- 6.1 fix 4 REAL: Payment Schedule card counts "paid" schedules with a past date as overdue (`OPEN_STATUSES` includes "paid"); the tab puts them in Completed. Live: card 16 (14 paid + 2 approved) vs tab 2. Plan: card uses the same rule as the tab; no overdue badge on paid rows.
+- 6.2 fix 5 REAL: Operations "stuck" counts each copy of a container (a container sits in several desk columns), "approved jobs" counts each once. Live: 17 jobs, 49 counted stuck, really 13 containers. Plan: count each container once.
+- 6.3 fix 24 REAL: wallet Net Balance = deposits - all invoices ever issued; ignores direct bank/cash payments, credit notes and write-offs. Live: FULLTEST client -61,250 (deposited 100,000, invoiced 161,250). Plan: Net = unused deposits + credit balance - amount still owed on invoices; clear labels.
+- 6.4 fix 20 GAP (owner choice): choosing a client in New Container fills only the name, not the price; container list/dashboard then show 0 price/profit though invoices use the client's agreed rate. Plan option: fill the price box with the client's agreed rate when empty (still editable; price-allowed users only).
+- 6.5 fix 22 BY DESIGN: bell shows open problems only; older ones are kept in Notifications > History (Resolved filter). No change.
+- 6.6 fix 16 NOT A FAULT: the old 403 came from my own test script (no CSRF header). Real browser logout: 200, back to /login. No change.
+- 6.7 fix 8 FINE NOW: VAT / Direct Expenses page loads in ~1.3 s (3 tries), no slow calls. No change.
+- 6.8 fix 35 TESTS ONLY: 6A expects "book not approved" but the engine now first says "opening balances required" (still refused); 6C builds an old-style index that fails when earlier tests left data in the shared test database (passes alone). Plan: update both tests; no app change.
+- Next action: owner yes for 6.1, 6.2, 6.3, 6.8, and choice on 6.4.
 
 ## 2026-12-24 16:05 WAT - Stage 5 Branch Admin live retest passed
 - Owner: "Yes, switch Branch One on briefly and retest". Branch One (id 4) switched on, ft.badmin (19) on, retest, then both switched off again (branch 4 isActive=false confirmed).

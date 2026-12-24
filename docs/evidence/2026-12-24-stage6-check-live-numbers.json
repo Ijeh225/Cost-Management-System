@@ -1,0 +1,38 @@
+{
+ "6.1_card_overdueSchedules": 16,
+ "6.1_tab_overdue": 2,
+ "6.1_card_rows_by_status": {
+  "paid": 14,
+  "approved": 2
+ },
+ "6.2_total": 17,
+ "6.2_stuck_counted_now": 49,
+ "6.2_stuck_unique_containers": 13,
+ "6.3_negative_wallets": [
+  {
+   "client": 13,
+   "name": "FULLTEST-20261221 Client",
+   "walletNetBalance": -61250,
+   "deposited": 100000,
+   "invoiced": 161250
+  },
+  {
+   "client": 6,
+   "name": "E2E-20260901 Lagos Client",
+   "walletNetBalance": -3000,
+   "deposited": 0,
+   "invoiced": 3000
+  }
+ ],
+ "6.6_6.7_browser": {
+  "slowApi": [],
+  "logout": 200,
+  "runs": [
+   1345,
+   1379,
+   1288
+  ],
+  "urlAfterLogout": "/login"
+ },
+ "note": "Read-only check 2026-12-24 (owner session; nothing created or changed)."
+}
