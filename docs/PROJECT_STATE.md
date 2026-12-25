@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:51 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:57 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 2 built (repeats refused, clear messages). Next: Put Batch 2 live and retest steps 2/6, 14, 38, 44, 76, 110, 121, 134 live.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 2 live (e363382): 6 of 8 pass; customer-name check fixed. Next: Put the customer-name fix live and retest steps 38 and 44.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 00:57 WAT - Batch 2 live (e363382): 6 of 8 pass; customer-name check fixed
+- PR 17 merged (e363382); live in about 2.5 minutes. Live retest as Owner, every refusal before anything was saved: duty reference reused on RTCU1225010 refused 409 naming RTCU1225002 (step 76 PASS, no duty entry made); cost reference RT1225-CP-001 refused (step 110 PASS); invoice reference rt1225-rcpt-b1 refused naming INV-202612-004 (step 134 PASS); email RT.DOCS@EXAMPLE.COM refused 409 (step 14 PASS); repeated overhead category refused 409 (step 121 PASS); branch code rt1225a refused 409 (step 6 PASS). FAIL: a repeated customer name was still accepted by hand (step 38) and in the bulk upload (step 44). The two customers made by mistake (ids 22 and 23, no containers or money) were deleted straight away. Cause: in the database check, the space pattern was written so that it became the letter 's'; the local test name had no 's' in the compared part, so it passed. Fixed with a plain space pattern; the test now uses 'Steady Importers' and was shown to fail on the slip and pass on the fix. Unit 519 passed / 3 skipped; integration 188 passed; build passes.
+- Next action: Put the customer-name fix live and retest steps 38 and 44.
 
 ## 2026-12-26 00:51 WAT - Batch 2 built (repeats refused, clear messages)
 - Built and tested, not live yet. (1) Repeated bank reference refused (409 with a clear message) for duty payments (RT-18), container cost payments (RT-30) and invoice payments (RT-41), per branch, capitals and spaces ignored. A reference frees up again if its earlier payment was reversed, and one cost payment may still cover several containers in the same batch (new lib/payment-reference.ts). (2) The 'already exists' check was missed in 8 places because the database library wraps the error; new lib/db-errors.ts fixes users, branches, customer upload, overhead and container cost categories and the setup screen. So a repeated email (RT-5) or overhead category (RT-34) now gets a clear 409, not 'Server error'. (3) Owner Q3: a repeated customer name in a branch is refused by hand and on rename; the bulk upload lists names repeated in the file or already saved as duplicates (RT-9, RT-10). (4) Branch short codes must differ (RT-2). (5) Print tidy-up: the duty line no longer says '(no VAT)' twice. Tests: new batch2-duplicates.integration.test.ts (7 pass). Unit 519 passed / 3 skipped; integration 188 passed, 0 failed; typecheck and build pass.

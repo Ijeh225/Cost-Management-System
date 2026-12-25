@@ -65,7 +65,7 @@ beforeAll(async () => {
   const [bank] = await db.insert(banksTable).values({ name: `B2 Bank ${suffix}`, branchId }).returning({ id: banksTable.id });
   bankId = bank.id;
   await db.insert(bankFundAdditionsTable).values({ bankId, amount: "10000000.00", branchId, reference: `B2-FUND-${suffix}` });
-  const [client] = await db.insert(clientsTable).values({ name: `B2 Client ${suffix}`, branchId }).returning({ id: clientsTable.id });
+  const [client] = await db.insert(clientsTable).values({ name: `B2 Steady   Importers ${suffix} Ltd`, branchId }).returning({ id: clientsTable.id });
   clientId = client.id;
   await makeUser("owner", "super_admin");
   await makeUser("admin", "admin");
@@ -169,11 +169,11 @@ describe("RT-5, RT-34, RT-9/10, RT-2: repeated names get clear answers", () => {
   });
 
   it("refuses a repeated customer name in the branch, by hand and in a bulk upload", async () => {
-    const repeat = await post("admin", "/api/clients", { name: `  b2 CLIENT   ${suffix} `, branchId });
+    const repeat = await post("admin", "/api/clients", { name: `  b2 STEADY importers   ${suffix}  ltd `, branchId });
     expect(repeat.status).toBe(409);
     expect(repeat.body.code).toBe("DUPLICATE_CLIENT_NAME");
     const bulk = await post("admin", "/api/clients/bulk", { branchId, rows: [
-      { name: `B2 Bulk One ${suffix}` }, { name: `B2 Bulk One ${suffix}` }, { name: `B2 Client ${suffix}` }, { name: "" },
+      { name: `B2 Bulk Ones ${suffix}` }, { name: `b2 bulk  ONES ${suffix}` }, { name: `B2 Steady Importers ${suffix} Ltd` }, { name: "" },
     ] });
     expect(bulk.status).toBe(200);
     expect(bulk.body.created).toBe(1);

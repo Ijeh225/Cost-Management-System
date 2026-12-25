@@ -72,7 +72,7 @@ const normalClientName = (name: string) => name.trim().replace(/\s+/g, " ").toLo
 async function clientNameTaken(branchId: number, name: string, exceptId?: number): Promise<boolean> {
   const conditions = [
     eq(clientsTable.branchId, branchId),
-    sql`lower(regexp_replace(trim(${clientsTable.name}), '\s+', ' ', 'g')) = ${normalClientName(name)}`,
+    sql`lower(regexp_replace(trim(${clientsTable.name}), '[[:space:]]+', ' ', 'g')) = ${normalClientName(name)}`,
   ];
   if (exceptId != null) conditions.push(ne(clientsTable.id, exceptId));
   const rows = await db.select({ id: clientsTable.id }).from(clientsTable).where(and(...conditions)).limit(1);

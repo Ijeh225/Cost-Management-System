@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-26 00:51 WAT: [Batch 2 built (repeats refused, clear messages)](2026-12-21-railway-restore.md). Next: Put Batch 2 live and retest steps 2/6, 14, 38, 44, 76, 110, 121, 134 live.
+- Latest 2026-12-26 00:57 WAT: [Batch 2 live (e363382): 6 of 8 pass; customer-name check fixed](2026-12-21-railway-restore.md). Next: Put the customer-name fix live and retest steps 38 and 44.
+- 2026-12-26 00:51 WAT: [Batch 2 built (repeats refused, clear messages)](2026-12-21-railway-restore.md). Next: Put Batch 2 live and retest steps 2/6, 14, 38, 44, 76, 110, 121, 134 live.
 - 2026-12-26 00:45 WAT: [Batch 1 live (196661c) and retested](2026-12-21-railway-restore.md). Next: Batch 2 (repeated references and names, clear messages) plus the print tidy-up.
 - 2026-12-26 00:40 WAT: [Batch 1 built](2026-12-21-railway-restore.md). Invoice VAT and price; all tests pass; going live.
 - 2026-12-26 00:27 WAT: [Owner decisions Q1-Q6](2026-12-21-railway-restore.md). Batch work approved; Batch 1 building.
