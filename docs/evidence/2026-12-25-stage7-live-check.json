@@ -1,0 +1,46 @@
+{
+ "cards": [
+  {
+   "t": "29",
+   "h": 28,
+   "overflow": false
+  },
+  {
+   "t": "₦285,105.00",
+   "h": 28,
+   "overflow": false
+  },
+  {
+   "t": "₦371,023.50",
+   "h": 28,
+   "overflow": false
+  },
+  {
+   "t": "-₦85,918.50",
+   "h": 28,
+   "overflow": false
+  },
+  {
+   "t": "-₦15,935,043.00",
+   "h": 24,
+   "overflow": false
+  }
+ ],
+ "axisTicks": [
+  "-₦150K",
+  "₦0",
+  "₦150K",
+  "₦300K",
+  "₦450K"
+ ],
+ "saveOnGeneral": 0,
+ "saveOnAging": 1,
+ "tallRows": [
+  123,
+  123,
+  123,
+  123,
+  123
+ ],
+ "declTitleKept": 77
+}

@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 17:06 WAT - Stage 7 live check (98258bb)
+- 7.1 sign stays with figure: PASS. 7.2 short axis labels: PASS. 7.4 no Save on General: PASS. 7.5 2-line declarations: PASS. Look only. Evidence: docs/evidence/2026-12-25-stage7-live-check.json
+
 ## 2026-12-24 18:38 WAT - Stage 6 live retest (8553ac3)
 - 6.1 overdue card = tab: PASS. 6.2 stuck count unique: PASS. 6.3 client wallet: PASS. 6.4 client rate auto-fill: PASS (dialog cancelled, nothing saved). Read-only. Evidence: docs/evidence/2026-12-24-stage6-live-retest.json
 

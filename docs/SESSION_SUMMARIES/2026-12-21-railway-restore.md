@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 17:06 WAT - Stage 7 live and checked
+- PR 15 merged (98258bb). All 4 screen fixes look right on the live site. Stages 1-7 done. Next: Stage 8 check.
+
 ## 2026-12-25 16:08 WAT - Stage 7 built
 - 4 screen-only fixes built; typecheck/tests/build pass. Waiting for go-live yes.
 

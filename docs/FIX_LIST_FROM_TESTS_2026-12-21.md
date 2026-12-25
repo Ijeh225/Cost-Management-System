@@ -68,3 +68,5 @@ Newest finds are added at the bottom. Status values: OPEN, TO CHECK, OWNER DECIS
 - 2026-12-24 18:38 WAT: 4, 5, 24, 20 fixed and live-retested PASS (8553ac3). 35 fixed (tests only; 179/179). 8, 16, 22 closed with no change (fine now / not an app fault / by design).
 
 - 2026-12-24 19:15 WAT Stage 7 check: 6 partly (minus sign wraps), 7 still untidy labels, 11 by design (no change), 12 partly (empty Save button), 13 real. Fixes proposed.
+
+- 2026-12-25 17:06 WAT: 6, 7, 12, 13 fixed and live-checked PASS (98258bb). 11 closed, by design.

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 16:08 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 17:06 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `8553ac3` (Stage 6, PR 14, 2026-12-24).
+- Running version: `98258bb` (Stage 7, PR 15, 2026-12-25).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 7 screen fixes (7.1, 7.2, 7.4, 7.5) built and checks pass. Waiting for owner's yes to go live. Open: ₦1 TEST transfer 6. Fix list: 47 items.
+**Next step.** Stage 7 live (98258bb) and checked: all pass. Stages 1-7 done. Next: Stage 8 check. Open: ₦1 TEST transfer 6, company details, orval codegen. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 17:06 WAT - Stage 7 live (PR 15, merge 98258bb) and live check PASS
+- Owner: "Yes, put Stage 7 live and check the screens". PR 15 merged (`98258bb`); Railway SUCCESS. Running version is now `98258bb`.
+- Live check (look only; evidence `docs/evidence/2026-12-25-stage7-live-check.json`):
+  - 7.1 PASS: Branch Comparison cards each on one line, "-₦15,935,043.00" keeps its sign, no overflow.
+  - 7.2 PASS: axis labels -₦150K, ₦0, ₦150K, ₦300K, ₦450K.
+  - 7.4 PASS: no Save button on General; Save still shows on Container Aging.
+  - 7.5 PASS: declarations at most 2 lines (full text on hover); tallest row 123 px (was 161; rest is the status badges).
+- Stages 1-7 of the fix plan are done. Next action: Stage 8 check (see FIX_PLAN_2026-12-22.md). Still open: ₦1 TEST transfer 6, company details, broken orval codegen, email/WhatsApp/AI tests, test-data tidy-up, full retest.
 
 ## 2026-12-25 16:08 WAT - Stage 7 fixes built (screen only, not live)
 - **Owner:** "Yes, make the 4 Stage 7 fixes".
