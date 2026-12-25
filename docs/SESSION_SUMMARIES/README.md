@@ -1,6 +1,25 @@
 # Session Summaries
 
-- Latest 2026-12-25 16:08 WAT: [Stage 7 built](2026-12-21-railway-restore.md). Waiting for go-live yes.
+- Latest 2026-12-26 00:40 WAT: [Batch 1 built](2026-12-21-railway-restore.md). Invoice VAT and price; all tests pass; going live.
+- 2026-12-26 00:27 WAT: [Owner decisions Q1-Q6](2026-12-21-railway-restore.md). Batch work approved; Batch 1 building.
+- 2026-12-25 23:50 WAT: [Batch fix plan written](2026-12-21-railway-restore.md). 8 batches; Batch 1 waits for Q1, Q2 and yes.
+- 2026-12-25 23:18 WAT: [Real-life retest Parts P done](2026-12-21-railway-restore.md). 123 PASS, 29 FAIL, 28 NOTE so far.
+- 2026-12-25 23:16 WAT: [Real-life retest Parts O done](2026-12-21-railway-restore.md). 121 PASS, 29 FAIL, 27 NOTE so far.
+- 2026-12-25 23:14 WAT: [Real-life retest Parts N done](2026-12-21-railway-restore.md). 116 PASS, 27 FAIL, 27 NOTE so far.
+- 2026-12-25 23:10 WAT: [Real-life retest Parts M done](2026-12-21-railway-restore.md). 111 PASS, 27 FAIL, 24 NOTE so far.
+- 2026-12-25 23:04 WAT: [Real-life retest Parts L done](2026-12-21-railway-restore.md). 99 PASS, 24 FAIL, 21 NOTE so far.
+- 2026-12-25 22:57 WAT: [Real-life retest Parts K done](2026-12-21-railway-restore.md). 89 PASS, 18 FAIL, 17 NOTE so far.
+- 2026-12-25 22:52 WAT: [Real-life retest Parts J done](2026-12-21-railway-restore.md). 76 PASS, 12 FAIL, 13 NOTE so far.
+- 2026-12-25 22:50 WAT: [Real-life retest Parts I done](2026-12-21-railway-restore.md). 68 PASS, 12 FAIL, 13 NOTE so far.
+- 2026-12-25 22:41 WAT: [Real-life retest Parts H done](2026-12-21-railway-restore.md). 52 PASS, 10 FAIL, 7 NOTE so far.
+- 2026-12-25 22:38 WAT: [Real-life retest Parts G done](2026-12-21-railway-restore.md). 46 PASS, 10 FAIL, 6 NOTE so far.
+- 2026-12-25 21:58 WAT: [Real-life retest Parts E, F done](2026-12-21-railway-restore.md). 34 PASS, 6 FAIL, 5 NOTE so far.
+- 2026-12-25 21:32 WAT: [Real-life retest Parts A, B, C, D done](2026-12-21-railway-restore.md). 22 PASS, 3 FAIL, 3 NOTE so far.
+- 2026-12-25 21:16 WAT: [Real-life retest planned](2026-12-21-railway-restore.md). Waiting for yes.
+- 2026-12-25 21:11 WAT: [Step 1 on hold; tidy-up checked](2026-12-21-railway-restore.md). Waiting for owner.
+- 2026-12-25 19:12 WAT: [Stage 8 step 1 checked](2026-12-21-railway-restore.md). Waiting for owner.
+- 2026-12-25 17:06 WAT: [Stage 7 live (98258bb), checked](2026-12-21-railway-restore.md). Next: Stage 8 check.
+- 2026-12-25 16:08 WAT: [Stage 7 built](2026-12-21-railway-restore.md). Waiting for go-live yes.
 - 2026-12-24 19:15 WAT: [Stage 7 checked](2026-12-21-railway-restore.md). Plan waiting for owner.
 - 2026-12-24 18:38 WAT: [Stage 6 live (8553ac3), retest passed](2026-12-21-railway-restore.md). Next: Stage 7 check.
 - 2026-12-24 18:30 WAT: [Stage 6 built, all tests pass](2026-12-21-railway-restore.md). Waiting for go-live yes.

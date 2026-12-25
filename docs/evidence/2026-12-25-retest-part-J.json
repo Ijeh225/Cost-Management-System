@@ -1,0 +1,172 @@
+{
+ "part": "J",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 93,
+   "part": "J",
+   "what": "Delivery officer opens Operations for RTCU1225001 and fills Delivery Execution (driver, phone, truck, dispatch officer, time, location, offloading, delivered date, empty-return due date)",
+   "who": "rt.delivery",
+   "expected": "saved 200",
+   "actual": "200 'Delivery execution saved'",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 94,
+   "part": "J",
+   "what": "Mark as Closed before the empty return date and container card (EIR) are entered",
+   "who": "rt.delivery",
+   "expected": "not allowed",
+   "actual": "Button disabled on screen; API close refused 409: '{'error': 'This job cannot be closed yet. Record the date the empty container was returned to the shipping lin'",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 95,
+   "part": "J",
+   "what": "Enter return date, 'returned from Delivery place' and EIR number, then Mark as Closed on the Delivery desk",
+   "who": "rt.delivery",
+   "expected": "saved and closed; shows under Closed",
+   "actual": "save 200, close 200, listed under Closed",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 96,
+   "part": "J",
+   "what": "Deliver, enter EIR and close 7 more containers (2 returned from Terminal)",
+   "who": "rt.delivery",
+   "expected": "200 each; status closed",
+   "actual": {
+    "49": [
+     200,
+     200,
+     ""
+    ],
+    "50": [
+     200,
+     200,
+     ""
+    ],
+    "51": [
+     200,
+     200,
+     ""
+    ],
+    "54": [
+     200,
+     200,
+     ""
+    ],
+    "55": [
+     200,
+     200,
+     ""
+    ],
+    "56": [
+     200,
+     200,
+     ""
+    ],
+    "58": [
+     200,
+     200,
+     ""
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 97,
+   "part": "J",
+   "what": "Gate Security records Empty Gate-In and Empty Gate-Out to Port for RTCU1225004 (returned via terminal)",
+   "who": "rt.security",
+   "expected": "200 each",
+   "actual": [
+    200,
+    200
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 98,
+   "part": "J",
+   "what": "RTCU1225009 delivered but empty not returned, due date 20 Dec passed",
+   "who": "system",
+   "expected": "overdue alert",
+   "actual": "Empty container return overdue by 5 days: RTCU1225009 (RT1225 Bad Payer Traders) — empty return not yet recorded",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 99,
+   "part": "J",
+   "what": "Delivery report (analytics deliveries): 9 RT1225 rows; clearing fees total",
+   "who": "Owner",
+   "expected": "paper 450+450+380+260+380+300+300+250+380 = 3,150,000",
+   "actual": {
+    "rows": 9,
+    "total": 3150000.0
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  },
+  {
+   "n": 100,
+   "part": "J",
+   "what": "Delivery officer tries invoices and banks",
+   "who": "rt.delivery",
+   "expected": "refused 403",
+   "actual": [
+    403,
+    403
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:52 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

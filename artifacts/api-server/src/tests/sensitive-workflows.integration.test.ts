@@ -10,6 +10,8 @@ import {
   branchesTable,
   containersTable,
   clientsTable,
+  customsChargesTable,
+  shipmentsTable,
   expensePaymentsTable,
   invoiceAuditLogTable,
   invoicePaymentsTable,
@@ -216,6 +218,8 @@ beforeAll(async () => {
 afterAll(async () => {
   if (pricingInvoiceIds.length) await db.delete(invoicesTable).where(inArray(invoicesTable.id, pricingInvoiceIds));
   if (gateFixtureIds.length) await db.delete(containersTable).where(inArray(containersTable.id, gateFixtureIds));
+  // Shipment rows made for the fixture containers point at the client; remove them first.
+  if (pricingClientIds.length) await db.delete(shipmentsTable).where(inArray(shipmentsTable.clientId, pricingClientIds));
   if (pricingClientIds.length) await db.delete(clientsTable).where(inArray(clientsTable.id, pricingClientIds));
   if (collectionBankId || transferBankId) {
     await db.delete(bankTransfersTable).where(or(
@@ -246,6 +250,7 @@ afterAll(async () => {
     const testBranchIds = [branchAId, branchBId].filter(Boolean);
     // Broadcast invoice notifications have no target user or container to cascade.
     await db.delete(workflowNotificationsTable).where(inArray(workflowNotificationsTable.branchId, testBranchIds));
+    await db.delete(shipmentsTable).where(inArray(shipmentsTable.branchId, testBranchIds));
     await db.delete(branchesTable).where(inArray(branchesTable.id, testBranchIds));
   }
 });
@@ -304,17 +309,20 @@ describe("sensitive workflow integration", () => {
       .set("X-CSRF-Token", admin.csrf).send({})).status).toBe(404);
   });
 
+  // Owner decision Q2 (retest batch 1, 2026-12-25): the container's own price goes on the
+  // invoice; the client's agreed rate is used only for a container that has no price.
   it.each([
-    { rate: "90", subtotal: 180, vat: 13.5, total: 193.5 },
-    { rate: "0", subtotal: 0, vat: 0, total: 0 },
-    { rate: null, subtotal: 300, vat: 22.5, total: 322.5 },
-  ])("persists the same per-container pricing rule used by the preview: $rate", async ({ rate, subtotal, vat, total }) => {
+    { rate: "90", prices: ["100", "200"], amounts: [100, 200], subtotal: 300, vat: 22.5, total: 322.5 },
+    { rate: "0", prices: ["100", "200"], amounts: [100, 200], subtotal: 300, vat: 22.5, total: 322.5 },
+    { rate: null, prices: ["100", "200"], amounts: [100, 200], subtotal: 300, vat: 22.5, total: 322.5 },
+    { rate: "90", prices: ["0", "200"], amounts: [90, 200], subtotal: 290, vat: 21.75, total: 311.75 },
+  ])("persists the container-price-first pricing rule used by the preview: $rate $prices", async ({ rate, prices, amounts, subtotal, vat, total }) => {
     const [client] = await db.insert(clientsTable).values({
-      name: `Pricing QA ${suffix} ${rate}`, branchId: branchAId, agreedClearingRate: rate,
+      name: `Pricing QA ${suffix} ${rate} ${prices.join("-")}`, branchId: branchAId, agreedClearingRate: rate,
     }).returning();
     pricingClientIds.push(client.id);
-    const a = await gateFixture({ clientId: client.id, clearingCharges: "100" });
-    const b = await gateFixture({ clientId: client.id, clearingCharges: "200" });
+    const a = await gateFixture({ clientId: client.id, clearingCharges: prices[0] });
+    const b = await gateFixture({ clientId: client.id, clearingCharges: prices[1] });
     const response = await admin.agent.post("/api/invoices")
       .set("X-CSRF-Token", admin.csrf)
       .send({ containerIds: [a.id, b.id], vatRate: 7.5 });
@@ -322,7 +330,34 @@ describe("sensitive workflow integration", () => {
     expect(response.status).toBe(201);
     expect(response.body).toMatchObject({ status: "draft", subtotal, vatAmount: vat, total });
     expect(response.body.items.map((item: { amount: number }) => item.amount).sort((x: number, y: number) => x - y))
-      .toEqual(rate == null ? [100, 200] : [Number(rate), Number(rate)]);
+      .toEqual(amounts);
+  });
+
+  // Owner decision Q1 (retest batch 1): customs duty already paid is added as a separate
+  // reimbursable line with no VAT; VAT is charged on the fees only (retest steps 125/126).
+  it("adds paid customs duty as a no-VAT line and charges VAT on fees only", async () => {
+    const [client] = await db.insert(clientsTable).values({ name: `Duty QA ${suffix}`, branchId: branchAId }).returning();
+    pricingClientIds.push(client.id);
+    const a = await gateFixture({ clientId: client.id, clearingCharges: "450000" });
+    await db.insert(customsChargesTable).values({ containerId: a.id, branchId: branchAId, duty: "1200000", dutyPaid: "1200000" });
+    const withDuty = await admin.agent.post("/api/invoices").set("X-CSRF-Token", admin.csrf)
+      .send({ containerIds: [a.id], vatRate: 7.5 });
+    if (withDuty.status === 201) pricingInvoiceIds.push(withDuty.body.id);
+    expect(withDuty.status).toBe(201);
+    expect(withDuty.body).toMatchObject({ subtotal: 1650000, taxableSubtotal: 450000, exemptSubtotal: 1200000, vatAmount: 33750, total: 1683750, vatRate: 7.5 });
+    expect(withDuty.body.items.map((i: { amount: number; vatExempt: boolean }) => [i.amount, i.vatExempt])).toEqual([[450000, false], [1200000, true]]);
+
+    // Adding a taxable line keeps VAT at 7.5% of the fees only.
+    const added = await admin.agent.post(`/api/invoices/${withDuty.body.id}/items`).set("X-CSRF-Token", admin.csrf)
+      .send({ description: "Extra handling", amount: 100000 });
+    expect(added.status).toBe(201);
+    expect(added.body).toMatchObject({ subtotal: 1750000, vatAmount: 41250, total: 1791250, vatRate: 7.5 });
+
+    const without = await admin.agent.post("/api/invoices").set("X-CSRF-Token", admin.csrf)
+      .send({ containerIds: [a.id], vatRate: 7.5, includeDuty: false });
+    if (without.status === 201) pricingInvoiceIds.push(without.body.id);
+    expect(without.status).toBe(201);
+    expect(without.body).toMatchObject({ subtotal: 450000, vatAmount: 33750, total: 483750 });
   });
 
   it("keeps finance routes denied without blocking unrelated staff routes", async () => {

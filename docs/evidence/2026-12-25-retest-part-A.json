@@ -1,0 +1,154 @@
+{
+ "part": "A",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 1,
+   "part": "A",
+   "what": "Health check and Owner sign-in",
+   "who": "Owner",
+   "expected": "health 200; owner signs in as super_admin",
+   "actual": "health 200; me 200 role super_admin",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:19 WAT"
+  },
+  {
+   "n": 2,
+   "part": "A",
+   "what": "Write down record counts",
+   "who": "Owner",
+   "expected": "all lists open (200)",
+   "actual": {
+    "/branches": [
+     200,
+     5
+    ],
+    "/users": [
+     200,
+     25
+    ],
+    "/banks": [
+     200,
+     7
+    ],
+    "/clients": [
+     200,
+     10
+    ],
+    "/containers?limit=1000": [
+     200,
+     29
+    ],
+    "/invoices?limit=1000": [
+     200,
+     19
+    ],
+    "/credit-notes": [
+     200,
+     7
+    ],
+    "/overhead-expenses": [
+     200,
+     10
+    ],
+    "/payment-schedules": [
+     200,
+     19
+    ],
+    "/banks/transfers": [
+     200,
+     6
+    ],
+    "/duty-payments": [
+     200,
+     29
+    ],
+    "/approvals": [
+     200,
+     6
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:19 WAT"
+  },
+  {
+   "n": 3,
+   "part": "A",
+   "what": "Write down every bank balance",
+   "who": "Owner",
+   "expected": "bank list with balances",
+   "actual": {
+    "2": [
+     "chris Bank",
+     null,
+     1
+    ],
+    "3": [
+     "E2E-20260901 Lagos Test Bank",
+     null,
+     2
+    ],
+    "4": [
+     "E2E-20260903 Lagos Transfer Destination",
+     null,
+     2
+    ],
+    "7": [
+     "FULLTEST-20261221 Bank One",
+     null,
+     2
+    ],
+    "8": [
+     "FULLTEST-20261221 Bank Two",
+     null,
+     2
+    ],
+    "5": [
+     "STEP12 TEST ONLY Bank 20261014",
+     null,
+     2
+    ],
+    "6": [
+     "STEP12 TEST ONLY second bank20261014",
+     null,
+     2
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:19 WAT"
+  },
+  {
+   "n": 4,
+   "part": "A",
+   "what": "Write down accounting book totals",
+   "who": "Owner",
+   "expected": "trial balance opens, debit = credit",
+   "actual": {},
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 21:19 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11
+ }
+}

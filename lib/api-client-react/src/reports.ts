@@ -64,6 +64,9 @@ export type VatSummaryInvoice = {
   vatAmount: number;
   total: number;
   createdAt: string;
+  /** Retest batch 1: reimbursable no-VAT lines and the taxable part. */
+  exemptAmount?: number;
+  taxableAmount?: number;
 };
 
 export type VatSummaryResponse = {
@@ -71,7 +74,7 @@ export type VatSummaryResponse = {
   creditNotes?: Array<{ id: number; creditNoteNumber: string; invoiceNumber: string; clientName: string | null; amount: number; netAmount: number; vatAmount: number; createdAt: string }>;
   period: { from: string | null; to: string | null };
   invoices: VatSummaryInvoice[];
-  totals: { totalSubtotal: number; totalVat: number; totalInvoiced: number };
+  totals: { totalSubtotal: number; totalVat: number; totalInvoiced: number; totalExempt?: number; totalTaxable?: number };
 };
 
 export type AgingRow = {

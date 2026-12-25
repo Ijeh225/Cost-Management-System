@@ -20,6 +20,9 @@ export default function VatSummaryPrint() {
   const invoices = data?.invoices ?? [];
   const creditNotes = data?.creditNotes ?? [];
 
+  // Retest batch 1: reimbursable "no VAT" lines (customs duty) are outside VAT.
+  const taxableOf = (inv: { subtotal: number; taxableAmount?: number }) => Number(inv.taxableAmount ?? inv.subtotal ?? 0);
+
   const quarterlyBreakdown = useMemo(() => {
     const map: Record<string, { label: string; vatCollected: number; taxableAmount: number; count: number }> = {};
     for (const inv of invoices) {
@@ -28,7 +31,7 @@ export default function VatSummaryPrint() {
       const key = `Q${q} ${d.getUTCFullYear()}`;
       if (!map[key]) map[key] = { label: key, vatCollected: 0, taxableAmount: 0, count: 0 };
       map[key].vatCollected += inv.vatAmount;
-      map[key].taxableAmount += inv.subtotal;
+      map[key].taxableAmount += taxableOf(inv);
       map[key].count++;
     }
     for (const note of creditNotes) {
@@ -69,9 +72,11 @@ export default function VatSummaryPrint() {
   // Fix 31: show the rate on invoices that carry VAT, not an average that mixes in untaxed invoices.
   const taxed = invoices.filter(inv => Number(inv.vatAmount ?? 0) > 0);
   const untaxedCount = invoices.length - taxed.length;
-  const taxedSubtotal = taxed.reduce((sum, inv) => sum + Number(inv.subtotal ?? 0), 0);
+  const taxedSubtotal = taxed.reduce((sum, inv) => sum + taxableOf(inv), 0);
   const taxedVat = taxed.reduce((sum, inv) => sum + Number(inv.vatAmount ?? 0), 0);
-  const vatRate = taxedSubtotal > 0 && taxedVat > 0 ? ((taxedVat / taxedSubtotal) * 100).toFixed(1) : null;
+  const vatRate = taxedSubtotal > 0 && taxedVat > 0 ? String(Number(((taxedVat / taxedSubtotal) * 100).toFixed(2))) : null;
+  const taxableTurnover = totals.totalTaxable ?? totals.totalSubtotal;
+  const outsideVat = totals.totalExempt ?? 0;
 
   return (
     <>
@@ -169,8 +174,14 @@ export default function VatSummaryPrint() {
             <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
               <div style={{ background: "#fff", borderRadius: 6, border: "1px solid #bfdbfe", padding: "8px 14px", minWidth: 140 }}>
                 <div style={{ fontSize: 10, textTransform: "uppercase", color: "#94a3b8", letterSpacing: "0.8px", marginBottom: 4 }}>Taxable Turnover</div>
-                <div style={{ fontSize: 15, fontWeight: 800, fontFamily: "monospace", color: "#1e293b" }}>{fmt(totals.totalSubtotal)}</div>
+                <div style={{ fontSize: 15, fontWeight: 800, fontFamily: "monospace", color: "#1e293b" }}>{fmt(taxableTurnover)}</div>
               </div>
+              {outsideVat > 0 && (
+                <div style={{ background: "#fff", borderRadius: 6, border: "1px solid #bfdbfe", padding: "8px 14px", minWidth: 140 }}>
+                  <div style={{ fontSize: 10, textTransform: "uppercase", color: "#94a3b8", letterSpacing: "0.8px", marginBottom: 4 }}>Outside VAT (reimbursable duty)</div>
+                  <div style={{ fontSize: 15, fontWeight: 800, fontFamily: "monospace", color: "#1e293b" }}>{fmt(outsideVat)}</div>
+                </div>
+              )}
               <div style={{ background: "#fff", borderRadius: 6, border: "1px solid #bfdbfe", padding: "8px 14px", minWidth: 140 }}>
                 <div style={{ fontSize: 10, textTransform: "uppercase", color: "#94a3b8", letterSpacing: "0.8px", marginBottom: 4 }}>Invoice VAT less Credit Notes</div>
                 <div style={{ fontSize: 15, fontWeight: 800, fontFamily: "monospace", color: "#1d4ed8" }}>{fmt(totals.totalVat)}</div>
@@ -209,7 +220,7 @@ export default function VatSummaryPrint() {
                 <tr>
                   <td style={{ fontWeight: 700, color: "#475569" }}>TOTAL</td>
                   <td className="right">{invoices.length}</td>
-                  <td className="right">{fmt(totals.totalSubtotal)}</td>
+                  <td className="right">{fmt(taxableTurnover)}</td>
                   <td className="right" style={{ color: "#1d4ed8" }}>{fmt(totals.totalVat)}</td>
                 </tr>
               </tfoot>

@@ -1,7 +1,16 @@
-// Match invoice creation: a configured client rate applies to every container,
-// including an explicit zero rate. Only an unset rate falls back to the job.
+// Match invoice creation (retest batch 1, owner decision Q2): the container's own
+// price goes on the invoice; the client's agreed rate is used only when the
+// container has no price.
 export function invoiceItemAmount(clearingCharges: string | number | null | undefined, agreedRate: number | null | undefined): number {
-  return agreedRate != null ? agreedRate : Number(clearingCharges ?? 0);
+  const price = Number(clearingCharges ?? 0);
+  if (Number.isFinite(price) && price > 0) return price;
+  return agreedRate != null ? agreedRate : 0;
+}
+
+export function invoicePriceSource(clearingCharges: string | number | null | undefined, agreedRate: number | null | undefined): string {
+  const price = Number(clearingCharges ?? 0);
+  if (Number.isFinite(price) && price > 0) return "container price";
+  return agreedRate != null ? "client agreed rate (no container price)" : "no price set";
 }
 
 export function invoicePreview(amounts: number[], vatRate: number) {

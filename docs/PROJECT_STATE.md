@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 16:08 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `8553ac3` (Stage 6, PR 14, 2026-12-24).
+- Running version: `98258bb` (Stage 7, PR 15, 2026-12-25).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,111 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 7 screen fixes (7.1, 7.2, 7.4, 7.5) built and checks pass. Waiting for owner's yes to go live. Open: ₦1 TEST transfer 6. Fix list: 47 items.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner accepted all answers and approved batch-by-batch building and going live (2026-12-26 00:27 WAT). Batch 1 (invoice VAT and price) built and tested, going live. Running version still `98258bb`; no code changed since.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 00:40 WAT - Batch 1 built (invoice VAT and price)
+- Batch 1 built (invoice VAT and price; RT-36, 37, 38, 43, 44). Each invoice line can be marked 'no VAT' (new column invoice_items.vat_exempt, plus invoices.vat_rate keeping the chosen rate; startup migration invoice_line_vat_exempt_v1 adds both safely, old lines count as taxable). New invoices add customs duty already paid as a separate 'reimbursable, no VAT' line (owner Q1; 'Add customs duty paid' tick on the Create Invoice box, on by default). VAT is worked out on taxable lines only; the invoice page, print and VAT rate show the true rate (7.5%) with 'Fees (VAT applies)' and 'Reimbursable (no VAT)'. The container price goes on the invoice; the agreed rate is used only when a container has no price (owner Q2). VAT summary and quarterly VAT reports keep no-VAT lines out of taxable turnover. Accounting: when no per-line codes are chosen, a 'no VAT' line takes the approved exempt code. Edit Line Item now loads the chosen line's values and has a 'No VAT on this line' tick. Tests: new invoice-vat.test.ts (5) and a duty-line integration test; the old price-rule integration test updated to the owner's new rule; two test tidy-up fixes (shipments) and the accounting test table gets the new column. Unit 519 passed / 3 skipped; integration 181 passed, 0 failed (local test database); typecheck and build pass. Not live yet.
+- Next action: Put Batch 1 live (merge to master), then retest steps 125, 126, 128, 138, 142 live.
+
+## 2026-12-26 00:27 WAT - Owner decisions Q1-Q6; batch work approved
+- Owner accepted Q1-Q6 as recommended (duty auto-added as a no-VAT line; container price goes on the invoice; refuse repeated customer names in a branch; Accounts Officer may pay container costs and add deposits but not reverse payments; only the Owner unlocks approved costs; reimbursable duty goes to recoverable disbursements in the books) and gave a standing yes to build, check, put live and retest each batch in turn. Starting Batch 1.
+- Next action: Build Batch 1 (invoice VAT and price), run checks, put live, retest steps 125, 126, 128, 138, 142.
+
+## 2026-12-25 23:50 WAT - Batch fix plan from the retest
+- Owner asked for the section-4 faults to be planned so they are done batch by batch. Code checked (read only, no change). Batch plan written: `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` - Batch 1 invoice VAT and price; 2 repeated references and names; 3 who can do what; 4 uploads; 5 cost sections, timeline, small server fixes; 6 accounting book rules; 7 posting screen (fix 28, then rerun Part M on screen); 8 small notes the owner picks. 6 owner questions (Q1-Q6) with recommendations. RT-55 closed as BY DESIGN (owner decision D2: Terminal Managers see prices). RT-54 is an owner task (company details).
+- Next action: Owner answers Q1 and Q2 and says yes to Batch 1 (invoice VAT and price); then build, check, go live (with owner yes), retest, and move to Batch 2.
+
+## 2026-12-25 23:18 WAT - Real-life retest Parts P done
+- Part P: record counts compared with the start (only test records added); 12 test users and 2 test branches switched off (nothing deleted); final report written (docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md). Whole retest: 180 steps, 123 PASS, 29 FAIL, 28 NOTE. All money the app could record matches the hand workings; the trial balance matches on all 28 accounts.
+- Running totals so far: 123 PASS, 29 FAIL, 28 NOTE (180 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Owner reads the final report and fix list, then chooses which faults to fix first (each fix needs the owner's yes).
+
+## 2026-12-25 23:16 WAT - Real-life retest Parts O done
+- Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue.
+- Running totals so far: 121 PASS, 29 FAIL, 27 NOTE (177 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part P (finish: compare with baseline, turn off test users and test branches, final report), without stopping.
+
+## 2026-12-25 23:14 WAT - Real-life retest Parts N done
+- Part N: All 32 report, print, accounting and desk pages opened without errors. Client statement, delivery report, aging and cash flow agree with the work done and with the real bank balances. Notes: cash flow labels a reversal as 'transfer', P&L mixes budgeted cost with actual revenue, prints still say company details not set.
+- Running totals so far: 116 PASS, 27 FAIL, 27 NOTE (170 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part O (access checks, price hiding, turned-off user, phone size), then P (finish), without stopping.
+
+## 2026-12-25 23:10 WAT - Real-life retest Parts M done
+- Part M: Accounts Officer prepared and the second accountant posted 50+ items (capital, transfers, deposits, receipts, 5 invoices with per-line tax codes, 11 duty payments incl. reversal, shipping/terminal costs, overheads, schedule payments) plus a manual accrual and a reversed journal. Two-person rule and return-for-correction work. Trial balance for 25 Dec matches paper on all 28 accounts and balances (42,597,250). Faults: no posting screen (known fix 28); invoice D adjusted before posting can never be posted; delivery/operations container costs cannot be posted; no way to add bank lines; duty billed sits in income.
+- Running totals so far: 111 PASS, 27 FAIL, 24 NOTE (162 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part N (every report and print), then O and P, without stopping.
+
+## 2026-12-25 23:04 WAT - Real-life retest Parts L done
+- Part L: Invoices for all 4 customers. A paid from wallet + bank; B part-paid with a bounced payment reversed; C overpaid (app refused, split by hand into invoice + 55,000 wallet credit); D got a credit note, part-paid and was written off; a draft was deleted; receivables and aging match paper (4,134,250 owed; Operating bank 4,999,500). Faults: VAT charged on reimbursable duty (no 'no VAT' line) so prints show 2.0%/2.6% and the VAT report is wrong; invoice silently uses customer rate over container price; Branch Admin lacks Apply Deposit/Credit Note buttons; repeated payment reference accepted.
+- Running totals so far: 99 PASS, 24 FAIL, 21 NOTE (144 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part M (accounting books: source review posting, manual journal, reversal, trial balance, GL, MA, BS against paper, tax, statement of affairs), then N onwards, without stopping.
+
+## 2026-12-25 22:57 WAT - Real-life retest Parts K done
+- Part K: Desk users entered section costs line by line; approve, reject with reason, correct and resubmit all worked; container 48 total 1,438,000 matches paper. Branch Admin paid container costs (Accounts Officer could not); payment schedules (approve, part-approve, reject, part and full pay, overdue) and overhead expenses (pay, part pay, top-up, schedule) all correct; banks match paper (Operating 1,522,000, Petty 85,000). Faults: Branch Admin cannot enter costs; empty sections can be submitted and approved; Accounts cannot pay container costs; repeated payment reference accepted; repeated category name gives Server error; Branch Admin is sent away from Container Payments, Overhead and Approvals screens.
+- Running totals so far: 89 PASS, 18 FAIL, 17 NOTE (124 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part L (invoices and money in: wallet, bank part-pay, overpay credit, credit note, write-off, multi-container invoice, VAT, prints, receivables), then M onwards, without stopping.
+
+## 2026-12-25 22:52 WAT - Real-life retest Parts J done
+- Part J: Delivery officer filled delivery details, could not close any job without the empty return date and container card (EIR) (screen and server both block it), then closed 8 jobs; Gate Security recorded empty gate-in/out; RTCU1225009 left with empty overdue and the 'overdue by 5 days' alert fired; delivery report total 3,150,000 matches paper; delivery user blocked from invoices and banks. No new faults.
+- Running totals so far: 76 PASS, 12 FAIL, 13 NOTE (101 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part K (container costs and approvals, container payments, payment schedules, overhead expenses), then L onwards, without stopping.
+
+## 2026-12-25 22:50 WAT - Real-life retest Parts I done
+- Part I: Accounts paid duty from the Duty Account (6,850,000 for 9 containers, one in two parts); Petty Cash refused for lack of money; reversal and re-pay worked and the bank came back to 150,000, matching paper. Transire, DO, TDO and Pull-out desks released all 9; wrong desks and out-of-order steps were refused. Terminal Manager and Gate Security took all 9 to Delivery with gate-in, examination (RTCU1225005 held, then released), final release and gate-out. Faults: duty reference reused on another container was accepted; Timeline tab shows almost nothing (Audit Trail has it all). Notes: no Hold button, My Tasks empty, negative-profit alerts count duty as cost.
+- Running totals so far: 68 PASS, 12 FAIL, 13 NOTE (93 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part J (delivery, empty return with EIR, delivery report), then K onwards, without stopping.
+
+## 2026-12-25 22:41 WAT - Real-life retest Parts H done
+- Part H: Documentation Officer saved progress without PAAR (job stayed), then entered PAAR, release date and duty for 9 containers (all moved to duty payment, total duty 6,850,000); idle container left; PDF and photo uploaded to the Documents tab. Note: desk user can open the full container page with a Create Invoice button (checked in Part O).
+- Running totals so far: 52 PASS, 10 FAIL, 7 NOTE (69 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part I (duty payment and desk work), then J onwards, without stopping.
+
+## 2026-12-25 22:38 WAT - Real-life retest Parts G done
+- Part G: 10 containers in Lagos (5 typed by the Owner, 5 uploaded by the Branch Admin from Excel and CSV), all linked to customers, priced, and verified by the Branch Admin as Verification Officer; repeated container refused; edit, print and B/L search work. Faults: Branch Admin cannot add containers by hand; Excel upload skips both copies of a repeated row (a container was lost until re-uploaded); General-mode upload does not link containers to customers with matching names; uploaded containers get price 0 instead of the customer's rate. Workarounds used: rename duplicate customers, link and price containers by hand.
+- Running totals so far: 46 PASS, 10 FAIL, 6 NOTE (62 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part H (Documentation desk), then I onwards, without stopping.
+
+## 2026-12-25 21:58 WAT - Real-life retest Parts E, F done
+- Parts E-F: Lagos TEST book ready (opening balances verified, December open); accountants can open their pages; Apapa branch cannot get a book (same blocker as step 12). 4 customers with agreed rates created by the Branch Admin; wallet deposits and repeated-reference refusal correct; wallet A 2,000,000 and Operating bank 5,050,000 match paper. Faults: same customer name accepted twice; bulk Excel upload created a repeated row (says 0 duplicates). Notes: bulk template has no rate column; new banks have no sub-accounts in the chart yet.
+- Running totals so far: 34 PASS, 6 FAIL, 5 NOTE (45 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part G (containers in), then H onwards, without stopping.
+
+## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D done
+- Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances.
+- Running totals so far: 22 PASS, 3 FAIL, 3 NOTE (28 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part E (accounting start) then F onwards, without stopping.
+
+## 2026-12-25 21:16 WAT - Real-life full retest planned (not started)
+- **Owner:** "Yes, do a full retest first" (tidy-up comes last, before launch). The retest must be detailed, like real work: users for every department, customers and wallets, money in, containers uploaded and taken through every desk, every feature used. **"Everything should always be documented."**
+- Plan written: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md` (16 parts A-P, about 184 steps; new test branch `RT1225 Apapa`, 11 staff users, 3 banks, 4 customer stories, about 12 containers; documentation rules for every step).
+- Email, WhatsApp, AI stay on hold. Creating users/jobs sends no email; the owner's daily alert emails may mention test jobs.
+- Next action: owner yes to the plan (new test branch; note faults and continue), then Part A.
+
+## 2026-12-25 21:11 WAT - Stage 8 step 1 ON HOLD; step 2 (test-data tidy-up) checked
+- **Owner decision:** leave email and WhatsApp for now; put step 1 (email/WhatsApp/AI) on hold and move to the next phase. AI test question not run.
+- Step 2 check (read-only; counts in `docs/evidence/2026-12-25-stage8-test-data-counts.json`): 5 branches, 25 users, 7 banks, 10 clients, ~29 containers, 19 invoices, 19 payment schedules, 10 overhead expenses, 6 bank transfers, 7 credit notes, plus deposits, duty payments and accounting test entries. All TEST.
+- Finding: the app has almost no delete buttons for money records (on purpose: money history must not vanish). Only invoices have a delete. So a real tidy-up cannot be done screen by screen; it needs a planned clean start of the database (backup first, keep the owner account and settings, remove test records), which cannot be undone.
+- Finding: step 3 (full 91-step retest) will create new test data again.
+- Proposal: swap the order: run step 3 (full retest) first, then do the tidy-up once, right before launch (backup, clean start, then real opening balances).
+- Next action: owner decision on the order.
+
+## 2026-12-25 19:12 WAT - Stage 8 step 1 checked (email, WhatsApp, AI); read-only
+- **Owner:** "Proceed". Nothing changed, nothing sent. Evidence `docs/evidence/2026-12-25-stage8-step1-check.json` (names only; no secret values).
+- **Email (Resend): set up and sending.** Key and sender (no-reply@donclimaxmanagementapp.com) are on Railway. Daily alert emails "Clearing delays", "Inactive jobs" and "Financial exceptions" were accepted by Resend today at 09:00 WAT (the app records the time only when the send succeeds). Owner to confirm they arrived (check spam too).
+- **AI (OpenAI): connected.** Status says model connected, read-only, actions need confirmation, Super Admin only, ₦100,000 monthly budget. Note: cost-per-million prices are 0, so the budget tracker cannot count spending yet. Real test = one question (tiny cost) with owner yes.
+- **WhatsApp (Meta): not set up.** No Meta access token, phone number ID or message templates on Railway. Also Head Office branch "WhatsApp Sender" is "own", which the app refuses (only the head-office number works); other branches are fine. Needs the owner's Meta WhatsApp Business account, or a decision to leave WhatsApp until after launch.
+- Next action: owner confirms the 09:00 emails; yes for one AI test question; decision on WhatsApp.
+
+## 2026-12-25 17:06 WAT - Stage 7 live (PR 15, merge 98258bb) and live check PASS
+- Owner: "Yes, put Stage 7 live and check the screens". PR 15 merged (`98258bb`); Railway SUCCESS. Running version is now `98258bb`.
+- Live check (look only; evidence `docs/evidence/2026-12-25-stage7-live-check.json`):
+  - 7.1 PASS: Branch Comparison cards each on one line, "-₦15,935,043.00" keeps its sign, no overflow.
+  - 7.2 PASS: axis labels -₦150K, ₦0, ₦150K, ₦300K, ₦450K.
+  - 7.4 PASS: no Save button on General; Save still shows on Container Aging.
+  - 7.5 PASS: declarations at most 2 lines (full text on hover); tallest row 123 px (was 161; rest is the status badges).
+- Stages 1-7 of the fix plan are done. Next action: Stage 8 check (see FIX_PLAN_2026-12-22.md). Still open: ₦1 TEST transfer 6, company details, broken orval codegen, email/WhatsApp/AI tests, test-data tidy-up, full retest.
 
 ## 2026-12-25 16:08 WAT - Stage 7 fixes built (screen only, not live)
 - **Owner:** "Yes, make the 4 Stage 7 fixes".

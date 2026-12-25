@@ -1,0 +1,232 @@
+{
+ "part": "F",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 36,
+   "part": "F",
+   "what": "Branch Admin creates 4 customers with agreed rates (Steady 450k, Bank Payer 380k, Over Payer 300k, Bad Payer 250k)",
+   "who": "rt.badmin",
+   "expected": "201 each, Lagos, rates saved",
+   "actual": {
+    "RT1225 Steady Importers Ltd": [
+     14,
+     450000
+    ],
+    "RT1225 Bank Payer Foods Ltd": [
+     15,
+     380000
+    ],
+    "RT1225 Over Payer Pharma Ltd": [
+     16,
+     300000
+    ],
+    "RT1225 Bad Payer Traders": [
+     17,
+     250000
+    ]
+   },
+   "result": "PASS",
+   "ids": {
+    "clients": [
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 37,
+   "part": "F",
+   "what": "Add Client button now opens a menu (single form, bulk Excel, template)",
+   "who": "rt.badmin",
+   "expected": "form opens",
+   "actual": "Menu: Add New Client / Bulk Upload Excel / Download Template; form opens from the first choice",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 38,
+   "part": "F",
+   "what": "Create a second customer with exactly the same name 'RT1225 Steady Importers Ltd'",
+   "who": "rt.badmin",
+   "expected": "refused or warned (two customers with one name cause mix-ups)",
+   "actual": {
+    "http": 201,
+    "id": 18
+   },
+   "result": "FAIL",
+   "ids": {
+    "client": 18
+   },
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 39,
+   "part": "F",
+   "what": "Edit customer A's phone on the client page (inline edit) and reload",
+   "who": "rt.badmin",
+   "expected": "saved and kept",
+   "actual": {
+    "http": 200,
+    "phone": "+2348000012299",
+    "kept": true
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 40,
+   "part": "F",
+   "what": "Wallet deposits: A 1,500,000 + 500,000 by transfer into Operating; C 200,000",
+   "who": "rt.badmin",
+   "expected": "201 each; bank goes up",
+   "actual": [
+    [
+     "RT1225-DEP-A1",
+     201
+    ],
+    [
+     "RT1225-DEP-A2",
+     201
+    ],
+    [
+     "RT1225-DEP-C1",
+     201
+    ]
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 41,
+   "part": "F",
+   "what": "Deposit again with reference RT1225-DEP-A1",
+   "who": "rt.badmin",
+   "expected": "refused",
+   "actual": "{\"error\":\"A deposit with reference \\\"RT1225-DEP-A1\\\" already exists in this branch.\",\"code\":\"DUPLICATE_DEPOSIT_REFERENCE\"}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 42,
+   "part": "F",
+   "what": "Wallet figures by hand: A deposited 2,000,000, unused 2,000,000, owes 0; C 200,000; B and D 0",
+   "who": "Owner",
+   "expected": "match",
+   "actual": {
+    "14": [
+     2000000,
+     2000000,
+     0,
+     2000000
+    ],
+    "15": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "16": [
+     200000,
+     200000,
+     0,
+     200000
+    ],
+    "17": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 43,
+   "part": "F",
+   "what": "Operating bank after deposits = 2,850,000 + 2,200,000",
+   "who": "Owner",
+   "expected": "5,050,000",
+   "actual": 5050000,
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 44,
+   "part": "F",
+   "what": "Bulk upload customers from Excel (2 new rows, 1 repeated row, 1 row with no name)",
+   "who": "rt.badmin",
+   "expected": "2 created, repeated row skipped, no-name row refused",
+   "actual": {
+    "upload": "{\"created\":3,\"duplicates\":[],\"errors\":[]}",
+    "created": [
+     [
+      21,
+      "RT1225 Bulk Client One Ltd"
+     ],
+     [
+      20,
+      "RT1225 Bulk Client Two Ltd"
+     ],
+     [
+      19,
+      "RT1225 Bulk Client One Ltd"
+     ]
+    ]
+   },
+   "result": "FAIL",
+   "ids": {
+    "clients": [
+     21,
+     20,
+     19
+    ]
+   },
+   "at": "2026-12-25 21:57 WAT"
+  },
+  {
+   "n": 45,
+   "part": "F",
+   "what": "Bulk upload template has a column for the agreed clearing rate",
+   "who": "rt.badmin",
+   "expected": "rate column",
+   "actual": "Template columns: CLIENT NAME, CONTACT PERSON, EMAIL, PHONE, ADDRESS, NOTES (no rate)",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 21:57 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17
+ }
+}

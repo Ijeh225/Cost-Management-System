@@ -1,0 +1,284 @@
+{
+ "part": "G",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 46,
+   "part": "G",
+   "what": "Branch Admin looks for 'Add Container' on the Containers page",
+   "who": "rt.badmin",
+   "expected": "Branch manager can register a container by hand",
+   "actual": "No Add Container button: only Owner/Admin (isAdmin) can add by hand; Branch Admin can only upload, and only after the Owner turns on 'can upload'",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 47,
+   "part": "G",
+   "what": "Branch Admin opens Upload Data from the sidebar",
+   "who": "rt.badmin",
+   "expected": "page opens",
+   "actual": "Sidebar shows Upload Data but the page sends the Branch Admin back to the dashboard until the Owner turns on 'can upload' on the user; after turning it on, the page opens",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 48,
+   "part": "G",
+   "what": "Owner adds 5 containers by hand in Lagos; choosing the customer fills the price from the agreed rate; one price typed over (260,000)",
+   "who": "Owner",
+   "expected": "201 each; price = customer rate unless typed",
+   "actual": {
+    "RTCU1225001": [
+     48,
+     "450000",
+     450000
+    ],
+    "RTCU1225002": [
+     49,
+     "450000",
+     450000
+    ],
+    "RTCU1225003": [
+     50,
+     "380000",
+     380000
+    ],
+    "RTCU1225004": [
+     51,
+     "250000",
+     260000
+    ],
+    "RTCU1225010": [
+     52,
+     "450000",
+     450000
+    ]
+   },
+   "result": "PASS",
+   "ids": {
+    "containers": [
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   },
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 49,
+   "part": "G",
+   "what": "Two containers on one bill of lading (RTBL1225A: RTCU1225001 + 002)",
+   "who": "Owner",
+   "expected": "both saved under one B/L",
+   "actual": "Both created, same B/L, same shipment",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 50,
+   "part": "G",
+   "what": "Add a container number that already exists under the same B/L",
+   "who": "Owner",
+   "expected": "refused",
+   "actual": [
+    409,
+    "{'error': 'This container already exists under this B/L. Open the existing visit instead.'}"
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 51,
+   "part": "G",
+   "what": "Excel upload, Customer-Linked mode (client B): 2 new, 1 repeated row, 1 existing container, 1 row with no container number",
+   "who": "rt.badmin",
+   "expected": "2 new created; repeat, existing and bad rows skipped",
+   "actual": {
+    "preview": "row1 and row3 both marked 'Duplicate in file'; existing and no-number rows skipped",
+    "result": "{\"created\":1,\"duplicates\":[],\"errors\":[]}"
+   },
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 52,
+   "part": "G",
+   "what": "Re-upload the lost container RTCU1225005 on its own",
+   "who": "rt.badmin",
+   "expected": "created",
+   "actual": "created (container 58)",
+   "result": "PASS",
+   "ids": {
+    "container": 58
+   },
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 53,
+   "part": "G",
+   "what": "CSV upload, General mode (customers by name): 3 containers for Over Payer and Bad Payer",
+   "who": "rt.badmin",
+   "expected": "3 created and linked to the named customers",
+   "actual": {
+    "result": "{\"created\":3,\"duplicates\":[],\"errors\":[]}",
+    "linked": "No: clientId empty although the names match existing customers exactly"
+   },
+   "result": "FAIL",
+   "ids": {
+    "containers": [
+     55,
+     56,
+     57
+    ]
+   },
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 54,
+   "part": "G",
+   "what": "Uploaded containers take the customer's agreed rate",
+   "who": "rt.badmin",
+   "expected": "price = agreed rate (as in the hand form, fix 20)",
+   "actual": "All uploaded containers saved with price 0 (Customer-Linked mode too); each had to be edited by hand",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 55,
+   "part": "G",
+   "what": "Owner links an uploaded container to its customer (Link to Client); the other container on the same B/L follows",
+   "who": "Owner",
+   "expected": "linked",
+   "actual": "{\"ui\": \"200 updatedContainers 2 (55+56)\", \"57\": \"linked 200\"}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 56,
+   "part": "G",
+   "what": "Edit Details: change price and vessel; reload",
+   "who": "Owner",
+   "expected": "saved and kept",
+   "actual": "container 54 price 380,000, vessel 'V. 12A' kept after reload",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 57,
+   "part": "G",
+   "what": "Fix remaining upload prices (56 300k, 57 250k, 58 380k)",
+   "who": "Owner",
+   "expected": "200",
+   "actual": {
+    "56": 200,
+    "57": 200,
+    "58": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 58,
+   "part": "G",
+   "what": "Documentation user tries to verify a container",
+   "who": "rt.docs",
+   "expected": "refused (only Verification Officer)",
+   "actual": [
+    403,
+    "{'error': 'Only an assigned Verification Officer (christian ifeanyi, RT1225 Branch Admin Lagos) can verify this container.'}"
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 59,
+   "part": "G",
+   "what": "Verification Officer (Branch Admin) verifies all 10 containers (one on screen with 'Verify Container')",
+   "who": "rt.badmin",
+   "expected": "each moves to Registered",
+   "actual": {
+    "49": "registered",
+    "50": "registered",
+    "51": "registered",
+    "52": "registered",
+    "54": "registered",
+    "55": "registered",
+    "56": "registered",
+    "57": "registered",
+    "58": "registered",
+    "48": "200 (screen)"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 60,
+   "part": "G",
+   "what": "Container print page",
+   "who": "Owner",
+   "expected": "prints details",
+   "actual": "Prints; header says 'Your company name - Company details are not set' (owner still to type company details)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  },
+  {
+   "n": 61,
+   "part": "G",
+   "what": "Search containers by B/L on the list",
+   "who": "Owner",
+   "expected": "finds the B/L's containers",
+   "actual": "RTBL1225A -> RTCU1225001, 002 (and 010 on RTBL1225A2)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:38 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

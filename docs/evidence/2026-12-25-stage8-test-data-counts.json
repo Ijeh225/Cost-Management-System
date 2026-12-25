@@ -1,0 +1,13 @@
+{
+ "/branches": 5,
+ "/users": 25,
+ "/banks": 7,
+ "/clients": 10,
+ "/containers": "20 (containers)",
+ "/invoices": 19,
+ "/payment-schedules": "19 (schedules)",
+ "/overhead-expenses": "10 (expenses)",
+ "/banks/transfers": 6,
+ "/duty-payments": "29 (rows)",
+ "/credit-notes": 7
+}

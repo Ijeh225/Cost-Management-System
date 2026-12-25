@@ -1,5 +1,44 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 23:18 WAT - Real-life retest Parts P
+- Part P: record counts compared with the start (only test records added); 12 test users and 2 test branches switched off (nothing deleted); final report written (docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md). Whole retest: 180 steps, 123 PASS, 29 FAIL, 28 NOTE. All money the app could record matches the hand workings; the trial balance matches on all 28 accounts. Evidence: docs/evidence/2026-12-25-retest-part-{P}.json
+
+## 2026-12-25 23:16 WAT - Real-life retest Parts O
+- Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue. Evidence: docs/evidence/2026-12-25-retest-part-{O}.json
+
+## 2026-12-25 23:14 WAT - Real-life retest Parts N
+- Part N: All 32 report, print, accounting and desk pages opened without errors. Client statement, delivery report, aging and cash flow agree with the work done and with the real bank balances. Notes: cash flow labels a reversal as 'transfer', P&L mixes budgeted cost with actual revenue, prints still say company details not set. Evidence: docs/evidence/2026-12-25-retest-part-{N}.json
+
+## 2026-12-25 23:10 WAT - Real-life retest Parts M
+- Part M: Accounts Officer prepared and the second accountant posted 50+ items (capital, transfers, deposits, receipts, 5 invoices with per-line tax codes, 11 duty payments incl. reversal, shipping/terminal costs, overheads, schedule payments) plus a manual accrual and a reversed journal. Two-person rule and return-for-correction work. Trial balance for 25 Dec matches paper on all 28 accounts and balances (42,597,250). Faults: no posting screen (known fix 28); invoice D adjusted before posting can never be posted; delivery/operations container costs cannot be posted; no way to add bank lines; duty billed sits in income. Evidence: docs/evidence/2026-12-25-retest-part-{M}.json
+
+## 2026-12-25 23:04 WAT - Real-life retest Parts L
+- Part L: Invoices for all 4 customers. A paid from wallet + bank; B part-paid with a bounced payment reversed; C overpaid (app refused, split by hand into invoice + 55,000 wallet credit); D got a credit note, part-paid and was written off; a draft was deleted; receivables and aging match paper (4,134,250 owed; Operating bank 4,999,500). Faults: VAT charged on reimbursable duty (no 'no VAT' line) so prints show 2.0%/2.6% and the VAT report is wrong; invoice silently uses customer rate over container price; Branch Admin lacks Apply Deposit/Credit Note buttons; repeated payment reference accepted. Evidence: docs/evidence/2026-12-25-retest-part-{L}.json
+
+## 2026-12-25 22:57 WAT - Real-life retest Parts K
+- Part K: Desk users entered section costs line by line; approve, reject with reason, correct and resubmit all worked; container 48 total 1,438,000 matches paper. Branch Admin paid container costs (Accounts Officer could not); payment schedules (approve, part-approve, reject, part and full pay, overdue) and overhead expenses (pay, part pay, top-up, schedule) all correct; banks match paper (Operating 1,522,000, Petty 85,000). Faults: Branch Admin cannot enter costs; empty sections can be submitted and approved; Accounts cannot pay container costs; repeated payment reference accepted; repeated category name gives Server error; Branch Admin is sent away from Container Payments, Overhead and Approvals screens. Evidence: docs/evidence/2026-12-25-retest-part-{K}.json
+
+## 2026-12-25 22:52 WAT - Real-life retest Parts J
+- Part J: Delivery officer filled delivery details, could not close any job without the empty return date and container card (EIR) (screen and server both block it), then closed 8 jobs; Gate Security recorded empty gate-in/out; RTCU1225009 left with empty overdue and the 'overdue by 5 days' alert fired; delivery report total 3,150,000 matches paper; delivery user blocked from invoices and banks. No new faults. Evidence: docs/evidence/2026-12-25-retest-part-{J}.json
+
+## 2026-12-25 22:50 WAT - Real-life retest Parts I
+- Part I: Accounts paid duty from the Duty Account (6,850,000 for 9 containers, one in two parts); Petty Cash refused for lack of money; reversal and re-pay worked and the bank came back to 150,000, matching paper. Transire, DO, TDO and Pull-out desks released all 9; wrong desks and out-of-order steps were refused. Terminal Manager and Gate Security took all 9 to Delivery with gate-in, examination (RTCU1225005 held, then released), final release and gate-out. Faults: duty reference reused on another container was accepted; Timeline tab shows almost nothing (Audit Trail has it all). Notes: no Hold button, My Tasks empty, negative-profit alerts count duty as cost. Evidence: docs/evidence/2026-12-25-retest-part-{I}.json
+
+## 2026-12-25 22:41 WAT - Real-life retest Parts H
+- Part H: Documentation Officer saved progress without PAAR (job stayed), then entered PAAR, release date and duty for 9 containers (all moved to duty payment, total duty 6,850,000); idle container left; PDF and photo uploaded to the Documents tab. Note: desk user can open the full container page with a Create Invoice button (checked in Part O). Evidence: docs/evidence/2026-12-25-retest-part-{H}.json
+
+## 2026-12-25 22:38 WAT - Real-life retest Parts G
+- Part G: 10 containers in Lagos (5 typed by the Owner, 5 uploaded by the Branch Admin from Excel and CSV), all linked to customers, priced, and verified by the Branch Admin as Verification Officer; repeated container refused; edit, print and B/L search work. Faults: Branch Admin cannot add containers by hand; Excel upload skips both copies of a repeated row (a container was lost until re-uploaded); General-mode upload does not link containers to customers with matching names; uploaded containers get price 0 instead of the customer's rate. Workarounds used: rename duplicate customers, link and price containers by hand. Evidence: docs/evidence/2026-12-25-retest-part-{G}.json
+
+## 2026-12-25 21:58 WAT - Real-life retest Parts E, F
+- Parts E-F: Lagos TEST book ready (opening balances verified, December open); accountants can open their pages; Apapa branch cannot get a book (same blocker as step 12). 4 customers with agreed rates created by the Branch Admin; wallet deposits and repeated-reference refusal correct; wallet A 2,000,000 and Operating bank 5,050,000 match paper. Faults: same customer name accepted twice; bulk Excel upload created a repeated row (says 0 duplicates). Notes: bulk template has no rate column; new banks have no sub-accounts in the chart yet. Evidence: docs/evidence/2026-12-25-retest-part-{E,F}.json
+
+## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D
+- Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances. Evidence: docs/evidence/2026-12-25-retest-part-{A,B,C,D}.json
+
+## 2026-12-25 17:06 WAT - Stage 7 live check (98258bb)
+- 7.1 sign stays with figure: PASS. 7.2 short axis labels: PASS. 7.4 no Save on General: PASS. 7.5 2-line declarations: PASS. Look only. Evidence: docs/evidence/2026-12-25-stage7-live-check.json
+
 ## 2026-12-24 18:38 WAT - Stage 6 live retest (8553ac3)
 - 6.1 overdue card = tab: PASS. 6.2 stuck count unique: PASS. 6.3 client wallet: PASS. 6.4 client rate auto-fill: PASS (dialog cancelled, nothing saved). Read-only. Evidence: docs/evidence/2026-12-24-stage6-live-retest.json
 

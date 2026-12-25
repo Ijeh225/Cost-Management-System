@@ -1,0 +1,106 @@
+{
+ "part": "E",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 29,
+   "part": "E",
+   "what": "Lagos opening balances: check the book is ready for new work",
+   "who": "Owner",
+   "expected": "opening balances verified; book ready",
+   "actual": "Version 1 verified (prepared by user 15, reviewed by user 16, 14 Oct 2026); ready=true; 28 accounts",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 30,
+   "part": "E",
+   "what": "Try opening balances for the new branch RT1225 Apapa",
+   "who": "Owner",
+   "expected": "branch can be set up in a book",
+   "actual": "400 'Branch is outside this book' (no way to add it, see step 12)",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 31,
+   "part": "E",
+   "what": "Accounting periods: December 2026 is open for the test week",
+   "who": "Owner",
+   "expected": "December open",
+   "actual": "Periods Oct, Nov, Dec 2026 all 'open'",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 32,
+   "part": "E",
+   "what": "Senior Accountant opens Opening Balances and Trial Balance; sees only the Lagos book scope",
+   "who": "rt.accounts2",
+   "expected": "pages open; book listed",
+   "actual": "Both pages open with the TEST book; no API errors",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 33,
+   "part": "E",
+   "what": "Accounts Officer can read book options; Documentation user is refused",
+   "who": "rt.accounts / rt.docs",
+   "expected": "accounts 200; docs 403",
+   "actual": "accounts 200 (Lagos only); docs 403",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 34,
+   "part": "E",
+   "what": "Accounting Access screen lists the new grants with reasons",
+   "who": "Owner",
+   "expected": "RT1225 grants visible with reason and giver",
+   "actual": "Screen opens, lists rights per person with reason and 'given by'",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  },
+  {
+   "n": 35,
+   "part": "E",
+   "what": "Chart of accounts has a place for each new bank",
+   "who": "Owner",
+   "expected": "each bank can map to a bank account in the book",
+   "actual": "Chart has 1010 'Bank accounts (one subaccount per bank)' and 1011 for an older test bank only; no sub-accounts for banks 9/10/11 yet. Checked again in Part M when posting.",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 21:33 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17
+ }
+}

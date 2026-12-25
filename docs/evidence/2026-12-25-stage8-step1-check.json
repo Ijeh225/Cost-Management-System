@@ -1,0 +1,165 @@
+{
+ "/ai-assistant/status": [
+  200,
+  {
+   "phase": "evaluation_monitoring_and_rollout",
+   "available": true,
+   "modelConnected": true,
+   "copilotMode": "natural_language_read_only_with_confirmed_actions",
+   "naturalLanguageRouting": {
+    "configured": true,
+    "provider": "OpenAI",
+    "configurationHint": null
+   },
+   "governance": {
+    "accessRoles": [
+     "admin",
+     "super_admin"
+    ],
+    "mode": "read_only",
+    "dataDomains": [
+     "dashboard",
+     "operations",
+     "documentation",
+     "containers",
+     "finance",
+     "banking",
+     "reports",
+     "notifications",
+     "documents"
+    ],
+    "monthlyBudgetNgn": 100000,
+    "auditRetentionDays": 365,
+    "actionPolicy": "human_confirmation_required",
+    "providerEnabled": true,
+    "rolloutStage": "super_admin_only",
+    "selectedAdminUserIds": [],
+    "providerInputCostPerMillionNgn": 0,
+    "providerOutputCostPerMillionNgn": 0
+   },
+   "canViewMonitoring": true,
+   "approvedToolCount": 30,
+   "safeguards": [
+    "Admin and Super Admin access only",
+    "Read-only answers with a small, confirmation-gated action set",
+    "No direct database access",
+    "Only approved, permission-scoped tools can read live data",
+    "Each permitted action is previewed, confirmation-gated, branch-scoped, and audited",
+    "Every tool result records its sources and audit event",
+    "Natural-language provider can be disabled immediately without affecting approved tools or reports",
+    "Rollout access, questions, feedback, and failures are monitored in the audit trail"
+   ]
+  }
+ ],
+ "/reports/subscriptions": [
+  200,
+  {
+   "subscriptions": []
+  }
+ ],
+ "/settings": [
+  200,
+  {
+   "aiAssistantGovernance": "{\"accessRoles\":[\"admin\",\"super_admin\"],\"mode\":\"read_only\",\"dataDomains\":[\"dashboard\",\"operations\",\"documentation\",\"containers\",\"finance\",\"banking\",\"reports\",\"notifications\",\"documents\"],\"monthlyBudgetNgn\":100000,\"auditRetentionDays\":365,\"actionPolicy\":\"human_confirmation_required\",\"providerEnabled\":true,\"rolloutStage\":\"super_admin_only\",\"selectedAdminUserIds\":[]}",
+   "aiProactiveBriefingPreferences": "{\"enabled\":false,\"daily\":true,\"weekly\":true}",
+   "notifyBeforeDueDays": "7",
+   "hide__customs__dutyPaid": "1",
+   "hide__customs__dutyNotPaid": "1",
+   "agingEmailEnabled": "true",
+   "emailAlertPreferences": {
+    "terminal_jobs": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "overdue_containers": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "berthing_watch": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "clearing_delays": {
+     "enabled": true,
+     "frequency": "daily",
+     "lastSentAt": "2026-12-25T08:00:33.741Z"
+    },
+    "inactive_jobs": {
+     "enabled": true,
+     "frequency": "daily",
+     "lastSentAt": "2026-12-25T08:00:33.741Z"
+    },
+    "documentation_delays": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "transire_delay": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "shipping_delay": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "terminal_delay": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "pullout_delay": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "exam_release_delay": {
+     "enabled": false,
+     "frequency": "daily"
+    },
+    "financial_exceptions": {
+     "enabled": true,
+     "frequency": "daily",
+     "lastSentAt": "2026-12-25T08:00:33.741Z"
+    }
+   }
+  }
+ ],
+ "branch_whatsapp": [
+  [
+   1,
+   "Don Climax (Head Office)",
+   "own",
+   true
+  ],
+  [
+   2,
+   "E2E-20260901-Lagos",
+   "head_office",
+   true
+  ],
+  [
+   3,
+   "E2E-20260901-Abuja",
+   "head_office",
+   true
+  ],
+  [
+   4,
+   "FULLTEST-20261221 Branch ",
+   "head_office",
+   false
+  ],
+  [
+   5,
+   "FULLTEST-20261221 Branch ",
+   "head_office",
+   false
+  ]
+ ],
+ "railway_variable_names_only": {
+  "RESEND_API_KEY": "set",
+  "RESEND_DEFAULT_FROM": "set (no-reply@donclimaxmanagementapp.com)",
+  "AI_ASSISTANT_OPENAI_API_KEY": "set",
+  "META_WHATSAPP_ACCESS_TOKEN": "missing",
+  "META_WHATSAPP_PHONE_NUMBER_ID": "missing",
+  "META_WHATSAPP_TEMPLATE_*": "missing"
+ },
+ "note": "Read-only check 2026-12-25. Recipient emails removed. No secret values read into this file."
+}

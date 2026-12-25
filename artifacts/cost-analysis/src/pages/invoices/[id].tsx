@@ -16,6 +16,7 @@ import { formatCurrency } from "@/lib/format";
 import { trackRecentItem } from "@/lib/recent-items";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -693,6 +694,15 @@ function EditItemDialog({
   const editMutation = useEditInvoiceItem();
   const [description, setDescription] = useState(item?.description ?? "");
   const [amount, setAmount] = useState<number>(item?.amount ?? 0);
+  const [vatExempt, setVatExempt] = useState<boolean>(item?.vatExempt === true);
+  // Load the chosen line's current values each time a line is opened for editing.
+  useEffect(() => {
+    if (item) {
+      setDescription(item.description ?? "");
+      setAmount(item.amount ?? 0);
+      setVatExempt(item.vatExempt === true);
+    }
+  }, [item]);
 
   const handleClose = () => { onClose(); };
 
@@ -700,7 +710,7 @@ function EditItemDialog({
     e.preventDefault();
     if (!item) return;
     try {
-      await editMutation.mutateAsync({ invoiceId, itemId: item.id, data: { description, amount } });
+      await editMutation.mutateAsync({ invoiceId, itemId: item.id, data: { description, amount, vatExempt } });
       toast({ title: "Line item updated" });
       handleClose();
     } catch (err) {
@@ -744,6 +754,13 @@ function EditItemDialog({
               className="mt-1 font-mono"
             />
           </div>
+          <label className="flex items-start gap-2 text-sm cursor-pointer" data-testid="edit-item-vat-exempt">
+            <Checkbox checked={vatExempt} onCheckedChange={v => setVatExempt(v === true)} className="mt-0.5" />
+            <span>
+              <span className="text-foreground">No VAT on this line</span>
+              <span className="block text-xs text-muted-foreground">Tick for money paid for the client and billed back, such as customs duty.</span>
+            </span>
+          </label>
           <div className="flex gap-2 justify-end pt-1">
             <Button type="button" variant="outline" onClick={handleClose}>Cancel</Button>
             <Button type="submit" disabled={editMutation.isPending}>
@@ -989,7 +1006,12 @@ export default function InvoiceDetailPage() {
                             ) : <span className="text-muted-foreground">—</span>}
                           </td>
                           <td className="py-2 pr-3 font-mono text-muted-foreground">{item.blNumber ?? "—"}</td>
-                          <td className="py-2 pr-3 text-foreground">{item.description}</td>
+                          <td className="py-2 pr-3 text-foreground">
+                            {item.description}
+                            {item.vatExempt && (
+                              <Badge variant="outline" className="ml-2 text-[10px] px-1.5 py-0">No VAT</Badge>
+                            )}
+                          </td>
                           <td className="py-2 text-right font-mono font-semibold text-foreground">{formatCurrency(item.amount)}</td>
                           {isAdmin && isDraft && (
                             <td className="py-2 pl-2">
@@ -1088,9 +1110,21 @@ export default function InvoiceDetailPage() {
               <span className="text-muted-foreground">Subtotal</span>
               <span className="text-foreground">{formatCurrency(invoice.subtotal)}</span>
             </div>
+            {(invoice.exemptSubtotal ?? 0) > 0 && (
+              <>
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-muted-foreground">Fees (VAT applies)</span>
+                  <span className="text-muted-foreground">{formatCurrency(invoice.taxableSubtotal ?? 0)}</span>
+                </div>
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-muted-foreground">Reimbursable (no VAT)</span>
+                  <span className="text-muted-foreground">{formatCurrency(invoice.exemptSubtotal ?? 0)}</span>
+                </div>
+              </>
+            )}
             {invoice.vatAmount > 0 && (
               <div className="flex justify-between items-center text-sm">
-                <span className="text-muted-foreground">VAT</span>
+                <span className="text-muted-foreground">VAT{invoice.vatRate != null ? ` (${invoice.vatRate}%)` : ""}</span>
                 <span className="text-foreground">{formatCurrency(invoice.vatAmount)}</span>
               </div>
             )}

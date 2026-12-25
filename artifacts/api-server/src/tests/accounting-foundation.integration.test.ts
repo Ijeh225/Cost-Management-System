@@ -63,7 +63,7 @@ beforeAll(async () => {
     CREATE TABLE operations_charges(container_id INTEGER,branch_id INTEGER,miscellaneous NUMERIC(15,2));
     CREATE TABLE container_extra_charges(container_id INTEGER,branch_id INTEGER,amount NUMERIC(15,2));
     CREATE TABLE invoice_items(id SERIAL PRIMARY KEY,invoice_id INTEGER NOT NULL,branch_id INTEGER NOT NULL,
-      container_id INTEGER,amount NUMERIC(15,2) NOT NULL);
+      container_id INTEGER,amount NUMERIC(15,2) NOT NULL,vat_exempt BOOLEAN NOT NULL DEFAULT false);
     CREATE TABLE credit_notes(id SERIAL PRIMARY KEY,invoice_id INTEGER NOT NULL,status TEXT NOT NULL,branch_id INTEGER,
       amount NUMERIC(15,2) DEFAULT 1,credit_note_number TEXT,reason TEXT,created_at TIMESTAMP DEFAULT '2026-10-10 12:00:00');
     CREATE TABLE client_deposits(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL,client_id INTEGER NOT NULL,
@@ -326,6 +326,11 @@ describe("VAT/direct expense configuration integration",()=>{
     await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,id:second,items:undefined,taxCode:'STD'})).rejects.toMatchObject({code:'TAX_SOURCE_MISMATCH'});
     const zero=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,id:second,items:undefined,taxCode:'ZERO'},true);if(zero.kind!=='prepared')throw Error('zero missing');await service.postConfiguredSource(f.book,f.branch,f.approver,zero.id,'Dummy zero rated review');
     expect((await service.taxRegister(f.book,f.branch,f.preparer,'2026-10-01','2026-10-13')).rows.some(r=>r.treatment==='zero_rated')).toBe(true);
+    // Retest batch 1: with no per-line codes, a line marked "no VAT" takes the approved exempt code.
+    const third=(await sql("INSERT INTO invoices(branch_id,client_id,status,subtotal,vat_amount,total) VALUES($1,$2,'sent',150,7.50,157.50) RETURNING id",[f.branch,customer])).rows[0].id;
+    await sql('INSERT INTO invoice_items(invoice_id,branch_id,amount,vat_exempt) VALUES($1,$2,100,false),($1,$2,50,true)',[third,f.branch]);
+    const mixed=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,id:third,items:undefined,taxCode:'STD'},true);
+    expect(mixed.kind).toBe('prepared');
   },240000);
   it("blocks stale draft rules, wrong heads, scope leaks and unreviewed configured source adapters",async()=>{
     const f=await taxFixture(),cfg=await approveTax(f),id=await taxPayment(f);

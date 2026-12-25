@@ -1144,7 +1144,10 @@ export class NativeAccounting {
     const rule=config.payload.codes.find(c=>c.code===request.taxCode);
     requireAccounting(rule,"INVALID_TAX","Select an approved VAT code, including explicit exempt or zero-rated");
     if(request.kind==="invoice") {
-      const items=(await client.query("SELECT id,amount::text FROM invoice_items WHERE invoice_id=$1 AND branch_id=$2 ORDER BY id",[request.id,branchId])).rows;
+      const items=(await client.query("SELECT id,amount::text,vat_exempt FROM invoice_items WHERE invoice_id=$1 AND branch_id=$2 ORDER BY id",[request.id,branchId])).rows;
+      // Retest batch 1: when no per-line codes are given, a line marked "no VAT" takes the
+      // approved exempt code instead of the invoice-wide code.
+      const exemptCode=config.payload.codes.find(c=>c.treatment==="exempt")?.code;
       const row=(await client.query("SELECT vat_amount::text FROM invoices WHERE id=$1 AND branch_id=$2",[request.id,branchId])).rows[0];
       requireAccounting(row,"NOT_FOUND","Invoice not found in this branch");
       const mapping:InvoiceAccountingMapping={currency:"NGN",policyVersion:config.payload.policyVersion,evidence:request.evidence,
@@ -1152,7 +1155,7 @@ export class NativeAccounting {
         ...(moneyToMinor(row.vat_amount)>0n?{vatAccountId:config.payload.outputVatAccountId,vatEvidence:request.evidence}:{}),
         items:items.map(i=>({itemId:i.id,splits:[{accountId:request.incomeAccountId,amount:i.amount,treatment:"income",evidence:request.evidence}]})),
         tax:{configurationId:config.id,evidence:request.evidence,rules:config.payload.codes,
-          items:request.items??items.map(i=>({itemId:i.id,code:request.taxCode}))}};
+          items:request.items??items.map(i=>({itemId:i.id,code:i.vat_exempt===true&&exemptCode?exemptCode:request.taxCode}))}};
       return this.invoiceDraft(client,bookId,branchId,actorId,request.id,mapping,"read");
     }
     const source=await readOperationalSource(client,branchId,{kind:request.kind,id:request.id},bookId);

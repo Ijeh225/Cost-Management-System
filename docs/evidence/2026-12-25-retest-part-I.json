@@ -1,0 +1,710 @@
+{
+ "part": "I",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 69,
+   "part": "I",
+   "what": "Owner adds 2,000,000 capital to Operating and moves 4,000,000 to the Duty Account",
+   "who": "Owner",
+   "expected": "Operating 5,050,000+2,000,000-4,000,000=3,050,000; Duty 3,000,000+4,000,000=7,000,000",
+   "actual": {
+    "fund": 201,
+    "transfer": 201,
+    "balances": {
+     "10": 7000000,
+     "9": 3050000,
+     "11": 150000
+    }
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:42 WAT"
+  },
+  {
+   "n": 70,
+   "part": "I",
+   "what": "Accounts Officer pays duty on the Duty Payments screen from the Duty Account for 9 containers (one paid in two parts: 400,000 + 250,000)",
+   "who": "rt.accounts",
+   "expected": "200 each; outstanding falls to 0",
+   "actual": [
+    [
+     "RTCU1225001",
+     "1200000",
+     200
+    ],
+    [
+     "RTCU1225002",
+     "1200000",
+     200
+    ],
+    [
+     "RTCU1225003",
+     "400000",
+     200
+    ],
+    [
+     "RTCU1225003",
+     "250000",
+     200
+    ],
+    [
+     "RTCU1225004",
+     "500000",
+     200
+    ],
+    [
+     "RTCU1225005",
+     "900000",
+     200
+    ],
+    [
+     "RTCU1225006",
+     "900000",
+     200
+    ],
+    [
+     "RTCU1225007",
+     "400000",
+     200
+    ],
+    [
+     "RTCU1225008",
+     "400000",
+     200
+    ],
+    [
+     "RTCU1225009",
+     "700000",
+     200
+    ]
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 71,
+   "part": "I",
+   "what": "Try to pay 700,000 duty from Petty Cash (balance 150,000)",
+   "who": "rt.accounts",
+   "expected": "refused: not enough money",
+   "actual": "{\"error\":\"Not enough money in RT1225 Petty Cash: balance ₦150,000.00, payment ₦700,000.00.\"}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 72,
+   "part": "I",
+   "what": "Containers move to the Transire desk by themselves once duty is fully paid",
+   "who": "system",
+   "expected": "all 9 at transire_processing",
+   "actual": "All 9 at transire_processing; idle RTCU1225010 still registered",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 73,
+   "part": "I",
+   "what": "Duty Account after duty: 7,000,000 - 6,850,000",
+   "who": "Owner",
+   "expected": "150,000",
+   "actual": "150,000",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 74,
+   "part": "I",
+   "what": "Pay more duty on a fully paid container",
+   "who": "rt.accounts",
+   "expected": "refused",
+   "actual": "{'error': 'Duty is already fully paid for this container.'}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 75,
+   "part": "I",
+   "what": "Reverse the RTCU1225002 duty payment with a reason (wrong account)",
+   "who": "rt.accounts",
+   "expected": "200; bank +1,200,000; original kept",
+   "actual": {
+    "http": 200,
+    "duty account": "150,000 -> 1,350,000"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 76,
+   "part": "I",
+   "what": "Re-pay RTCU1225002 using a reference already used on RTCU1225001",
+   "who": "rt.accounts",
+   "expected": "refused (repeated reference)",
+   "actual": [
+    200,
+    "{'containerId': 49, 'containerNumber': 'RTCU1225002', 'blNumber': 'RTBL1225A', 'customerName': 'RT1225 Steady Importers Ltd', 'status': 'transire_processing', 'duty': 1200000, 'dutyPaid': 1200000, 'du"
+   ],
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 77,
+   "part": "I",
+   "what": "Re-pay RTCU1225002 with a new reference (after step 76)",
+   "who": "rt.accounts",
+   "expected": "not needed: step 76 already re-paid it; app should refuse for lack of money",
+   "actual": "409 'Not enough money in Duty Account: balance 150,000' - correct, because step 76 had already re-paid the duty. Duty Account 150,000 matches paper (7,000,000 - 6,850,000 - 1,200,000 + 1,200,000)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:45 WAT"
+  },
+  {
+   "n": 78,
+   "part": "I",
+   "what": "Container stage after a duty reversal",
+   "who": "system",
+   "expected": "job held or warned while duty is unpaid",
+   "actual": "RTCU1225002 stayed at Transire while its duty showed 'unpaid' (no warning on the desk); re-paid straight after",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:44 WAT"
+  },
+  {
+   "n": 79,
+   "part": "I",
+   "what": "Transire, Shipping (DO), Terminal (TDO) and Pull-out officers each open their desk, add a delay note and release RTCU1225001 on screen",
+   "who": "4 desk users",
+   "expected": "each 200",
+   "actual": {
+    "/workspace/transire": {
+     "listed": 1,
+     "delay": 200,
+     "release": 200
+    },
+    "/workspace/shipping": {
+     "listed": 1,
+     "delay": 200,
+     "release": 200
+    },
+    "/workspace/terminal-ops": {
+     "listed": 1,
+     "delay": 200,
+     "release": 200
+    },
+    "/workspace/pull-out": {
+     "listed": 1,
+     "delay": 200,
+     "release": 200
+    }
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 80,
+   "part": "I",
+   "what": "'Stage owner' Save on the desks",
+   "who": "desk users",
+   "expected": "saves who is responsible",
+   "actual": "The Save next to 'Officer or staff name' sent no request my script could see (no stage-action call). Owner name not confirmed saved.",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 81,
+   "part": "I",
+   "what": "Desk releases for the other 8 containers (4 desks each)",
+   "who": "desk users",
+   "expected": "200 each",
+   "actual": {
+    "49": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "50": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "51": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "58": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "54": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "55": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "56": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "57": [
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 82,
+   "part": "I",
+   "what": "Wrong desk: Shipping user releases Transire; Documentation user releases DO",
+   "who": "rt.shipping / rt.docs",
+   "expected": "refused 403",
+   "actual": {
+    "shipping_on_transire": [
+     403,
+     "{'error': 'You do not have access to this operational workspace.'}"
+    ],
+    "docs_on_shipping": [
+     403,
+     "{'error': 'You do not have access to this operational workspace.'}"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 83,
+   "part": "I",
+   "what": "Pull-out before TDO is released; Transire released twice",
+   "who": "rt.pullout / rt.transire",
+   "expected": "refused 409",
+   "actual": {
+    "pullout_before_tdo": [
+     409,
+     "{'error': 'Pull-Out cannot be submitted until Terminal/TDO is submitted.'}"
+    ],
+    "transire_twice": [
+     409,
+     "{'error': 'Transire has already been released.'}"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 84,
+   "part": "I",
+   "what": "Transire desk shows the idle container RTCU1225010 (no papers, no duty yet)",
+   "who": "rt.transire",
+   "expected": "desk works in parallel for verified jobs",
+   "actual": "Listed. Page says 'Manage Transire work independently for verified jobs' so this is by design",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 85,
+   "part": "I",
+   "what": "Gate Security tries Gate-Out before the job reaches Delivery",
+   "who": "rt.security",
+   "expected": "button disabled",
+   "actual": "blocked: Record Gate-Out disabled",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 86,
+   "part": "I",
+   "what": "Terminal Manager and Gate Security take RTCU1225001 on screen: Move to Gate-In, Record Gate-In, Examination, Final Release, Confirm Final Release, Delivery, Record Gate-Out",
+   "who": "rt.tmanager / rt.security",
+   "expected": "each 200; job at Delivery with gate-in, release and gate-out dates",
+   "actual": {
+    "tmMoveToGateIn": "Move to Gate-In 200",
+    "secGateIn": "Record Gate-In 200",
+    "tmSubmitExam": "Submit to Examination 200",
+    "tmSubmitFinal": "Submit to Final Release 200",
+    "tmConfirmFinal": "Confirm Final Release 200",
+    "tmSubmitDelivery": "Submit to Delivery 200",
+    "secGateOut": "Record Gate-Out 200"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 87,
+   "part": "I",
+   "what": "Same chain for 7 more containers; Gate Security tries the Terminal Manager's stage move",
+   "who": "rt.tmanager / rt.security",
+   "expected": "200s; security refused",
+   "actual": {
+    "chains": {
+     "49": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "50": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "51": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "54": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "55": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "56": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ],
+     "57": [
+      [
+       "gate_in status",
+       200
+      ],
+      [
+       "gate-in",
+       200
+      ],
+      [
+       "exam",
+       200
+      ],
+      [
+       "final",
+       200
+      ],
+      [
+       "confirm",
+       200
+      ],
+      [
+       "delivery",
+       200
+      ],
+      [
+       "gate-out",
+       200
+      ]
+     ]
+    },
+    "security_stage_move": [
+     403,
+     "{'error': 'Stage navigation is restricted to administrators.'}"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 88,
+   "part": "I",
+   "what": "Hold RTCU1225005 at Examination (Customs 100% exam), then release it",
+   "who": "rt.tmanager",
+   "expected": "held, reason recorded, then released",
+   "actual": {
+    "held_at": "examination",
+    "reason": 200,
+    "release": [
+     [
+      "final",
+      200
+     ],
+     [
+      "confirm",
+      200
+     ],
+     [
+      "delivery",
+      200
+     ],
+     [
+      "gate-out",
+      200
+     ]
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 89,
+   "part": "I",
+   "what": "A real 'Hold' button at Examination",
+   "who": "rt.tmanager",
+   "expected": "a clear hold/unhold control",
+   "actual": "No hold button: the hold was shown only by leaving the job at Examination and recording a delay reason. Stage notes API PUT does not exist (404).",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 90,
+   "part": "I",
+   "what": "Container Timeline tab after the whole journey",
+   "who": "Owner",
+   "expected": "shows each step (duty, desks, gate)",
+   "actual": "Timeline has only 1 event ('Stage owner set'); the Audit Trail has all 24 events (duty, desks, gate-in/out, releases)",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 91,
+   "part": "I",
+   "what": "My Tasks for Terminal Manager and Delivery",
+   "who": "rt.tmanager / rt.delivery",
+   "expected": "jobs waiting for them",
+   "actual": "My Tasks opens but 'dailyQueue' and 'assignedContainers' are empty although jobs were waiting on their desks",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  },
+  {
+   "n": 92,
+   "part": "I",
+   "what": "Profit alerts after duty is paid",
+   "who": "system",
+   "expected": "duty counted as money to collect from the customer, not a loss",
+   "actual": {
+    "alerts": [
+     "Negative profit: RTCU1225003 (RT1225 Bank Payer Foods Ltd) — ₦-270,000.00",
+     "Negative profit: RTCU1225009 (RT1225 Bad Payer Traders) — ₦-450,000.00",
+     "Negative profit: RTCU1225005 (RT1225 Bank Payer Foods Ltd) — ₦-520,000.00",
+     "Negative profit: RTCU1225001 (RT1225 Steady Importers Ltd) — ₦-750,000.00"
+    ],
+    "explain": "Clearing fee minus duty = negative profit. Checked again in Part L (does the invoice bill duty back?)"
+   },
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:50 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

@@ -1,0 +1,480 @@
+{
+ "part": "M",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 144,
+   "part": "M",
+   "what": "Find a screen to prepare and post day-to-day items (deposits, receipts, transfers, invoices, duty, container costs) into the books",
+   "who": "rt.accounts",
+   "expected": "a posting screen",
+   "actual": "No posting screen in the app (only report, manual journal, tax, opening and access screens). All posting below was done through the app's own server calls. Known fix 28 - owner asked to rerun this on screen when built.",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 145,
+   "part": "M",
+   "what": "Bank lines in the chart for the 3 new banks",
+   "who": "rt.accounts",
+   "expected": "one line per bank",
+   "actual": "Only '1010 Bank accounts' and '1011 second own bank' exist and no screen can add lines; mapped Operating->1010, Duty->1011, Petty->1000 Cash",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 146,
+   "part": "M",
+   "what": "Accounts Officer prepares and submits owner capital, transfers, deposits and receipts; second accountant posts them",
+   "who": "rt.accounts / rt.accounts2",
+   "expected": "each preview, prepare, submit, post = 200 with correct debit/credit lines",
+   "actual": {
+    "fund12": {
+     "lines": [
+      [
+       2,
+       "5000000.00",
+       "0.00"
+      ],
+      [
+       13,
+       "0.00",
+       "5000000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "fund14": {
+     "lines": [
+      [
+       2,
+       "2000000.00",
+       "0.00"
+      ],
+      [
+       13,
+       "0.00",
+       "2000000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "trf7": {
+     "lines": [
+      [
+       28,
+       "2000000.00",
+       "0.00"
+      ],
+      [
+       2,
+       "0.00",
+       "2000000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "trf9": {
+     "lines": [
+      [
+       28,
+       "4000000.00",
+       "0.00"
+      ],
+      [
+       2,
+       "0.00",
+       "4000000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "trf8": {
+     "lines": [
+      [
+       1,
+       "150000.00",
+       "0.00"
+      ],
+      [
+       2,
+       "0.00",
+       "150000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "depA1": {
+     "lines": [
+      [
+       2,
+       "1500000.00",
+       "0"
+      ],
+      [
+       9,
+       "0",
+       "1500000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "depA2": {
+     "lines": [
+      [
+       2,
+       "500000.00",
+       "0"
+      ],
+      [
+       9,
+       "0",
+       "500000.00"
+      ]
+     ],
+     "post": 200
+    },
+    "payA1": {
+     "lines": [
+      [
+       2,
+       "1367500.00",
+       "0"
+      ],
+      [
+       3,
+       "0",
+       "1367500.00"
+      ]
+     ],
+     "post": 200
+    },
+    "payA_dep1": {
+     "lines": [
+      [
+       9,
+       "1500000.00",
+       "0"
+      ],
+      [
+       3,
+       "0",
+       "1500000.00"
+      ]
+     ],
+     "post": 200
+    }
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 147,
+   "part": "M",
+   "what": "Preparer tries to post their own item (posting and manual journal)",
+   "who": "rt.accounts",
+   "expected": "refused (two-person rule)",
+   "actual": {
+    "source": "{'error': 'Explicit post accounting grant required', 'code': 'FORBIDDEN'}",
+    "manual": "{'error': 'Explicit post accounting grant required', 'code': 'FORBIDDEN'}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 148,
+   "part": "M",
+   "what": "Second accountant returns an item prepared with the wrong account (1120 instead of 1100); it is prepared again correctly and posted",
+   "who": "rt.accounts2 / rt.accounts",
+   "expected": "return 200; corrected version posted",
+   "actual": {
+    "wrong_lines": [
+     [
+      2,
+      "500000.00",
+      "0"
+     ],
+     [
+      4,
+      "0",
+      "500000.00"
+     ]
+    ],
+    "return": 200,
+    "redo": [
+     [
+      2,
+      "500000.00",
+      "0"
+     ],
+     [
+      3,
+      "0",
+      "500000.00"
+     ]
+    ],
+    "post": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 149,
+   "part": "M",
+   "what": "Post 5 invoices with a tax code per line (fees STD 7.5%, reimbursable duty EXEMPT)",
+   "who": "rt.accounts / rt.accounts2",
+   "expected": "posted; VAT only on fees",
+   "actual": {
+    "inv26": 200,
+    "inv28": 200,
+    "inv29": 200,
+    "inv30": 200,
+    "inv32": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 150,
+   "part": "M",
+   "what": "Post invoice D, its credit note, write-off and part payment (these were done before the invoice was posted)",
+   "who": "rt.accounts",
+   "expected": "post the invoice first, then the adjustments",
+   "actual": "Refused for good: 'Adjusted historical invoices need previously posted original recognition'. The app let staff raise a credit note and write off an invoice that was not yet in the books, and now it can never be posted.",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 151,
+   "part": "M",
+   "what": "Post 11 customs duty payments (incl. one reversal and re-pay) from the Duty Account",
+   "who": "rt.accounts / rt.accounts2",
+   "expected": "Dr Duty expense / Cr Duty bank; Duty bank in book = 150,000",
+   "actual": {
+    "duty14": 200,
+    "duty15": 200,
+    "dutyrev24": 200,
+    "duty25": 200,
+    "duty16": 200,
+    "duty17": 200,
+    "duty18": 200,
+    "duty20": 200,
+    "duty21": 200,
+    "duty22": 200,
+    "duty23": 200,
+    "duty19": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 152,
+   "part": "M",
+   "what": "Post container cost payments: shipping and terminal OK; delivery (110,000) and operations (15,000) refused",
+   "who": "rt.accounts",
+   "expected": "all sections postable",
+   "actual": {
+    "cp7": 200,
+    "cp8": 200,
+    "cp9": "{'error': 'Other container sections require their own reviewed mapping; do not guess Duty/",
+    "cp10": "{'error': 'Other container sections require their own reviewed mapping; do not guess Duty/",
+    "cp11": "{'error': 'Other container sections require their own reviewed mapping; do not guess Duty/",
+    "cp12": 200,
+    "cp13": "{'error': 'Other container sections require their own reviewed mapping; do not guess Duty/",
+    "cp14": 200
+   },
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 153,
+   "part": "M",
+   "what": "Post overheads (rent, diesel, top-up) and their payments; classify payment-schedule payments with an expense head then post",
+   "who": "rt.accounts / rt.accounts2",
+   "expected": "posted",
+   "actual": {
+    "oh18": 200,
+    "oh19": 200,
+    "ohpay15": 200,
+    "ohpay16": 200,
+    "topup": 200,
+    "class15": 200,
+    "class16": 200,
+    "class17": 200,
+    "sched15": 200,
+    "sched16": 200,
+    "sched17": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 154,
+   "part": "M",
+   "what": "Classify a schedule payment without an expense head",
+   "who": "rt.accounts",
+   "expected": "clear message",
+   "actual": "400 'Expense head is required for an operating expense' (the head is a free-text field)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 155,
+   "part": "M",
+   "what": "Manual journal: accrue December electricity 25,000; unbalanced journal refused; wrong 40,000 reclass posted then reversed; second reversal refused",
+   "who": "rt.accounts / rt.accounts2",
+   "expected": "as expected",
+   "actual": {
+    "mj1": 200,
+    "mj1_submit": 200,
+    "mj1_selfpost": 403,
+    "mj1_post": 200,
+    "mj_unbalanced": 400,
+    "mj2": 200,
+    "mj2_post": 200,
+    "mj2_reverse": 400,
+    "rev_prepare": 200,
+    "rev_submit": 200,
+    "rev_post": 200,
+    "rev_again": 400
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 156,
+   "part": "M",
+   "what": "Trial balance for 25 Dec against paper workings built from the day's real work (28 accounts)",
+   "who": "rt.accounts2",
+   "expected": "every account equal; debits = credits",
+   "actual": {
+    "all_equal": true,
+    "bank1010": null,
+    "receivables": null,
+    "income": null,
+    "vat": null,
+    "duty_exp": null,
+    "totals": "42597250.00 = 42597250.00"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 157,
+   "part": "M",
+   "what": "Book bank vs real bank",
+   "who": "rt.accounts2",
+   "expected": "equal once all items are posted",
+   "actual": "Duty bank equal (150,000). Operating: book 4,809,500 vs real 4,999,500 = 190,000 = D receipt 300,000 (blocked) - delivery costs 110,000 (blocked). Petty: book 100,000 vs real 85,000 = operations cost 15,000 (blocked).",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 158,
+   "part": "M",
+   "what": "General ledger, balance sheet and management accounts for 25 Dec",
+   "who": "rt.accounts2",
+   "expected": "balanced; warnings and coverage register shown",
+   "actual": "All balanced; each shows honest warnings and a coverage list (posted 113, missing 13, review required 3)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 159,
+   "part": "M",
+   "what": "Accounting tax register for 25 Dec",
+   "who": "rt.accounts2",
+   "expected": "sales STD net 2,890,000 VAT 216,750; duty EXEMPT 6,350,000",
+   "actual": {
+    "sale:STD": [
+     2890000.0,
+     216750.0
+    ],
+    "sale:EXEMPT": [
+     6350000.0,
+     0.0
+    ],
+    "purchase:EXEMPT": [
+     7218000.0,
+     0.0
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 160,
+   "part": "M",
+   "what": "Duty billed to customers lands in Income (4000) because an invoice has one income account",
+   "who": "rt.accounts",
+   "expected": "reimbursable duty should go to 'Recoverable client disbursements' (1120)",
+   "actual": "Income 9,240,000 includes 6,350,000 duty; duty paid is in Duty expense 6,850,000. Totals are right but income and costs are both inflated",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  },
+  {
+   "n": 161,
+   "part": "M",
+   "what": "Statement of affairs and accounting screens; report for Apapa branch",
+   "who": "rt.accounts2 / rt.accounts",
+   "expected": "open; Apapa refused (not in book)",
+   "actual": {
+    "affairs": 200,
+    "apapa": "{'error': 'Report branch must match your active authorised branch', 'code': 'FORBIDDEN'}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:10 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}
