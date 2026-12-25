@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 17:06 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 19:12 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,16 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 7 live (98258bb) and checked: all pass. Stages 1-7 done. Next: Stage 8 check. Open: ₦1 TEST transfer 6, company details, orval codegen. Fix list: 47 items.
+**Next step.** Stage 8 step 1 checked: email works (owner to confirm inbox), AI connected (one test question waits for yes), WhatsApp not set up (owner decision: set up Meta or leave until after launch). Open: ₦1 TEST transfer 6, company details.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 19:12 WAT - Stage 8 step 1 checked (email, WhatsApp, AI); read-only
+- **Owner:** "Proceed". Nothing changed, nothing sent. Evidence `docs/evidence/2026-12-25-stage8-step1-check.json` (names only; no secret values).
+- **Email (Resend): set up and sending.** Key and sender (no-reply@donclimaxmanagementapp.com) are on Railway. Daily alert emails "Clearing delays", "Inactive jobs" and "Financial exceptions" were accepted by Resend today at 09:00 WAT (the app records the time only when the send succeeds). Owner to confirm they arrived (check spam too).
+- **AI (OpenAI): connected.** Status says model connected, read-only, actions need confirmation, Super Admin only, ₦100,000 monthly budget. Note: cost-per-million prices are 0, so the budget tracker cannot count spending yet. Real test = one question (tiny cost) with owner yes.
+- **WhatsApp (Meta): not set up.** No Meta access token, phone number ID or message templates on Railway. Also Head Office branch "WhatsApp Sender" is "own", which the app refuses (only the head-office number works); other branches are fine. Needs the owner's Meta WhatsApp Business account, or a decision to leave WhatsApp until after launch.
+- Next action: owner confirms the 09:00 emails; yes for one AI test question; decision on WhatsApp.
 
 ## 2026-12-25 17:06 WAT - Stage 7 live (PR 15, merge 98258bb) and live check PASS
 - Owner: "Yes, put Stage 7 live and check the screens". PR 15 merged (`98258bb`); Railway SUCCESS. Running version is now `98258bb`.

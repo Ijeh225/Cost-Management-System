@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 19:12 WAT - Stage 8 step 1 checked
+- Email works (3 alert emails accepted 09:00 WAT); AI connected; WhatsApp not set up and Head Office sender set to 'own'. Waiting for owner.
+
 ## 2026-12-25 17:06 WAT - Stage 7 live and checked
 - PR 15 merged (98258bb). All 4 screen fixes look right on the live site. Stages 1-7 done. Next: Stage 8 check.
 
