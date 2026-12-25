@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { invoiceShipmentBl } from "../lib/invoice-shipment-label.js";
 import { invoiceVatTotals, effectiveVatRate, invoiceLineAmount, DUTY_LINE_DESCRIPTION } from "../lib/invoice-vat.js";
+import { cleanPaymentReference, findActivePaymentReference, duplicateReferenceMessage } from "../lib/payment-reference.js";
 import { db, invoicesTable, invoiceItemsTable, invoicePaymentsTable, containersTable, clientsTable, customsChargesTable, whatsappMessagesTable, banksTable, clientDepositsTable, creditNotesTable, overheadExpensesTable, invoiceAuditLogTable, workflowNotificationsTable, userClientAssignmentsTable } from "@workspace/db";
 import { eq, desc, sql, inArray, and, gte, lte, isNull, isNotNull, ne } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, getBranchScope, resolveCreateBranch, userCanAccessBranch } from "../lib/auth.js";
@@ -1185,11 +1186,16 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
       if (bk.branchId !== inv.branchId) throw new Error("Selected bank belongs to a different branch than the invoice");
     }
 
+    // Retest batch 2 (RT-41): one bank reference records one customer payment, unless it was reversed.
+    const cleanReference = cleanPaymentReference(reference);
+    const usedBy = cleanReference ? await findActivePaymentReference(tx, "invoice", inv.branchId, cleanReference) : null;
+    if (usedBy && cleanReference) return { duplicateReference: duplicateReferenceMessage(cleanReference, usedBy) };
+
     await tx.insert(invoicePaymentsTable).values({
       invoiceId,
       amount: String(paymentAmount),
       paymentMethod,
-      reference: reference ?? "",
+      reference: cleanReference ?? "",
       notes: notes ?? "",
       paidAt: paidAt ? new Date(paidAt) : new Date(),
       bankId,
@@ -1219,6 +1225,7 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
     return { totalPaid, status: newStatus };
     });
     if ("validationError" in result) return res.status(400).json({ error: result.validationError });
+    if ("duplicateReference" in result) return res.status(409).json({ error: result.duplicateReference, code: "DUPLICATE_PAYMENT_REFERENCE" });
     return res.status(201).json({ success: true, ...result });
   } catch (err) {
     console.error(err);

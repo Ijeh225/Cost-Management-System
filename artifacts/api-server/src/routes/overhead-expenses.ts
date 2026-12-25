@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
 import { db, overheadExpensesTable, overheadExpenseTopupsTable, expenseCategoriesTable, expensePaymentsTable, banksTable, usersTable, branchesTable, paymentSchedulesTable, paymentScheduleEventsTable, workflowNotificationsTable } from "@workspace/db";
 import { eq, desc, and, gte, lte, inArray, sql } from "drizzle-orm";
 import { requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
@@ -193,7 +194,7 @@ overheadExpensesRouter.post("/overhead-expenses/categories", requireBranchAdminO
     }).returning();
     return res.status(201).json({ id: row.id, name: row.name, isDefault: row.isDefault, createdBy: row.createdBy ?? null, createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : String(row.createdAt) });
   } catch (err: any) {
-    if (err.code === "23505") { res.status(409).json({ error: "Category name already exists" }); return; }
+    if (isUniqueViolation(err)) { res.status(409).json({ error: "Category name already exists" }); return; }
     console.error("POST /overhead-expenses/categories error:", err);
     return res.status(500).json({ error: "Server error" });
   }
@@ -215,7 +216,7 @@ overheadExpensesRouter.patch("/overhead-expenses/categories/:id", requireBranchA
     if (!row) { res.status(404).json({ error: "Category not found" }); return; }
     return res.json({ id: row.id, name: row.name, isDefault: row.isDefault, createdBy: row.createdBy ?? null, createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : String(row.createdAt) });
   } catch (err: any) {
-    if (err.code === "23505") { res.status(409).json({ error: "Category name already exists" }); return; }
+    if (isUniqueViolation(err)) { res.status(409).json({ error: "Category name already exists" }); return; }
     console.error("PATCH /overhead-expenses/categories/:id error:", err);
     return res.status(500).json({ error: "Server error" });
   }

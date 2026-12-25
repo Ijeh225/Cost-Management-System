@@ -1,0 +1,98 @@
+{
+ "batch": "1",
+ "recorded": "2026-12-26 00:45 WAT",
+ "running_version": "196661c",
+ "results": {
+  "d1": 33,
+  "d2": 34,
+  "R": {
+   "create48": [
+    201,
+    {
+     "id": 33,
+     "subtotal": 1650000,
+     "taxableSubtotal": 450000,
+     "exemptSubtotal": 1200000,
+     "vatAmount": 33750,
+     "vatRate": 7.5,
+     "total": 1683750
+    }
+   ],
+   "lines48": [
+    [
+     "Clearing Charges",
+     450000,
+     false
+    ],
+    [
+     "Customs duty paid on your behalf (reimbursable, no VAT)",
+     1200000,
+     true
+    ]
+   ],
+   "create51": [
+    201,
+    [
+     [
+      "Clearing Charges",
+      260000
+     ]
+    ]
+   ],
+   "vat_before": {
+    "totalSubtotal": 9979522.42,
+    "totalVat": 235977.58,
+    "totalInvoiced": 10215500,
+    "totalExempt": 0,
+    "totalTaxable": 9979522.42
+   },
+   "issue33": 200,
+   "vat_after": {
+    "totalSubtotal": 9979522.42,
+    "totalVat": 235977.58,
+    "totalInvoiced": 10215500,
+    "totalExempt": 0,
+    "totalTaxable": 9979522.42
+   },
+   "row33": {
+    "exemptAmount": 1200000,
+    "taxableAmount": 450000,
+    "id": 33,
+    "invoiceNumber": "INV-202612-009",
+    "status": "sent",
+    "clientName": "RT1225 Steady Importers Ltd",
+    "subtotal": 1650000,
+    "vatAmount": 33750,
+    "total": 1683750,
+    "createdAt": "2026-12-25T23:43:55.460Z"
+   },
+   "liab_q": {
+    "vatCollected": 281045.08,
+    "taxableAmount": 10711626.42,
+    "invoiceCount": 16
+   },
+   "vat_26": {
+    "totalSubtotal": 1650000,
+    "totalVat": 33750,
+    "totalInvoiced": 1683750,
+    "totalExempt": 1200000,
+    "totalTaxable": 450000
+   },
+   "cancel33": [
+    200,
+    "{'success': True}"
+   ],
+   "delete34": [
+    200,
+    "{'success': True}"
+   ],
+   "vat_26_after_cancel": {
+    "totalSubtotal": 0,
+    "totalVat": 0,
+    "totalInvoiced": 0,
+    "totalExempt": 0,
+    "totalTaxable": 0
+   }
+  }
+ }
+}

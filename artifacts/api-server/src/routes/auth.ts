@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
 import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { db, usersTable, branchesTable } from "@workspace/db";
 import { eq, sql, asc } from "drizzle-orm";
@@ -215,7 +216,7 @@ router.post("/auth/setup", async (req, res) => {
       message: "Admin account created successfully",
     });
   } catch (err) {
-    if (err instanceof Error && "code" in err && (err as NodeJS.ErrnoException).code === "23505") {
+    if (isUniqueViolation(err)) {
       return res.status(400).json({ error: "An account with this email already exists" });
     }
     return res.status(500).json({ error: "Server error" });

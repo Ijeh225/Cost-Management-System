@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { findActivePaymentReference, duplicateReferenceMessage } from "../lib/payment-reference.js";
 import { db, containersTable, customsChargesTable, auditLogTable, banksTable, dutyPaymentTransactionsTable, usersTable } from "@workspace/db";
 import { eq, and, gte, lte, ilike, or, desc, sql, type SQL } from "drizzle-orm";
 import { requireAuth, AuthRequest, getBranchScope, userCanAccessBranch } from "../lib/auth.js";
@@ -284,6 +285,12 @@ dutyPaymentsRouter.patch("/duty-payments/:containerId", requireAuth, async (req:
         branchId:        containersTable.branchId,
       }).from(containersTable).where(eq(containersTable.id, containerId));
       if (!container || !userCanAccessBranch(req, container.branchId)) return { error: { code: 404, message: "Container not found" } } as const;
+
+      // Retest batch 2 (RT-18): one bank reference pays one duty, unless that payment was reversed.
+      if (referenceClean) {
+        const usedBy = await findActivePaymentReference(tx, "duty", container.branchId, referenceClean);
+        if (usedBy) return { error: { code: 409, message: duplicateReferenceMessage(referenceClean, usedBy) } } as const;
+      }
 
       if (bankId) {
         const [bank] = await tx.select({ id: banksTable.id, branchId: banksTable.branchId, isActive: banksTable.isActive })

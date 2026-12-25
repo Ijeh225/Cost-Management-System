@@ -191,7 +191,7 @@ export default function InvoicePrintPage() {
                 <td style={{ fontFamily: "monospace", color: "#64748b" }}>
                   {item.blNumber ?? "—"}
                 </td>
-                <td>{item.description}{"vatExempt" in item && item.vatExempt ? " (no VAT)" : ""}</td>
+                <td>{item.description}{"vatExempt" in item && item.vatExempt && !/no vat/i.test(item.description) ? " (no VAT)" : ""}</td>
                 <td>{fmt(item.amount)}</td>
               </tr>
             ))}
