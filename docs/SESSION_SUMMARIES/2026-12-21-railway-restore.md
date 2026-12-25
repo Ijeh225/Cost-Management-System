@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 22:41 WAT - Retest Parts H
+- Part H: Documentation Officer saved progress without PAAR (job stayed), then entered PAAR, release date and duty for 9 containers (all moved to duty payment, total duty 6,850,000); idle container left; PDF and photo uploaded to the Documents tab. Note: desk user can open the full container page with a Create Invoice button (checked in Part O). Totals so far: 52 PASS, 10 FAIL, 7 NOTE.
+
 ## 2026-12-25 22:38 WAT - Retest Parts G
 - Part G: 10 containers in Lagos (5 typed by the Owner, 5 uploaded by the Branch Admin from Excel and CSV), all linked to customers, priced, and verified by the Branch Admin as Verification Officer; repeated container refused; edit, print and B/L search work. Faults: Branch Admin cannot add containers by hand; Excel upload skips both copies of a repeated row (a container was lost until re-uploaded); General-mode upload does not link containers to customers with matching names; uploaded containers get price 0 instead of the customer's rate. Workarounds used: rename duplicate customers, link and price containers by hand. Totals so far: 46 PASS, 10 FAIL, 6 NOTE.
 

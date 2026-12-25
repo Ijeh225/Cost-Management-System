@@ -1,6 +1,6 @@
 # Real-Life Full Retest Plan (2026-12-25)
 
-Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 22:38 WAT.
+Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 22:41 WAT.
 
 ## What this test is
 
@@ -157,3 +157,10 @@ The test-data tidy-up comes after this test, just before launch.
 | 59 | G | Verification Officer (Branch Admin) verifies all 10 containers (one on screen with 'Verify Container') | rt.badmin | each moves to Registered | {"49": "registered", "50": "registered", "51": "registered", "52": "registered", "54": "registered", "55": "registered", "56": "registered", "57": "registered", "58": "registered", "48": "200 (screen)"} | **PASS** |  | 2026-12-25 22:38 WAT |
 | 60 | G | Container print page | Owner | prints details | Prints; header says 'Your company name - Company details are not set' (owner still to type company details) | **PASS** |  | 2026-12-25 22:38 WAT |
 | 61 | G | Search containers by B/L on the list | Owner | finds the B/L's containers | RTBL1225A -> RTCU1225001, 002 (and 010 on RTBL1225A2) | **PASS** |  | 2026-12-25 22:38 WAT |
+| 62 | H | Documentation desk lists all 10 new containers for the Documentation Officer | rt.docs | all 10 listed | All 10 RTCU1225 containers listed as Registered with 0 days | **PASS** |  | 2026-12-25 22:41 WAT |
+| 63 | H | Save progress without a PAAR number (stage owner, PAAR ETA, delay reason) on RTCU1225009 | rt.docs | saved; job stays on the desk | {"http": 200, "stillActive": true} | **PASS** |  | 2026-12-25 22:41 WAT |
+| 64 | H | Enter PAAR number, release date and duty assessment for 9 containers ('Save & Submit') | rt.docs | each 200; job moves to duty payment | {"RTCU1225001": [200, "1200000"], "RTCU1225002": [200, "1200000"], "RTCU1225003": [200, "650000"], "RTCU1225004": [200, "500000"], "RTCU1225005": [200, "900000"], "RTCU1225006": [200, "900000"], "RTCU1225007": [200, "400000"], "RTCU1225008": [200, "400000"], "RTCU1225009": [200, "700000"]} | **PASS** |  | 2026-12-25 22:41 WAT |
+| 65 | H | Idle container RTCU1225010 left on the desk (for aging alerts) | rt.docs | stays Active | Still listed as Active (Registered) | **PASS** |  | 2026-12-25 22:41 WAT |
+| 66 | H | Container status after documentation | Owner | duty payment stage | {"RTCU1225009": ["duty_payment", "PAAR/RT1225/0009", null], "RTCU1225008": ["duty_payment", "PAAR/RT1225/0008", null], "RTCU1225007": ["duty_payment", "PAAR/RT1225/0007", null], "RTCU1225006": ["duty_payment", "PAAR/RT1225/0006", null], "RTCU1225005": ["duty_payment", "PAAR/RT1225/0005", null], "RTCU1225004": ["duty_payment", "PAAR/RT1225/0004", null], "RTCU1225003": ["duty_payment", "PAAR/RT1225/... | **PASS** |  | 2026-12-25 22:41 WAT |
+| 67 | H | Upload a PDF and a photo on the container's Documents tab (Documentation Officer and Branch Admin) | rt.docs / rt.badmin | 201 each; files listed | 4 uploads 201 (documents 17-20) on container 48; readiness checklist says 'Not configured' | **PASS** | {"documents": [17, 18, 19, 20]} | 2026-12-25 22:41 WAT |
+| 68 | H | Documentation Officer can open the full container page | rt.docs | desk users see only what they need | Opens /containers/48 with a 'Create Invoice' button visible (prices hidden). Checked again in Part O. | **NOTE** |  | 2026-12-25 22:41 WAT |

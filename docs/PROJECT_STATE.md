@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 22:38 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 22:41 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to G (46 PASS, 10 FAIL, 6 NOTE). Part H (Documentation desk), then I onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to H (52 PASS, 10 FAIL, 7 NOTE). Part I (duty payment and desk work), then J onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 22:41 WAT - Real-life retest Parts H done
+- Part H: Documentation Officer saved progress without PAAR (job stayed), then entered PAAR, release date and duty for 9 containers (all moved to duty payment, total duty 6,850,000); idle container left; PDF and photo uploaded to the Documents tab. Note: desk user can open the full container page with a Create Invoice button (checked in Part O).
+- Running totals so far: 52 PASS, 10 FAIL, 7 NOTE (69 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part I (duty payment and desk work), then J onwards, without stopping.
 
 ## 2026-12-25 22:38 WAT - Real-life retest Parts G done
 - Part G: 10 containers in Lagos (5 typed by the Owner, 5 uploaded by the Branch Admin from Excel and CSV), all linked to customers, priced, and verified by the Branch Admin as Verification Officer; repeated container refused; edit, print and B/L search work. Faults: Branch Admin cannot add containers by hand; Excel upload skips both copies of a repeated row (a container was lost until re-uploaded); General-mode upload does not link containers to customers with matching names; uploaded containers get price 0 instead of the customer's rate. Workarounds used: rename duplicate customers, link and price containers by hand.
