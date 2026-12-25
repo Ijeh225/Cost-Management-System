@@ -1,0 +1,154 @@
+{
+ "part": "B",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 5,
+   "part": "B",
+   "what": "Create branch RT1225 Apapa (name, code, address, email, phone) on the Branches screen",
+   "who": "Owner",
+   "expected": "201, branch saved",
+   "actual": {
+    "http": 201,
+    "id": 6,
+    "code": "RT1225A",
+    "wa": "head_office",
+    "email": "head_office"
+   },
+   "result": "PASS",
+   "ids": {
+    "branch": 6
+   },
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 6,
+   "part": "B",
+   "what": "Try a second branch with the same short code RT1225A",
+   "who": "Owner",
+   "expected": "refused (codes should be unique)",
+   "actual": {
+    "http": 201,
+    "id": 7
+   },
+   "result": "FAIL",
+   "ids": {
+    "branch": 7
+   },
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 7,
+   "part": "B",
+   "what": "Edit the branch phone; reload",
+   "who": "Owner",
+   "expected": "saved and kept",
+   "actual": {
+    "http": 200,
+    "phone": "+2340000001226",
+    "kept": true
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 8,
+   "part": "B",
+   "what": "Branch switcher lists the new branch; open Branch Settings for it; change location; reload",
+   "who": "Owner",
+   "expected": "switcher shows it; settings save and stay",
+   "actual": {
+    "switcher": [
+     "All branches",
+     "Don Climax (Head Office)",
+     "E2E-20260901-Lagos",
+     "E2E-20260901-Abuja",
+     "RT1225 Apapa Branch",
+     "RT1225 Duplicate Code Branch"
+    ],
+    "save": {
+     "http": 200,
+     "loc": "RT1225 test office, Apapa (edited in Branch Settings)"
+    },
+    "kept": "RT1225 test office, Apapa (edited in Branch Settings)"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 9,
+   "part": "B",
+   "what": "Company Profile tab opens with the company details form",
+   "who": "Owner",
+   "expected": "form shows",
+   "actual": " / Company Profile / Your company details, typed once. Every printed paper and the app name use them. Only the owner can change them. / Company name / Printed at the top of every invoice, credit note,",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 10,
+   "part": "B",
+   "what": "Settings tabs Container Aging, Documentation sections, Workflow officers, Email Alerts, AI Governance open",
+   "who": "Owner",
+   "expected": "each tab opens with its controls",
+   "actual": {
+    "Company Profile": " / Company Profile / Your company details, typed once. Every printed paper and the app name use them. Only the owner can",
+    "General": " / General Settings / System-wide controls will appear here as they are added. / There are no general settings to config",
+    "Container Aging": " / Container Aging / Set the lead time for due-date reminders and the thresholds used for clearing and inactivity alerts",
+    "Documentation": " / Document Sections / Organise uploaded job documents into the categories your team uses. Existing files keep their rec",
+    "Email Alerts": " / Email Alerts / Choose which operational events and job conditions should be automatically emailed to selected recipie",
+    "Notifications": " / Notifications / In-app notifications follow workflow roles, assignments, and branch access. / Notification preference",
+    "Workflow": " / Workflow & Assignments / Assign the users who can perform sensitive verification and berthing workflow actions. / Ver",
+    "AI Governance": " / AI Assistant Governance / Set the safe operating rules for the future Financial Intelligence Assistant before any AI ",
+    "Other Settings": " / Company Profile / General / Container Aging / Documentation / Email Alerts / Notifications / Workflow / AI Governance"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 11,
+   "part": "B",
+   "what": "Empty settings tabs have no Save button (fix 12 rule)",
+   "who": "Owner",
+   "expected": "no Save on empty tabs",
+   "actual": "General 0 (fixed); Notifications 1 and Other Settings 1 still show a Save button but have nothing to save",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  },
+  {
+   "n": 12,
+   "part": "B",
+   "what": "Accounting book check for a new branch",
+   "who": "Owner",
+   "expected": "a way to add the branch to an accounting book",
+   "actual": "Only the TEST book exists, linked to Lagos and Abuja by a set-up script. No screen or API to create a book or add a branch (createDraftBook is not exposed). New branches (and Head Office) cannot get books from the app.",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 21:24 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11
+ }
+}

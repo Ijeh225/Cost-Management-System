@@ -1,0 +1,125 @@
+{
+ "part": "D",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 22,
+   "part": "D",
+   "what": "Create 3 banks on the Banks screen (Lagos): Operating (Zenith), Duty Account (GTBank), Petty Cash",
+   "who": "Owner",
+   "expected": "201 each, branch Lagos",
+   "actual": {
+    "Operating": 9,
+    "Duty": 10,
+    "Petty": 11
+   },
+   "result": "PASS",
+   "ids": {
+    "banks": [
+     9,
+     10,
+     11
+    ]
+   },
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 23,
+   "part": "D",
+   "what": "Add funds: Operating 5,000,000 (RT1225-FUND-001); Duty 1,000,000 (RT1225-FUND-002)",
+   "who": "Owner",
+   "expected": "balances go up by the exact amount",
+   "actual": "Operating statement credit 5,000,000; Duty credit 1,000,000",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 24,
+   "part": "D",
+   "what": "Add funds again with the same reference RT1225-FUND-001",
+   "who": "Owner",
+   "expected": "refused",
+   "actual": "{\"error\":\"A bank movement with reference \\\"RT1225-FUND-001\\\" already exists in this branch.\"}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 25,
+   "part": "D",
+   "what": "Transfer 2,000,000 Operating -> Duty (RT1225-TRF-001) and 150,000 Operating -> Petty Cash (RT1225-TRF-002)",
+   "who": "Owner",
+   "expected": "201 each",
+   "actual": [
+    [
+     "RT1225-TRF-001",
+     201
+    ],
+    [
+     "RT1225-TRF-002",
+     201
+    ]
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 26,
+   "part": "D",
+   "what": "Try to transfer 999,999 out of Petty Cash (balance 150,000)",
+   "who": "Owner",
+   "expected": "refused: not enough money",
+   "actual": "{\"error\":\"Not enough money in RT1225 Petty Cash: balance ₦150,000.00, payment ₦999,999.00.\",\"code\":\"INSUFFICIENT_BANK_FUNDS\"}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 27,
+   "part": "D",
+   "what": "Bank statements: opening + in - out = closing for all 3 banks",
+   "who": "Owner",
+   "expected": "Operating 0+5,000,000-2,150,000=2,850,000; Duty 0+3,000,000=3,000,000; Petty 150,000",
+   "actual": {
+    "RT1225 Operating Bank (Zenith)": "Closing Balance ₦2,850,000.00 Opening: ₦0.00 Total Credits ₦5,000,000.00 Payments + Deposits + Transfers In Total Debits ₦2,150,000.00 Transfers Out Transactions 3 ",
+    "RT1225 Duty Account (GTBank)": "Closing Balance ₦3,000,000.00 Opening: ₦0.00 Total Credits ₦3,000,000.00 Payments + Deposits + Transfers In Total Debits ₦0.00 Transfers Out Transactions 2 ",
+    "RT1225 Petty Cash": "Closing Balance ₦150,000.00 Opening: ₦0.00 Total Credits ₦150,000.00 Payments + Deposits + Transfers In Total Debits ₦0.00 Transfers Out Transactions 1 "
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  },
+  {
+   "n": 28,
+   "part": "D",
+   "what": "Bank cards on the Banks list show the balance",
+   "who": "Owner",
+   "expected": "balance visible on each card",
+   "actual": "Cards show name, account number and code only; balance only on the statement page and the dashboard strip",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 21:31 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11
+ }
+}

@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-25 21:16 WAT: [Real-life retest planned](2026-12-21-railway-restore.md). Waiting for yes.
+- Latest 2026-12-25 21:32 WAT: [Real-life retest Parts A, B, C, D done](2026-12-21-railway-restore.md). 22 PASS, 3 FAIL, 3 NOTE so far.
+- 2026-12-25 21:16 WAT: [Real-life retest planned](2026-12-21-railway-restore.md). Waiting for yes.
 - 2026-12-25 21:11 WAT: [Step 1 on hold; tidy-up checked](2026-12-21-railway-restore.md). Waiting for owner.
 - 2026-12-25 19:12 WAT: [Stage 8 step 1 checked](2026-12-21-railway-restore.md). Waiting for owner.
 - 2026-12-25 17:06 WAT: [Stage 7 live (98258bb), checked](2026-12-21-railway-restore.md). Next: Stage 8 check.

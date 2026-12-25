@@ -1,0 +1,293 @@
+{
+ "part": "C",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 13,
+   "part": "C",
+   "what": "Create the 12 staff users on the Users screen (11 Lagos desks + Apapa Branch Admin)",
+   "who": "Owner",
+   "expected": "each 201 with the right desk and branch",
+   "actual": [
+    {
+     "email": "rt.badmin@example.com",
+     "http": 201,
+     "id": 26,
+     "authority": "branch_admin",
+     "job": "general_staff",
+     "branchId": 2,
+     "workspaces": "[]"
+    },
+    {
+     "email": "rt.docs@example.com",
+     "http": 201,
+     "id": 27,
+     "authority": "staff",
+     "job": "documentation",
+     "branchId": 2,
+     "workspaces": "[\"documentation\"]"
+    },
+    {
+     "email": "rt.transire@example.com",
+     "http": 201,
+     "id": 28,
+     "authority": "staff",
+     "job": "operations",
+     "branchId": 2,
+     "workspaces": "[\"transire\"]"
+    },
+    {
+     "email": "rt.shipping@example.com",
+     "http": 201,
+     "id": 29,
+     "authority": "staff",
+     "job": "operations",
+     "branchId": 2,
+     "workspaces": "[\"shipping\"]"
+    },
+    {
+     "email": "rt.terminal@example.com",
+     "http": 201,
+     "id": 30,
+     "authority": "staff",
+     "job": "operations",
+     "branchId": 2,
+     "workspaces": "[\"terminal\"]"
+    },
+    {
+     "email": "rt.pullout@example.com",
+     "http": 201,
+     "id": 31,
+     "authority": "staff",
+     "job": "operations",
+     "branchId": 2,
+     "workspaces": "[\"pullout\"]"
+    },
+    {
+     "email": "rt.tmanager@example.com",
+     "http": 201,
+     "id": 32,
+     "authority": "staff",
+     "job": "terminal_manager",
+     "branchId": 2,
+     "workspaces": "[\"terminal_manager\"]"
+    },
+    {
+     "email": "rt.security@example.com",
+     "http": 201,
+     "id": 33,
+     "authority": "staff",
+     "job": "security",
+     "branchId": 2,
+     "workspaces": "[\"security\"]"
+    },
+    {
+     "email": "rt.delivery@example.com",
+     "http": 201,
+     "id": 34,
+     "authority": "staff",
+     "job": "delivery",
+     "branchId": 2,
+     "workspaces": "[\"delivery\"]"
+    },
+    {
+     "email": "rt.accounts@example.com",
+     "http": 201,
+     "id": 35,
+     "authority": "staff",
+     "job": "accounts",
+     "branchId": 2,
+     "workspaces": "[\"accounts\"]"
+    },
+    {
+     "email": "rt.accounts2@example.com",
+     "http": 201,
+     "id": 36,
+     "authority": "staff",
+     "job": "accounts",
+     "branchId": 2,
+     "workspaces": "[\"accounts\"]"
+    },
+    {
+     "email": "rt.apapa@example.com",
+     "http": 201,
+     "id": 37,
+     "authority": "branch_admin",
+     "job": "general_staff",
+     "branchId": 6,
+     "workspaces": "[]"
+    }
+   ],
+   "result": "PASS",
+   "ids": {
+    "users": "26-37"
+   },
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 14,
+   "part": "C",
+   "what": "Try to create a user with an email already in use (same and capital letters)",
+   "who": "Owner",
+   "expected": "refused both",
+   "actual": {
+    "same": [
+     500,
+     "Server error"
+    ],
+    "capitals": [
+     500,
+     "Server error"
+    ]
+   },
+   "result": "FAIL",
+   "ids": {
+    "created_by_mistake": []
+   },
+   "at": "2026-12-25 21:27 WAT"
+  },
+  {
+   "n": 15,
+   "part": "C",
+   "what": "Each user signs in and lands on their own desk; sidebar shows only their desk",
+   "who": "each staff user",
+   "expected": "own desk only; Branch Admins see their branch menus",
+   "actual": {
+    "rt.badmin": "/",
+    "rt.docs": "/documentation",
+    "rt.transire": "/workspace/transire",
+    "rt.shipping": "/workspace/shipping",
+    "rt.terminal": "/workspace/terminal-ops",
+    "rt.pullout": "/workspace/pull-out",
+    "rt.tmanager": "/workspace/terminal",
+    "rt.security": "/gate",
+    "rt.delivery": "/workspace/delivery",
+    "rt.accounts": "/workspace/accounts",
+    "rt.accounts2": "/workspace/accounts",
+    "rt.apapa": "/"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 16,
+   "part": "C",
+   "what": "Wrong password refused",
+   "who": "rt.docs",
+   "expected": "401, stays on login",
+   "actual": {
+    "http": 401,
+    "stillOnLogin": true
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 17,
+   "part": "C",
+   "what": "Container prices: who sees them by default",
+   "who": "each user",
+   "expected": "Branch Admin, Terminal Manager, Accounts yes; desks no",
+   "actual": {
+    "rt.badmin": true,
+    "rt.docs": false,
+    "rt.transire": false,
+    "rt.tmanager": true,
+    "rt.accounts": true,
+    "rt.delivery": false,
+    "rt.security": false
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 18,
+   "part": "C",
+   "what": "Turn the Delivery user off; sign-in refused; turn back on; sign-in works",
+   "who": "Owner / rt.delivery",
+   "expected": "off -> 401; on -> 200",
+   "actual": {
+    "off": 200,
+    "loginWhenOff": 401,
+    "on": 200,
+    "loginWhenOn": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 19,
+   "part": "C",
+   "what": "Edit a user's name and check it is kept",
+   "who": "Owner",
+   "expected": "200; new name in list",
+   "actual": {
+    "http": 200,
+    "name": [
+     "RT1225 Documentation Officer (Ada)"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 20,
+   "part": "C",
+   "what": "Give accounting rights: Accounts Officer prepares/reverses; Senior Accountant posts/configures/closes (TEST book, Lagos)",
+   "who": "Owner",
+   "expected": "201 each",
+   "actual": {
+    "rt.accounts:read": 201,
+    "rt.accounts:prepare": 201,
+    "rt.accounts:reverse": 201,
+    "rt.accounts2:read": 201,
+    "rt.accounts2:post": 201,
+    "rt.accounts2:configure": 201,
+    "rt.accounts2:close": 201,
+    "rt.accounts2:reopen": 201
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:26 WAT"
+  },
+  {
+   "n": 21,
+   "part": "C",
+   "what": "Workflow: add the Lagos Branch Admin as Verification Officer and Berthing Officer",
+   "who": "Owner",
+   "expected": "saved; both listed",
+   "actual": {
+    "http": 200,
+    "verification": "[\"1\", \"26\"]",
+    "berthing": "[\"1\", \"26\"]"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 21:27 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11
+ }
+}

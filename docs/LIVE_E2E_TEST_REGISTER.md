@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D
+- Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances. Evidence: docs/evidence/2026-12-25-retest-part-{A,B,C,D}.json
+
 ## 2026-12-25 17:06 WAT - Stage 7 live check (98258bb)
 - 7.1 sign stays with figure: PASS. 7.2 short axis labels: PASS. 7.4 no Save on General: PASS. 7.5 2-line declarations: PASS. Look only. Evidence: docs/evidence/2026-12-25-stage7-live-check.json
 

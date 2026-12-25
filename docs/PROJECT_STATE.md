@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:16 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:32 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life full retest planned (`docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`, about 184 steps). Waiting for owner's yes, then Part A. Tidy-up after the retest. Email/WhatsApp/AI on hold.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to D (22 PASS, 3 FAIL, 3 NOTE). Part E (accounting start) then F onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D done
+- Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances.
+- Running totals so far: 22 PASS, 3 FAIL, 3 NOTE (28 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part E (accounting start) then F onwards, without stopping.
 
 ## 2026-12-25 21:16 WAT - Real-life full retest planned (not started)
 - **Owner:** "Yes, do a full retest first" (tidy-up comes last, before launch). The retest must be detailed, like real work: users for every department, customers and wallets, money in, containers uploaded and taken through every desk, every feature used. **"Everything should always be documented."**
