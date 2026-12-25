@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency } from "@/lib/format";
+import { formatCurrency, formatCompactNaira } from "@/lib/format";
 import { useAuth } from "@/components/layout/auth-provider";
 import { useGetBranchComparison, type BranchComparisonRow } from "@workspace/api-client-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
@@ -190,7 +190,7 @@ export default function BranchComparisonPage() {
                   <BarChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" style={{ fontSize: 11 }} />
-                    <YAxis stroke="hsl(var(--muted-foreground))" style={{ fontSize: 11 }} tickFormatter={v => `₦${(v/1_000_000).toFixed(1)}M`} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" style={{ fontSize: 11 }} tickFormatter={v => formatCompactNaira(v)} />
                     <Tooltip formatter={(v: number) => formatCurrency(v)} contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))" }} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Bar dataKey="Revenue" fill="hsl(var(--primary))" />
@@ -291,7 +291,8 @@ function SumCard({ label, value, color }: { label: string; value: string; color?
     <Card className="border-border/40 bg-card/40">
       <CardContent className="p-4">
         <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
-        <p className={`text-xl font-bold font-mono mt-1 ${color ?? "text-foreground"}`}>{value}</p>
+        {/* Fix 6 (2026-12-24): keep the minus sign on the same line as the number; long figures use a smaller size. */}
+        <p className={`${value.length > 13 ? "text-base" : "text-xl"} font-bold font-mono mt-1 whitespace-nowrap ${color ?? "text-foreground"}`} title={value}>{value}</p>
       </CardContent>
     </Card>
   );

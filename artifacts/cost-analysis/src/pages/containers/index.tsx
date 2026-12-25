@@ -528,8 +528,11 @@ export default function Containers() {
                         <div className="text-xs text-muted-foreground mt-0.5">BL: {container.blNumber}</div>
                       </td>
                       <td className="px-4 py-4 font-medium max-w-[140px] truncate">{container.customerName}</td>
-                      <td className="px-4 py-4 text-muted-foreground font-mono text-xs">
-                        {container.declaration || <span className="italic text-muted-foreground/50">—</span>}
+                      <td className="px-4 py-4 text-muted-foreground font-mono text-xs max-w-[180px]">
+                        {/* Fix 13 (2026-12-24): at most 2 lines; full text on hover. */}
+                        {container.declaration
+                          ? <span className="line-clamp-2 break-words" title={container.declaration} data-testid="container-declaration">{container.declaration}</span>
+                          : <span className="italic text-muted-foreground/50">—</span>}
                       </td>
                       <td className="px-4 py-4">
                         <div className="text-foreground">{container.vessel || "—"}</div>

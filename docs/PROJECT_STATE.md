@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 18:30 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 16:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `2a8b482` (Stage 5, PR 13, 2026-12-24).
+- Running version: `8553ac3` (Stage 6, PR 14, 2026-12-24).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,37 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 6 fixes (6.1 overdue card, 6.2 stuck count, 6.3 wallet balance, 6.4 auto-fill client rate, 6.8 old tests) built and all local tests pass (integration 179/179). Waiting for owner's yes to go live. Fix list: 47 items.
+**Next step.** Stage 7 screen fixes (7.1, 7.2, 7.4, 7.5) built and checks pass. Waiting for owner's yes to go live. Open: ₦1 TEST transfer 6. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 16:08 WAT - Stage 7 fixes built (screen only, not live)
+- **Owner:** "Yes, make the 4 Stage 7 fixes".
+- 7.1 fix 6: Branch Comparison summary cards keep the sign with the number (no wrap); long figures use a smaller size; full value on hover.
+- 7.2 fix 7: new `formatCompactNaira` (lib/format.ts) for the chart axis: ₦125K, ₦1.5M, -₦40K.
+- 7.4 fix 12: Settings hides the Save button on the empty General tab.
+- 7.5 fix 13: container list shows declarations in at most 2 lines, full text on hover.
+- Frontend only (no server, data or schema change). Typecheck, unit tests (514 passed) and build pass.
+- Next action: owner yes to go live, then live look at the 4 screens.
+
+## 2026-12-24 19:15 WAT - Stage 7 checked (read-only); plan proposed
+- **Owner:** "Proceed". Nothing changed. Evidence `docs/evidence/2026-12-24-stage7-check.json` (screenshots taken, not stored).
+- 7.1 fix 6 PARTLY: Dashboard cards fit on one line at desktop width; Branch Comparison "Net Profit after Overhead" breaks the minus sign onto its own line ("-" then "₦15,935,043.00"). Plan: keep the sign with the number (no line break) and shrink long figures slightly.
+- 7.2 fix 7 STILL UNTIDY: axis labels are `₦x.xM` with one decimal, so small values show ₦0.0M / ₦0.1M / ₦0.3M (uneven, rounded). Plan: short money labels (₦125K, ₦1.5M).
+- 7.3 fix 11 BY DESIGN: `/workspace/terminal` (Terminal Manager) and `/workspace/terminal-ops` (terminal desk staff) are different pages for different jobs; `/workspace/operations` and `/workspace/shipping-terminal` just send old links to the right desk. No change.
+- 7.4 fix 12 PARTLY: General tab now explains it has nothing yet, but a "Save General" button still shows. Plan: hide the Save button on that tab.
+- 7.5 fix 13 REAL: long declaration text makes container rows up to 161 px tall. Plan: show at most 2 lines; full text on hover.
+- Next action: owner yes for 7.1, 7.2, 7.4, 7.5 (7.3 no change).
+
+## 2026-12-24 18:38 WAT - Stage 6 live (PR 14, merge 8553ac3) and live retest PASS
+- Owner: "Yes, put Stage 6 live and retest". PR 14 merged (`8553ac3`); Railway SUCCESS. Running version is now `8553ac3`.
+- Live retest (read-only; evidence `docs/evidence/2026-12-24-stage6-live-retest.json`):
+  - 6.1 PASS: overdue card = tab (all branches 2 = 2, was 16; Lagos screen card shows 1 = tab 1); no paid schedule shows overdue days.
+  - 6.2 PASS: Operations Lagos header "10 approved jobs in pipeline · 6 need attention" (old count would have been 22); all branches 13 unique.
+  - 6.3 PASS: FULLTEST client wallet now ₦50,000.00 unused deposit, still owed ₦0.00 (was -61,250 "Overdrawn"); E2E Lagos client shows ₦1,000 owed (correct partial).
+  - 6.4 PASS: New Container, choosing FULLTEST client fills price 150000; dialog cancelled, nothing saved.
+  - 6.8: all 179 local integration tests pass (no app change).
+- Next action: Stage 7 tidy-ups (fixes 6, 7, 11, 12, 13) with a read-only check first. Still open: ₦1 TEST transfer 6 (tidy-up decision).
 
 ## 2026-12-24 18:30 WAT - Stage 6 fixes built and tested locally (not live)
 - **Owner:** "Yes, fix all and auto-fill the client rate".

@@ -1,5 +1,14 @@
 # Railway Outage and Restore
 
+## 2026-12-25 16:08 WAT - Stage 7 built
+- 4 screen-only fixes built; typecheck/tests/build pass. Waiting for go-live yes.
+
+## 2026-12-24 19:15 WAT - Stage 7 checked
+- 4 small screen fixes proposed (7.1, 7.2, 7.4, 7.5); 7.3 by design. Waiting for owner.
+
+## 2026-12-24 18:38 WAT - Stage 6 live and retested
+- PR 14 merged (8553ac3). Live: overdue card matches tab, stuck count correct, wallet correct, client rate auto-fills. All pass. Next: Stage 7 check.
+
 ## 2026-12-24 18:30 WAT - Stage 6 built
 - Owner approved all fixes plus auto-fill. Built 6.1-6.4 and 6.8; all local tests pass (179/179 integration). Waiting for go-live yes.
 

@@ -1,0 +1,54 @@
+{
+ "6.1_card": 2,
+ "6.1_tab": 2,
+ "6.1_paid_rows_with_overdueDays": 0,
+ "6.2_total": 17,
+ "6.2_unique_stuck": 13,
+ "6.3_client13": {
+  "totalDeposited": 100000,
+  "totalExpenses": 161250,
+  "stillOwed": 0,
+  "balance": 50000,
+  "walletResetAt": null,
+  "unallocatedDeposits": 50000,
+  "creditBalance": 0
+ },
+ "6.3_client6": {
+  "totalDeposited": 0,
+  "totalExpenses": 3000,
+  "stillOwed": 1000,
+  "balance": -1000,
+  "walletResetAt": null,
+  "unallocatedDeposits": 0,
+  "creditBalance": 0
+ },
+ "clients_with_rate": [
+  [
+   13,
+   "FULLTEST-20261221 Client",
+   150000,
+   2
+  ],
+  [
+   9,
+   "E2E-20260907 Manual Rate QA",
+   90,
+   2
+  ]
+ ],
+ "lagos": {
+  "lagos_card": 1,
+  "lagos_tab": 1,
+  "lagos_jobs": 10,
+  "lagos_unique_stuck": 6,
+  "lagos_old_style_count": 22
+ },
+ "browser": {
+  "overdueCardText": "Overdue Schedules 1 Needs attention",
+  "operationsHeader": "10 approved jobs in pipeline \u00b7 6 need attention",
+  "walletNet": "\u20a650,000.00",
+  "walletNetNote": "Unused deposits + credit \u2212 still owed (\u20a60.00)",
+  "priceBoxAfterClient": "150000",
+  "dialogClosed": true
+ }
+}
