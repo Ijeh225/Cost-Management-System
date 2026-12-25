@@ -1,6 +1,6 @@
 # Real-Life Full Retest Plan (2026-12-25)
 
-Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 23:14 WAT.
+Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 23:16 WAT.
 
 ## What this test is
 
@@ -265,3 +265,10 @@ The test-data tidy-up comes after this test, just before launch.
 | 167 | N | Profit and Loss print | Owner | clear basis | Opens with a long explanation; uses 'Cost of sales (BUDGETED)' next to actual revenue, and revenue includes duty billed to customers | **NOTE** |  | 2026-12-25 23:14 WAT |
 | 168 | N | Disbursement reconciliation, invoice aging, VAT summary, branch comparison prints | Owner | open and total correctly | All open; aging matches Part L; VAT summary fault already recorded at step 142 | **PASS** |  | 2026-12-25 23:14 WAT |
 | 169 | N | Company name on every print | Owner | company name and details | Every print shows 'Your company name - Company details are not set' (owner still to type company details before launch) | **NOTE** |  | 2026-12-25 23:14 WAT |
+| 170 | O | 8 desk users try invoices, banks, users, customers, accounting, settings, overheads, schedules, receivables and P&L through the server | 8 desk users | all refused 403 | {"all_403": true} | **PASS** |  | 2026-12-25 23:16 WAT |
+| 171 | O | Desk users try to create an invoice (Documentation user saw a 'Create Invoice' button in Part H) | 8 desk users | refused | {"rt.docs": 403, "rt.transire": 403, "rt.shipping": 403, "rt.terminal": 403, "rt.pullout": 403, "rt.tmanager": 403, "rt.security": 403, "rt.delivery": 403} | **PASS** |  | 2026-12-25 23:16 WAT |
+| 172 | O | Container prices hidden from desk users (container page and list) | 8 desk users | no prices | {"rt.docs": false, "rt.transire": false, "rt.shipping": false, "rt.terminal": false, "rt.pullout": false, "rt.tmanager": true, "rt.security": false, "rt.delivery": false} | **FAIL** |  | 2026-12-25 23:16 WAT |
+| 173 | O | Delivery analytics (/analytics/deliveries) for desk users | 8 desk users | no money figures for desk users | All 8 desk users get clearing fee per container and total revenue 3,150,700 | **FAIL** |  | 2026-12-25 23:16 WAT |
+| 174 | O | Apapa branch user tries Lagos container, customer, invoice and banks | rt.apapa | not found / empty | {"lagos_container": 404, "containers_rt": 0, "lagos_client": 404, "lagos_invoice": 404, "lagos_bank": 200, "note": "bank statement path returns the web page only; banks list is empty"} | **PASS** |  | 2026-12-25 23:16 WAT |
+| 175 | O | Turn a user off while logged in, try to log in, turn back on | Owner / rt.pullout | old session stops; login refused; works again after turning on | {"old_session": 401, "login_when_off": "401 Invalid credentials", "login_when_on": "200"} | **PASS** |  | 2026-12-25 23:16 WAT |
+| 176 | O | Phone size (iPhone 13): Delivery desk, Operations job, Gate, Duty Payments, Invoice, Documentation | 4 desk users | page fits; no sideways scrolling | {"rt.delivery@example.com /workspace/delivery": false, "rt.delivery@example.com /operations/57": false, "rt.security@example.com /gate": false, "rt.accounts@example.com /duty-payments": false, "rt.accounts@example.com /invoices/28": false, "rt.docs@example.com /documentation": false} | **PASS** |  | 2026-12-25 23:16 WAT |

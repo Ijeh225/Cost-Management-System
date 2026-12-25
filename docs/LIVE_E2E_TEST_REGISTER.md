@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 23:16 WAT - Real-life retest Parts O
+- Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue. Evidence: docs/evidence/2026-12-25-retest-part-{O}.json
+
 ## 2026-12-25 23:14 WAT - Real-life retest Parts N
 - Part N: All 32 report, print, accounting and desk pages opened without errors. Client statement, delivery report, aging and cash flow agree with the work done and with the real bank balances. Notes: cash flow labels a reversal as 'transfer', P&L mixes budgeted cost with actual revenue, prints still say company details not set. Evidence: docs/evidence/2026-12-25-retest-part-{N}.json
 

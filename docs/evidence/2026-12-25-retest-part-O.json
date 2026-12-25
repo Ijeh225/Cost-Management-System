@@ -1,0 +1,154 @@
+{
+ "part": "O",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 170,
+   "part": "O",
+   "what": "8 desk users try invoices, banks, users, customers, accounting, settings, overheads, schedules, receivables and P&L through the server",
+   "who": "8 desk users",
+   "expected": "all refused 403",
+   "actual": {
+    "all_403": true
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 171,
+   "part": "O",
+   "what": "Desk users try to create an invoice (Documentation user saw a 'Create Invoice' button in Part H)",
+   "who": "8 desk users",
+   "expected": "refused",
+   "actual": {
+    "rt.docs": 403,
+    "rt.transire": 403,
+    "rt.shipping": 403,
+    "rt.terminal": 403,
+    "rt.pullout": 403,
+    "rt.tmanager": 403,
+    "rt.security": 403,
+    "rt.delivery": 403
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 172,
+   "part": "O",
+   "what": "Container prices hidden from desk users (container page and list)",
+   "who": "8 desk users",
+   "expected": "no prices",
+   "actual": {
+    "rt.docs": false,
+    "rt.transire": false,
+    "rt.shipping": false,
+    "rt.terminal": false,
+    "rt.pullout": false,
+    "rt.tmanager": true,
+    "rt.security": false,
+    "rt.delivery": false
+   },
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 173,
+   "part": "O",
+   "what": "Delivery analytics (/analytics/deliveries) for desk users",
+   "who": "8 desk users",
+   "expected": "no money figures for desk users",
+   "actual": "All 8 desk users get clearing fee per container and total revenue 3,150,700",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 174,
+   "part": "O",
+   "what": "Apapa branch user tries Lagos container, customer, invoice and banks",
+   "who": "rt.apapa",
+   "expected": "not found / empty",
+   "actual": {
+    "lagos_container": 404,
+    "containers_rt": 0,
+    "lagos_client": 404,
+    "lagos_invoice": 404,
+    "lagos_bank": 200,
+    "note": "bank statement path returns the web page only; banks list is empty"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 175,
+   "part": "O",
+   "what": "Turn a user off while logged in, try to log in, turn back on",
+   "who": "Owner / rt.pullout",
+   "expected": "old session stops; login refused; works again after turning on",
+   "actual": {
+    "old_session": 401,
+    "login_when_off": "401 Invalid credentials",
+    "login_when_on": "200"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  },
+  {
+   "n": 176,
+   "part": "O",
+   "what": "Phone size (iPhone 13): Delivery desk, Operations job, Gate, Duty Payments, Invoice, Documentation",
+   "who": "4 desk users",
+   "expected": "page fits; no sideways scrolling",
+   "actual": {
+    "rt.delivery@example.com /workspace/delivery": false,
+    "rt.delivery@example.com /operations/57": false,
+    "rt.security@example.com /gate": false,
+    "rt.accounts@example.com /duty-payments": false,
+    "rt.accounts@example.com /invoices/28": false,
+    "rt.docs@example.com /documentation": false
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:16 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

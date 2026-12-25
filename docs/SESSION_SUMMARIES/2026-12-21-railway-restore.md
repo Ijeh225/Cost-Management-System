@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 23:16 WAT - Retest Parts O
+- Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue. Totals so far: 121 PASS, 29 FAIL, 27 NOTE.
+
 ## 2026-12-25 23:14 WAT - Retest Parts N
 - Part N: All 32 report, print, accounting and desk pages opened without errors. Client statement, delivery report, aging and cash flow agree with the work done and with the real bank balances. Notes: cash flow labels a reversal as 'transfer', P&L mixes budgeted cost with actual revenue, prints still say company details not set. Totals so far: 116 PASS, 27 FAIL, 27 NOTE.
 
