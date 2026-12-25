@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 21:16 WAT - Real-life retest planned
+- Owner wants a detailed real-work retest before the tidy-up, with everything documented. Plan written (16 parts, ~184 steps). Waiting for yes.
+
 ## 2026-12-25 21:11 WAT - Step 1 on hold; tidy-up checked
 - Owner put email/WhatsApp/AI on hold. Tidy-up needs a planned clean start; proposed doing the full retest first, tidy-up last. Waiting for owner.
 

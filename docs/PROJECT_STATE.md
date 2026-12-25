@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:11 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:16 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,15 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 8 step 1 (email/WhatsApp/AI) on hold by owner. Step 2 tidy-up checked: proposal to run the full retest (step 3) first and do one clean-start tidy-up just before launch. Waiting for owner's choice. Open: ₦1 TEST transfer 6, company details.
+**Next step.** Real-life full retest planned (`docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`, about 184 steps). Waiting for owner's yes, then Part A. Tidy-up after the retest. Email/WhatsApp/AI on hold.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 21:16 WAT - Real-life full retest planned (not started)
+- **Owner:** "Yes, do a full retest first" (tidy-up comes last, before launch). The retest must be detailed, like real work: users for every department, customers and wallets, money in, containers uploaded and taken through every desk, every feature used. **"Everything should always be documented."**
+- Plan written: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md` (16 parts A-P, about 184 steps; new test branch `RT1225 Apapa`, 11 staff users, 3 banks, 4 customer stories, about 12 containers; documentation rules for every step).
+- Email, WhatsApp, AI stay on hold. Creating users/jobs sends no email; the owner's daily alert emails may mention test jobs.
+- Next action: owner yes to the plan (new test branch; note faults and continue), then Part A.
 
 ## 2026-12-25 21:11 WAT - Stage 8 step 1 ON HOLD; step 2 (test-data tidy-up) checked
 - **Owner decision:** leave email and WhatsApp for now; put step 1 (email/WhatsApp/AI) on hold and move to the next phase. AI test question not run.
