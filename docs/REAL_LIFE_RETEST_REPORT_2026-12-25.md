@@ -73,7 +73,7 @@ Yes, every figure the app could record matched my hand workings.
 - **Trial balance for 25 Dec:** all 28 accounts equal my hand figures, and debits = credits (42,597,250).
 - **Cash flow:** each bank's movement plus its transfers equals the real bank balance.
 - **The book's bank is ₦190,000 different from the real Operating bank.** That is exactly Customer D's
-  300,000 receipt minus 110,000 of delivery costs. Both could not be posted (faults RT-51 and RT-52 below).
+  300,000 receipt minus 110,000 of delivery costs. Both could not be posted (fix-list RT-48 and RT-49; points 4 and 5 below).
 
 ## 4. The most important faults (fix before launch)
 
