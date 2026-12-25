@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 23:10 WAT - Real-life retest Parts M
+- Part M: Accounts Officer prepared and the second accountant posted 50+ items (capital, transfers, deposits, receipts, 5 invoices with per-line tax codes, 11 duty payments incl. reversal, shipping/terminal costs, overheads, schedule payments) plus a manual accrual and a reversed journal. Two-person rule and return-for-correction work. Trial balance for 25 Dec matches paper on all 28 accounts and balances (42,597,250). Faults: no posting screen (known fix 28); invoice D adjusted before posting can never be posted; delivery/operations container costs cannot be posted; no way to add bank lines; duty billed sits in income. Evidence: docs/evidence/2026-12-25-retest-part-{M}.json
+
 ## 2026-12-25 23:04 WAT - Real-life retest Parts L
 - Part L: Invoices for all 4 customers. A paid from wallet + bank; B part-paid with a bounced payment reversed; C overpaid (app refused, split by hand into invoice + 55,000 wallet credit); D got a credit note, part-paid and was written off; a draft was deleted; receivables and aging match paper (4,134,250 owed; Operating bank 4,999,500). Faults: VAT charged on reimbursable duty (no 'no VAT' line) so prints show 2.0%/2.6% and the VAT report is wrong; invoice silently uses customer rate over container price; Branch Admin lacks Apply Deposit/Credit Note buttons; repeated payment reference accepted. Evidence: docs/evidence/2026-12-25-retest-part-{L}.json
 

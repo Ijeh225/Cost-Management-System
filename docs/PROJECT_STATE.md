@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 23:04 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 23:10 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to L (99 PASS, 24 FAIL, 21 NOTE). Part M (accounting books: source review posting, manual journal, reversal, trial balance, GL, MA, BS against paper, tax, statement of affairs), then N onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to M (111 PASS, 27 FAIL, 24 NOTE). Part N (every report and print), then O and P, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 23:10 WAT - Real-life retest Parts M done
+- Part M: Accounts Officer prepared and the second accountant posted 50+ items (capital, transfers, deposits, receipts, 5 invoices with per-line tax codes, 11 duty payments incl. reversal, shipping/terminal costs, overheads, schedule payments) plus a manual accrual and a reversed journal. Two-person rule and return-for-correction work. Trial balance for 25 Dec matches paper on all 28 accounts and balances (42,597,250). Faults: no posting screen (known fix 28); invoice D adjusted before posting can never be posted; delivery/operations container costs cannot be posted; no way to add bank lines; duty billed sits in income.
+- Running totals so far: 111 PASS, 27 FAIL, 24 NOTE (162 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part N (every report and print), then O and P, without stopping.
 
 ## 2026-12-25 23:04 WAT - Real-life retest Parts L done
 - Part L: Invoices for all 4 customers. A paid from wallet + bank; B part-paid with a bounced payment reversed; C overpaid (app refused, split by hand into invoice + 55,000 wallet credit); D got a credit note, part-paid and was written off; a draft was deleted; receivables and aging match paper (4,134,250 owed; Operating bank 4,999,500). Faults: VAT charged on reimbursable duty (no 'no VAT' line) so prints show 2.0%/2.6% and the VAT report is wrong; invoice silently uses customer rate over container price; Branch Admin lacks Apply Deposit/Credit Note buttons; repeated payment reference accepted.
