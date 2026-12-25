@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-25 23:50 WAT: [Batch fix plan written](2026-12-21-railway-restore.md). 8 batches; Batch 1 waits for Q1, Q2 and yes.
+- Latest 2026-12-26 00:27 WAT: [Owner decisions Q1-Q6](2026-12-21-railway-restore.md). Batch work approved; Batch 1 building.
+- 2026-12-25 23:50 WAT: [Batch fix plan written](2026-12-21-railway-restore.md). 8 batches; Batch 1 waits for Q1, Q2 and yes.
 - 2026-12-25 23:18 WAT: [Real-life retest Parts P done](2026-12-21-railway-restore.md). 123 PASS, 29 FAIL, 28 NOTE so far.
 - 2026-12-25 23:16 WAT: [Real-life retest Parts O done](2026-12-21-railway-restore.md). 121 PASS, 29 FAIL, 27 NOTE so far.
 - 2026-12-25 23:14 WAT: [Real-life retest Parts N done](2026-12-21-railway-restore.md). 116 PASS, 27 FAIL, 27 NOTE so far.

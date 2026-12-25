@@ -34,7 +34,7 @@ we know exactly which change caused it.
 | RT-55 | The Terminal Manager's container list shows prices | Owner decision D2 (2026-12-22): Admins, **Terminal Managers** and Accounts see prices by default. The code does exactly this. Marked **BY DESIGN**. |
 | RT-54 | Prints say "Company details are not set" | Not code. The owner types the company details in Settings → Company Profile before launch. |
 
-## Owner questions (answer before the batch that needs them)
+## Owner questions (ANSWERED 2026-12-26 00:27 WAT: owner accepted all six recommendations and approved building and going live batch by batch)
 
 | # | Question | My recommendation | Batch |
 | --- | --- | --- | --- |
@@ -179,11 +179,11 @@ we know exactly which change caused it.
 
 | Batch | Status |
 | --- | --- |
-| 1 | Waiting for owner answers Q1, Q2 and a "yes" |
-| 2 | Waiting (needs Q3) |
-| 3 | Waiting (needs Q4) |
-| 4 | Waiting |
-| 5 | Waiting (needs Q5) |
-| 6 | Waiting (needs Q6) |
+| 1 | Approved; building |
+| 2 | Approved; waits for the batch before it |
+| 3 | Approved; waits for the batch before it |
+| 4 | Approved; waits for the batch before it |
+| 5 | Approved; waits for the batch before it |
+| 6 | Approved; waits for the batch before it |
 | 7 | Waiting (planned on its own) |
-| 8 | Waiting (owner picks) |
+| 8 | Owner picks which notes |

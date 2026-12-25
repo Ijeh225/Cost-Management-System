@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-26 00:27 WAT - Owner decisions Q1-Q6
+- Owner accepted Q1-Q6 as recommended (duty auto-added as a no-VAT line; container price goes on the invoice; refuse repeated customer names in a branch; Accounts Officer may pay container costs and add deposits but not reverse payments; only the Owner unlocks approved costs; reimbursable duty goes to recoverable disbursements in the books) and gave a standing yes to build, check, put live and retest each batch in turn. Starting Batch 1.
+- Next action: Build Batch 1 (invoice VAT and price), run checks, put live, retest steps 125, 126, 128, 138, 142.
+
 ## 2026-12-25 23:50 WAT - Batch fix plan written
 - Owner asked for the section-4 faults to be planned so they are done batch by batch. Code checked (read only, no change). Batch plan written: `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` - Batch 1 invoice VAT and price; 2 repeated references and names; 3 who can do what; 4 uploads; 5 cost sections, timeline, small server fixes; 6 accounting book rules; 7 posting screen (fix 28, then rerun Part M on screen); 8 small notes the owner picks. 6 owner questions (Q1-Q6) with recommendations. RT-55 closed as BY DESIGN (owner decision D2: Terminal Managers see prices). RT-54 is an owner task (company details).
 - Confirmed vs proposed: plan only; nothing built. Next action: Owner answers Q1 and Q2 and says yes to Batch 1 (invoice VAT and price); then build, check, go live (with owner yes), retest, and move to Batch 2.

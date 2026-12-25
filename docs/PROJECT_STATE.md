@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 23:50 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:27 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner answers Q1 and Q2 and says yes to Batch 1 (invoice VAT and price); then build, check, go live (with owner yes), retest, and move to Batch 2. Running version still `98258bb`; no code changed since.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner accepted all answers and approved batch-by-batch building and going live (2026-12-26 00:27 WAT). Now: Batch 1 (invoice VAT and price). Running version still `98258bb`; no code changed since.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 00:27 WAT - Owner decisions Q1-Q6; batch work approved
+- Owner accepted Q1-Q6 as recommended (duty auto-added as a no-VAT line; container price goes on the invoice; refuse repeated customer names in a branch; Accounts Officer may pay container costs and add deposits but not reverse payments; only the Owner unlocks approved costs; reimbursable duty goes to recoverable disbursements in the books) and gave a standing yes to build, check, put live and retest each batch in turn. Starting Batch 1.
+- Next action: Build Batch 1 (invoice VAT and price), run checks, put live, retest steps 125, 126, 128, 138, 142.
 
 ## 2026-12-25 23:50 WAT - Batch fix plan from the retest
 - Owner asked for the section-4 faults to be planned so they are done batch by batch. Code checked (read only, no change). Batch plan written: `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` - Batch 1 invoice VAT and price; 2 repeated references and names; 3 who can do what; 4 uploads; 5 cost sections, timeline, small server fixes; 6 accounting book rules; 7 posting screen (fix 28, then rerun Part M on screen); 8 small notes the owner picks. 6 owner questions (Q1-Q6) with recommendations. RT-55 closed as BY DESIGN (owner decision D2: Terminal Managers see prices). RT-54 is an owner task (company details).
