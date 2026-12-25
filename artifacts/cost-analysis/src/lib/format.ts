@@ -8,6 +8,18 @@ export function formatCurrency(amount: number | null | undefined): string {
   }).format(amount);
 }
 
+/** Fix 7 (2026-12-24): short money labels for chart axes, e.g. ₦125K, ₦1.5M, -₦40K. */
+export function formatCompactNaira(amount: number | null | undefined): string {
+  const value = Number(amount ?? 0);
+  const sign = value < 0 ? "-" : "";
+  const abs = Math.abs(value);
+  const trim = (n: number) => n.toFixed(n >= 100 ? 0 : 1).replace(/\.0$/, "");
+  if (abs >= 1_000_000_000) return `${sign}₦${trim(abs / 1_000_000_000)}B`;
+  if (abs >= 1_000_000) return `${sign}₦${trim(abs / 1_000_000)}M`;
+  if (abs >= 1_000) return `${sign}₦${trim(abs / 1_000)}K`;
+  return `${sign}₦${Math.round(abs)}`;
+}
+
 export function formatNumber(amount: number | null | undefined): string {
   if (amount === null || amount === undefined) return "0";
   return new Intl.NumberFormat("en-US").format(amount);

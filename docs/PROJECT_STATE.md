@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-24 19:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 16:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,18 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 7 checked: small fixes proposed for 7.1 (minus sign line break), 7.2 (chart labels), 7.4 (hide empty Save), 7.5 (2-line declarations); 7.3 needs no change. Waiting for owner's yes. Open: ₦1 TEST transfer 6. Fix list: 47 items.
+**Next step.** Stage 7 screen fixes (7.1, 7.2, 7.4, 7.5) built and checks pass. Waiting for owner's yes to go live. Open: ₦1 TEST transfer 6. Fix list: 47 items.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 16:08 WAT - Stage 7 fixes built (screen only, not live)
+- **Owner:** "Yes, make the 4 Stage 7 fixes".
+- 7.1 fix 6: Branch Comparison summary cards keep the sign with the number (no wrap); long figures use a smaller size; full value on hover.
+- 7.2 fix 7: new `formatCompactNaira` (lib/format.ts) for the chart axis: ₦125K, ₦1.5M, -₦40K.
+- 7.4 fix 12: Settings hides the Save button on the empty General tab.
+- 7.5 fix 13: container list shows declarations in at most 2 lines, full text on hover.
+- Frontend only (no server, data or schema change). Typecheck, unit tests (514 passed) and build pass.
+- Next action: owner yes to go live, then live look at the 4 screens.
 
 ## 2026-12-24 19:15 WAT - Stage 7 checked (read-only); plan proposed
 - **Owner:** "Proceed". Nothing changed. Evidence `docs/evidence/2026-12-24-stage7-check.json` (screenshots taken, not stored).
