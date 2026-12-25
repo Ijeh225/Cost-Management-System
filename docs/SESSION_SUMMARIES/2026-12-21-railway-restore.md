@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-25 23:50 WAT - Batch fix plan written
+- Owner asked for the section-4 faults to be planned so they are done batch by batch. Code checked (read only, no change). Batch plan written: `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` - Batch 1 invoice VAT and price; 2 repeated references and names; 3 who can do what; 4 uploads; 5 cost sections, timeline, small server fixes; 6 accounting book rules; 7 posting screen (fix 28, then rerun Part M on screen); 8 small notes the owner picks. 6 owner questions (Q1-Q6) with recommendations. RT-55 closed as BY DESIGN (owner decision D2: Terminal Managers see prices). RT-54 is an owner task (company details).
+- Confirmed vs proposed: plan only; nothing built. Next action: Owner answers Q1 and Q2 and says yes to Batch 1 (invoice VAT and price); then build, check, go live (with owner yes), retest, and move to Batch 2.
+
 ## 2026-12-25 23:18 WAT - Retest Parts P
 - Part P: record counts compared with the start (only test records added); 12 test users and 2 test branches switched off (nothing deleted); final report written (docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md). Whole retest: 180 steps, 123 PASS, 29 FAIL, 28 NOTE. All money the app could record matches the hand workings; the trial balance matches on all 28 accounts. Totals so far: 123 PASS, 29 FAIL, 28 NOTE.
 
