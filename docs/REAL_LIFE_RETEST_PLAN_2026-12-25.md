@@ -1,6 +1,6 @@
 # Real-Life Full Retest Plan (2026-12-25)
 
-Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 23:16 WAT.
+Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 23:18 WAT.
 
 ## What this test is
 
@@ -272,3 +272,6 @@ The test-data tidy-up comes after this test, just before launch.
 | 174 | O | Apapa branch user tries Lagos container, customer, invoice and banks | rt.apapa | not found / empty | {"lagos_container": 404, "containers_rt": 0, "lagos_client": 404, "lagos_invoice": 404, "lagos_bank": 200, "note": "bank statement path returns the web page only; banks list is empty"} | **PASS** |  | 2026-12-25 23:16 WAT |
 | 175 | O | Turn a user off while logged in, try to log in, turn back on | Owner / rt.pullout | old session stops; login refused; works again after turning on | {"old_session": 401, "login_when_off": "401 Invalid credentials", "login_when_on": "200"} | **PASS** |  | 2026-12-25 23:16 WAT |
 | 176 | O | Phone size (iPhone 13): Delivery desk, Operations job, Gate, Duty Payments, Invoice, Documentation | 4 desk users | page fits; no sideways scrolling | {"rt.delivery@example.com /workspace/delivery": false, "rt.delivery@example.com /operations/57": false, "rt.security@example.com /gate": false, "rt.accounts@example.com /duty-payments": false, "rt.accounts@example.com /invoices/28": false, "rt.docs@example.com /documentation": false} | **PASS** |  | 2026-12-25 23:16 WAT |
+| 177 | P | Compare record counts with the start (Part A) | Owner | only what this retest created | {"branches": [5, 7, 2], "users": [25, 37, 12], "banks": [7, 10, 3], "clients": [10, 18, 8], "containers": [29, 39, 10], "invoices": [19, 25, 6], "credit_notes": [7, 8, 1], "overhead": [10, 14, 4], "schedules": [19, 25, 6], "transfers": [6, 9, 3]} | **PASS** |  | 2026-12-25 23:17 WAT |
+| 178 | P | Turn off the 12 test users (26-37) | Owner | all off; their login refused | {"users_off": true, "rt.badmin_login": 401} | **PASS** |  | 2026-12-25 23:17 WAT |
+| 179 | P | Turn off the 2 test branches (6 Apapa, 7 Duplicate Code) | Owner | both off | Edit-branch call with isActive=false answered 200 but changed nothing; the separate 'deactivate' action worked: both now off | **NOTE** |  | 2026-12-25 23:17 WAT |

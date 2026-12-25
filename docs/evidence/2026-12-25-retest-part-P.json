@@ -1,0 +1,126 @@
+{
+ "part": "P",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 177,
+   "part": "P",
+   "what": "Compare record counts with the start (Part A)",
+   "who": "Owner",
+   "expected": "only what this retest created",
+   "actual": {
+    "branches": [
+     5,
+     7,
+     2
+    ],
+    "users": [
+     25,
+     37,
+     12
+    ],
+    "banks": [
+     7,
+     10,
+     3
+    ],
+    "clients": [
+     10,
+     18,
+     8
+    ],
+    "containers": [
+     29,
+     39,
+     10
+    ],
+    "invoices": [
+     19,
+     25,
+     6
+    ],
+    "credit_notes": [
+     7,
+     8,
+     1
+    ],
+    "overhead": [
+     10,
+     14,
+     4
+    ],
+    "schedules": [
+     19,
+     25,
+     6
+    ],
+    "transfers": [
+     6,
+     9,
+     3
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:17 WAT"
+  },
+  {
+   "n": 178,
+   "part": "P",
+   "what": "Turn off the 12 test users (26-37)",
+   "who": "Owner",
+   "expected": "all off; their login refused",
+   "actual": {
+    "users_off": true,
+    "rt.badmin_login": 401
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:17 WAT"
+  },
+  {
+   "n": 179,
+   "part": "P",
+   "what": "Turn off the 2 test branches (6 Apapa, 7 Duplicate Code)",
+   "who": "Owner",
+   "expected": "both off",
+   "actual": "Edit-branch call with isActive=false answered 200 but changed nothing; the separate 'deactivate' action worked: both now off",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:17 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

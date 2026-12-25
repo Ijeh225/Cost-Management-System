@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 23:16 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 23:18 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to O (121 PASS, 29 FAIL, 27 NOTE). Part P (finish: compare with baseline, turn off test users and test branches, final report), without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to P (123 PASS, 29 FAIL, 28 NOTE). Owner reads the final report and fix list, then chooses which faults to fix first (each fix needs the owner's yes). Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 23:18 WAT - Real-life retest Parts P done
+- Part P: record counts compared with the start (only test records added); 12 test users and 2 test branches switched off (nothing deleted); final report written (docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md). Whole retest: 180 steps, 123 PASS, 29 FAIL, 28 NOTE. All money the app could record matches the hand workings; the trial balance matches on all 28 accounts.
+- Running totals so far: 123 PASS, 29 FAIL, 28 NOTE (180 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Owner reads the final report and fix list, then chooses which faults to fix first (each fix needs the owner's yes).
 
 ## 2026-12-25 23:16 WAT - Real-life retest Parts O done
 - Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue.

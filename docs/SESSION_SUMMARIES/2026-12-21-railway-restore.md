@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 23:18 WAT - Retest Parts P
+- Part P: record counts compared with the start (only test records added); 12 test users and 2 test branches switched off (nothing deleted); final report written (docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md). Whole retest: 180 steps, 123 PASS, 29 FAIL, 28 NOTE. All money the app could record matches the hand workings; the trial balance matches on all 28 accounts. Totals so far: 123 PASS, 29 FAIL, 28 NOTE.
+
 ## 2026-12-25 23:16 WAT - Retest Parts O
 - Part O: All 8 desk users are refused invoices, banks, users, customers, accounting, settings, overheads, schedules and P&L, and cannot create invoices; the Apapa user cannot see Lagos data; a user turned off mid-session is cut off at once; phone screens fit. Faults: Terminal Manager's container list shows prices although 'see prices' is off; delivery analytics gives every desk user the fees and revenue. Totals so far: 121 PASS, 29 FAIL, 27 NOTE.
 
