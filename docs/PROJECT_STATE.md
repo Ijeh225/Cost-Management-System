@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:40 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:45 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `98258bb` (Stage 7, PR 15, 2026-12-25).
+- Running version: `196661c` (Batch 1, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner accepted all answers and approved batch-by-batch building and going live (2026-12-26 00:27 WAT). Batch 1 (invoice VAT and price) built and tested, going live. Running version still `98258bb`; no code changed since.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 1 live (196661c) and retested. Next: Batch 2 (repeated references and names, clear messages) plus the print tidy-up.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 00:45 WAT - Batch 1 live (196661c) and retested
+- PR 16 merged; Railway rebuilt in about 2.5 minutes. Live retest as Owner in Lagos: new draft for RTCU1225001 got the clearing line 450,000 (VAT) and a duty line 1,200,000 marked no VAT; VAT 33,750 = 7.5% of fees only; total 1,683,750 (step 126 PASS). Print and invoice page show 'Fees (VAT applies)', 'Reimbursable (no VAT)' and 'VAT (7.5%)' (step 128 PASS). Draft for RTCU1225004 used the container price 260,000, not the client rate 250,000 (step 138 PASS). After issuing the test invoice, the VAT summary for 26 Dec showed taxable 450,000, outside VAT 1,200,000, rate 7.5% on screen (step 142 PASS). Both test invoices removed afterwards (INV-202612-009 cancelled, the draft deleted); the 26 Dec VAT summary is back to 0. Small cosmetic slip found: the print shows '(no VAT)' twice on the duty line; fix goes with Batch 2. Evidence: `docs/evidence/2026-12-26-batch1-live-retest.json`.
+- Next action: Batch 2 (repeated references and names, clear messages) plus the print tidy-up.
 
 ## 2026-12-26 00:40 WAT - Batch 1 built (invoice VAT and price)
 - Batch 1 built (invoice VAT and price; RT-36, 37, 38, 43, 44). Each invoice line can be marked 'no VAT' (new column invoice_items.vat_exempt, plus invoices.vat_rate keeping the chosen rate; startup migration invoice_line_vat_exempt_v1 adds both safely, old lines count as taxable). New invoices add customs duty already paid as a separate 'reimbursable, no VAT' line (owner Q1; 'Add customs duty paid' tick on the Create Invoice box, on by default). VAT is worked out on taxable lines only; the invoice page, print and VAT rate show the true rate (7.5%) with 'Fees (VAT applies)' and 'Reimbursable (no VAT)'. The container price goes on the invoice; the agreed rate is used only when a container has no price (owner Q2). VAT summary and quarterly VAT reports keep no-VAT lines out of taxable turnover. Accounting: when no per-line codes are chosen, a 'no VAT' line takes the approved exempt code. Edit Line Item now loads the chosen line's values and has a 'No VAT on this line' tick. Tests: new invoice-vat.test.ts (5) and a duty-line integration test; the old price-rule integration test updated to the owner's new rule; two test tidy-up fixes (shipments) and the accounting test table gets the new column. Unit 519 passed / 3 skipped; integration 181 passed, 0 failed (local test database); typecheck and build pass. Not live yet.

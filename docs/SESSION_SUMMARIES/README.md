@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-26 00:40 WAT: [Batch 1 built](2026-12-21-railway-restore.md). Invoice VAT and price; all tests pass; going live.
+- Latest 2026-12-26 00:45 WAT: [Batch 1 live (196661c) and retested](2026-12-21-railway-restore.md). Next: Batch 2 (repeated references and names, clear messages) plus the print tidy-up.
+- 2026-12-26 00:40 WAT: [Batch 1 built](2026-12-21-railway-restore.md). Invoice VAT and price; all tests pass; going live.
 - 2026-12-26 00:27 WAT: [Owner decisions Q1-Q6](2026-12-21-railway-restore.md). Batch work approved; Batch 1 building.
 - 2026-12-25 23:50 WAT: [Batch fix plan written](2026-12-21-railway-restore.md). 8 batches; Batch 1 waits for Q1, Q2 and yes.
 - 2026-12-25 23:18 WAT: [Real-life retest Parts P done](2026-12-21-railway-restore.md). 123 PASS, 29 FAIL, 28 NOTE so far.
