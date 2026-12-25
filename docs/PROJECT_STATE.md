@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 22:50 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 22:52 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to I (68 PASS, 12 FAIL, 13 NOTE). Part J (delivery, empty return with EIR, delivery report), then K onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to J (76 PASS, 12 FAIL, 13 NOTE). Part K (container costs and approvals, container payments, payment schedules, overhead expenses), then L onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 22:52 WAT - Real-life retest Parts J done
+- Part J: Delivery officer filled delivery details, could not close any job without the empty return date and container card (EIR) (screen and server both block it), then closed 8 jobs; Gate Security recorded empty gate-in/out; RTCU1225009 left with empty overdue and the 'overdue by 5 days' alert fired; delivery report total 3,150,000 matches paper; delivery user blocked from invoices and banks. No new faults.
+- Running totals so far: 76 PASS, 12 FAIL, 13 NOTE (101 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part K (container costs and approvals, container payments, payment schedules, overhead expenses), then L onwards, without stopping.
 
 ## 2026-12-25 22:50 WAT - Real-life retest Parts I done
 - Part I: Accounts paid duty from the Duty Account (6,850,000 for 9 containers, one in two parts); Petty Cash refused for lack of money; reversal and re-pay worked and the bank came back to 150,000, matching paper. Transire, DO, TDO and Pull-out desks released all 9; wrong desks and out-of-order steps were refused. Terminal Manager and Gate Security took all 9 to Delivery with gate-in, examination (RTCU1225005 held, then released), final release and gate-out. Faults: duty reference reused on another container was accepted; Timeline tab shows almost nothing (Audit Trail has it all). Notes: no Hold button, My Tasks empty, negative-profit alerts count duty as cost.

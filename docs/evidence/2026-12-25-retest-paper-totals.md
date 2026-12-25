@@ -8,3 +8,4 @@ Each money step is worked out by hand first, then compared with the app.
 - {"part": "H", "duty_assessed": {"001": 1200000, "002": 1200000, "003": 650000, "004": 500000, "005": 900000, "006": 900000, "007": 400000, "008": 400000, "009": 700000}, "total": 6850000}
 - {"part": "I", "Duty_account": "7,000,000-6,850,000=150,000; +1,200,000 reversal=1,350,000; -1,200,000 repay=150,000", "Operating": 3050000}
 - {"part": "I", "stages": "9 containers at Delivery with gate-out; RTCU1225010 still Registered"}
+- {"part": "J", "delivered_fee_total": "450,000+450,000+380,000+260,000+380,000+300,000+300,000+250,000+380,000 = 3,150,000", "closed": 8, "open": ["RTCU1225009 delivery (empty overdue)", "RTCU1225010 registered"]}

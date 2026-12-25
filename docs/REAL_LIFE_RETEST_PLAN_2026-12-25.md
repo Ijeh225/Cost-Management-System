@@ -1,6 +1,6 @@
 # Real-Life Full Retest Plan (2026-12-25)
 
-Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 22:50 WAT.
+Status: RUNNING (owner said run all parts A to P without stopping). Last update 2026-12-25 22:52 WAT.
 
 ## What this test is
 
@@ -188,3 +188,11 @@ The test-data tidy-up comes after this test, just before launch.
 | 90 | I | Container Timeline tab after the whole journey | Owner | shows each step (duty, desks, gate) | Timeline has only 1 event ('Stage owner set'); the Audit Trail has all 24 events (duty, desks, gate-in/out, releases) | **FAIL** |  | 2026-12-25 22:50 WAT |
 | 91 | I | My Tasks for Terminal Manager and Delivery | rt.tmanager / rt.delivery | jobs waiting for them | My Tasks opens but 'dailyQueue' and 'assignedContainers' are empty although jobs were waiting on their desks | **NOTE** |  | 2026-12-25 22:50 WAT |
 | 92 | I | Profit alerts after duty is paid | system | duty counted as money to collect from the customer, not a loss | {"alerts": ["Negative profit: RTCU1225003 (RT1225 Bank Payer Foods Ltd) — ₦-270,000.00", "Negative profit: RTCU1225009 (RT1225 Bad Payer Traders) — ₦-450,000.00", "Negative profit: RTCU1225005 (RT1225 Bank Payer Foods Ltd) — ₦-520,000.00", "Negative profit: RTCU1225001 (RT1225 Steady Importers Ltd) — ₦-750,000.00"], "explain": "Clearing fee minus duty = negative profit. Checked again in Part L (do... | **NOTE** |  | 2026-12-25 22:50 WAT |
+| 93 | J | Delivery officer opens Operations for RTCU1225001 and fills Delivery Execution (driver, phone, truck, dispatch officer, time, location, offloading, delivered date, empty-return due date) | rt.delivery | saved 200 | 200 'Delivery execution saved' | **PASS** |  | 2026-12-25 22:52 WAT |
+| 94 | J | Mark as Closed before the empty return date and container card (EIR) are entered | rt.delivery | not allowed | Button disabled on screen; API close refused 409: '{'error': 'This job cannot be closed yet. Record the date the empty container was returned to the shipping lin' | **PASS** |  | 2026-12-25 22:52 WAT |
+| 95 | J | Enter return date, 'returned from Delivery place' and EIR number, then Mark as Closed on the Delivery desk | rt.delivery | saved and closed; shows under Closed | save 200, close 200, listed under Closed | **PASS** |  | 2026-12-25 22:52 WAT |
+| 96 | J | Deliver, enter EIR and close 7 more containers (2 returned from Terminal) | rt.delivery | 200 each; status closed | {"49": [200, 200, ""], "50": [200, 200, ""], "51": [200, 200, ""], "54": [200, 200, ""], "55": [200, 200, ""], "56": [200, 200, ""], "58": [200, 200, ""]} | **PASS** |  | 2026-12-25 22:52 WAT |
+| 97 | J | Gate Security records Empty Gate-In and Empty Gate-Out to Port for RTCU1225004 (returned via terminal) | rt.security | 200 each | [200, 200] | **PASS** |  | 2026-12-25 22:52 WAT |
+| 98 | J | RTCU1225009 delivered but empty not returned, due date 20 Dec passed | system | overdue alert | Empty container return overdue by 5 days: RTCU1225009 (RT1225 Bad Payer Traders) — empty return not yet recorded | **PASS** |  | 2026-12-25 22:52 WAT |
+| 99 | J | Delivery report (analytics deliveries): 9 RT1225 rows; clearing fees total | Owner | paper 450+450+380+260+380+300+300+250+380 = 3,150,000 | {"rows": 9, "total": 3150000.0} | **PASS** |  | 2026-12-25 22:52 WAT |
+| 100 | J | Delivery officer tries invoices and banks | rt.delivery | refused 403 | [403, 403] | **PASS** |  | 2026-12-25 22:52 WAT |
