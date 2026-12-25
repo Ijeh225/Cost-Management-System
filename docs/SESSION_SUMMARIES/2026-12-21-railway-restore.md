@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 22:57 WAT - Retest Parts K
+- Part K: Desk users entered section costs line by line; approve, reject with reason, correct and resubmit all worked; container 48 total 1,438,000 matches paper. Branch Admin paid container costs (Accounts Officer could not); payment schedules (approve, part-approve, reject, part and full pay, overdue) and overhead expenses (pay, part pay, top-up, schedule) all correct; banks match paper (Operating 1,522,000, Petty 85,000). Faults: Branch Admin cannot enter costs; empty sections can be submitted and approved; Accounts cannot pay container costs; repeated payment reference accepted; repeated category name gives Server error; Branch Admin is sent away from Container Payments, Overhead and Approvals screens. Totals so far: 89 PASS, 18 FAIL, 17 NOTE.
+
 ## 2026-12-25 22:52 WAT - Retest Parts J
 - Part J: Delivery officer filled delivery details, could not close any job without the empty return date and container card (EIR) (screen and server both block it), then closed 8 jobs; Gate Security recorded empty gate-in/out; RTCU1225009 left with empty overdue and the 'overdue by 5 days' alert fired; delivery report total 3,150,000 matches paper; delivery user blocked from invoices and banks. No new faults. Totals so far: 76 PASS, 12 FAIL, 13 NOTE.
 

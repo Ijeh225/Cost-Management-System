@@ -1,0 +1,436 @@
+{
+ "part": "K",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 101,
+   "part": "K",
+   "what": "Desk users enter costs for their own section line by line (shipping, terminal, delivery, operations) on containers 50 and 55; Terminal Manager enters operations, Delivery enters delivery on 48",
+   "who": "desk users",
+   "expected": "200; totals = duty + section lines",
+   "actual": {
+    "results": {
+     "48_shipping": [
+      403,
+      "owner:403"
+     ],
+     "48_terminal": [
+      403,
+      "owner:403"
+     ],
+     "48_delivery": [
+      200,
+      ""
+     ],
+     "48_operations": [
+      200,
+      ""
+     ],
+     "50_shipping": [
+      200,
+      ""
+     ],
+     "50_terminal": [
+      200,
+      ""
+     ],
+     "50_delivery": [
+      200,
+      ""
+     ],
+     "55_shipping": [
+      200,
+      ""
+     ],
+     "55_terminal": [
+      200,
+      ""
+     ],
+     "55_delivery": [
+      200,
+      ""
+     ]
+    },
+    "totals": {
+     "48 before shipping/terminal": [
+      1260000,
+      -810000
+     ],
+     "50": [
+      820000,
+      -440000
+     ],
+     "55": [
+      550000,
+      -250000
+     ]
+    }
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 102,
+   "part": "K",
+   "what": "A desk user edits another desk's section (Terminal Manager edits Shipping)",
+   "who": "rt.tmanager",
+   "expected": "refused 403",
+   "actual": [
+    403,
+    "{'error': 'You do not have permission to edit this section'}"
+   ],
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 103,
+   "part": "K",
+   "what": "Branch Admin enters shipping / terminal costs",
+   "who": "rt.badmin",
+   "expected": "Branch manager can enter or correct costs",
+   "actual": {
+    "shipping": [
+     403,
+     "{'error': 'You do not have permission to edit this section'}"
+    ],
+    "terminal": [
+     403,
+     "{'error': 'You do not have permission to edit this section'}"
+    ]
+   },
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 104,
+   "part": "K",
+   "what": "Submit an EMPTY cost section for approval, and the Owner approves it",
+   "who": "rt.badmin / Owner",
+   "expected": "should warn that nothing was entered",
+   "actual": "Submit 200 and approve 200 with no amounts; the section then locked, so nobody could enter the real costs until it was unlocked",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 105,
+   "part": "K",
+   "what": "Only an admin can approve; reject needs a reason",
+   "who": "rt.tmanager / Owner",
+   "expected": "403; 400 without reason",
+   "actual": {
+    "tm_approve": [
+     403,
+     "{'error': 'Admin access required'}"
+    ],
+    "reject_no_reason": [
+     400,
+     "{'error': 'Rejection reason is required'}"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 106,
+   "part": "K",
+   "what": "Unlock the wrongly approved sections, enter real costs, submit, approve shipping; reject terminal (missing receipt), correct 8,500 to 8,000, resubmit, approve",
+   "who": "Owner / desk users",
+   "expected": "each 200; container 48 total 1,200,000+120,000+58,000+45,000+15,000 = 1,438,000",
+   "actual": {
+    "ba_unlock": 200,
+    "unlock_ship": 200,
+    "unlock_term": 200,
+    "ship": 200,
+    "term": 200,
+    "submit_ship_again": 200,
+    "approve_ship_again": 200,
+    "submit_term_again": 200,
+    "reject_term": 200,
+    "term_fix": 200,
+    "resubmit_term": 200,
+    "approve_term": 200,
+    "tot48": [
+     1438000,
+     "-988000"
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 107,
+   "part": "K",
+   "what": "Branch Admin can unlock an approved section",
+   "who": "rt.badmin",
+   "expected": "only Owner/admin should unlock approved costs (ask owner)",
+   "actual": [
+    200,
+    "{'message': 'Section \"shipping\" unlocked'}"
+   ],
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 108,
+   "part": "K",
+   "what": "Accounts Officer and Delivery user pay container costs",
+   "who": "rt.accounts / rt.delivery",
+   "expected": "Accounts should be able to pay approved costs",
+   "actual": {
+    "accounts": [
+     "403 'Admin access required'"
+    ],
+    "delivery": "403"
+   },
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 109,
+   "part": "K",
+   "what": "Branch Admin pays container costs from Operating: shipping 120,000, terminal 58,000, delivery batch 45,000+35,000+30,000 for 3 containers; operations 15,000 from Petty Cash",
+   "who": "rt.badmin",
+   "expected": "201 each; reconciliation shows disbursed = budget",
+   "actual": {
+    "ba_ship48": 201,
+    "term48": 201,
+    "deliv_batch": 201,
+    "petty_ok": 201
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 110,
+   "part": "K",
+   "what": "Container cost payment with a reference already used (RT1225-CP-001)",
+   "who": "rt.badmin",
+   "expected": "refused",
+   "actual": "{'ok': True, 'count': 1, 'payments': [{'id': 12, 'containerId': 50, 'categoryId': None, 'section': 'shipping', 'amount': 90000, 'paymentMethod': 'bank",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 111,
+   "part": "K",
+   "what": "Container cost payment of 200,000 from Petty Cash (135,000 left)",
+   "who": "rt.badmin",
+   "expected": "refused",
+   "actual": "{'error': 'Not enough money in RT1225 Petty Cash: balance ₦150,000.00, payment ₦200,000.00.', 'code': 'INSUFFICIENT_BANK_FUNDS'}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 112,
+   "part": "K",
+   "what": "Pay 100,000 shipping on container 55 whose shipping budget is 80,000",
+   "who": "rt.badmin",
+   "expected": "warn or refuse over budget",
+   "actual": "Accepted with no warning; reconciliation shows variance +20,000",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 113,
+   "part": "K",
+   "what": "Payment schedules: Branch Admin and Accounts create; Branch Admin cannot approve; payment before approval refused",
+   "who": "rt.badmin / rt.accounts",
+   "expected": "201; 403; 400",
+   "actual": {
+    "create": [
+     201,
+     201,
+     201,
+     201,
+     201
+    ],
+    "ba_approve": "{'error': 'MD approval access required'}",
+    "pay_before": "{'error': 'Schedule must be approved before payment'}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 114,
+   "part": "K",
+   "what": "Owner approves 500,000; part-approves 250,000 of 300,000 (350,000 refused); rejects one; approves an old one (due 15 Dec)",
+   "who": "Owner",
+   "expected": "200s; over-approval 400",
+   "actual": {
+    "approve1": 200,
+    "partial2_over": 400,
+    "partial2": 200,
+    "reject3": 200,
+    "approve4": 200
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 115,
+   "part": "K",
+   "what": "Accounts pays 200,000 then 300,000 (400,000 refused as above approved), pays 250,000 on the part-approved one, cannot pay the rejected one; adds a comment",
+   "who": "rt.accounts",
+   "expected": "200s; 400s",
+   "actual": {
+    "pay1_part": 200,
+    "pay1_over": 400,
+    "pay1_rest": 200,
+    "pay2": 200,
+    "pay3_rejected": 400,
+    "comment1": 201
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 116,
+   "part": "K",
+   "what": "Schedule list buckets and Operating bank",
+   "who": "Owner",
+   "expected": "overdue / completed / cancelled; bank 2,572,000-200,000-300,000-250,000 = 1,822,000",
+   "actual": "[(23, 'approved', 80000, 80000, 0, 'overdue'), (20, 'paid', 500000, 500000, 500000, 'completed'), (21, 'paid', 300000, 250000, 250000, 'completed'), (22, 'rejected', 120000, None, 0, 'cancelled'), (24, 'pending_approval', 20000, None, 0, 'upcoming')] | banks {10: 150000, 9: 1822000, 11: 135000}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 117,
+   "part": "K",
+   "what": "Payment Schedules page opens with 'All Statuses 0 schedules / No payment schedules found' although tabs show Overdue (2), Upcoming (2), Completed (12)",
+   "who": "Owner",
+   "expected": "list shows the schedules",
+   "actual": "List appears only after clicking a tab; first view looks empty",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 118,
+   "part": "K",
+   "what": "Responses after approve/pay show requestedByName 'Unknown'",
+   "who": "Owner",
+   "expected": "shows the requester's name",
+   "actual": "approve/pay responses say 'Unknown' (list shows the name)",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 119,
+   "part": "K",
+   "what": "Overhead expenses: Accounts cannot add; Branch Admin adds rent 300,000, diesel 80,000, guard 60,000; pays rent in full (Operating) and diesel 50,000 (Petty Cash); over-payment refused; diesel top-up 10,000; guard sent to a payment schedule",
+   "who": "rt.accounts / rt.badmin",
+   "expected": "403 for accounts; 201s; 400 over-pay",
+   "actual": {
+    "acc_create": 403,
+    "e1": 201,
+    "e2": 201,
+    "e3": 201,
+    "pay1": 201,
+    "pay2_part": 201,
+    "pay2_over": 400,
+    "topup2": 201,
+    "sched3": 201
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 120,
+   "part": "K",
+   "what": "Bank balances after overheads",
+   "who": "Owner",
+   "expected": "Operating 1,822,000-300,000 = 1,522,000; Petty 135,000-50,000 = 85,000",
+   "actual": "{10: 150000, 9: 1522000, 11: 85000}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 121,
+   "part": "K",
+   "what": "Add a new overhead category with a name that already exists",
+   "who": "rt.badmin",
+   "expected": "clear 'already exists' message",
+   "actual": [
+    500,
+    "{'error': 'Server error'}"
+   ],
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 122,
+   "part": "K",
+   "what": "Change the category of an expense after it was paid or scheduled",
+   "who": "rt.badmin",
+   "expected": "blocked (by design) with a clear message",
+   "actual": "{'error': 'Keep the source category and description for posted or scheduled expenses. Use documented top-ups for additional amounts.'}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  },
+  {
+   "n": 123,
+   "part": "K",
+   "what": "Branch Admin opens Container Payments, Overhead Expenses and Approvals screens",
+   "who": "rt.badmin",
+   "expected": "screens open (server lets Branch Admin pay these)",
+   "actual": "All three send the Branch Admin back to the Dashboard, although the server accepted their payments",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 22:57 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}
