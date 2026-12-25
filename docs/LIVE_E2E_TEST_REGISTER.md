@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 23:04 WAT - Real-life retest Parts L
+- Part L: Invoices for all 4 customers. A paid from wallet + bank; B part-paid with a bounced payment reversed; C overpaid (app refused, split by hand into invoice + 55,000 wallet credit); D got a credit note, part-paid and was written off; a draft was deleted; receivables and aging match paper (4,134,250 owed; Operating bank 4,999,500). Faults: VAT charged on reimbursable duty (no 'no VAT' line) so prints show 2.0%/2.6% and the VAT report is wrong; invoice silently uses customer rate over container price; Branch Admin lacks Apply Deposit/Credit Note buttons; repeated payment reference accepted. Evidence: docs/evidence/2026-12-25-retest-part-{L}.json
+
 ## 2026-12-25 22:57 WAT - Real-life retest Parts K
 - Part K: Desk users entered section costs line by line; approve, reject with reason, correct and resubmit all worked; container 48 total 1,438,000 matches paper. Branch Admin paid container costs (Accounts Officer could not); payment schedules (approve, part-approve, reject, part and full pay, overdue) and overhead expenses (pay, part pay, top-up, schedule) all correct; banks match paper (Operating 1,522,000, Petty 85,000). Faults: Branch Admin cannot enter costs; empty sections can be submitted and approved; Accounts cannot pay container costs; repeated payment reference accepted; repeated category name gives Server error; Branch Admin is sent away from Container Payments, Overhead and Approvals screens. Evidence: docs/evidence/2026-12-25-retest-part-{K}.json
 

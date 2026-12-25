@@ -1,0 +1,303 @@
+{
+ "part": "L",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 124,
+   "part": "L",
+   "what": "Accounts Officer creates one invoice for 2 containers on the same B/L (customer A); a mixed-customer invoice is refused",
+   "who": "rt.accounts",
+   "expected": "201; 400",
+   "actual": {
+    "create": 201,
+    "total": "900,000 + VAT 67,500 = 967,500",
+    "mixed": "{'error': 'All containers must belong to the same client'}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 125,
+   "part": "L",
+   "what": "The invoice does not include the customs duty the company paid for the customer (2,400,000)",
+   "who": "rt.accounts",
+   "expected": "duty paid on behalf of the customer should be billable",
+   "actual": "Only clearing fees appear; duty lines had to be added by hand as extra items",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 126,
+   "part": "L",
+   "what": "Add duty lines (reimbursable) to the draft",
+   "who": "rt.accounts",
+   "expected": "no VAT on reimbursable duty",
+   "actual": "VAT recalculated on everything: 7.5% x 3,300,000 = 247,500 (should be 7.5% x 900,000 = 67,500). No way to mark a line as 'no VAT'.",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 127,
+   "part": "L",
+   "what": "Correct VAT by hand to 67,500 on the draft, issue it (Mark as Sent); try to change amounts after issue",
+   "who": "rt.accounts",
+   "expected": "saved; issued; edit refused",
+   "actual": {
+    "after_vat": "{'subtotal': 3300000, 'vatAmount': 67500, 'total': 3367500, 'outstanding': 3367500}",
+    "issue": 200,
+    "edit_after_issue": "{'error': 'Invoice amounts can only be edited while the invoice is a draft'}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 128,
+   "part": "L",
+   "what": "Printed invoice shows the VAT rate",
+   "who": "rt.accounts",
+   "expected": "VAT 7.5%",
+   "actual": "Print shows 'VAT (2.0%)' because the rate is worked out from VAT / subtotal including duty",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 129,
+   "part": "L",
+   "what": "Customer A pays: Accounts records 1,367,500 bank transfer on screen; Owner applies both wallet deposits (1,500,000 + 500,000) on screen with 'Apply Deposit'",
+   "who": "rt.accounts / Owner",
+   "expected": "invoice Paid; wallet used",
+   "actual": {
+    "bank": [
+     201,
+     "{\"success\":true,\"totalPaid\":1367500,\"status\":\"partial\"}"
+    ],
+    "dep1": 200,
+    "dep2": 200,
+    "final": {
+     "status": "paid",
+     "paid": 3367500,
+     "outstanding": 0
+    }
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 130,
+   "part": "L",
+   "what": "Branch Admin looks for Apply Deposit, Raise Credit Note, Apply Credit on the invoice",
+   "who": "rt.badmin",
+   "expected": "shown (server allows Branch Admin)",
+   "actual": "Only 'Record Payment' and 'Print Receipt' shown; Owner sees all 8 buttons",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 131,
+   "part": "L",
+   "what": "Delete a draft invoice made by mistake",
+   "who": "rt.accounts",
+   "expected": "deleted",
+   "actual": "Draft invoice 27 deleted",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 132,
+   "part": "L",
+   "what": "Customer B part-pays 500,000 by bank; a wrong 100,000 payment (bounced cheque) is reversed",
+   "who": "rt.accounts / rt.badmin",
+   "expected": "partial; reversal brings paid back to 500,000",
+   "actual": {
+    "pay": 201,
+    "wrong": 201,
+    "accounts_reverse": "{'error': 'Admin access required'}",
+    "badmin_reverse": "{'success': True, 'totalPaid': 500000, 'status': 'partial', 'creditReversed': 0}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 133,
+   "part": "L",
+   "what": "Accounts Officer reverses an invoice payment",
+   "who": "rt.accounts",
+   "expected": "ask owner: should Accounts reverse?",
+   "actual": "403 'Admin access required' (Branch Admin had to do it)",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 134,
+   "part": "L",
+   "what": "Invoice payment with a reference already used (RT1225-RCPT-B1)",
+   "who": "rt.accounts",
+   "expected": "refused",
+   "actual": "{'success': True, 'totalPaid': 510000, 'status': 'partial'}",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 135,
+   "part": "L",
+   "what": "Customer C: wallet deposit 200,000 applied, then customer transfers 1,300,000 for a 1,245,000 balance",
+   "who": "rt.badmin / rt.accounts",
+   "expected": "invoice paid and 55,000 kept as customer credit",
+   "actual": {
+    "alloc": 200,
+    "overpay_refused": "{'error': 'Payment amount exceeds the outstanding balance (₦1,245,000.00)'}"
+   },
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 136,
+   "part": "L",
+   "what": "Workaround: record 1,245,000 on the invoice and 55,000 as a new wallet deposit (Branch Admin; Accounts refused)",
+   "who": "rt.accounts / rt.badmin",
+   "expected": "invoice Paid; wallet +55,000",
+   "actual": {
+    "pay": 201,
+    "wallet": "{'totalDeposited': 255000, 'totalExpenses': 1445000, 'stillOwed': 0, 'balance': 55000, 'walletResetAt': None, 'unallocatedDeposits': 55000, 'creditBalance': 0}"
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 137,
+   "part": "L",
+   "what": "Customer D: credit note 10,750 (Accounts refused, Branch Admin OK); credit note bigger than invoice refused; pays 300,000; write-off of the rest; payment after write-off refused",
+   "who": "rt.accounts / rt.badmin",
+   "expected": "as expected; written off 769,500-300,000-10,750 = 458,750",
+   "actual": {
+    "cn_acc": 403,
+    "cn": 201,
+    "too_big": 400,
+    "pay": 201,
+    "wo_acc": 403,
+    "wo": "{'success': True, 'overheadExpenseId': 21, 'writtenOffAmount': 458750}",
+    "after": [
+     "written_off",
+     310750,
+     0,
+     458750
+    ]
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 138,
+   "part": "L",
+   "what": "Invoice price for RTCU1225004 (container price typed 260,000)",
+   "who": "rt.accounts",
+   "expected": "invoice uses the container price, or clearly shows it changed",
+   "actual": "Invoice used the customer rate 250,000 instead of the container's 260,000 without any message; the 10,000 credit note then gave the customer an extra discount",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 139,
+   "part": "L",
+   "what": "Bank after money in",
+   "who": "Owner",
+   "expected": "Operating 1,522,000+1,367,500+500,000+100,000-100,000+10,000+300,000+1,245,000+55,000 = 4,999,500",
+   "actual": "{10: 150000, 9: 4999500, 11: 85000}",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 140,
+   "part": "L",
+   "what": "Accounts Receivable screen and aging print",
+   "who": "Owner",
+   "expected": "current = B 548,500 + D2 968,750 = 1,517,250; 1-30 days = B2 2,617,000",
+   "actual": "Current 1,517,250; 1-30 days 2,617,000; RT1225 total 4,134,250 (+1,400 old test data)",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 141,
+   "part": "L",
+   "what": "Credit note print, written-off invoice print, customer wallet page",
+   "who": "Owner",
+   "expected": "correct",
+   "actual": "Credit note CN-202612-002 prints; written-off invoice shows 'Bad debt written off (non-cash) 458,750'; client C wallet Net 55,000 unallocated",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 142,
+   "part": "L",
+   "what": "VAT Summary report for FIRS",
+   "who": "Owner",
+   "expected": "taxable turnover = fees only; rate 7.5%",
+   "actual": "Taxable turnover includes reimbursable duty; report says 'VAT rate on invoices with VAT: 2.4%' - would mislead a tax filing",
+   "result": "FAIL",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  },
+  {
+   "n": 143,
+   "part": "L",
+   "what": "Old links /ar and /credit-notes",
+   "who": "Owner",
+   "expected": "open or redirect",
+   "actual": "404 page (the real pages are /accounts-receivable and per-note print). Sidebar uses the right links.",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:04 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}
