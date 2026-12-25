@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { invoiceShipmentBl } from "../lib/invoice-shipment-label.js";
-import { db, invoicesTable, invoiceItemsTable, invoicePaymentsTable, containersTable, clientsTable, whatsappMessagesTable, banksTable, clientDepositsTable, creditNotesTable, overheadExpensesTable, invoiceAuditLogTable, workflowNotificationsTable, userClientAssignmentsTable } from "@workspace/db";
+import { invoiceVatTotals, effectiveVatRate, invoiceLineAmount, DUTY_LINE_DESCRIPTION } from "../lib/invoice-vat.js";
+import { db, invoicesTable, invoiceItemsTable, invoicePaymentsTable, containersTable, clientsTable, customsChargesTable, whatsappMessagesTable, banksTable, clientDepositsTable, creditNotesTable, overheadExpensesTable, invoiceAuditLogTable, workflowNotificationsTable, userClientAssignmentsTable } from "@workspace/db";
 import { eq, desc, sql, inArray, and, gte, lte, isNull, isNotNull, ne } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, getBranchScope, resolveCreateBranch, userCanAccessBranch } from "../lib/auth.js";
 import { toE164Nigerian, sendWhatsAppTemplate, assertBranchWhatsAppSenderSupported } from "../lib/whatsapp.js";
@@ -47,6 +48,7 @@ async function fetchItemsForInvoices(invoiceIds: number[]) {
       containerId: invoiceItemsTable.containerId,
       description: invoiceItemsTable.description,
       amount: invoiceItemsTable.amount,
+      vatExempt: invoiceItemsTable.vatExempt,
       sortOrder: invoiceItemsTable.sortOrder,
       containerNumber: containersTable.containerNumber,
       blNumber: containersTable.blNumber,
@@ -65,6 +67,7 @@ async function fetchItemsForInvoices(invoiceIds: number[]) {
       containerId: item.containerId,
       description: item.description,
       amount: parseFloat(item.amount ?? "0"),
+      vatExempt: item.vatExempt === true,
       sortOrder: item.sortOrder,
       containerNumber: item.containerNumber ?? null,
       blNumber: item.blNumber ?? null,
@@ -123,6 +126,9 @@ export async function formatInvoice(inv: any, payments: any[], items?: any[], cr
   const outstanding = ["written_off", "cancelled"].includes(inv.status) ? 0 : Math.max(0, total - totalPaid);
   const status = getEffectiveInvoiceStatus({ status: inv.status, total, totalPaid, dueDate: inv.dueDate });
   let priorCredit = 0;
+  const vatLines = (items ?? []).map(it => ({ amount: it.amount, vatExempt: it.vatExempt === true }));
+  const lineTotals = invoiceVatTotals(vatLines, 0);
+  const hasLines = vatLines.length > 0;
 
   return {
     id: inv.id,
@@ -136,6 +142,10 @@ export async function formatInvoice(inv: any, payments: any[], items?: any[], cr
     clientPhone: inv.clientPhone ?? null,
     subtotal: parseFloat(inv.subtotal ?? "0"),
     vatAmount: parseFloat(inv.vatAmount ?? "0"),
+    // Retest batch 1: VAT applies only to taxable lines; the rate is shown on that base.
+    taxableSubtotal: hasLines ? lineTotals.taxableSubtotal : parseFloat(inv.subtotal ?? "0"),
+    exemptSubtotal: hasLines ? lineTotals.exemptSubtotal : 0,
+    vatRate: hasLines ? effectiveVatRate(inv.vatAmount ?? 0, vatLines) : null,
     total,
     totalPaid,
     writtenOffAmount: inv.writtenOffAmount == null ? null : Number(inv.writtenOffAmount),
@@ -150,6 +160,7 @@ export async function formatInvoice(inv: any, payments: any[], items?: any[], cr
       containerId: it.containerId,
       description: it.description,
       amount: typeof it.amount === "string" ? parseFloat(it.amount) : it.amount,
+      vatExempt: it.vatExempt === true,
       sortOrder: it.sortOrder,
       containerNumber: it.containerNumber ?? null,
       blNumber: it.blNumber ?? null,
@@ -254,12 +265,17 @@ router.get("/invoices", requireAuth, async (req: AuthRequest, res) => {
 
 router.post("/invoices", requireAuth, async (req: AuthRequest, res) => {
   try {
-    const { containerIds, vatRate, dueDate, notes } = req.body as {
+    const { containerIds, vatRate, dueDate, notes, includeDuty } = req.body as {
       containerIds: number[];
       vatRate?: number;
       dueDate?: string;
       notes?: string;
+      includeDuty?: boolean;
     };
+    const ratePercent = vatRate == null || (vatRate as unknown) === "" ? 0 : Number(vatRate);
+    if (!Number.isFinite(ratePercent) || ratePercent < 0 || ratePercent > 100) {
+      return res.status(400).json({ error: "VAT rate must be between 0 and 100" });
+    }
 
     let parsedDueDate: string | null;
     if (dueDate == null || dueDate === "") {
@@ -290,7 +306,8 @@ router.post("/invoices", requireAuth, async (req: AuthRequest, res) => {
 
     const clientId = containers[0].clientId ?? null;
 
-    // If client has an agreed clearing rate, use it per container instead of the container's own rate
+    // Owner decision Q2 (retest batch 1): the container's own price goes on the invoice;
+    // the client's agreed rate is only used when the container has no price.
     let agreedRate: number | null = null;
     if (clientId) {
       const [cl] = await db.select({ agreedClearingRate: clientsTable.agreedClearingRate }).from(clientsTable).where(eq(clientsTable.id, clientId));
@@ -299,12 +316,30 @@ router.post("/invoices", requireAuth, async (req: AuthRequest, res) => {
       }
     }
 
-    const itemAmountFor = (c: typeof containers[number]) =>
-      agreedRate != null ? agreedRate : parseFloat(c.clearingCharges ?? "0");
+    const itemAmountFor = (c: typeof containers[number]) => invoiceLineAmount(c.clearingCharges, agreedRate);
 
-    const subtotal = containers.reduce((s, c) => s + itemAmountFor(c), 0);
-    const vat = vatRate ? subtotal * (vatRate / 100) : 0;
-    const total = subtotal + vat;
+    // Owner decision Q1 (retest batch 1): customs duty already paid for each container is
+    // added as a separate reimbursable line with no VAT. Staff can untick it when creating.
+    const dutyByContainer = new Map<number, number>();
+    if (includeDuty !== false) {
+      const customsRows = await db
+        .select({ containerId: customsChargesTable.containerId, dutyPaid: customsChargesTable.dutyPaid })
+        .from(customsChargesTable)
+        .where(inArray(customsChargesTable.containerId, containerIds));
+      for (const row of customsRows) {
+        const paid = Math.round(Number(row.dutyPaid ?? 0) * 100) / 100;
+        if (paid > 0) dutyByContainer.set(row.containerId, (dutyByContainer.get(row.containerId) ?? 0) + paid);
+      }
+    }
+    const plannedLines: Array<{ containerId: number; description: string; amount: number; vatExempt: boolean }> = [];
+    for (const c of containers) {
+      plannedLines.push({ containerId: c.id, description: "Clearing Charges", amount: itemAmountFor(c), vatExempt: false });
+    }
+    for (const c of containers) {
+      const duty = dutyByContainer.get(c.id);
+      if (duty && duty > 0) plannedLines.push({ containerId: c.id, description: DUTY_LINE_DESCRIPTION, amount: duty, vatExempt: true });
+    }
+    const { subtotal, vatAmount: vat, total } = invoiceVatTotals(plannedLines, ratePercent);
 
     const invoiceNumber = await generateInvoiceNumber();
 
@@ -329,16 +364,18 @@ router.post("/invoices", requireAuth, async (req: AuthRequest, res) => {
         subtotal: String(subtotal),
         vatAmount: String(vat),
         total: String(total),
+        vatRate: String(ratePercent),
         dueDate: parsedDueDate,
         notes: notes ?? "",
         branchId: createBranchId,
       }).returning();
 
-      const itemRows = containers.map((c, idx) => ({
+      const itemRows = plannedLines.map((line, idx) => ({
         invoiceId: inv.id,
-        containerId: c.id,
-        description: "Clearing Charges",
-        amount: String(itemAmountFor(c)),
+        containerId: line.containerId,
+        description: line.description,
+        amount: String(line.amount),
+        vatExempt: line.vatExempt,
         sortOrder: idx,
         branchId: inv.branchId,
       }));
@@ -350,6 +387,7 @@ router.post("/invoices", requireAuth, async (req: AuthRequest, res) => {
         containerId: item.containerId,
         description: item.description,
         amount: parseFloat(String(item.amount)),
+        vatExempt: item.vatExempt === true,
         sortOrder: item.sortOrder,
         containerNumber: containerMap[item.containerId!]?.containerNumber ?? null,
         blNumber: containerMap[item.containerId!]?.blNumber ?? null,
@@ -696,7 +734,8 @@ router.patch("/invoices/:id", requireAuth, async (req: AuthRequest, res) => {
     }).from(invoicesTable).where(eq(invoicesTable.id, id));
     if (!_inv || !userCanAccessBranch(req, _inv.branchId)) return res.status(404).json({ error: "Invoice not found" });
 
-    const { status, dueDate, notes, subtotal, vatAmount, total } = req.body as {
+    const { status, dueDate, notes, subtotal, vatAmount, total, vatRate } = req.body as {
+      vatRate?: number;
       status?: string;
       dueDate?: string | null;
       notes?: string;
@@ -717,7 +756,7 @@ router.patch("/invoices/:id", requireAuth, async (req: AuthRequest, res) => {
       }
     }
 
-    if ((subtotal !== undefined || vatAmount !== undefined || total !== undefined) && !isInvoiceEditable(_inv.status)) {
+    if ((subtotal !== undefined || vatAmount !== undefined || total !== undefined || vatRate !== undefined) && !isInvoiceEditable(_inv.status)) {
       return res.status(400).json({ error: "Invoice amounts can only be edited while the invoice is a draft" });
     }
 
@@ -743,8 +782,19 @@ router.patch("/invoices/:id", requireAuth, async (req: AuthRequest, res) => {
     if (subtotal !== undefined) updates.subtotal = String(subtotal);
     if (vatAmount !== undefined) updates.vatAmount = String(vatAmount);
     if (total !== undefined) updates.total = String(total);
+    let newRate: number | undefined;
+    if (vatRate !== undefined) {
+      newRate = Number(vatRate);
+      if (!Number.isFinite(newRate) || newRate < 0 || newRate > 100) return res.status(400).json({ error: "VAT rate must be between 0 and 100" });
+      updates.vatRate = String(newRate);
+    }
 
-    const [updated] = await db.update(invoicesTable).set(updates).where(eq(invoicesTable.id, id)).returning();
+    const updated = await db.transaction(async (tx) => {
+      const [row] = await tx.update(invoicesTable).set(updates).where(eq(invoicesTable.id, id)).returning();
+      // Retest batch 1: a changed VAT rate is re-applied to the taxable lines only.
+      if (row && newRate !== undefined) await recalcInvoiceTotals(tx, id);
+      return row;
+    });
     if (!updated) return res.status(404).json({ error: "Invoice not found" });
 
     const [row] = await db
@@ -841,14 +891,17 @@ async function recalcInvoiceTotals(tx: InvoiceTotalsDb, invoiceId: number) {
   const currentInv = await tx.select().from(invoicesTable).where(eq(invoicesTable.id, invoiceId));
   if (!currentInv[0]) return;
   const items = await tx.select().from(invoiceItemsTable).where(eq(invoiceItemsTable.invoiceId, invoiceId));
-  const subtotal = items.reduce((s, it) => s + parseFloat(String(it.amount)), 0);
-  const prevSubtotal = parseFloat(String(currentInv[0].subtotal));
-  const prevVat = parseFloat(String(currentInv[0].vatAmount));
-  const vatRate = prevSubtotal > 0 ? prevVat / prevSubtotal : 0;
-  const vatAmount = subtotal * vatRate;
-  const total = subtotal + vatAmount;
+  // Retest batch 1: use the rate chosen at creation; VAT only on lines without "no VAT".
+  // Older invoices have no stored rate, so it is worked out once from their old totals.
+  let ratePercent = currentInv[0].vatRate == null ? NaN : Number(currentInv[0].vatRate);
+  if (!Number.isFinite(ratePercent)) {
+    const prevSubtotal = parseFloat(String(currentInv[0].subtotal));
+    const prevVat = parseFloat(String(currentInv[0].vatAmount));
+    ratePercent = prevSubtotal > 0 ? Math.round((prevVat / prevSubtotal) * 100 * 1000) / 1000 : 0;
+  }
+  const { subtotal, vatAmount, total } = invoiceVatTotals(items.map(it => ({ amount: it.amount, vatExempt: it.vatExempt })), ratePercent);
   await tx.update(invoicesTable)
-    .set({ subtotal: String(subtotal), vatAmount: String(vatAmount), total: String(total), updatedAt: new Date() })
+    .set({ subtotal: String(subtotal), vatAmount: String(vatAmount), total: String(total), vatRate: String(ratePercent), updatedAt: new Date() })
     .where(eq(invoicesTable.id, invoiceId));
 }
 
@@ -857,10 +910,11 @@ router.post("/invoices/:id/items", requireAuth, async (req: AuthRequest, res) =>
     const invoiceId = parseInt(String(req.params.id), 10);
     if (isNaN(invoiceId)) return res.status(400).json({ error: "Invalid id" });
 
-    const { containerId, description, amount } = req.body as {
+    const { containerId, description, amount, vatExempt } = req.body as {
       containerId?: number;
       description?: string;
       amount?: number;
+      vatExempt?: boolean;
     };
 
     const [inv] = await db.select().from(invoicesTable).where(eq(invoicesTable.id, invoiceId));
@@ -876,7 +930,7 @@ router.post("/invoices/:id/items", requireAuth, async (req: AuthRequest, res) =>
       if (!container || !userCanAccessBranch(req, container.branchId)) return res.status(404).json({ error: "Container not found" });
       if (container.branchId !== inv.branchId) return res.status(400).json({ error: "Container and invoice must belong to the same branch" });
       if (resolvedAmount === undefined) {
-        // Prefer client's agreed clearing rate over container's own rate.
+        // Owner decision Q2: container price first; agreed rate only when it has no price.
         // Use container's linked clientId first; fall back to invoice's clientId.
         let agreedRate: number | null = null;
         const clientId = container.clientId ?? inv.clientId;
@@ -884,7 +938,7 @@ router.post("/invoices/:id/items", requireAuth, async (req: AuthRequest, res) =>
           const [cl] = await db.select({ agreedClearingRate: clientsTable.agreedClearingRate }).from(clientsTable).where(eq(clientsTable.id, clientId));
           if (cl?.agreedClearingRate != null) agreedRate = parseFloat(cl.agreedClearingRate);
         }
-        resolvedAmount = agreedRate != null ? agreedRate : parseFloat(container.clearingCharges ?? "0");
+        resolvedAmount = invoiceLineAmount(container.clearingCharges, agreedRate);
       }
     }
     if (resolvedAmount === undefined || isNaN(resolvedAmount) || resolvedAmount <= 0) {
@@ -901,6 +955,7 @@ router.post("/invoices/:id/items", requireAuth, async (req: AuthRequest, res) =>
         containerId: containerId ?? null,
         description: resolvedDescription,
         amount: String(resolvedAmount),
+        vatExempt: vatExempt === true,
         sortOrder: maxSort + 1,
         branchId: parentInv!.branchId,
       });
@@ -946,7 +1001,7 @@ router.patch("/invoices/:id/items/:itemId", requireAuth, async (req: AuthRequest
     const itemId = parseInt(String(req.params.itemId), 10);
     if (isNaN(invoiceId) || isNaN(itemId)) return res.status(400).json({ error: "Invalid id" });
 
-    const { description, amount } = req.body as { description?: string; amount?: number };
+    const { description, amount, vatExempt } = req.body as { description?: string; amount?: number; vatExempt?: boolean };
 
     const [_inv] = await db.select({ branchId: invoicesTable.branchId, status: invoicesTable.status }).from(invoicesTable).where(eq(invoicesTable.id, invoiceId));
     if (!_inv || !userCanAccessBranch(req, _inv.branchId)) return res.status(404).json({ error: "Invoice not found" });
@@ -960,6 +1015,7 @@ router.patch("/invoices/:id/items/:itemId", requireAuth, async (req: AuthRequest
       if (isNaN(amount) || amount <= 0) return res.status(400).json({ error: "Invoice item amount must be greater than zero" });
       updates.amount = String(amount);
     }
+    if (vatExempt !== undefined) updates.vatExempt = vatExempt === true;
 
     await db.transaction(async (tx) => {
       if (Object.keys(updates).length > 0) {

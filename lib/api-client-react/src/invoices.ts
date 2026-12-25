@@ -30,6 +30,8 @@ export type InvoiceItem = {
   containerId: number | null;
   description: string;
   amount: number;
+  /** Retest batch 1: reimbursable line with no VAT (e.g. customs duty). */
+  vatExempt?: boolean;
   sortOrder: number;
   containerNumber: string | null;
   blNumber: string | null;
@@ -89,6 +91,10 @@ export type Invoice = {
   clientPhone: string | null;
   subtotal: number;
   vatAmount: number;
+  /** Retest batch 1: sum of lines that carry VAT, lines with no VAT, and the true rate on the taxable lines. */
+  taxableSubtotal?: number;
+  exemptSubtotal?: number;
+  vatRate?: number | null;
   total: number;
   totalPaid: number;
   outstanding: number;
@@ -108,6 +114,8 @@ export type CreateInvoiceBody = {
   dueDate?: string;
   notes?: string;
   branchId?: number;
+  /** Retest batch 1 (owner Q1): add customs duty paid as a no-VAT line. Default true. */
+  includeDuty?: boolean;
 };
 
 export type UpdateInvoiceBody = {
@@ -117,6 +125,7 @@ export type UpdateInvoiceBody = {
   subtotal?: number;
   vatAmount?: number;
   total?: number;
+  vatRate?: number;
 };
 
 export type RecordPaymentBody = {
@@ -370,11 +379,13 @@ export type AddInvoiceItemBody = {
   containerId?: number;
   description?: string;
   amount?: number;
+  vatExempt?: boolean;
 };
 
 export type EditInvoiceItemBody = {
   description?: string;
   amount?: number;
+  vatExempt?: boolean;
 };
 
 export function useAddInvoiceItem() {

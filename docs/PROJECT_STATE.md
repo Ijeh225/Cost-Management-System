@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:27 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 00:40 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner accepted all answers and approved batch-by-batch building and going live (2026-12-26 00:27 WAT). Now: Batch 1 (invoice VAT and price). Running version still `98258bb`; no code changed since.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps: 123 PASS, 29 FAIL, 28 NOTE; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Faults are planned in 8 batches in `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md`. Owner accepted all answers and approved batch-by-batch building and going live (2026-12-26 00:27 WAT). Batch 1 (invoice VAT and price) built and tested, going live. Running version still `98258bb`; no code changed since.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 00:40 WAT - Batch 1 built (invoice VAT and price)
+- Batch 1 built (invoice VAT and price; RT-36, 37, 38, 43, 44). Each invoice line can be marked 'no VAT' (new column invoice_items.vat_exempt, plus invoices.vat_rate keeping the chosen rate; startup migration invoice_line_vat_exempt_v1 adds both safely, old lines count as taxable). New invoices add customs duty already paid as a separate 'reimbursable, no VAT' line (owner Q1; 'Add customs duty paid' tick on the Create Invoice box, on by default). VAT is worked out on taxable lines only; the invoice page, print and VAT rate show the true rate (7.5%) with 'Fees (VAT applies)' and 'Reimbursable (no VAT)'. The container price goes on the invoice; the agreed rate is used only when a container has no price (owner Q2). VAT summary and quarterly VAT reports keep no-VAT lines out of taxable turnover. Accounting: when no per-line codes are chosen, a 'no VAT' line takes the approved exempt code. Edit Line Item now loads the chosen line's values and has a 'No VAT on this line' tick. Tests: new invoice-vat.test.ts (5) and a duty-line integration test; the old price-rule integration test updated to the owner's new rule; two test tidy-up fixes (shipments) and the accounting test table gets the new column. Unit 519 passed / 3 skipped; integration 181 passed, 0 failed (local test database); typecheck and build pass. Not live yet.
+- Next action: Put Batch 1 live (merge to master), then retest steps 125, 126, 128, 138, 142 live.
 
 ## 2026-12-26 00:27 WAT - Owner decisions Q1-Q6; batch work approved
 - Owner accepted Q1-Q6 as recommended (duty auto-added as a no-VAT line; container price goes on the invoice; refuse repeated customer names in a branch; Accounts Officer may pay container costs and add deposits but not reverse payments; only the Owner unlocks approved costs; reimbursable duty goes to recoverable disbursements in the books) and gave a standing yes to build, check, put live and retest each batch in turn. Starting Batch 1.

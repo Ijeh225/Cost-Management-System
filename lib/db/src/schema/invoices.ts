@@ -1,4 +1,4 @@
-import { pgTable, serial, integer, text, numeric, timestamp, date, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, text, numeric, timestamp, date, boolean, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { containersTable } from "./containers";
 import { clientsTable } from "./clients";
@@ -15,6 +15,9 @@ export const invoicesTable = pgTable("invoices", {
   subtotal: numeric("subtotal", { precision: 15, scale: 2 }).notNull().default("0"),
   vatAmount: numeric("vat_amount", { precision: 15, scale: 2 }).notNull().default("0"),
   total: numeric("total", { precision: 15, scale: 2 }).notNull().default("0"),
+  // Retest batch 1: the VAT % chosen when the invoice was made. VAT applies only
+  // to lines that are not marked vatExempt. Null on invoices made before this.
+  vatRate: numeric("vat_rate", { precision: 6, scale: 3 }),
   dueDate: date("due_date"),
   notes: text("notes").notNull().default(""),
   writtenOffAmount: numeric("written_off_amount", { precision: 15, scale: 2 }),
@@ -29,6 +32,9 @@ export const invoiceItemsTable = pgTable("invoice_items", {
   containerId: integer("container_id").references(() => containersTable.id, { onDelete: "set null" }),
   description: text("description").notNull().default("Clearing Charges"),
   amount: numeric("amount", { precision: 15, scale: 2 }).notNull().default("0"),
+  // Retest batch 1: true for reimbursable lines (e.g. customs duty paid for the
+  // client) that carry no VAT.
+  vatExempt: boolean("vat_exempt").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

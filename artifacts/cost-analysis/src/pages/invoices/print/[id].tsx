@@ -49,9 +49,14 @@ export default function InvoicePrintPage() {
   }
 
   const isPaid = invoice.status === "paid";
-  const vatRate = invoice.subtotal > 0 && invoice.vatAmount > 0
-    ? ((invoice.vatAmount / invoice.subtotal) * 100).toFixed(1)
-    : null;
+  // Retest batch 1: the rate is worked out on the lines that carry VAT only.
+  const taxableBase = invoice.taxableSubtotal ?? invoice.subtotal;
+  const vatRate = invoice.vatRate != null
+    ? String(Number(invoice.vatRate.toFixed(2)))
+    : taxableBase > 0 && invoice.vatAmount > 0
+      ? String(Number(((invoice.vatAmount / taxableBase) * 100).toFixed(2)))
+      : null;
+  const exemptTotal = invoice.exemptSubtotal ?? 0;
 
   const containerRows = invoice.items && invoice.items.length > 0
     ? invoice.items
@@ -186,7 +191,7 @@ export default function InvoicePrintPage() {
                 <td style={{ fontFamily: "monospace", color: "#64748b" }}>
                   {item.blNumber ?? "—"}
                 </td>
-                <td>{item.description}</td>
+                <td>{item.description}{"vatExempt" in item && item.vatExempt ? " (no VAT)" : ""}</td>
                 <td>{fmt(item.amount)}</td>
               </tr>
             ))}
@@ -200,6 +205,18 @@ export default function InvoicePrintPage() {
               <span className="label">Subtotal</span>
               <span className="value">{fmt(invoice.subtotal)}</span>
             </div>
+            {exemptTotal > 0 && (
+              <>
+                <div className="totals-row">
+                  <span className="label">Fees (VAT applies)</span>
+                  <span className="value">{fmt(taxableBase)}</span>
+                </div>
+                <div className="totals-row">
+                  <span className="label">Reimbursable, no VAT</span>
+                  <span className="value">{fmt(exemptTotal)}</span>
+                </div>
+              </>
+            )}
             {invoice.vatAmount > 0 && (
               <div className="totals-row">
                 <span className="label">VAT {vatRate ? `(${vatRate}%)` : ""}</span>

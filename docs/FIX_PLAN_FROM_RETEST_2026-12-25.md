@@ -179,7 +179,7 @@ we know exactly which change caused it.
 
 | Batch | Status |
 | --- | --- |
-| 1 | Approved; building |
+| 1 | Built and tested 2026-12-26 00:40 WAT; going live |
 | 2 | Approved; waits for the batch before it |
 | 3 | Approved; waits for the batch before it |
 | 4 | Approved; waits for the batch before it |

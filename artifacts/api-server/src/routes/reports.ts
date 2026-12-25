@@ -794,6 +794,20 @@ reportsRouter.get("/reports/client-statement", requireAuth, requireBranchMemberO
   }
 });
 
+// Retest batch 1: reimbursable "no VAT" invoice lines (e.g. customs duty paid for the
+// client) are outside VAT, so they are kept out of taxable turnover.
+async function exemptAmountsByInvoice(invoiceIds: number[]): Promise<Map<number, number>> {
+  const map = new Map<number, number>();
+  if (invoiceIds.length === 0) return map;
+  const rows = await db
+    .select({ invoiceId: invoiceItemsTable.invoiceId, amount: sql<string>`COALESCE(SUM(${invoiceItemsTable.amount}), 0)` })
+    .from(invoiceItemsTable)
+    .where(and(inArray(invoiceItemsTable.invoiceId, invoiceIds), eq(invoiceItemsTable.vatExempt, true)))
+    .groupBy(invoiceItemsTable.invoiceId);
+  for (const row of rows) map.set(row.invoiceId, Number(row.amount ?? 0));
+  return map;
+}
+
 reportsRouter.get("/reports/vat-summary", requireAuth, requireBranchMemberOrAbove, async (req: AuthRequest, res) => {
   try {
     const { from, to } = req.query as Record<string, string>;
@@ -826,15 +840,22 @@ reportsRouter.get("/reports/vat-summary", requireAuth, requireBranchMemberOrAbov
     let totalSubtotal = 0;
     let totalVat = 0;
     let totalInvoiced = 0;
+    let totalExempt = 0;
 
-    const rows = invoices.filter((inv) => !["draft", "cancelled"].includes(inv.status)).map(inv => {
+    const issued = invoices.filter((inv) => !["draft", "cancelled"].includes(inv.status));
+    const exemptMap = await exemptAmountsByInvoice(issued.map(inv => inv.id));
+    const rows = issued.map(inv => {
       const subtotal = parseFloat(inv.subtotal ?? "0");
       const vat = parseFloat(inv.vatAmount ?? "0");
       const total = parseFloat(inv.total ?? "0");
+      const exemptAmount = roundMoney(Math.min(subtotal, exemptMap.get(inv.id) ?? 0));
       totalSubtotal += subtotal;
       totalVat += vat;
       totalInvoiced += total;
+      totalExempt += exemptAmount;
       return {
+        exemptAmount,
+        taxableAmount: roundMoney(subtotal - exemptAmount),
         id: inv.id,
         invoiceNumber: inv.invoiceNumber,
         status: inv.status,
@@ -858,7 +879,12 @@ reportsRouter.get("/reports/vat-summary", requireAuth, requireBranchMemberOrAbov
       invoices: rows,
       creditNotes: adjustments.creditNotes,
       adjustmentPolicy: adjustments.policy,
-      totals: { totalSubtotal: roundMoney(totalSubtotal), totalVat: roundMoney(totalVat), totalInvoiced: roundMoney(totalInvoiced) },
+      totals: {
+        totalSubtotal: roundMoney(totalSubtotal), totalVat: roundMoney(totalVat), totalInvoiced: roundMoney(totalInvoiced),
+        // Retest batch 1: taxable turnover excludes reimbursable "no VAT" lines.
+        totalExempt: roundMoney(totalExempt),
+        totalTaxable: roundMoney(totalSubtotal - totalExempt),
+      },
     });
   } catch (err) {
     console.error(err);
@@ -908,6 +934,11 @@ reportsRouter.get("/reports/vat-liability", requireAuth, requireBranchMemberOrAb
 
     const adjustments = await loadInvoiceAdjustments({ branchId: branchScope.id, from: earliestFrom });
     const creditNoteRows = adjustments.creditNotes;
+    const liabilityExempt = await exemptAmountsByInvoice(invoices.map(inv => inv.id));
+    const taxableOf = (inv: { id: number; subtotal: string | null }) => {
+      const subtotal = parseFloat(inv.subtotal ?? "0");
+      return subtotal - Math.min(subtotal, liabilityExempt.get(inv.id) ?? 0);
+    };
 
     // Helper: get quarter index for a date
     const getQuarterIdx = (d: Date): number => {
@@ -926,7 +957,7 @@ reportsRouter.get("/reports/vat-liability", requireAuth, requireBranchMemberOrAb
       const qi = getQuarterIdx(d);
       if (qi < 0) continue;
       qAccs[qi].grossVat += parseFloat(inv.vatAmount ?? "0");
-      qAccs[qi].taxable += parseFloat(inv.subtotal ?? "0");
+      qAccs[qi].taxable += taxableOf(inv);
       qAccs[qi].count++;
     }
 
@@ -950,7 +981,7 @@ reportsRouter.get("/reports/vat-liability", requireAuth, requireBranchMemberOrAb
         return d >= mFrom && d <= mTo;
       });
       const mGrossVat = mInvs.reduce((s, inv) => s + parseFloat(inv.vatAmount ?? "0"), 0);
-      const mTaxable = mInvs.reduce((s, inv) => s + parseFloat(inv.subtotal ?? "0"), 0);
+      const mTaxable = mInvs.reduce((s, inv) => s + taxableOf(inv), 0);
       const mNotes = creditNoteRows.filter(cn => cn.createdAt >= mFrom && cn.createdAt <= mTo);
       const mCreditVat = mNotes.reduce((s, cn) => s + cn.vatAmount, 0);
       return {

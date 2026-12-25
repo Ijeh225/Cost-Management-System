@@ -6,7 +6,7 @@ import {
   type Client,
 } from "@workspace/api-client-react";
 import { formatCurrency } from "@/lib/format";
-import { invoiceItemAmount, invoicePreview } from "@/lib/invoice-preview";
+import { invoiceItemAmount, invoicePreview, invoicePriceSource } from "@/lib/invoice-preview";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -38,6 +38,7 @@ export function CreateInvoiceDialog({ open, onClose, preselectedClientId, presel
     preselectedContainerId ? [preselectedContainerId] : []
   );
   const [vatRate, setVatRate] = useState("");
+  const [includeDuty, setIncludeDuty] = useState(true);
   const [dueDate, setDueDate] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -56,6 +57,7 @@ export function CreateInvoiceDialog({ open, onClose, preselectedClientId, presel
       setSelectedClientId(preselectedClientId ?? null);
       setSelectedContainerIds(preselectedContainerId ? [preselectedContainerId] : []);
       setVatRate("");
+      setIncludeDuty(true);
       setDueDate("");
       setNotes("");
       setBranchId(isSuperAdmin ? (activeBranchId === "all" ? null : activeBranchId) : (user?.branchId ?? null));
@@ -109,6 +111,7 @@ export function CreateInvoiceDialog({ open, onClose, preselectedClientId, presel
       const inv = await createMutation.mutateAsync({
         containerIds: selectedContainerIds,
         vatRate: vatRate ? parseFloat(vatRate) : undefined,
+        includeDuty,
         dueDate: dueDate || undefined,
         notes: notes || undefined,
         ...(isSuperAdmin && branchId != null && { branchId }),
@@ -244,7 +247,7 @@ export function CreateInvoiceDialog({ open, onClose, preselectedClientId, presel
                           <span className={`text-sm font-semibold font-mono ${effectiveAmount === 0 ? "text-muted-foreground/50" : "text-foreground"}`}>
                             {formatCurrency(effectiveAmount)}
                           </span>
-                          <p className="text-[10px] text-muted-foreground">{agreedRate != null ? "client agreed rate" : "container clearing charge"}</p>
+                          <p className="text-[10px] text-muted-foreground">{invoicePriceSource(c.clearingCharges, agreedRate)}</p>
                         </div>
                       </label>
                     );
@@ -267,10 +270,25 @@ export function CreateInvoiceDialog({ open, onClose, preselectedClientId, presel
                     </div>
                   )}
                   <div className="flex justify-between items-center text-sm border-t border-border/50 pt-1.5">
-                    <span className="font-semibold text-foreground">Total</span>
+                    <span className="font-semibold text-foreground">Total (fees)</span>
                     <span className="font-mono font-bold text-primary">{formatCurrency(total)}</span>
                   </div>
+                  {includeDuty && (
+                    <p className="text-[11px] text-muted-foreground pt-1">
+                      Customs duty already paid for these containers will be added as separate lines with no VAT.
+                    </p>
+                  )}
                 </div>
+              )}
+
+              {selectedContainerIds.length > 0 && (
+                <label className="flex items-start gap-2 text-sm cursor-pointer" data-testid="invoice-include-duty">
+                  <Checkbox checked={includeDuty} onCheckedChange={(v) => setIncludeDuty(v === true)} className="mt-0.5" />
+                  <span>
+                    <span className="text-foreground">Add customs duty paid (no VAT)</span>
+                    <span className="block text-[11px] text-muted-foreground">Duty the company paid for the client is billed back without VAT.</span>
+                  </span>
+                </label>
               )}
             </div>
 

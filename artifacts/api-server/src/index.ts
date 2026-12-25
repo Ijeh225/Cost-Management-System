@@ -639,6 +639,11 @@ async function runStartupMigrations() {
       // Fix 14 (owner D2): per-user "Can see container prices" tick.
       await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS can_see_container_prices BOOLEAN NOT NULL DEFAULT false`);
     });
+    await runMigration("invoice_line_vat_exempt_v1", async () => {
+      // Retest batch 1: VAT only on lines that are not reimbursable; keep the chosen rate.
+      await pool.query(`ALTER TABLE invoice_items ADD COLUMN IF NOT EXISTS vat_exempt BOOLEAN NOT NULL DEFAULT false`);
+      await pool.query(`ALTER TABLE invoices ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(6,3)`);
+    });
     await runMigration("container_berthing_officer_v1", async () => {
       await pool.query(`
         ALTER TABLE containers
