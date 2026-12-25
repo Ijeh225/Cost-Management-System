@@ -1,0 +1,131 @@
+{
+ "part": "N",
+ "note": "Real-life retest proof. No passwords or secrets.",
+ "steps": [
+  {
+   "n": 162,
+   "part": "N",
+   "what": "Owner opens 32 report, print, accounting and desk pages one after another",
+   "who": "Owner",
+   "expected": "each opens with no error",
+   "actual": {
+    "opened_clean": 32,
+    "of": 32,
+    "bad": []
+   },
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 163,
+   "part": "N",
+   "what": "Client statement print for customer A",
+   "who": "Owner",
+   "expected": "invoice 3,367,500 paid by bank 1,367,500 + deposits 1,500,000 + 500,000; balance 0",
+   "actual": "Exactly that; 'Fully Settled'",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 164,
+   "part": "N",
+   "what": "Delivery report print",
+   "who": "Owner",
+   "expected": "9 RT1225 deliveries, fees 3,150,000",
+   "actual": "12 deliveries, total 3,150,700 = 3,150,000 RT1225 + 700 older test data",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 165,
+   "part": "N",
+   "what": "Cash flow statement 1-25 Dec per bank, checked against real bank balances",
+   "who": "Owner",
+   "expected": "per-bank net + transfers = balance",
+   "actual": "Operating 11,149,500 - transfers out 6,150,000 = 4,999,500; Duty -5,850,000 + 6,000,000 in = 150,000; Petty -65,000 + 150,000 = 85,000 - all equal the real balances",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 166,
+   "part": "N",
+   "what": "Cash flow line labels",
+   "who": "Owner",
+   "expected": "each outflow named correctly",
+   "actual": "The bounced customer payment reversal (100,000) is listed under paid-out as 'transfer'; duty shows gross 8,550,000 with the reversal counted as money in",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 167,
+   "part": "N",
+   "what": "Profit and Loss print",
+   "who": "Owner",
+   "expected": "clear basis",
+   "actual": "Opens with a long explanation; uses 'Cost of sales (BUDGETED)' next to actual revenue, and revenue includes duty billed to customers",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 168,
+   "part": "N",
+   "what": "Disbursement reconciliation, invoice aging, VAT summary, branch comparison prints",
+   "who": "Owner",
+   "expected": "open and total correctly",
+   "actual": "All open; aging matches Part L; VAT summary fault already recorded at step 142",
+   "result": "PASS",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  },
+  {
+   "n": 169,
+   "part": "N",
+   "what": "Company name on every print",
+   "who": "Owner",
+   "expected": "company name and details",
+   "actual": "Every print shows 'Your company name - Company details are not set' (owner still to type company details before launch)",
+   "result": "NOTE",
+   "ids": {},
+   "at": "2026-12-25 23:14 WAT"
+  }
+ ],
+ "ids": {
+  "branch_apapa": 6,
+  "branch_dupcode": 7,
+  "user_rt.badmin": 26,
+  "user_rt.docs": 27,
+  "user_rt.transire": 28,
+  "user_rt.shipping": 29,
+  "user_rt.terminal": 30,
+  "user_rt.pullout": 31,
+  "user_rt.tmanager": 32,
+  "user_rt.security": 33,
+  "user_rt.delivery": 34,
+  "user_rt.accounts": 35,
+  "user_rt.accounts2": 36,
+  "user_rt.apapa": 37,
+  "bank_operating": 9,
+  "bank_duty": 10,
+  "bank_petty": 11,
+  "client_steady": 14,
+  "client_bank": 15,
+  "client_over": 16,
+  "client_bad": 17,
+  "cont_RTCU1225005": 58,
+  "cont_RTCU1225009": 57,
+  "cont_RTCU1225008": 56,
+  "cont_RTCU1225007": 55,
+  "cont_RTCU1225001": 48,
+  "cont_RTCU1225006": 54,
+  "cont_RTCU1225010": 52,
+  "cont_RTCU1225004": 51,
+  "cont_RTCU1225003": 50,
+  "cont_RTCU1225002": 49
+ }
+}

@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 23:14 WAT - Real-life retest Parts N
+- Part N: All 32 report, print, accounting and desk pages opened without errors. Client statement, delivery report, aging and cash flow agree with the work done and with the real bank balances. Notes: cash flow labels a reversal as 'transfer', P&L mixes budgeted cost with actual revenue, prints still say company details not set. Evidence: docs/evidence/2026-12-25-retest-part-{N}.json
+
 ## 2026-12-25 23:10 WAT - Real-life retest Parts M
 - Part M: Accounts Officer prepared and the second accountant posted 50+ items (capital, transfers, deposits, receipts, 5 invoices with per-line tax codes, 11 duty payments incl. reversal, shipping/terminal costs, overheads, schedule payments) plus a manual accrual and a reversed journal. Two-person rule and return-for-correction work. Trial balance for 25 Dec matches paper on all 28 accounts and balances (42,597,250). Faults: no posting screen (known fix 28); invoice D adjusted before posting can never be posted; delivery/operations container costs cannot be posted; no way to add bank lines; duty billed sits in income. Evidence: docs/evidence/2026-12-25-retest-part-{M}.json
 
