@@ -180,7 +180,7 @@ we know exactly which change caused it.
 | Batch | Status |
 | --- | --- |
 | 1 | LIVE 196661c and retested (2026-12-26 00:45 WAT) |
-| 2 | Approved; waits for the batch before it |
+| 2 | Batch 2 built (repeats refused, clear messages) (2026-12-26 00:51 WAT) |
 | 3 | Approved; waits for the batch before it |
 | 4 | Approved; waits for the batch before it |
 | 5 | Approved; waits for the batch before it |

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
 import { assignShipmentClient, ShipmentClientError } from "../lib/shipment-client.js";
 import {
   db, clientsTable, containersTable, invoicesTable, invoiceItemsTable, invoicePaymentsTable,
@@ -6,7 +7,7 @@ import {
   terminalChargesTable, deliveryChargesTable, operationsChargesTable,
   usersTable, banksTable, shipmentsTable, invoiceAuditLogTable,
 } from "@workspace/db";
-import { eq, desc, sum, inArray, gte, and, isNull, isNotNull, sql } from "drizzle-orm";
+import { eq, desc, sum, inArray, gte, and, isNull, isNotNull, sql, ne } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, verifyPassword, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
 import { calcTotalCost } from "../lib/calculations.js";
 import { isInvoiceFinanciallyActive } from "../lib/invoice-status.js";
@@ -65,6 +66,20 @@ clientsRouter.get("/clients", requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
+// Retest batch 2 (owner Q3, RT-9/RT-10): two customers with the same name in one branch
+// cause mix-ups, so a repeated name (ignoring capitals and extra spaces) is refused.
+const normalClientName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+async function clientNameTaken(branchId: number, name: string, exceptId?: number): Promise<boolean> {
+  const conditions = [
+    eq(clientsTable.branchId, branchId),
+    sql`lower(regexp_replace(trim(${clientsTable.name}), '\s+', ' ', 'g')) = ${normalClientName(name)}`,
+  ];
+  if (exceptId != null) conditions.push(ne(clientsTable.id, exceptId));
+  const rows = await db.select({ id: clientsTable.id }).from(clientsTable).where(and(...conditions)).limit(1);
+  return rows.length > 0;
+}
+const clientNameTakenMessage = (name: string) => `A customer named "${name.trim()}" already exists in this branch. Open that customer instead, or use a different name.`;
+
 clientsRouter.post("/clients", requireAuth, async (req: AuthRequest, res) => {
   try {
     const { name, contactName = "", contactEmail = "", contactPhone = "", address = "", notes = "", agreedClearingRate } = req.body;
@@ -79,6 +94,7 @@ clientsRouter.post("/clients", requireAuth, async (req: AuthRequest, res) => {
     }
     const createBranchId = resolveCreateBranch(req, res, req.body.branchId);
     if (createBranchId == null) return;
+    if (await clientNameTaken(createBranchId, name)) return res.status(409).json({ error: clientNameTakenMessage(name), code: "DUPLICATE_CLIENT_NAME" });
     const [client] = await db.insert(clientsTable).values({
       name: name.trim(), contactName, contactEmail, contactPhone, address, notes,
       agreedClearingRate: rate,
@@ -137,6 +153,9 @@ clientsRouter.patch("/clients/:id", requireAuth, async (req: AuthRequest, res) =
     const { name, contactName, contactEmail, contactPhone, address, notes, agreedClearingRate } = req.body;
     if (name !== undefined && (typeof name !== "string" || name.trim() === "")) {
       return res.status(400).json({ error: "Client name cannot be empty" });
+    }
+    if (name !== undefined && await clientNameTaken(_existing.branchId, name, id)) {
+      return res.status(409).json({ error: clientNameTakenMessage(name), code: "DUPLICATE_CLIENT_NAME" });
     }
     const updates: Record<string, any> = { updatedAt: new Date() };
     if (name !== undefined) updates.name = name.trim();
@@ -399,8 +418,13 @@ clientsRouter.post("/clients/bulk", requireAuth, async (req: AuthRequest, res) =
     let created = 0;
     const duplicates: string[] = [];
     const errors: string[] = [];
+    const seenInFile = new Set<string>();
     for (const row of rows) {
       if (!row.name?.trim()) { errors.push(`Skipped row with missing name`); continue; }
+      // Retest batch 2 (RT-10): a name repeated in the file or already saved is listed, not created.
+      const key = normalClientName(row.name);
+      if (seenInFile.has(key) || await clientNameTaken(targetBranchId, row.name)) { duplicates.push(row.name.trim()); seenInFile.add(key); continue; }
+      seenInFile.add(key);
       try {
         await db.insert(clientsTable).values({
           name: row.name.trim(),
@@ -413,7 +437,7 @@ clientsRouter.post("/clients/bulk", requireAuth, async (req: AuthRequest, res) =
         });
         created++;
       } catch (err: any) {
-        if (err.code === "23505") {
+        if (isUniqueViolation(err)) {
           duplicates.push(row.name);
         } else {
           errors.push(`Error for "${row.name}": ${err.message}`);

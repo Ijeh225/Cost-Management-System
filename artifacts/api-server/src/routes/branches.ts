@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
 import {
   db, branchesTable, usersTable, containersTable,
 } from "@workspace/db";
@@ -135,6 +136,18 @@ router.get("/branches/:id", requireSuperAdmin, async (req: Request, res: Respons
   }
 });
 
+// Retest batch 2 (RT-2): each branch short code must be different (capitals ignored),
+// because the code labels the branch's records and reports.
+async function shortCodeTaken(code: string, exceptId?: number): Promise<boolean> {
+  const clean = code.trim();
+  if (!clean) return false;
+  const rows = await db.select({ id: branchesTable.id }).from(branchesTable)
+    .where(sql`lower(trim(${branchesTable.shortCode})) = lower(${clean})${exceptId != null ? sql` AND ${branchesTable.id} <> ${exceptId}` : sql``}`)
+    .limit(1);
+  return rows.length > 0;
+}
+const shortCodeTakenMessage = (code: string) => `Short code "${code.trim()}" is already used by another branch. Choose a different code.`;
+
 // POST /branches — create
 router.post("/branches", requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   try {
@@ -144,6 +157,9 @@ router.post("/branches", requireSuperAdmin, async (req: AuthRequest, res: Respon
     } = req.body as BranchPayload;
     if (!name || typeof name !== "string" || name.trim() === "") {
       return res.status(400).json({ error: "Branch name is required" });
+    }
+    if (shortCode != null && await shortCodeTaken(String(shortCode))) {
+      return res.status(409).json({ error: shortCodeTakenMessage(String(shortCode)), code: "DUPLICATE_BRANCH_CODE" });
     }
     const wMode = whatsappMode === "own" ? "own" : "head_office";
     const eMode = emailMode === "own" ? "own" : "head_office";
@@ -168,7 +184,7 @@ router.post("/branches", requireSuperAdmin, async (req: AuthRequest, res: Respon
     }).returning();
     return res.status(201).json(serialize(row));
   } catch (err) {
-    if ((err as { code?: string })?.code === "23505") {
+    if (isUniqueViolation(err)) {
       return res.status(400).json({ error: "A branch with this name already exists" });
     }
     console.error("[branches] create error:", err);
@@ -191,7 +207,11 @@ async function applyBranchUpdate(id: number, body: BranchPayload, res: Response)
     if (!trimmed) { res.status(400).json({ error: "Branch name cannot be empty" }); return; }
     updates.name = trimmed;
   }
-  if (shortCode !== undefined) updates.shortCode = String(shortCode ?? "").trim();
+  if (shortCode !== undefined) {
+    const code = String(shortCode ?? "").trim();
+    if (await shortCodeTaken(code, id)) { res.status(409).json({ error: shortCodeTakenMessage(code), code: "DUPLICATE_BRANCH_CODE" }); return; }
+    updates.shortCode = code;
+  }
   if (location !== undefined) updates.location = String(location ?? "").trim();
   if (contactEmail !== undefined) updates.contactEmail = String(contactEmail ?? "").trim();
   if (contactPhone !== undefined) updates.contactPhone = String(contactPhone ?? "").trim();
@@ -252,7 +272,7 @@ async function updateHandler(req: Request, res: Response) {
     if (isNaN(id)) { res.status(400).json({ error: "Invalid branch ID" }); return; }
     return await applyBranchUpdate(id, req.body as BranchPayload, res);
   } catch (err) {
-    if ((err as { code?: string })?.code === "23505") {
+    if (isUniqueViolation(err)) {
       return res.status(400).json({ error: "A branch with this name already exists" });
     }
     console.error("[branches] update error:", err);

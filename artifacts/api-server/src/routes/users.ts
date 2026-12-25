@@ -1,6 +1,7 @@
 import { Router } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
 import { db, usersTable, clientsTable, userClientAssignmentsTable, branchesTable } from "@workspace/db";
-import { eq, and, asc } from "drizzle-orm";
+import { eq, and, asc, sql } from "drizzle-orm";
 import { requireAuth, requireSuperAdmin, requireBranchAdminOrAbove, AuthRequest, hashPassword, isStrongPassword, STRONG_PASSWORD_MESSAGE, getBranchScope, userCanAccessBranch } from "../lib/auth.js";
 import { hasAuthority, resolveAccessProfile, summarizeAccessProfileMigration, validateAccessProfileUpdate } from "../lib/authorization.js";
 import { effectiveCanSeeContainerPrices, seesContainerPricesByDefault } from "../lib/price-visibility.js";
@@ -242,6 +243,10 @@ router.post("/users", requireBranchAdminOrAbove, async (req: AuthRequest, res) =
     if (req.user?.role === "branch_admin" && resolvedBranchId !== req.user.branchId) {
       return res.status(403).json({ error: "You can only create users within your own branch." });
     }
+    // Retest batch 2 (RT-5): clear answer for an email already in use, whatever the capitals.
+    const cleanEmail = String(email).trim().toLowerCase();
+    const [emailOwner] = await db.select({ id: usersTable.id }).from(usersTable).where(sql`lower(trim(${usersTable.email})) = ${cleanEmail}`).limit(1);
+    if (emailOwner) return res.status(409).json({ error: `The email "${cleanEmail}" is already used by another user.`, code: "DUPLICATE_EMAIL" });
     const passwordHash = await hashPassword(password);
     const [user] = await db.insert(usersTable).values({
       email: String(email).trim().toLowerCase(),
@@ -262,8 +267,8 @@ router.post("/users", requireBranchAdminOrAbove, async (req: AuthRequest, res) =
     }).returning();
     return res.status(201).json(formatUser(user));
   } catch (err) {
-    if (err instanceof Error && "code" in err && (err as NodeJS.ErrnoException).code === "23505") {
-      return res.status(400).json({ error: "Email already exists" });
+    if (isUniqueViolation(err)) {
+      return res.status(409).json({ error: "This email is already used by another user.", code: "DUPLICATE_EMAIL" });
     }
     return res.status(500).json({ error: "Server error" });
   }

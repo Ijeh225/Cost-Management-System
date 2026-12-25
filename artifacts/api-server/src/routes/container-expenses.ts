@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { isUniqueViolation } from "../lib/db-errors.js";
+import { assertPaymentReferenceFree, cleanPaymentReference, DuplicatePaymentReferenceError } from "../lib/payment-reference.js";
 import {
   db, containerExpenseCategoriesTable, containerExpensePaymentsTable, banksTable,
   containersTable, usersTable, auditLogTable,
@@ -117,7 +119,7 @@ containerExpensesRouter.post("/container-expense-categories", requireBranchAdmin
       createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : String(row.createdAt),
     });
   } catch (err: any) {
-    if (err.code === "23505") { res.status(409).json({ error: "Category name already exists" }); return; }
+    if (isUniqueViolation(err)) { res.status(409).json({ error: "Category name already exists" }); return; }
     console.error("POST /container-expense-categories error:", err);
     return res.status(500).json({ error: "Server error" });
   }
@@ -246,7 +248,11 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireBranchA
       }
     }
 
+    const cleanReference = cleanPaymentReference(reference);
     const inserted = await db.transaction(async (tx) => {
+      // Retest batch 2 (RT-30): a bank reference already used on an earlier cost payment is refused.
+      // One payment may still cover several containers in this same batch.
+      await assertPaymentReferenceFree(tx, "container_cost", branchByContainer.get(containerIds[0])!, cleanReference);
       // Fix 18 (owner D3): refuse payments that would take the bank below zero.
       if (resolvedBankId) await assertBankHasFunds(tx, resolvedBankId, items.reduce((sum, item) => sum + Number(item.amount), 0));
       const payments = await tx.insert(containerExpensePaymentsTable).values(
@@ -311,6 +317,7 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireBranchA
       createdAt: p.createdAt instanceof Date ? p.createdAt.toISOString() : String(p.createdAt),
     }))});
   } catch (err) {
+    if (err instanceof DuplicatePaymentReferenceError) return res.status(err.status).json({ error: err.message, code: err.code });
     const funds = bankFundsErrorResponse(err);
     if (funds) return res.status(funds.status).json(funds.body);
     console.error("POST /container-expense-payments/batch error:", err);
