@@ -4,3 +4,4 @@ Each money step is worked out by hand first, then compared with the app.
 
 - {"part": "D", "Operating": 2850000, "Duty": 3000000, "Petty": 150000}
 - {"part": "F", "wallet_A": "2,000,000 unused", "wallet_C": "200,000 unused", "Operating": "2,850,000+1,500,000+500,000+200,000=5,050,000"}
+- {"part": "G", "container_prices": {"RTCU1225001": 450000, "RTCU1225002": 450000, "RTCU1225003": 380000, "RTCU1225004": 260000, "RTCU1225010": 450000, "RTCU1225006": 380000, "RTCU1225007": 300000, "RTCU1225008": 300000, "RTCU1225009": 250000, "RTCU1225005": 380000}, "budget_revenue_total": 3600000.0}

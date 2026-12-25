@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:58 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 22:38 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to F (34 PASS, 6 FAIL, 5 NOTE). Part G (containers in), then H onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to G (46 PASS, 10 FAIL, 6 NOTE). Part H (Documentation desk), then I onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 22:38 WAT - Real-life retest Parts G done
+- Part G: 10 containers in Lagos (5 typed by the Owner, 5 uploaded by the Branch Admin from Excel and CSV), all linked to customers, priced, and verified by the Branch Admin as Verification Officer; repeated container refused; edit, print and B/L search work. Faults: Branch Admin cannot add containers by hand; Excel upload skips both copies of a repeated row (a container was lost until re-uploaded); General-mode upload does not link containers to customers with matching names; uploaded containers get price 0 instead of the customer's rate. Workarounds used: rename duplicate customers, link and price containers by hand.
+- Running totals so far: 46 PASS, 10 FAIL, 6 NOTE (62 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part H (Documentation desk), then I onwards, without stopping.
 
 ## 2026-12-25 21:58 WAT - Real-life retest Parts E, F done
 - Parts E-F: Lagos TEST book ready (opening balances verified, December open); accountants can open their pages; Apapa branch cannot get a book (same blocker as step 12). 4 customers with agreed rates created by the Branch Admin; wallet deposits and repeated-reference refusal correct; wallet A 2,000,000 and Operating bank 5,050,000 match paper. Faults: same customer name accepted twice; bulk Excel upload created a repeated row (says 0 duplicates). Notes: bulk template has no rate column; new banks have no sub-accounts in the chart yet.
