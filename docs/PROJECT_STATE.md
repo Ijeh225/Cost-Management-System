@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:32 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:58 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,14 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to D (22 PASS, 3 FAIL, 3 NOTE). Part E (accounting start) then F onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+**Next step.** Real-life retest RUNNING (owner: run A to P without stopping). Done: Parts up to F (34 PASS, 6 FAIL, 5 NOTE). Part G (containers in), then H onwards, without stopping. Faults so far in `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 21:58 WAT - Real-life retest Parts E, F done
+- Parts E-F: Lagos TEST book ready (opening balances verified, December open); accountants can open their pages; Apapa branch cannot get a book (same blocker as step 12). 4 customers with agreed rates created by the Branch Admin; wallet deposits and repeated-reference refusal correct; wallet A 2,000,000 and Operating bank 5,050,000 match paper. Faults: same customer name accepted twice; bulk Excel upload created a repeated row (says 0 duplicates). Notes: bulk template has no rate column; new banks have no sub-accounts in the chart yet.
+- Running totals so far: 34 PASS, 6 FAIL, 5 NOTE (45 steps). Results table: `docs/REAL_LIFE_RETEST_PLAN_2026-12-25.md`; proof: `docs/evidence/2026-12-25-retest-part-*.json`; faults: `docs/FIX_LIST_FROM_RETEST_2026-12-25.md`.
+- Next action: Part G (containers in), then H onwards, without stopping.
 
 ## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D done
 - Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances.

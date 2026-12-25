@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-25 21:58 WAT - Real-life retest Parts E, F
+- Parts E-F: Lagos TEST book ready (opening balances verified, December open); accountants can open their pages; Apapa branch cannot get a book (same blocker as step 12). 4 customers with agreed rates created by the Branch Admin; wallet deposits and repeated-reference refusal correct; wallet A 2,000,000 and Operating bank 5,050,000 match paper. Faults: same customer name accepted twice; bulk Excel upload created a repeated row (says 0 duplicates). Notes: bulk template has no rate column; new banks have no sub-accounts in the chart yet. Evidence: docs/evidence/2026-12-25-retest-part-{E,F}.json
+
 ## 2026-12-25 21:32 WAT - Real-life retest Parts A, B, C, D
 - Parts A-D: baseline taken; test branch RT1225 Apapa (id 6) made and set up; 12 staff users (ids 26-37) each land on their own desk; accounting rights given; 3 Lagos banks (9, 10, 11) funded and transferred, statements match paper. Faults: repeated branch short code accepted (step 6); no way to add a branch to an accounting book (step 12, launch blocker); repeated user email gives 'Server error' instead of a clear message (step 14). Notes: empty Notifications/Other Settings tabs still show Save; bank cards do not show balances. Evidence: docs/evidence/2026-12-25-retest-part-{A,B,C,D}.json
 
