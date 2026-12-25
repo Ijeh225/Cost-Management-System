@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-25 19:12 WAT: [Stage 8 step 1 checked](2026-12-21-railway-restore.md). Waiting for owner.
+- Latest 2026-12-25 21:11 WAT: [Step 1 on hold; tidy-up checked](2026-12-21-railway-restore.md). Waiting for owner.
+- 2026-12-25 19:12 WAT: [Stage 8 step 1 checked](2026-12-21-railway-restore.md). Waiting for owner.
 - 2026-12-25 17:06 WAT: [Stage 7 live (98258bb), checked](2026-12-21-railway-restore.md). Next: Stage 8 check.
 - 2026-12-25 16:08 WAT: [Stage 7 built](2026-12-21-railway-restore.md). Waiting for go-live yes.
 - 2026-12-24 19:15 WAT: [Stage 7 checked](2026-12-21-railway-restore.md). Plan waiting for owner.

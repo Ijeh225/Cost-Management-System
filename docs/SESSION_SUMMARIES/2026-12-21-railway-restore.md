@@ -1,5 +1,8 @@
 # Railway Outage and Restore
 
+## 2026-12-25 21:11 WAT - Step 1 on hold; tidy-up checked
+- Owner put email/WhatsApp/AI on hold. Tidy-up needs a planned clean start; proposed doing the full retest first, tidy-up last. Waiting for owner.
+
 ## 2026-12-25 19:12 WAT - Stage 8 step 1 checked
 - Email works (3 alert emails accepted 09:00 WAT); AI connected; WhatsApp not set up and Head Office sender set to 'own'. Waiting for owner.
 

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 19:12 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-25 21:11 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Stage 8 step 1 checked: email works (owner to confirm inbox), AI connected (one test question waits for yes), WhatsApp not set up (owner decision: set up Meta or leave until after launch). Open: ₦1 TEST transfer 6, company details.
+**Next step.** Stage 8 step 1 (email/WhatsApp/AI) on hold by owner. Step 2 tidy-up checked: proposal to run the full retest (step 3) first and do one clean-start tidy-up just before launch. Waiting for owner's choice. Open: ₦1 TEST transfer 6, company details.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-25 21:11 WAT - Stage 8 step 1 ON HOLD; step 2 (test-data tidy-up) checked
+- **Owner decision:** leave email and WhatsApp for now; put step 1 (email/WhatsApp/AI) on hold and move to the next phase. AI test question not run.
+- Step 2 check (read-only; counts in `docs/evidence/2026-12-25-stage8-test-data-counts.json`): 5 branches, 25 users, 7 banks, 10 clients, ~29 containers, 19 invoices, 19 payment schedules, 10 overhead expenses, 6 bank transfers, 7 credit notes, plus deposits, duty payments and accounting test entries. All TEST.
+- Finding: the app has almost no delete buttons for money records (on purpose: money history must not vanish). Only invoices have a delete. So a real tidy-up cannot be done screen by screen; it needs a planned clean start of the database (backup first, keep the owner account and settings, remove test records), which cannot be undone.
+- Finding: step 3 (full 91-step retest) will create new test data again.
+- Proposal: swap the order: run step 3 (full retest) first, then do the tidy-up once, right before launch (backup, clean start, then real opening balances).
+- Next action: owner decision on the order.
 
 ## 2026-12-25 19:12 WAT - Stage 8 step 1 checked (email, WhatsApp, AI); read-only
 - **Owner:** "Proceed". Nothing changed, nothing sent. Evidence `docs/evidence/2026-12-25-stage8-step1-check.json` (names only; no secret values).
