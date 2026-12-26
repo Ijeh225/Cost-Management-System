@@ -151,12 +151,13 @@ export function TimelineTab({ containerId }: { containerId: number }) {
                       </p>
                       {event.description && <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{event.description}</p>}
                     </div>
-                    <button
+                    {/* Retest batch 5: steps copied from the Audit Trail (negative id) cannot be deleted. */}
+                    {event.id > 0 && <button
                       onClick={() => handleDelete(event.id)}
                       className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-muted-foreground hover:text-destructive"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </button>}
                   </div>
                 </div>
               </div>

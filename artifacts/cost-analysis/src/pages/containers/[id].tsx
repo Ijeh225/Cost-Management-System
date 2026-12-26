@@ -807,6 +807,7 @@ function ChargeSectionForm({
   sectionPayment?: ContainerSectionSummary;
 }) {
   const { toast } = useToast();
+  const { isSuperAdmin } = useAuth(); // Owner answer Q5: only the Owner unlocks approved costs
   const queryClient = useQueryClient();
   const updateMutation = useUpdateContainerCharges();
   const form = useForm({
@@ -1083,7 +1084,7 @@ function ChargeSectionForm({
                     </>
                   )}
                   {/* Admin: section lock toggle */}
-                  {isAdmin && approvalStatus !== "submitted" && (
+                  {isAdmin && approvalStatus !== "submitted" && (approvalStatus !== "approved" || isSuperAdmin) && (
                     <Button
                       type="button"
                       size="sm"

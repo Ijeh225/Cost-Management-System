@@ -11,6 +11,7 @@ import {
 import { eq, desc, inArray, sql } from "drizzle-orm";
 import { requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
 import { assertBankHasFunds, bankFundsErrorResponse, InsufficientBankFundsError } from "../lib/bank-balance.js";
+import { BUILT_IN_COST_SECTIONS, getSectionChargedTotals } from "../lib/section-charges.js";
 
 export const containerExpensesRouter = Router();
 
@@ -20,18 +21,6 @@ containerExpensesRouter.use("/containers/:id/expense-payments", requireFinanceAc
 containerExpensesRouter.use("/containers/:id/reconciliation", requireFinanceAccess);
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-// Only these fields are money budgeted for each operational section. Never sum
-// infrastructure IDs, exchange-rate helpers, or derived values such as dutyPaid.
-// The previous generic numeric-field summation incorrectly counted branchId as
-// money, which made an otherwise empty section display a small false charge.
-const SECTION_CHARGE_FIELDS = {
-  shipping: ["shippingCompany", "shippingPaymentVat", "consignee", "finalInvoiceShippingCompany", "telexCharge", "shippingRunnings", "shippingDetentionToBePaidByCustomer"],
-  customs: ["duty", "valuation", "ciu", "upCountryCustom", "dciu", "mdReleasingPackage", "ocSettlement", "ocReleaseLocal", "dcEnforcementForTransire", "complianceTeam", "cacSettlement", "crffn", "soncap", "alerts", "examinationBonus"],
-  terminal: ["terminalCharges", "terminalAdditions1", "ikorouduTerminalAdditions2", "terminalDemurrageToBePaidByCustomer", "terminalPaymentVat", "wharfageFeeForNpa", "sifaxGmtSigning", "tsDcAdmin", "tincanBond", "bond", "manifest"],
-  delivery: ["passingOfTruck", "passingOfTruckForEmptyReturn", "parkingForPullout", "pullout", "delivery", "emptyReturn", "unchainingTruck", "emptyCallUp", "pulloutExpenses", "transferToIkorodu", "transportAllowance"],
-  operations: ["fouBooking", "fou", "scanningToPhysical", "security", "additionalDeliveryExpenses", "miscellaneous", "abandoned", "agenciesBlocks", "callUp", "transireRunnings", "officePtml", "freshPayment"],
-} as const;
 
 // Customs duty is paid on the Duty Payments page, not as a container expense
 // payment. Its immutable ledger holds positive payments and negative linked
@@ -43,41 +32,6 @@ async function getNetDutyPaid(containerId: number): Promise<number> {
     .where(eq(dutyPaymentTransactionsTable.containerId, containerId));
   const amount = Number.parseFloat(row?.total ?? "0");
   return Number.isFinite(amount) ? amount : 0;
-}
-
-function sumChargeFields(row: Record<string, unknown>, fields: readonly string[]): number {
-  return fields.reduce((total, field) => {
-    const amount = Number.parseFloat(String(row[field] ?? "0"));
-    return total + (Number.isFinite(amount) ? amount : 0);
-  }, 0);
-}
-
-async function getSectionChargedTotals(containerId: number): Promise<Record<string, number>> {
-  const [shippingRow, customsRow, terminalRow, deliveryRow, operationsRow, extraRows] = await Promise.all([
-    db.select().from(shippingChargesTable).where(eq(shippingChargesTable.containerId, containerId)),
-    db.select().from(customsChargesTable).where(eq(customsChargesTable.containerId, containerId)),
-    db.select().from(terminalChargesTable).where(eq(terminalChargesTable.containerId, containerId)),
-    db.select().from(deliveryChargesTable).where(eq(deliveryChargesTable.containerId, containerId)),
-    db.select().from(operationsChargesTable).where(eq(operationsChargesTable.containerId, containerId)),
-    db.select({ section: containerExtraChargesTable.section, amount: containerExtraChargesTable.amount })
-      .from(containerExtraChargesTable).where(eq(containerExtraChargesTable.containerId, containerId)),
-  ]);
-
-  const extraBySection: Record<string, number> = {};
-  for (const r of extraRows) {
-    const sec = r.section;
-    if (sec) {
-      extraBySection[sec] = (extraBySection[sec] ?? 0) + parseFloat(r.amount ?? "0");
-    }
-  }
-
-  return {
-    shipping:   (shippingRow[0]   ? sumChargeFields(shippingRow[0]   as Record<string, unknown>, SECTION_CHARGE_FIELDS.shipping)   : 0) + (extraBySection.shipping   ?? 0),
-    customs:    (customsRow[0]    ? sumChargeFields(customsRow[0]    as Record<string, unknown>, SECTION_CHARGE_FIELDS.customs)    : 0) + (extraBySection.customs    ?? 0),
-    terminal:   (terminalRow[0]   ? sumChargeFields(terminalRow[0]   as Record<string, unknown>, SECTION_CHARGE_FIELDS.terminal)   : 0) + (extraBySection.terminal   ?? 0),
-    delivery:   (deliveryRow[0]   ? sumChargeFields(deliveryRow[0]   as Record<string, unknown>, SECTION_CHARGE_FIELDS.delivery)   : 0) + (extraBySection.delivery   ?? 0),
-    operations: (operationsRow[0] ? sumChargeFields(operationsRow[0] as Record<string, unknown>, SECTION_CHARGE_FIELDS.operations) : 0) + (extraBySection.operations ?? 0),
-  };
 }
 
 // ─── Categories ──────────────────────────────────────────────────────────────
@@ -304,7 +258,27 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireFinance
       return payments;
     });
 
-    return res.status(201).json({ ok: true, count: inserted.length, payments: inserted.map(p => ({
+    // Retest batch 5 (RT-31): paying more than the section's budget is allowed, but the
+    // answer carries a clear warning so the person can check before moving on.
+    const warnings: string[] = [];
+    if (resolvedSection && (BUILT_IN_COST_SECTIONS as readonly string[]).includes(resolvedSection)) {
+      const naira = (n: number) => `₦${n.toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
+      for (const cid of containerIds) {
+        const budget = (await getSectionChargedTotals(cid))[resolvedSection] ?? 0;
+        const [paidRow] = await db.select({ total: sql<string>`COALESCE(SUM(${containerExpensePaymentsTable.amount}), 0)` })
+          .from(containerExpensePaymentsTable)
+          .where(sql`${containerExpensePaymentsTable.containerId} = ${cid} AND ${containerExpensePaymentsTable.section} = ${resolvedSection}`);
+        const paid = parseFloat(paidRow?.total ?? "0") + (resolvedSection === "customs" ? await getNetDutyPaid(cid) : 0);
+        if (paid <= budget + 0.005) continue;
+        const [ctr] = await db.select({ containerNumber: containersTable.containerNumber }).from(containersTable).where(eq(containersTable.id, cid));
+        const label = ctr?.containerNumber ?? `container ${cid}`;
+        warnings.push(budget > 0
+          ? `${label}: ${resolvedSection} payments are now ${naira(paid - budget)} over the budget (budget ${naira(budget)}, paid ${naira(paid)}).`
+          : `${label}: no ${resolvedSection} budget has been entered, so this ${naira(paid)} has nothing to check against.`);
+      }
+    }
+
+    return res.status(201).json({ ok: true, count: inserted.length, warnings, payments: inserted.map(p => ({
       id: p.id,
       containerId: p.containerId,
       categoryId: p.categoryId ?? null,

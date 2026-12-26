@@ -144,7 +144,7 @@ function SectionPanel({
     }
     setPayPending(true);
     try {
-      await batchPay.mutateAsync({
+      const result = await batchPay.mutateAsync({
         items: [{ containerId, amount: amt }],
         section: sectionKey,
         bankId: payMethod === "bank" ? Number(payBankId) : null,
@@ -154,6 +154,10 @@ function SectionPanel({
         paidAt: new Date(payDate).toISOString(),
       });
       toast({ title: "Payment recorded", description: `${formatCurrency(amt)} recorded for ${title}.` });
+      // Retest batch 5 (RT-31): over-budget payments are allowed but flagged.
+      for (const warning of result.warnings ?? []) {
+        toast({ title: "Over budget — please check", description: warning, variant: "destructive" });
+      }
       setPayAmount("");
       setPayRef("");
       setPayNarration("");

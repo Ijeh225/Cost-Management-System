@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:43 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:59 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 4 live and retested: all 4 steps pass. Next: Start Batch 5 (cost sections, timeline and small server fixes; owner Q5).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 5 built (sections, timeline, small fixes). Next: Put Batch 5 live and retest steps 90, 104, 107, 112, 179.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 20:59 WAT - Batch 5 built (sections, timeline, small fixes)
+- Built and tested, not live yet. An empty cost section cannot be sent for approval: 'Enter at least one amount in this section before submitting it for approval' (RT-27). Owner Q5: approved costs can only be unlocked by the Owner; the Unlock button is hidden from others on approved sections (RT-28). The Container Payments answer now warns when a section is paid above its budget ('... is now N20,000 over the budget'), or when no budget was entered; the payment is still recorded, and the screen shows the warning (RT-31). The Timeline tab also shows the main steps from the Audit Trail: verified, duty paid, desk releases, stage moves (now with from/to stage names), gate-in/out, costs approved, sent back or unlocked. No money amounts are shown, and these rows cannot be deleted (RT-23). Also fixed: the Timeline answered for containers in other branches; it now checks the branch. Editing a branch with isActive=false now says 'use the Deactivate action' instead of answering OK and changing nothing (RT-57). The section sums moved unchanged into lib/section-charges.ts so both checks use them. New batch5-sections.integration.test.ts (5 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 200 passed; typecheck and build pass.
+- Next action: Put Batch 5 live and retest steps 90, 104, 107, 112, 179.
 
 ## 2026-12-26 20:43 WAT - Batch 4 live and retested: all 4 steps pass
 - PR 21 merged (3df8881); Railway deploy SUCCESS. Live retest as Owner (Lagos). Customer-Linked upload for RT1225 Bad Payer Traders (agreed rate 250,000), 3 rows with one repeat: 2 created, the repeat listed as a duplicate. The container without a file price got 250,000; the one with 275,000 in the file kept it (steps 51 and 54 PASS). General upload: '  rt1225 over payer   PHARMA ltd ' linked to RT1225 Over Payer Pharma Ltd with its 300,000 rate; 'RT1226 Nobody Ltd' came back as not matched and was left unlinked at 0 (step 53 PASS). Upload page preview (nothing imported): first copy 'New', the later copy 'Duplicate in file', '2 new · 1 duplicate detected'. Customer template download has the AGREED CLEARING RATE column, and the upload help text names it (step 45 PASS). The 4 test containers (ids 59, 60, 62, 63) were deleted straight after; none left. Evidence: `docs/evidence/2026-12-26-batch4-live-retest.json`.
