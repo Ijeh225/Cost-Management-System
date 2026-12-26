@@ -184,6 +184,6 @@ we know exactly which change caused it.
 | 3 | LIVE 05bf38b and retested (2026-12-26 19:18 WAT) |
 | 4 | LIVE 3df8881 and retested (2026-12-26 20:43 WAT) |
 | 5 | LIVE 80fe404 and retested (2026-12-26 21:03 WAT) |
-| 6 | Batch 6 programmed and tested: accounting book rules (2026-12-26 21:21 WAT) |
+| 6 | LIVE 602b13a and retested (2026-12-26 21:29 WAT) |
 | 7 | Waiting (planned on its own) |
 | 8 | Owner picks which notes |

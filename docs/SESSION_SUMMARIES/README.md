@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-26 21:21 WAT: [Batch 6 programmed and tested: accounting book rules](2026-12-21-railway-restore.md). Next: Put Batch 6 live, then retest steps 12, 30, 145, 150, 152, 160 on the live site.
+- Latest 2026-12-26 21:29 WAT: [Batch 6 live and retested: all 6 steps pass (one data note)](2026-12-21-railway-restore.md). Next: Batch 7: the posting screen (fix 28, RT-46), then rerun Part M on screen.
+- 2026-12-26 21:21 WAT: [Batch 6 programmed and tested: accounting book rules](2026-12-21-railway-restore.md). Next: Put Batch 6 live, then retest steps 12, 30, 145, 150, 152, 160 on the live site.
 - 2026-12-26 21:03 WAT: [Batch 5 live and retested: all 5 steps pass](2026-12-21-railway-restore.md). Next: Batch 6 (accounting books rules, owner Q6) is next. It is the largest batch, so start it i
 - 2026-12-26 20:59 WAT: [Batch 5 built (sections, timeline, small fixes)](2026-12-21-railway-restore.md). Next: Put Batch 5 live and retest steps 90, 104, 107, 112, 179.
 - 2026-12-26 20:43 WAT: [Batch 4 live and retested: all 4 steps pass](2026-12-21-railway-restore.md). Next: Start Batch 5 (cost sections, timeline and small server fixes; owner Q5).
