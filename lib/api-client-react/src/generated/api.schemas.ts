@@ -465,6 +465,10 @@ export interface TaxConfigurationRequest {
   dutyAccountId: number;
   shippingAccountId: number;
   terminalAccountId: number;
+  /** Retest batch 6: optional Delivery / Operations expense heads and recoverable duty head. */
+  deliveryAccountId?: number;
+  operationsAccountId?: number;
+  recoverableDutyAccountId?: number;
   /**
    * @minItems 3
    * @maxItems 12

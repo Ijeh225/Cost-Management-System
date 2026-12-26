@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:03 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:21 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 5 live and retested: all 5 steps pass. Next: Batch 6 (accounting books rules, owner Q6) is next. It is the largest batch, so start it in a fresh step.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 6 programmed and tested: accounting book rules. Next: Put Batch 6 live, then retest steps 12, 30, 145, 150, 152, 160 on the live site.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 21:21 WAT - Batch 6 programmed and tested: accounting book rules
+- Code: (1) RT-48 credit notes and write-offs are refused with 'This invoice is not in the accounting books yet. Ask the accountant to post the invoice first' when the invoice's branch is in an approved book, the invoice is dated on/after the book start, and its invoice entry is not posted (new lib/invoice-book-guard.ts). (2) RT-49 the VAT and cost setup can name optional Delivery and Operations expense lines; once an approved version names them, those container payments post like Shipping and Terminal; without them the message says to approve a version that names them. (3) Owner Q6 / RT-51: an optional 'duty paid for customers' asset line (e.g. 1120 Recoverable client disbursements); when set, duty payments post to it instead of Duty expense, and the invoice's reimbursable duty line clears it instead of going to income. Versions without the new lines behave exactly as before. (4) RT-47/RT-8 'Add a Ledger Line' form on the VAT and Direct Expenses page (needs the configure right in every branch of the book; recorded in the accounting audit; repeated codes refused). Note: the plan said 'two-person rule'; adding a line uses the existing configure right plus audit, not a second approver; the lines only become active in postings through a two-person approved VAT/cost version. (5) RT-4/RT-7 'Add a branch to this book' card on the Owner's Accounting Access page (Owner only, reason required, one book per branch, audited). Tests: 5 new accounting database tests (3 fail on the old code; the other 2 check behaviour that already held); 519 unit and 205 database tests pass; typecheck and build pass. Not live yet.
+- Next action: Put Batch 6 live, then retest steps 12, 30, 145, 150, 152, 160 on the live site.
 
 ## 2026-12-26 21:03 WAT - Batch 5 live and retested: all 5 steps pass
 - PR 22 merged (80fe404); Railway deploy SUCCESS. Live retest (Lagos). Container RTCU1225001's Timeline now shows 28 steps instead of 1: verified, duty paid, the four desk releases, gate-in, final release, gate-out, stage moves and cost approvals (step 90 PASS). Submitting the empty Operations section on RTCU1225010 was refused with 'Enter at least one amount...' (step 104 PASS). With the Branch Admin switched on briefly (then off again), unlocking the approved Shipping costs on RTCU1225001 was refused: 'Only the Owner can unlock costs that were already approved'; shipping and terminal stay locked (step 107 PASS). A 1 naira shipping payment on RTCU1225007 (reference RT1226-B5-OVERBUDGET-CHECK, payment id 15) was recorded with the warning '... N20,001 over the budget (budget N80,000, paid N100,001)' (step 112 PASS). This 1 naira test payment stays in the test data. Editing branch 6 with isActive=true answered 'use the Reactivate action' and the branch stayed off (step 179 PASS). Note: one retest call first failed with 'Session expired' because a second Owner sign-in ends the first (the app allows one session at a time); it was redone. Evidence: `docs/evidence/2026-12-26-batch5-live-retest.json`.

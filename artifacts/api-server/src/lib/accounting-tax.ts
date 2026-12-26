@@ -16,6 +16,9 @@ export const taxConfigurationSchema = z.object({
   effectiveFrom: z.string(), ownerEvidence: reference, accountantEvidence: reference,
   inputVatAccountId: id, outputVatAccountId: id,
   dutyAccountId: id, shippingAccountId: id, terminalAccountId: id,
+  // Retest batch 6 (RT-49, owner Q6): optional extra heads. Older approved versions
+  // without them keep working exactly as before.
+  deliveryAccountId: id.optional(), operationsAccountId: id.optional(), recoverableDutyAccountId: id.optional(),
   codes: z.array(taxCodeSchema).min(3).max(12),
 }).strict();
 export type TaxConfiguration = z.infer<typeof taxConfigurationSchema>;
@@ -40,8 +43,9 @@ export function validateTaxConfiguration(value:unknown):TaxConfiguration {
   const config=taxConfigurationSchema.parse(value);accountingDate(config.effectiveFrom);
   requireAccounting(new Set(config.codes.map(c=>c.code)).size===config.codes.length,"INVALID_TAX","Tax codes must be unique");
   requireAccounting(["taxable","zero_rated","exempt"].every(t=>config.codes.some(c=>c.treatment===t)),"INVALID_TAX","Taxable, zero-rated and exempt must be separate codes");
-  requireAccounting(new Set([config.inputVatAccountId,config.outputVatAccountId,config.dutyAccountId,config.shippingAccountId,config.terminalAccountId]).size===5,
-    "INVALID_MAPPING","Separate input/output VAT and Duty/Shipping/Terminal heads are required");
+  const heads=configuredHeads(config);
+  requireAccounting(new Set(heads.map(([,v])=>v)).size===heads.length,
+    "INVALID_MAPPING","Separate input/output VAT and Duty/Shipping/Terminal/Delivery/Operations/recoverable duty heads are required");
   for(const code of config.codes) {
     const rate=percentage(code.rate), recovery=percentage(code.recoverablePercent);
     requireAccounting((code.treatment==="taxable") === (rate>0n),"INVALID_TAX","Only taxable codes have a positive VAT rate");
@@ -64,12 +68,36 @@ export function purchaseSplit(tax:PurchaseTaxMapping,gross:string) {
   requireAccounting(result.gross===minorToMoney(moneyToMinor(gross)),"TAX_SOURCE_MISMATCH","VAT split must equal the recorded full payment; never add VAT to cash a second time");
   return result;
 }
-export function directExpenseHead(kind:string,section:unknown) {
+// Every head a configuration names, with the account family it must belong to.
+export const HEAD_CATEGORIES = {inputVatAccountId:"asset",outputVatAccountId:"liability",dutyAccountId:"expense",shippingAccountId:"expense",
+  terminalAccountId:"expense",deliveryAccountId:"expense",operationsAccountId:"expense",recoverableDutyAccountId:"asset"} as const;
+export type HeadKey = keyof typeof HEAD_CATEGORIES;
+export function configuredHeads(config:Partial<Record<HeadKey,number>>) {
+  return (Object.keys(HEAD_CATEGORIES) as HeadKey[]).flatMap(k=>typeof config[k]==="number"?[[k,config[k] as number] as const]:[]);
+}
+export function directExpenseHead(kind:string,section:unknown,config?:Partial<Record<HeadKey,number>>) {
   if(kind==="duty_payment")return "dutyAccountId" as const;
   requireAccounting(kind==="container_payment","INVALID_SOURCE","Only duty/container cost facts use direct-expense mappings");
   if(section==="shipping")return "shippingAccountId" as const;
   if(section==="terminal")return "terminalAccountId" as const;
-  requireAccounting(false,"SOURCE_REVIEW_REQUIRED","Other container sections require their own reviewed mapping; do not guess Duty/Shipping/Terminal");
+  // Retest batch 6 (RT-49): Delivery and Operations post once an approved version names their heads.
+  if(section==="delivery"&&config?.deliveryAccountId)return "deliveryAccountId" as const;
+  if(section==="operations"&&config?.operationsAccountId)return "operationsAccountId" as const;
+  requireAccounting(false,"SOURCE_REVIEW_REQUIRED",section==="delivery"||section==="operations"
+    ? `This ${section} cost needs a ${section === "delivery" ? "Delivery" : "Operations"} expense head. Approve a new VAT and cost setup version that names it, then try again.`
+    : "Other container sections require their own reviewed mapping; do not guess Duty/Shipping/Terminal");
+}
+// Owner decision Q6 (retest batch 6): when an approved version names a recoverable duty
+// head, duty paid for a customer is money the customer owes back (an asset), not a cost.
+export function directHead(kind:string,section:unknown,config:Partial<Record<HeadKey,number>>) {
+  if(kind==="duty_payment"&&config.recoverableDutyAccountId)
+    return {key:"recoverableDutyAccountId" as const,effect:"recoverable" as const};
+  return {key:directExpenseHead(kind,section,config),effect:"expense" as const};
+}
+export function hasDirectHead(kind:string,section:unknown,config?:Partial<Record<HeadKey,number>>|null) {
+  if(kind==="duty_payment")return true;
+  if(kind!=="container_payment")return false;
+  return section==="shipping"||section==="terminal"||section==="delivery"&&!!config?.deliveryAccountId||section==="operations"&&!!config?.operationsAccountId;
 }
 export function sameTaxRule(a:unknown,b:unknown){
   const ordered=(v:unknown)=>Array.isArray(v)?[...v].sort((x,y)=>String(x.code).localeCompare(String(y.code))):v;

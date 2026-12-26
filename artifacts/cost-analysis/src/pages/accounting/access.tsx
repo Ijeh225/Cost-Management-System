@@ -16,7 +16,7 @@ type Grant = { bookId: number; branchId: number; userId: number; userName: strin
 type Person = { id: number; name: string; email: string; branchId: number | null; authorityLevel: string; jobFunction: string };
 type History = { id: number; bookId: number; branchId: number | null; action: string; reason: string; createdAt: string; actorName: string };
 type Period = { id: number; bookId: number; name: string; from: string; to: string; status: "open" | "closed" };
-type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[]; periods?: Period[] };
+type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[]; periods?: Period[]; branches?: { id: number; name: string; bookId: number | null }[] };
 
 const RIGHT_HELP: Record<string, string> = {
   read: "See the book and its reports",
@@ -49,6 +49,8 @@ export default function AccountingAccessPage() {
   const [userId, setUserId] = useState<number | null>(null);
   const [rights, setRights] = useState<string[]>([]);
   const [reason, setReason] = useState("");
+  const [newBranchId, setNewBranchId] = useState<number | null>(null);
+  const [linkReason, setLinkReason] = useState("");
 
   const book = data?.books.find(b => b.id === (bookId ?? data?.books[0]?.id)) ?? null;
   const branch = book?.branches.find(b => b.id === (branchId ?? book?.branches[0]?.id)) ?? null;
@@ -66,6 +68,13 @@ export default function AccountingAccessPage() {
     },
     onSuccess: () => { toast({ title: "Accounting rights given", description: rights.join(", ") }); setRights([]); setReason(""); refresh(); },
     onError: (e: Error) => { toast({ variant: "destructive", title: "Could not give the right", description: e.message }); refresh(); },
+  });
+  // Retest batch 6 (RT-4/RT-7): the Owner adds a branch that is in no book yet.
+  const freeBranches = (data?.branches ?? []).filter(b => b.bookId === null);
+  const link = useMutation({
+    mutationFn: () => send(`/api/accounting/access/books/${book!.id}/branches`, { branchId: newBranchId, reason: linkReason.trim() }),
+    onSuccess: () => { toast({ title: "Branch added to the book", description: "Next: give people rights in it and enter its opening balances." }); setNewBranchId(null); setLinkReason(""); refresh(); },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Could not add the branch", description: e.message }),
   });
   const periods = (data?.periods ?? []).filter(p => p.bookId === book?.id);
   const openNext = useMutation({
@@ -117,6 +126,25 @@ export default function AccountingAccessPage() {
             {book.branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
           </select>
         </label>
+      </Card>
+
+      <Card className="p-4 space-y-3" data-testid="accounting-add-branch">
+        <h2 className="text-sm font-semibold">Add a branch to this book</h2>
+        <p className="text-xs text-muted-foreground">A branch can be in one book only. After adding it, give people rights in it here and enter its opening balances.</p>
+        {freeBranches.length === 0 ? <p className="text-sm text-muted-foreground">Every active branch is already in a book.</p> : (
+          <div className="grid gap-3 sm:grid-cols-3 items-end">
+            <label className="text-sm space-y-1">Branch to add
+              <select aria-label="Branch to add" className={field} value={newBranchId ?? ""} onChange={e => setNewBranchId(Number(e.target.value) || null)}>
+                <option value="">Choose a branch</option>
+                {freeBranches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+            </label>
+            <label className="text-sm space-y-1">Reason
+              <input aria-label="Reason for adding the branch" className={field} maxLength={2000} value={linkReason} onChange={e => setLinkReason(e.target.value)} />
+            </label>
+            <Button disabled={!newBranchId || !linkReason.trim() || link.isPending} onClick={() => link.mutate()}>Add Branch to Book</Button>
+          </div>
+        )}
       </Card>
 
       <Card className="p-4 space-y-3">
@@ -203,7 +231,7 @@ export default function AccountingAccessPage() {
         {history.length === 0 ? <p className="text-sm text-muted-foreground">No changes recorded yet.</p> : (
           <ul className="text-xs space-y-1" data-testid="accounting-access-history">
             {history.map(h => { const d = describeHistory(h); return (
-              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : h.action === "access_revoked" ? "removed" : h.action === "period_created" ? "opened a month" : h.action === "period_closed" ? "closed a month" : "reopened a month"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
+              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : h.action === "access_revoked" ? "removed" : h.action === "period_created" ? "opened a month" : h.action === "period_closed" ? "closed a month" : h.action === "branch_linked" ? "added this branch to the book" : h.action === "account_created" ? "added a ledger line" : "reopened a month"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
             ); })}
           </ul>
         )}
