@@ -28,6 +28,9 @@ function Waiting({ scope, userId }: { scope: { userId: number; activeBranchId: n
   const tax = useTaxWaiting(scope), source = useSourceReviewWorkspace(scope);
   const [taxPreset, setTaxPreset] = useState<TaxPreset>(), [sourcePreset, setSourcePreset] = useState<SourcePreset>();
   const [show, setShow] = useState<"all" | "prepare" | "check">("all");
+  // Items dated before the book start are covered by the opening balances and can never be posted.
+  const cutover = source.data?.book.cutoverDate ?? "";
+  const beforeStart = (source.data?.sources ?? []).filter(s => !s.journalId && cutover && s.date < cutover).length;
   const rows = useMemo(() => {
     const list: Row[] = [];
     for (const t of tax.data?.items ?? []) list.push({ key: `t:${t.kind}:${t.id}`, family: "tax", kind: t.kind, id: t.id, label: t.label, amount: t.amount, date: t.date,
@@ -36,7 +39,7 @@ function Waiting({ scope, userId }: { scope: { userId: number; activeBranchId: n
       action: t.journalStatus === "draft" ? (t.preparedBy === userId ? "View" : "Check and Post") : "Prepare" });
     const reviews = source.data?.reviews ?? [];
     for (const s of source.data?.sources ?? []) {
-      if (s.journalId) continue;
+      if (s.journalId || (cutover && s.date < cutover)) continue;
       const review = reviews.find(r => r.source.kind === s.kind && r.source.id === s.id && ["draft", "submitted", "returned"].includes(r.state));
       const status = !review ? "Not in the books yet" : review.state === "submitted" ? (review.preparedBy === userId ? "Sent by you; waiting for a second accountant" : "Sent; waiting for a second accountant to check and post")
         : review.state === "returned" ? `Returned: ${review.reason ?? "fix and send again"}` : "Prepared, not sent for checking yet";
@@ -44,7 +47,7 @@ function Waiting({ scope, userId }: { scope: { userId: number; activeBranchId: n
       list.push({ key: `s:${s.kind}:${s.id}`, family: "source", kind: s.kind, id: s.id, label: s.label, amount: s.amount, date: s.date, status, action, reviewId: review?.id });
     }
     return list.sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind) || a.id - b.id);
-  }, [tax.data, source.data, userId]);
+  }, [tax.data, source.data, userId, cutover]);
   const visible = rows.filter(r => show === "all" || (show === "prepare" ? r.action === "Prepare" || r.action === "Fix" : r.action === "Check and Post"));
   const open = (r: Row) => {
     const nonce = Date.now();
@@ -65,6 +68,7 @@ function Waiting({ scope, userId }: { scope: { userId: number; activeBranchId: n
       <p className="text-sm text-muted-foreground">Step 1: one accountant presses Prepare, chooses the ledger lines and saves. Step 2: a different accountant presses Check and Post, checks the lines and posts, or returns it with a reason. Nothing here receives or pays money again.</p>
       {loading && <Notice>Loading items...</Notice>}{failed && <Notice bad>{message(failed)}</Notice>}
       {(tax.data?.truncated || source.data?.truncated) && <Notice>Only the most recent items are listed. Older items can be found by their number in the panels below.</Notice>}
+      {beforeStart > 0 && <p className="text-xs text-muted-foreground">{beforeStart} older item(s) dated before the book start ({cutover}) are not listed: the opening balances already cover them.</p>}
       {!loading && !failed && visible.length === 0 && <Notice>Nothing is waiting here.</Notice>}
       {visible.length > 0 && <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-sm">
         <thead><tr className="text-left text-muted-foreground"><th className="p-2">Date</th><th className="p-2">Item</th><th className="p-2">Details</th><th className="p-2 text-right">Amount</th><th className="p-2">Status</th><th className="p-2"></th></tr></thead>
