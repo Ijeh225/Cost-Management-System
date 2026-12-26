@@ -490,8 +490,8 @@ export default function SettingsPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-foreground">System Settings</h1>
           <p className="mt-1 text-sm text-muted-foreground">Configure workflow assignments, container aging rules, notifications and email alerts.</p>
         </div>
-        {/* Fix 12 (2026-12-24): General has nothing to save yet, so no Save button there. */}
-        {activeTab !== "company" && activeTab !== "general" && (
+        {/* Fix 12 (2026-12-24) and retest batch 8 (RT-3): tabs with nothing to save show no Save button. */}
+        {canSaveActiveTab && (
         <Button onClick={() => handleSave()} disabled={!canSaveActiveTab || !activeTabDirty || !activeTabIsValid || savingTab !== null} className="h-10 gap-2 px-5 sm:w-auto w-full">
           {savingTab === activeTab ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           Save {SETTINGS_TABS.find((tab) => tab.id === activeTab)?.label ?? "Changes"}

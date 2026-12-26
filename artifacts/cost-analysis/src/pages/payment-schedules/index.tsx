@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/components/layout/auth-provider";
 import { useBranchScope } from "@/components/layout/branch-provider";
@@ -537,6 +537,16 @@ export default function PaymentSchedulesPage() {
   const summary = data?.summary;
   const bucketCounts: Partial<Record<PaymentScheduleBucket, number>> =
     (summary as (typeof summary & { bucketCounts?: Partial<Record<PaymentScheduleBucket, number>> }) | undefined)?.bucketCounts ?? {};
+  // Retest batch 8 (RT-32): the page opened on "Today" and looked empty when nothing was due
+  // today. On first load, open the first tab that has schedules instead.
+  const autoBucketDone = useRef(false);
+  useEffect(() => {
+    if (autoBucketDone.current || !summary) return;
+    autoBucketDone.current = true;
+    if ((bucketCounts[bucket] ?? 0) > 0) return;
+    const first = (["overdue", "today", "tomorrow", "upcoming", "completed"] as PaymentScheduleBucket[]).find(b => (bucketCounts[b] ?? 0) > 0);
+    if (first) setBucket(first);
+  }, [summary]); // eslint-disable-line react-hooks/exhaustive-deps
   const pendingAction = approve.isPending || partialApprove.isPending || reject.isPending || pay.isPending || complete.isPending || reschedule.isPending || cancel.isPending || comment.isPending;
   const hasActiveFilters = requestedById != null || status !== "all" || search.trim() !== "" || vendor.trim() !== "" || client.trim() !== "" || amountMin !== "" || amountMax !== "" || dateFrom !== "" || dateTo !== "";
 
@@ -683,7 +693,7 @@ export default function PaymentSchedulesPage() {
         <CardHeader className="border-b border-border/40 space-y-4 p-4">
           <div className="flex flex-wrap items-center gap-2">
               {BUCKETS.map((item) => (
-                <button key={item.value} onClick={() => setBucket(item.value)} className={`h-8 whitespace-nowrap rounded-md border px-3 text-xs font-medium transition-colors ${bucket === item.value ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:border-border hover:bg-accent/40 hover:text-foreground"}`}>
+                <button key={item.value} onClick={() => { autoBucketDone.current = true; setBucket(item.value); }} className={`h-8 whitespace-nowrap rounded-md border px-3 text-xs font-medium transition-colors ${bucket === item.value ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:border-border hover:bg-accent/40 hover:text-foreground"}`}>
                   {item.label} ({bucketCounts[item.value] ?? 0})
                 </button>
               ))}

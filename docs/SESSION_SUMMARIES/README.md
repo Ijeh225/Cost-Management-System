@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-26 21:47 WAT: [Batch 7 live and retested on screen: Post to the Books works with two accountants](2026-12-21-railway-restore.md). Next: Batch 8: the small notes (owner said to do them tonight; only safe ones).
+- Latest 2026-12-26 21:53 WAT: [Batch 8 programmed and tested: small notes](2026-12-21-railway-restore.md). Next: Put Batch 8 live and check each fix on the live site.
+- 2026-12-26 21:47 WAT: [Batch 7 live and retested on screen: Post to the Books works with two accountants](2026-12-21-railway-restore.md). Next: Batch 8: the small notes (owner said to do them tonight; only safe ones).
 - 2026-12-26 21:41 WAT: [Batch 7 follow-up: hide items dated before the book start](2026-12-21-railway-restore.md). Next: Put the follow-up live, then rerun Part M on screen.
 - 2026-12-26 21:36 WAT: [Batch 7 programmed and tested: Post to the Books screen](2026-12-21-railway-restore.md). Next: Put Batch 7 live, then rerun Part M on screen (prepare and post items through the new page
 - 2026-12-26 21:29 WAT: [Batch 6 live and retested: all 6 steps pass (one data note)](2026-12-21-railway-restore.md). Next: Batch 7: the posting screen (fix 28, RT-46), then rerun Part M on screen.

@@ -249,6 +249,13 @@ function WorkspaceGuard({ workspace, children }: { workspace: WorkspaceKey; chil
   return <AccessGuard allowed={allowed}>{children}</AccessGuard>;
 }
 
+// Retest batch 8 (RT-45): old links /ar and /credit-notes open the pages that replaced them.
+function GoTo({ to }: { to: string }) {
+  const [, navigate] = useLocation();
+  useEffect(() => { navigate(to, { replace: true }); }, [navigate, to]);
+  return null;
+}
+
 function WorkspaceDocumentationRedirect() {
   const [, navigate] = useLocation();
   useEffect(() => { navigate("/documentation", { replace: true }); }, [navigate]);
@@ -355,6 +362,8 @@ function Router() {
               <Route path="/documentation"><WorkspaceGuard workspace="documentation"><DocumentationWorkspace /></WorkspaceGuard></Route>
               <Route path="/pipeline"><BranchAdminOrAboveGuard><PipelinePage /></BranchAdminOrAboveGuard></Route>
               <Route path="/accounts-receivable"><FinanceGuard><ArPage /></FinanceGuard></Route>
+              <Route path="/ar"><GoTo to="/accounts-receivable" /></Route>
+              <Route path="/credit-notes"><GoTo to="/accounts-receivable" /></Route>
               <Route path="/duty-payments"><FinanceGuard><DutyPaymentsPage /></FinanceGuard></Route>
               <Route path="/banks">
                 <FinanceGuard><BanksPage /></FinanceGuard>

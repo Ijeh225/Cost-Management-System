@@ -90,6 +90,13 @@ function overdueLevel(days: number) {
   return null;
 }
 
+// Retest batch 8 (RT-33): answers after approve/pay/etc. showed "Requested by: Unknown"
+// because the updated row has no requester name; look it up.
+async function withRequester<T extends { requestedById: number | null }>(row: T): Promise<T & { requesterName: string | null }> {
+  if (!row.requestedById) return { ...row, requesterName: null };
+  const [u] = await db.select({ name: usersTable.name }).from(usersTable).where(eq(usersTable.id, row.requestedById));
+  return { ...row, requesterName: u?.name ?? null };
+}
 function formatSchedule(row: PaymentSchedule & {
   requesterName?: string | null;
   branchName?: string | null;
@@ -530,7 +537,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/approve", requireAuth, asyn
     }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "approved", actorUserId: req.user!.id, comment: req.body.comment ?? "Approved.", amount: toNumber(updated.amountApproved), oldStatus: schedule.status, newStatus: updated.status });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_approved", message: `Payment schedule approved for ${updated.vendorBeneficiary}`, target: "accounts", actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] approve error:", err);
     return res.status(500).json({ error: "Failed to approve schedule" });
@@ -556,7 +563,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/partial-approve", requireAu
     }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "partial_approved", actorUserId: req.user!.id, comment: req.body.comment ?? null, amount: approvedAmount, oldStatus: schedule.status, newStatus: updated.status });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_approved", message: `Payment schedule partially approved for ${updated.vendorBeneficiary}`, target: "accounts", actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] partial approve error:", err);
     return res.status(500).json({ error: "Failed to partially approve schedule" });
@@ -577,7 +584,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/reject", requireAuth, async
     const [updated] = await db.update(paymentSchedulesTable).set({ status: "rejected", updatedAt: new Date() }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "rejected", actorUserId: req.user!.id, comment, oldStatus: schedule.status, newStatus: updated.status });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_rejected", message: `Payment schedule rejected for ${updated.vendorBeneficiary}: ${comment}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] reject error:", err);
     return res.status(500).json({ error: "Failed to reject schedule" });
@@ -670,7 +677,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/pay", requireAuth, async (r
       return { updated: updatedSchedule, previousStatus: schedule.status };
     });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_paid", message: `Payment recorded for ${updated.vendorBeneficiary}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     const funds = bankFundsErrorResponse(err);
     if (funds) return res.status(funds.status).json(funds.body);
@@ -702,7 +709,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/complete", requireAuth, asy
     const [updated] = await db.update(paymentSchedulesTable).set({ status: "completed", completedAt: new Date(), updatedAt: new Date() }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "completed", actorUserId: req.user!.id, comment: req.body.comment ?? "Completed.", oldStatus: schedule.status, newStatus: updated.status });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_completed", message: `Payment schedule completed for ${updated.vendorBeneficiary}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] complete error:", err);
     return res.status(500).json({ error: "Failed to complete schedule" });
@@ -721,7 +728,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/reschedule", requireAuth, a
     const [updated] = await db.update(paymentSchedulesTable).set({ scheduleDate: nextDate, updatedAt: new Date() }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "rescheduled", actorUserId: req.user!.id, comment: req.body.comment ?? null, oldScheduleDate: schedule.scheduleDate, newScheduleDate: nextDate });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_rescheduled", message: `Payment schedule rescheduled for ${updated.vendorBeneficiary}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] reschedule error:", err);
     return res.status(500).json({ error: "Failed to reschedule" });
@@ -739,7 +746,7 @@ paymentSchedulesRouter.patch("/payment-schedules/:id/cancel", requireAuth, async
     const [updated] = await db.update(paymentSchedulesTable).set({ status: "cancelled", cancelledAt: new Date(), updatedAt: new Date() }).where(eq(paymentSchedulesTable.id, id)).returning();
     await addEvent({ branchId: updated.branchId, scheduleId: id, type: "cancelled", actorUserId: req.user!.id, comment: comment || null, oldStatus: schedule.status, newStatus: updated.status });
     await notifyUsers({ branchId: updated.branchId, type: "payment_schedule_cancelled", message: `Payment schedule cancelled for ${updated.vendorBeneficiary}`, target: "creator", creatorId: updated.requestedById, actionUrl: `/payment-schedules?focus=${updated.id}` });
-    return res.json(formatSchedule(updated));
+    return res.json(formatSchedule(await withRequester(updated)));
   } catch (err) {
     console.error("[payment-schedules] cancel error:", err);
     return res.status(500).json({ error: "Failed to cancel schedule" });
