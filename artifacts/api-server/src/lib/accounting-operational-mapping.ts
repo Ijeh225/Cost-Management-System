@@ -46,7 +46,8 @@ export function buildOperationalJournal(bookId: number, source: OperationalSourc
   requireAccounting(mapping.currency === "NGN" && mapping.policyVersion?.trim() && mapping.evidence?.trim(),
     "MAPPING_REQUIRED", "Reviewed currency, policy version and account treatment required");
   const negative = source.amount.startsWith("-"); const amount = moneyToMinor(negative ? source.amount.slice(1) : source.amount);
-  requireAccounting(!mapping.purchaseTax || mapping.effect==="expense" && ["duty_payment","container_payment"].includes(source.kind),
+  requireAccounting(!mapping.purchaseTax || mapping.effect==="expense" && ["duty_payment","container_payment"].includes(source.kind)
+    || mapping.effect==="recoverable" && source.kind==="duty_payment",
     "INVALID_TAX","Purchase VAT is supported only on explicitly reviewed direct payments, not a second expense on settlement");
   requireAccounting(amount > 0n && negative === Boolean(source.originalKey), "INVALID_SOURCE", "Positive fact or linked negative reversal required");
   const requiredCategories = new Map<number, AccountCategory>();

@@ -44,11 +44,13 @@ accountingAccessRouter.get("/accounting/access", async (_req: AuthRequest, res) 
     const users = (await pool.query(`SELECT id, name, email, branch_id AS "branchId", authority_level AS "authorityLevel", job_function AS "jobFunction"
       FROM users WHERE is_active ORDER BY name`)).rows;
     const history = (await pool.query(`SELECT a.id, a.book_id AS "bookId", a.branch_id AS "branchId", a.action, a.reason, a.created_at AS "createdAt", u.name AS "actorName"
-      FROM accounting_audit a JOIN users u ON u.id = a.actor_id WHERE a.action IN ('access_granted', 'access_revoked', 'period_created', 'period_closed', 'period_reopened')
+      FROM accounting_audit a JOIN users u ON u.id = a.actor_id WHERE a.action IN ('access_granted', 'access_revoked', 'branch_linked', 'account_created', 'period_created', 'period_closed', 'period_reopened')
       ORDER BY a.id DESC LIMIT 100`)).rows;
     const periods = (await pool.query(`SELECT id, book_id AS "bookId", name, starts_on::text AS "from", ends_on::text AS "to", status
       FROM accounting_periods ORDER BY book_id, starts_on, id`)).rows;
-    return res.json({ status: "active", permissions: ACCOUNTING_PERMISSIONS, books, grants, users, history, periods });
+    const branches = (await pool.query(`SELECT b.id, b.name, ab.book_id AS "bookId" FROM branches b
+      LEFT JOIN accounting_book_branches ab ON ab.branch_id = b.id WHERE b.is_active ORDER BY b.name`)).rows;
+    return res.json({ status: "active", permissions: ACCOUNTING_PERMISSIONS, books, grants, users, history, periods, branches });
   } catch (error) { return failed(res, error); }
 });
 
@@ -65,6 +67,17 @@ accountingAccessRouter.post("/accounting/access/revoke", async (req: AuthRequest
     const body = change.parse(req.body);
     await engine.revokeAccess(body.bookId, body.branchId, req.user!.id, body.userId, body.permission, body.reason);
     return res.json({ ok: true });
+  } catch (error) { return failed(res, error); }
+});
+
+// Retest batch 6 (RT-4/RT-7): the Owner adds a branch to an accounting book.
+const linkBranch = z.object({ branchId: positive, reason: z.string().trim().min(1).max(2000) }).strict();
+accountingAccessRouter.post("/accounting/access/books/:bookId/branches", async (req: AuthRequest, res) => {
+  try {
+    const bookId = positive.parse(Number(req.params.bookId));
+    const body = linkBranch.parse(req.body);
+    await engine.linkBranch(bookId, body.branchId, req.user!.id, body.reason);
+    return res.status(201).json({ ok: true });
   } catch (error) { return failed(res, error); }
 });
 

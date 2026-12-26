@@ -9,6 +9,7 @@ import { toE164Nigerian, sendWhatsAppTemplate, assertBranchWhatsAppSenderSupport
 import { getEffectiveInvoiceStatus, isInvoiceCollectable, isInvoiceEditable } from "../lib/invoice-status.js";
 import { getReversibleOverpaymentCredit } from "../lib/invoice-payment-reversal.js";
 import { hasRetainedInvoiceJournal } from "../lib/invoice-native-cancellation.js";
+import { invoiceMustBePostedFirst, POST_INVOICE_FIRST_MESSAGE } from "../lib/invoice-book-guard.js";
 import { settlementAmount, settlementRequestKey } from "../lib/invoice-cash.js";
 import { creditNoteSplit, financialDateKey, invoiceAging } from "../lib/financial-reporting.js";
 
@@ -1846,6 +1847,7 @@ router.post("/invoices/:id/credit-note", requireBranchAdminOrAbove, async (req: 
       const scope = getBranchScope(req);
       if (scope !== null && scope !== inv.branchId) return res.status(404).json({ error: "Invoice not found" });
       if (!isInvoiceCollectable(inv.status)) return res.status(400).json({ error: "Cannot raise a credit note on a draft, cancelled, or written-off invoice" });
+      if (await invoiceMustBePostedFirst(tx, inv)) return res.status(400).json({ error: POST_INVOICE_FIRST_MESSAGE, code: "INVOICE_NOT_POSTED" });
       if (inv.clientId) {
         const [cnClient] = await tx.select({ branchId: clientsTable.branchId }).from(clientsTable).where(eq(clientsTable.id, inv.clientId)).for("update");
         if (!cnClient || cnClient.branchId !== inv.branchId) {
@@ -1990,6 +1992,7 @@ router.post("/invoices/:id/write-off", requireBranchAdminOrAbove, async (req: Au
       if (!isInvoiceCollectable(inv.status)) return res.status(400).json({ error: "A draft, cancelled, or written-off invoice cannot be written off" });
       if (inv.status === "paid") return res.status(400).json({ error: "Invoice is already fully paid" });
       if (!inv.dueDate) return res.status(400).json({ error: "Cannot write off an invoice without a due date" });
+      if (await invoiceMustBePostedFirst(tx, inv)) return res.status(400).json({ error: POST_INVOICE_FIRST_MESSAGE, code: "INVOICE_NOT_POSTED" });
       if (inv.dueDate >= financialDateKey(new Date())) return res.status(400).json({ error: "Only overdue invoices (past their due date in Lagos) can be written off as bad debt" });
 
       const existingPayments = await tx.select({ amount: invoicePaymentsTable.amount })

@@ -11,7 +11,7 @@ export interface InvoiceAccountingMapping {
   currency: "NGN"; policyVersion: string; evidence: string;
   recognitionDate: string; recognitionEvidence: string;
   receivableAccountId: number; vatAccountId?: number; vatEvidence?: string;
-  items: { itemId: number; splits: { accountId: number; amount: string; treatment: "income" | "liability"; evidence: string }[] }[];
+  items: { itemId: number; splits: { accountId: number; amount: string; treatment: "income" | "liability" | "recoverable"; evidence: string }[] }[];
   tax?: InvoiceTaxMapping;
 }
 export function invoiceEventKey(id: number) {
@@ -55,7 +55,7 @@ export function buildInvoiceJournal(bookId: number, source: InvoiceAccountingSou
   }
   const requiredCategories = new Map<number, "asset" | "income" | "liability">([[mapping.receivableAccountId, "asset"]]);
   const credits = new Map<number, bigint>();
-  const addCredit = (account: number, amount: bigint, category: "income" | "liability") => {
+  const addCredit = (account: number, amount: bigint, category: "asset" | "income" | "liability") => {
     requireAccounting(Number.isSafeInteger(account) && account > 0 && account !== mapping.receivableAccountId,
       "INVALID_MAPPING", "Distinct valid AR and credit accounts required");
     requireAccounting(!requiredCategories.has(account) || requiredCategories.get(account) === category,
@@ -69,11 +69,12 @@ export function buildInvoiceJournal(bookId: number, source: InvoiceAccountingSou
       "MAPPING_REQUIRED", "Explicit supported item splits required");
     let sum = 0n;
     const splits = definition.splits.map(split => {
-      requireAccounting(["income", "liability"].includes(split.treatment) && typeof split.evidence === "string" && split.evidence.trim().length > 0,
+      requireAccounting(["income", "liability", "recoverable"].includes(split.treatment) && typeof split.evidence === "string" && split.evidence.trim().length > 0,
         "MAPPING_REQUIRED", "Each income/client-funds split requires review evidence");
       const amount = moneyToMinor(split.amount);
       requireAccounting(amount > 0n, "INVALID_MAPPING", "Split amounts must be positive");
-      addCredit(split.accountId, amount, split.treatment); sum += amount;
+      // Owner decision Q6: "recoverable" clears money a customer owes back (an asset), never income.
+      addCredit(split.accountId, amount, split.treatment === "recoverable" ? "asset" : split.treatment); sum += amount;
       return { accountId: split.accountId, amount: minorToMoney(amount), treatment: split.treatment, evidence: split.evidence.trim() };
     }).sort((a, b) => a.accountId - b.accountId || a.amount.localeCompare(b.amount) || a.evidence.localeCompare(b.evidence));
     requireAccounting(sum === moneyToMinor(item.amount), "MAPPING_REQUIRED", "Reviewed splits must equal their own item amount exactly");

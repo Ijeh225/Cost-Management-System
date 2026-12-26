@@ -17,7 +17,8 @@ import { buildOpeningSetup, type OpeningSetupRequest, type OpeningAccount } from
 import { buildAffairs, type AffairsRequest } from "./accounting-affairs.js";
 import { createHash } from "node:crypto";
 import { stableEvidence } from "./accounting-operational-mapping.js";
-import { validateTaxConfiguration, sameTaxRule, directExpenseHead, type TaxConfiguration } from "./accounting-tax.js";
+import { validateTaxConfiguration, sameTaxRule, directHead, hasDirectHead, configuredHeads, HEAD_CATEGORIES, type TaxConfiguration } from "./accounting-tax.js";
+import { DUTY_LINE_DESCRIPTION } from "./invoice-vat.js";
 import { buildTaxRegister, type TaxRegisterJournal } from "./accounting-tax-register.js";
 import { buildAccountingStatements, type StatementLine, type JobBudget } from "./accounting-statements.js";
 import type { AccountingReportKind } from "./accounting-reports.js";
@@ -94,6 +95,24 @@ export class NativeAccounting {
       for (const branchId of branchIds) await client.query("INSERT INTO accounting_book_branches VALUES($1,$2)", [id, branchId]);
       await this.audit(client, id, actorId, "book_drafted", "Draft only; no chart, permissions or approval automatically granted");
       return id;
+    });
+  }
+  // Retest batch 6 (RT-4/RT-7): the Owner adds a branch to an existing book from a screen.
+  // A branch can belong to one book only (database rule); no rights, chart or openings are
+  // granted automatically, and the change is recorded in the accounting audit.
+  async linkBranch(bookId: number, branchId: number, ownerId: number, reason: string) {
+    requireAccounting(Number.isSafeInteger(bookId) && bookId > 0 && Number.isSafeInteger(branchId) && branchId > 0, "INVALID_SCOPE", "Choose a book and a branch");
+    requireAccounting(typeof reason === "string" && reason.trim().length > 0 && reason.length <= 2000, "EVIDENCE_REQUIRED", "Write a reason for adding this branch");
+    return this.transaction(bookId, async client => {
+      requireAccounting((await this.actor(client, ownerId)).authority_level === "super_admin", "FORBIDDEN", "Only the Owner can add a branch to an accounting book");
+      const book = (await client.query("SELECT id FROM accounting_books WHERE id=$1", [bookId])).rows[0];
+      requireAccounting(book, "NOT_FOUND", "Accounting book not found");
+      const branch = (await client.query("SELECT id FROM branches WHERE id=$1 FOR SHARE", [branchId])).rows[0];
+      requireAccounting(branch, "NOT_FOUND", "Branch not found");
+      const current = (await client.query("SELECT book_id FROM accounting_book_branches WHERE branch_id=$1", [branchId])).rows[0];
+      requireAccounting(!current, "BRANCH_IN_BOOK", current?.book_id === bookId ? "This branch is already in this book" : "This branch already belongs to another accounting book");
+      await client.query("INSERT INTO accounting_book_branches(book_id,branch_id) VALUES($1,$2)", [bookId, branchId]);
+      await this.audit(client, bookId, ownerId, "branch_linked", reason.trim(), branchId);
     });
   }
   async grantAccess(bookId: number, branchId: number, ownerId: number, userId: number, permission: AccountingPermission, evidence: string) {
@@ -408,23 +427,26 @@ export class NativeAccounting {
     const source=await readOperationalSource(client,branchId,ref,bookId);
     const alreadyPosted=(await client.query("SELECT status FROM accounting_journals WHERE book_id=$1 AND branch_id=$2 AND event_key=$3",
       [bookId,branchId,`source:${source.kind}:${source.id}:v1`])).rows[0]?.status==="posted";
-    const direct=source.kind==="duty_payment" || source.kind==="container_payment"&&["shipping","terminal"].includes(String(source.facts.section));
+    // Retest batch 6: Delivery/Operations become direct once the applicable approved version names their heads.
+    const costFact=source.kind==="duty_payment" || source.kind==="container_payment";
     let originalConfiguration:number|undefined;
     if(source.originalKey) {
       const original=(await client.query("SELECT evidence FROM accounting_journals WHERE book_id=$1 AND branch_id=$2 AND event_key=$3 AND status='posted'",
         [bookId,branchId,source.originalKey])).rows[0];
       if(original)originalConfiguration=JSON.parse(original.evidence).mapping.purchaseTax?.configurationId;
     }
-    const taxConfig=direct?await this.applicableTax(client,bookId,branchId,source.accountingDate):null;
+    const taxConfig=costFact?await this.applicableTax(client,bookId,branchId,source.accountingDate):null;
+    const direct=hasDirectHead(source.kind,source.facts.section,taxConfig?.payload);
     if(mapping.purchaseTax || direct && taxConfig && !alreadyPosted && !source.originalKey) {
       requireAccounting(mapping.purchaseTax,"TAX_REVIEW_REQUIRED","Select explicit VAT treatment for this payment; never infer VAT from its narration");
       const config=await this.retainedTax(client,bookId,branchId,mapping.purchaseTax.configurationId);
       requireAccounting((alreadyPosted||originalConfiguration===config.id||taxConfig?.id===config.id)
         && (source.originalKey||config.effectiveFrom<=source.accountingDate),"TAX_CONFIGURATION_CHANGED","Use the applicable VAT/direct expense configuration");
-      requireAccounting(mapping.effect==="expense" && mapping.accountId===config.payload[directExpenseHead(source.kind,source.facts.section)]
+      const head=directHead(source.kind,source.facts.section,config.payload);
+      requireAccounting(mapping.effect===head.effect && mapping.accountId===config.payload[head.key]
         && mapping.purchaseTax.inputVatAccountId===config.payload.inputVatAccountId
         && sameTaxRule(mapping.purchaseTax.rule,config.payload.codes.find(c=>c.code===mapping.purchaseTax?.code)),
-        "INVALID_MAPPING","Use exact configured Duty/Shipping/Terminal and input VAT rules");
+        "INVALID_MAPPING","Use exact configured Duty/Shipping/Terminal/Delivery/Operations and input VAT rules");
       requireAccounting(mapping.cashAccountId!==config.payload.inputVatAccountId && !Object.values(mapping.bankAccounts??{}).includes(config.payload.inputVatAccountId),
         "INVALID_MAPPING","Input VAT must not masquerade as the cash/bank account");
     }
@@ -911,7 +933,7 @@ export class NativeAccounting {
 
   private async applicableTax(client:Client,bookId:number,branchId:number,date:string) {
     accountingDate(date);
-    return (await client.query<{id:number}>(`SELECT id FROM accounting_tax_configurations WHERE book_id=$1 AND branch_id=$2
+    return (await client.query<{id:number;payload:TaxConfiguration}>(`SELECT id,payload FROM accounting_tax_configurations WHERE book_id=$1 AND branch_id=$2
       AND state='approved' AND effective_from<=$3::date ORDER BY effective_from DESC LIMIT 1`,[bookId,branchId,date])).rows[0]??null;
   }
   private async retainedTax(client:Client,bookId:number,branchId:number,id:number) {
@@ -926,10 +948,9 @@ export class NativeAccounting {
     const book=(await client.query("SELECT * FROM accounting_books WHERE id=$1",[bookId])).rows[0];
     requireAccounting(book?.status==="approved" && book.currency==="NGN" && book.policy_version===config.policyVersion
       && config.effectiveFrom>=book.policy.cutoverDate,"BOOK_NOT_APPROVED","Approved NGN book, policy and cutover required");
-    const required=new Map([[config.inputVatAccountId,"asset"],[config.outputVatAccountId,"liability"],
-      [config.dutyAccountId,"expense"],[config.shippingAccountId,"expense"],[config.terminalAccountId,"expense"]]);
+    const required=new Map<number,string>(configuredHeads(config).map(([k,v])=>[v,HEAD_CATEGORIES[k]]));
     const accounts=(await client.query("SELECT id,category FROM accounting_accounts WHERE book_id=$1 AND active AND id=ANY($2::int[])",[bookId,[...required.keys()]])).rows;
-    requireAccounting(accounts.length===5 && accounts.every(a=>required.get(a.id)===a.category),"INVALID_MAPPING","Five distinct active own-book tax/direct expense heads required");
+    requireAccounting(accounts.length===required.size && accounts.every(a=>required.get(a.id)===a.category),"INVALID_MAPPING","Distinct active own-book tax/direct expense heads of the right family required");
     const unsafe=(await client.query("SELECT account_id FROM accounting_manual_account_rules WHERE book_id=$1 AND role='adjustment' AND account_id=ANY($2::int[])",
       [bookId,[config.inputVatAccountId,config.outputVatAccountId]])).rows;
     requireAccounting(unsafe.length===0,"PROTECTED_ACCOUNT","VAT controls cannot be unrestricted adjustment heads");
@@ -1144,7 +1165,10 @@ export class NativeAccounting {
     const rule=config.payload.codes.find(c=>c.code===request.taxCode);
     requireAccounting(rule,"INVALID_TAX","Select an approved VAT code, including explicit exempt or zero-rated");
     if(request.kind==="invoice") {
-      const items=(await client.query("SELECT id,amount::text,vat_exempt FROM invoice_items WHERE invoice_id=$1 AND branch_id=$2 ORDER BY id",[request.id,branchId])).rows;
+      const items=(await client.query("SELECT id,amount::text,vat_exempt,to_jsonb(i)->>'description' AS description FROM invoice_items i WHERE invoice_id=$1 AND branch_id=$2 ORDER BY id",[request.id,branchId])).rows;
+      // Owner decision Q6: the reimbursable duty line clears the recoverable duty head instead of income.
+      const recoverable=config.payload.recoverableDutyAccountId;
+      const isDuty=(i:{vat_exempt:boolean;description:string|null})=>!!recoverable&&i.vat_exempt===true&&i.description===DUTY_LINE_DESCRIPTION;
       // Retest batch 1: when no per-line codes are given, a line marked "no VAT" takes the
       // approved exempt code instead of the invoice-wide code.
       const exemptCode=config.payload.codes.find(c=>c.treatment==="exempt")?.code;
@@ -1153,15 +1177,17 @@ export class NativeAccounting {
       const mapping:InvoiceAccountingMapping={currency:"NGN",policyVersion:config.payload.policyVersion,evidence:request.evidence,
         recognitionDate:request.recognitionDate,recognitionEvidence:request.evidence,receivableAccountId:request.receivableAccountId,
         ...(moneyToMinor(row.vat_amount)>0n?{vatAccountId:config.payload.outputVatAccountId,vatEvidence:request.evidence}:{}),
-        items:items.map(i=>({itemId:i.id,splits:[{accountId:request.incomeAccountId,amount:i.amount,treatment:"income",evidence:request.evidence}]})),
+        items:items.map(i=>({itemId:i.id,splits:[isDuty(i)?{accountId:recoverable!,amount:i.amount,treatment:"recoverable" as const,evidence:request.evidence}
+          :{accountId:request.incomeAccountId,amount:i.amount,treatment:"income" as const,evidence:request.evidence}]})),
         tax:{configurationId:config.id,evidence:request.evidence,rules:config.payload.codes,
           items:request.items??items.map(i=>({itemId:i.id,code:i.vat_exempt===true&&exemptCode?exemptCode:request.taxCode}))}};
       return this.invoiceDraft(client,bookId,branchId,actorId,request.id,mapping,"read");
     }
     const source=await readOperationalSource(client,branchId,{kind:request.kind,id:request.id},bookId);
     requireAccounting(!source.originalKey,"INVALID_REVERSAL","Duty reversals must reuse original retained rules");
-    const mapping:OperationalMapping={currency:"NGN",policyVersion:config.payload.policyVersion,evidence:request.evidence,effect:"expense",
-      accountId:config.payload[directExpenseHead(source.kind,source.facts.section)],
+    const head=directHead(source.kind,source.facts.section,config.payload);
+    const mapping:OperationalMapping={currency:"NGN",policyVersion:config.payload.policyVersion,evidence:request.evidence,effect:head.effect,
+      accountId:config.payload[head.key]!,
       ...(source.bankId===null?{cashAccountId:request.settlementAccountId}:{bankAccounts:{[String(source.bankId)]:request.settlementAccountId}}),
       purchaseTax:{configurationId:config.id,code:rule.code,basis:request.basis,amount:request.taxAmount,evidence:request.evidence,
         rule,inputVatAccountId:config.payload.inputVatAccountId}};

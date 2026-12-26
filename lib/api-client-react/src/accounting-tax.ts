@@ -12,10 +12,10 @@ export function useTaxJournal(s:AccountingScope,id:number|null){return useQuery(
   queryFn:({signal})=>customFetch<TaxSourceJournal>(url(s,`/journals/${id}`),{signal,headers:headers(s)})});}
 export function useTaxRegister(s:AccountingScope,dates:{from:string;to:string}|null){return useQuery({queryKey:["native-accounting","tax-register",s,dates],enabled:!!dates&&!!s.bookId,retry:false,
   queryFn:({signal})=>customFetch<PostedTaxRegister>(url(s,"/register")+`&from=${encodeURIComponent(dates!.from)}&to=${encodeURIComponent(dates!.to)}`,{signal,headers:headers(s)})});}
-export type TaxCommand={kind:"configure";request:TaxConfigurationRequest}|{kind:"decision";id:number;request:TaxConfigurationAction}
+export type TaxCommand={kind:"configure";request:TaxConfigurationRequest}|{kind:"account";request:{code:string;name:string;category:"asset"|"liability"|"equity"|"income"|"expense"}}|{kind:"decision";id:number;request:TaxConfigurationAction}
   |{kind:"preview"|"prepare";request:TaxSourceRequest}|{kind:"post";id:number;request:{reason:string}};
 export function useTaxCommand(s:AccountingScope){const cache=useQueryClient();return useMutation({retry:false,mutationFn:async(c:TaxCommand)=>{
-  const path=c.kind==="configure"?"":c.kind==="decision"?`/${c.id}/action`:c.kind==="post"?`/journals/${c.id}/post`:`/sources/${c.kind}`;
+  const path=c.kind==="configure"?"":c.kind==="account"?"/accounts":c.kind==="decision"?`/${c.id}/action`:c.kind==="post"?`/journals/${c.id}/post`:`/sources/${c.kind}`;
   const value=await customFetch<TaxSourceResult|OpeningSetupResult>(url(s,path),{method:"POST",headers:{...headers(s),"Content-Type":"application/json"},body:JSON.stringify(c.request)});
   return {command:c.kind,value};
 },onSuccess:r=>r.command!=="preview"?cache.invalidateQueries({queryKey:["native-accounting"]}):undefined});}

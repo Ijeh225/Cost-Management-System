@@ -52,6 +52,18 @@ accountingTaxRouter.post(path+"/journals/:journalId/post",async(req:AuthRequest,
 accountingTaxRouter.get(path+"/journals/:journalId",async(req:AuthRequest,res)=>{
   try{requireAccountingEnabled();return res.json(await engine.configuredJournal(pathId.parse(req.params.bookId),scope(req),req.user!.id,pathId.parse(req.params.journalId)));}catch(e){return failed(res,e);}
 });
+// Retest batch 6 (RT-47/RT-8): add a ledger line (for example one per bank) to the chart.
+// NativeAccounting.addAccount requires the "configure" right in every branch of the book
+// and records the change in the accounting audit.
+accountingTaxRouter.post(path+"/accounts",async(req:AuthRequest,res)=>{
+  try{requireAccountingEnabled();const body=z.object({code:z.string().trim().min(1).max(20),name:z.string().trim().min(1).max(200),
+      category:z.enum(["asset","liability","equity","income","expense"])}).strict().parse(req.body);
+    const bookId=pathId.parse(req.params.bookId),branchId=scope(req);
+    const taken=(await pool.query("SELECT 1 FROM accounting_accounts WHERE book_id=$1 AND lower(trim(code))=lower($2)",[bookId,body.code])).rows[0];
+    if(taken)return res.status(409).json({error:`Code ${body.code} is already used in this book. Choose another code.`,code:"DUPLICATE_ACCOUNT_CODE"});
+    const id=await engine.addAccount(bookId,branchId,req.user!.id,body.code,body.name,body.category);
+    return res.status(201).json({id});}catch(e){return failed(res,e);}
+});
 accountingTaxRouter.get(path+"/register",async(req:AuthRequest,res)=>{
   try{requireAccountingEnabled();const branch=scope(req,true);
     return res.json(await engine.taxRegister(pathId.parse(req.params.bookId),branch,req.user!.id,String(req.query.from),String(req.query.to)));}catch(e){return failed(res,e);}

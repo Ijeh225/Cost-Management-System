@@ -15,6 +15,8 @@ import { hasRetainedInvoiceJournal } from "../lib/invoice-native-cancellation";
 import type { SourceReviewRequest } from '../lib/accounting-source-review';
 import { DEBT_RECOVERY_SQL, recordDebtRecovery } from '../lib/invoice-debt-recovery';
 import { PgDialect } from "drizzle-orm/pg-core";
+import { invoiceMustBePostedFirst } from "../lib/invoice-book-guard";
+import { DUTY_LINE_DESCRIPTION } from "../lib/invoice-vat";
 import type { SQL } from "drizzle-orm";
 
 const schema = `acct_foundation_${Date.now()}_${randomBytes(4).toString("hex")}`;
@@ -1580,4 +1582,92 @@ describe("Step6A-6F inactive native accounting foundation", () => {
     expect(await service.addAccount(f.book, f.branch, f.owner, "6000", "Shared overhead", "expense")).toBeGreaterThan(0);
     expect(await service.createPeriod(f.book, f.branch, f.owner, "November", "2026-11-01", "2026-11-30")).toBeGreaterThan(0);
   });
+});
+
+describe("retest batch 6: accounting book rules",()=>{
+  const hex=()=>randomBytes(8).toString("hex");
+  async function issued(f:Awaited<ReturnType<typeof taxFixture>>,subtotal:string,vat:string,items:{amount:string;exempt?:boolean;description?:string}[]) {
+    await sql("ALTER TABLE invoice_items ADD COLUMN IF NOT EXISTS description TEXT");
+    const customer=(await sql("INSERT INTO clients(branch_id) VALUES($1) RETURNING id",[f.branch])).rows[0].id;
+    const total=(Number(subtotal)+Number(vat)).toFixed(2);
+    const inv=(await sql("INSERT INTO invoices(branch_id,client_id,status,subtotal,vat_amount,total) VALUES($1,$2,'sent',$3,$4,$5) RETURNING id",[f.branch,customer,subtotal,vat,total])).rows[0].id as number;
+    for(const i of items)await sql("INSERT INTO invoice_items(invoice_id,branch_id,amount,vat_exempt,description) VALUES($1,$2,$3,$4,$5)",[inv,f.branch,i.amount,i.exempt===true,i.description??null]);
+    return inv;
+  }
+  async function postInvoice(f:Awaited<ReturnType<typeof taxFixture>>,cfg:number,inv:number,ar:number,income:number,taxCode="STD") {
+    const draft=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,{kind:"invoice",id:inv,evidence:"Dummy invoice review",configurationId:cfg,taxCode,
+      recognitionDate:"2026-10-10",receivableAccountId:ar,incomeAccountId:income},true);
+    if(draft.kind!=="prepared")throw Error("missing draft");
+    await service.postConfiguredSource(f.book,f.branch,f.approver,draft.id,"Dummy independent invoice posting");
+  }
+  async function postCost(f:Awaited<ReturnType<typeof taxFixture>>,cfg:number,kind:"duty_payment"|"container_payment",id:number,amount="107.50") {
+    const draft=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,{kind,id,evidence:"Dummy supplier voucher",configurationId:cfg,taxCode:"EXEMPT",
+      basis:"inclusive",taxAmount:amount,settlementAccountId:f.debit},true);
+    if(draft.kind!=="prepared")throw Error("missing draft");
+    await service.postConfiguredSource(f.book,f.branch,f.approver,draft.id,"Dummy independent cost posting");
+  }
+
+  it("posts Delivery and Operations payments once an approved version names their heads (RT-49)",async()=>{
+    const f=await taxFixture();
+    const delivery=await service.addAccount(f.book,f.branch,f.owner,"5030","Dummy delivery expense","expense");
+    const operations=await service.addAccount(f.book,f.branch,f.owner,"5040","Dummy operations expense","expense");
+    const plain=await approveTax(f),early=await taxPayment(f,"delivery");
+    await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{kind:"container_payment",id:early,evidence:"Dummy",configurationId:plain,taxCode:"EXEMPT",
+      basis:"inclusive",taxAmount:"107.50",settlementAccountId:f.debit})).rejects.toThrow(/Delivery expense head/);
+    await expect(service.prepareTaxConfiguration(f.book,f.branch,f.owner,{...f.request,requestId:hex(),effectiveFrom:"2026-10-05",deliveryAccountId:f.shipping}))
+      .rejects.toMatchObject({code:"INVALID_MAPPING"});
+    const cfg=await approveTax(f,{...f.request,requestId:hex(),effectiveFrom:"2026-10-05",deliveryAccountId:delivery,operationsAccountId:operations});
+    for(const [section,head] of [["delivery",delivery],["operations",operations]] as const) {
+      await postCost(f,cfg,"container_payment",await taxPayment(f,section));
+      expect((await balances(f)).get(head)).toBe("10750");
+    }
+  },120000);
+
+  it("treats reimbursable duty as money the customer owes back, not income or cost (owner Q6, RT-51)",async()=>{
+    const f=await taxFixture();
+    const recoverable=await service.addAccount(f.book,f.branch,f.owner,"1120","Dummy recoverable client disbursements","asset");
+    const ar=await service.addAccount(f.book,f.branch,f.owner,"1100","Dummy AR","asset"),income=await service.addAccount(f.book,f.branch,f.owner,"4000","Dummy fees","income");
+    const cfg=await approveTax(f,{...f.request,requestId:hex(),recoverableDutyAccountId:recoverable});
+    await postCost(f,cfg,"duty_payment",await taxPayment(f,null,"500.00"),"500.00");
+    expect((await balances(f)).get(recoverable)).toBe("50000");
+    const inv=await issued(f,"600.00","7.50",[{amount:"100.00"},{amount:"500.00",exempt:true,description:DUTY_LINE_DESCRIPTION}]);
+    await postInvoice(f,cfg,inv,ar,income);
+    const b=await balances(f);
+    expect(b.get(recoverable)).toBe("0");
+    expect(b.get(income)).toBe("-10000");
+    expect(b.get(ar)).toBe("60750");
+    expect(b.has(f.expense)).toBe(false);
+  },120000);
+
+  it("keeps the old income treatment when no recoverable duty head is configured",async()=>{
+    const f=await taxFixture();
+    const ar=await service.addAccount(f.book,f.branch,f.owner,"1100","Dummy AR","asset"),income=await service.addAccount(f.book,f.branch,f.owner,"4000","Dummy fees","income");
+    const cfg=await approveTax(f);
+    const inv=await issued(f,"600.00","7.50",[{amount:"100.00"},{amount:"500.00",exempt:true,description:DUTY_LINE_DESCRIPTION}]);
+    await postInvoice(f,cfg,inv,ar,income);
+    expect((await balances(f)).get(income)).toBe("-60000");
+  },120000);
+
+  it("refuses credit notes and write-offs until the invoice is posted (RT-48)",async()=>{
+    const f=await taxFixture(),cfg=await approveTax(f);
+    const ar=await service.addAccount(f.book,f.branch,f.owner,"1100","Dummy AR","asset"),income=await service.addAccount(f.book,f.branch,f.owner,"4000","Dummy fees","income");
+    const inv=await issued(f,"100.00","0.00",[{amount:"100.00"}]);
+    const executor={execute:async(query:SQL)=>{const q=new PgDialect().sqlToQuery(query);return sql(q.sql,q.params);}};
+    const row={id:inv,branchId:f.branch,createdAt:"2026-10-09T10:00:00Z"};
+    expect(await invoiceMustBePostedFirst(executor,row)).toBe(true);
+    expect(await invoiceMustBePostedFirst(executor,{...row,createdAt:"2026-09-20T10:00:00Z"})).toBe(false);
+    await postInvoice(f,cfg,inv,ar,income,"EXEMPT");
+    expect(await invoiceMustBePostedFirst(executor,row)).toBe(false);
+  },120000);
+
+  it("lets only the Owner add a branch that is in no book yet (RT-4, RT-7)",async()=>{
+    const f=await fixture();
+    const extra=(await sql("INSERT INTO branches(name) VALUES('Isolated batch 6 branch') RETURNING id")).rows[0].id as number;
+    await expect(service.linkBranch(f.book,extra,f.preparer,"Dummy")).rejects.toMatchObject({code:"FORBIDDEN"});
+    await expect(service.linkBranch(f.book,extra,f.owner," ")).rejects.toMatchObject({code:"EVIDENCE_REQUIRED"});
+    await service.linkBranch(f.book,extra,f.owner,"Dummy new branch joins the book");
+    expect((await sql("SELECT book_id FROM accounting_book_branches WHERE branch_id=$1",[extra])).rows[0].book_id).toBe(f.book);
+    expect((await sql("SELECT count(*)::int n FROM accounting_audit WHERE book_id=$1 AND branch_id=$2 AND action='branch_linked'",[f.book,extra])).rows[0].n).toBe(1);
+    await expect(service.linkBranch(f.book,extra,f.owner,"Again")).rejects.toMatchObject({code:"BRANCH_IN_BOOK"});
+  },120000);
 });
