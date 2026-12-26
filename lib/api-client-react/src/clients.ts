@@ -176,6 +176,7 @@ export type BulkClientRow = {
   contactPhone?: string;
   address?: string;
   notes?: string;
+  agreedClearingRate?: string | number | null;
 };
 
 export type BulkClientResult = {

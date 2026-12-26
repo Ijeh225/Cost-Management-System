@@ -1,7 +1,7 @@
 {
  "batch": "3",
- "recorded": "2026-12-26 19:15 WAT",
- "running_version": "-",
+ "recorded": "2026-12-26 19:18 WAT",
+ "running_version": "05bf38b",
  "results": {
   "s103_badmin_shipping": [
    400,
@@ -44,6 +44,26 @@
    403,
    "{'error': 'Admin access required'}"
   ],
-  "s133_no_change_paid": 510000
+  "s133_no_change_paid": 510000,
+  "followup_upload_link_count": 1,
+  "followup_upload_page": "/containers/upload",
+  "users_off_after": {
+   "26": [
+    200,
+    false
+   ],
+   "27": [
+    200,
+    false
+   ],
+   "34": [
+    200,
+    false
+   ],
+   "35": [
+    200,
+    false
+   ]
+  }
  }
 }

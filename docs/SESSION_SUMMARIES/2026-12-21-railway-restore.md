@@ -1,5 +1,13 @@
 # Railway Outage and Restore
 
+## 2026-12-26 20:39 WAT - Batch 4 built (uploads)
+- Built and tested, not live yet. Container upload: price follows the hand-form rule. A price in the file is used when the uploader may set prices; otherwise the customer's agreed clearing rate (RT-16). General mode links each row to the branch customer whose name matches, ignoring capitals and spaces; unmatched names come back and are shown on the page (RT-15). Customer-Linked mode also fills the customer name. The preview keeps the first copy of a repeated row and marks only later copies 'Duplicate in file' (RT-14). The customer template and upload carry an AGREED CLEARING RATE column; a rate that is not a number is listed as an error (RT-11). New batch4-uploads.integration.test.ts (3 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 195 passed; typecheck and build pass.
+- Next action: Put Batch 4 live and retest steps 45, 51, 53, 54.
+
+## 2026-12-26 19:18 WAT - Batch 3 live and retested: all 10 steps pass
+- PR 20 merged (05bf38b); Railway deploy SUCCESS. The Branch Admin menu now shows Upload Data once, and the upload page opens. Test users 26, 27, 34 and 35 were switched off again (all four answered isActive false). Batch 3 is complete: all 10 retest steps PASS live.
+- Next action: Start Batch 4 (container uploads).
+
 ## 2026-12-26 19:15 WAT - Batch 3 live (a990c09): all 10 steps pass; double menu link fixed
 - PR 19 merged (a990c09); Railway deploy SUCCESS. Test users 26, 27, 34 and 35 were switched on for the retest. Nothing was saved: each check sent one empty field, so 400 means 'allowed', 403 means 'refused'. Branch Admin: shipping and terminal costs reached the 'Label is required' check (step 103 PASS); screens show Add Container (46), Container Payments, Overhead Expenses and Approvals stay open (123), invoice INV-202612-004 shows Raise Credit Note, Apply Deposit and Apply Credit (130); Upload Data opens (47). Accounts Officer: container-cost payment reached validation and its three data screens answered 200 (108); deposit reached validation (136); reversing a payment on INV-202612-004 refused 403, paid total unchanged at 510,000 (133); sidebar shows Container Payments and the page opens. Delivery user: paying refused 403; delivery figures show 12 deliveries with no clearing fee and no total revenue, Owner still sees money (173). Documentation user: container 48 has no Create Invoice button (68). All 10 steps PASS. Small flaw found: the Branch Admin menu listed Upload Data twice (the user also has 'can upload' on); fixed in the code, typecheck and build pass.
 - Next action: Put the menu fix live, check it, switch the four test users off again, then start Batch 4 (uploads).

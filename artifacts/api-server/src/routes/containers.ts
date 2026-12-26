@@ -699,13 +699,22 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
       return res.status(400).json({ error: "rows must be an array" });
     }
     const linkedClientId = clientId ? parseInt(clientId) : null;
+    let linkedClient: { id: number; name: string; agreedClearingRate: string | null } | null = null;
     if (linkedClientId) {
-      const [linkedClient] = await db.select({ branchId: clientsTable.branchId })
+      const [found] = await db.select({ id: clientsTable.id, name: clientsTable.name, branchId: clientsTable.branchId, agreedClearingRate: clientsTable.agreedClearingRate })
         .from(clientsTable).where(eq(clientsTable.id, linkedClientId));
-      if (!linkedClient || linkedClient.branchId !== uploadBranchId) {
+      if (!found || found.branchId !== uploadBranchId) {
         return res.status(400).json({ error: "Selected client belongs to a different branch." });
       }
+      linkedClient = found;
     }
+    // Retest batch 4 (RT-15): in General mode, link each row to the branch customer whose
+    // name matches (capitals and extra spaces ignored); names with no match are listed.
+    const normalName = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+    const branchClients = linkedClient ? [] : await db.select({ id: clientsTable.id, name: clientsTable.name, agreedClearingRate: clientsTable.agreedClearingRate })
+      .from(clientsTable).where(eq(clientsTable.branchId, uploadBranchId));
+    const clientsByName = new Map(branchClients.map((c) => [normalName(c.name), c]));
+    const unmatchedCustomers = new Set<string>();
     let created = 0;
     const duplicates: string[] = [];
     const errors: string[] = [];
@@ -736,7 +745,15 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
         errors.push(`Missing required fields for row: ${JSON.stringify(row)}`);
         continue;
       }
-      const customerName = row.customerName || "";
+      const matchedClient = linkedClient ?? (row.customerName ? clientsByName.get(normalName(String(row.customerName))) ?? null : null);
+      if (!linkedClient && row.customerName && !matchedClient) unmatchedCustomers.add(String(row.customerName).trim());
+      const customerName = row.customerName || matchedClient?.name || "";
+      // Retest batch 4 (RT-16): same price rule as the hand form. A price in the file is used
+      // when the uploader may set prices; otherwise the customer's agreed clearing rate.
+      const filePrice = parseFloat(String(row.clearingCharges ?? "").replace(/[,\s₦]/g, ""));
+      const price = canSeeContainerPrices(req) && filePrice > 0
+        ? filePrice
+        : (matchedClient?.agreedClearingRate != null ? parseFloat(matchedClient.agreedClearingRate) : 0);
       const normalizedCommand = normalizeCommand(String(row.command ?? "")) ?? row.command;
       try {
         let etaDate: Date | null = null;
@@ -752,8 +769,8 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
           declaration: row.declaration ?? "",
           size: row.size ?? "",
           vessel: row.vessel ?? "",
-          clearingCharges: canSeeContainerPrices(req) ? String(row.clearingCharges ?? 0) : "0",
-          clientId: linkedClientId,
+          clearingCharges: String(Number.isFinite(price) && price > 0 ? price : 0),
+          clientId: matchedClient?.id ?? null,
           eta: etaDate,
           consignee: row.consignee ?? null,
           branchId: uploadBranchId,
@@ -795,7 +812,7 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
         actionUrl: "/containers",
       });
     } catch {}
-    return res.json({ created, duplicates, errors });
+    return res.json({ created, duplicates, errors, unmatchedCustomers: [...unmatchedCustomers] });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Server error" });

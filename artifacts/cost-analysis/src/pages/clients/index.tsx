@@ -33,10 +33,11 @@ import {
 } from "lucide-react";
 
 const CLIENT_TEMPLATE_ROWS = [
-  { "CLIENT NAME": "Dangote Industries Ltd",  "CONTACT PERSON": "Chukwudi Okonkwo", "EMAIL": "ck@dangote.com",   "PHONE": "+2348012345678", "ADDRESS": "Lagos, Nigeria",  "NOTES": "Preferred client" },
-  { "CLIENT NAME": "Nestlé Nigeria Plc",       "CONTACT PERSON": "Aisha Musa",        "EMAIL": "am@nestle.com.ng", "PHONE": "+2348098765432", "ADDRESS": "Lagos Island",    "NOTES": "" },
+  { "CLIENT NAME": "Dangote Industries Ltd",  "CONTACT PERSON": "Chukwudi Okonkwo", "EMAIL": "ck@dangote.com",   "PHONE": "+2348012345678", "ADDRESS": "Lagos, Nigeria",  "NOTES": "Preferred client", "AGREED CLEARING RATE": 450000 },
+  { "CLIENT NAME": "Nestlé Nigeria Plc",       "CONTACT PERSON": "Aisha Musa",        "EMAIL": "am@nestle.com.ng", "PHONE": "+2348098765432", "ADDRESS": "Lagos Island",    "NOTES": "", "AGREED CLEARING RATE": "" },
 ];
-const CLIENT_COLS = ["CLIENT NAME", "CONTACT PERSON", "EMAIL", "PHONE", "ADDRESS", "NOTES"];
+// Retest batch 4 (RT-11): the template carries each customer's agreed clearing rate.
+const CLIENT_COLS = ["CLIENT NAME", "CONTACT PERSON", "EMAIL", "PHONE", "ADDRESS", "NOTES", "AGREED CLEARING RATE"];
 
 function downloadClientTemplate() {
   const wb = XLSX.utils.book_new();
@@ -306,6 +307,7 @@ function BulkUploadDialog({ open, onClose }: { open: boolean; onClose: () => voi
           contactPhone: getVal(row, ["phone", "contactphone", "mobile", "tel"])    ?? "",
           address:      getVal(row, ["address", "location"])                       ?? "",
           notes:        getVal(row, ["notes", "remarks", "note"])                  ?? "",
+          agreedClearingRate: getVal(row, ["agreedclearingrate", "clearingrate", "agreedrate", "rate"]) ?? "",
         });
       });
 
@@ -377,7 +379,7 @@ function BulkUploadDialog({ open, onClose }: { open: boolean; onClose: () => voi
             <div className="flex items-start gap-3 p-3 bg-primary/5 border border-primary/20 rounded-lg">
               <div className="text-xs text-muted-foreground leading-relaxed">
                 Upload an Excel or CSV with columns: <span className="text-primary font-semibold">CLIENT NAME</span> (required),
-                CONTACT PERSON, EMAIL, PHONE, ADDRESS, NOTES.{" "}
+                CONTACT PERSON, EMAIL, PHONE, ADDRESS, NOTES, AGREED CLEARING RATE.{" "}
                 <button onClick={downloadClientTemplate} className="text-primary underline hover:no-underline">
                   Download template
                 </button>
