@@ -142,7 +142,9 @@ containerExpensesRouter.delete("/container-expense-categories/:id", requireBranc
 
 // ─── Batch Payment ────────────────────────────────────────────────────────────
 
-containerExpensesRouter.post("/container-expense-payments/batch", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+// Retest batch 3 (owner Q4, RT-29): the Accounts Officer (finance access) may see and pay
+// container costs. Reversing payments stays with the Branch Admin and above.
+containerExpensesRouter.post("/container-expense-payments/batch", requireFinanceAccess, async (req: AuthRequest, res) => {
   try {
     const { items, categoryId, section, bankId, paymentMethod, reference, narration, paidAt } = req.body as {
       items: { containerId: number; amount: number }[];
@@ -327,7 +329,7 @@ containerExpensesRouter.post("/container-expense-payments/batch", requireBranchA
 
 // ─── Section Payment Summary ──────────────────────────────────────────────────
 
-containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requireFinanceAccess, async (req: AuthRequest, res) => {
   try {
     const containerId = Number(req.params.id);
     if (isNaN(containerId)) { res.status(400).json({ error: "Invalid container id" }); return; }
@@ -386,7 +388,7 @@ containerExpensesRouter.get("/containers/:id/expense-payments/by-section", requi
 
 // ─── Container Payment History ────────────────────────────────────────────────
 
-containerExpensesRouter.get("/containers/:id/expense-payments", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+containerExpensesRouter.get("/containers/:id/expense-payments", requireFinanceAccess, async (req: AuthRequest, res) => {
   try {
     const containerId = Number(req.params.id);
     if (isNaN(containerId)) { res.status(400).json({ error: "Invalid container id" }); return; }
@@ -472,7 +474,7 @@ containerExpensesRouter.get("/containers/:id/expense-payments", requireBranchAdm
 
 // ─── Recent Payments ──────────────────────────────────────────────────────────
 
-containerExpensesRouter.get("/container-expense-payments/recent", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+containerExpensesRouter.get("/container-expense-payments/recent", requireFinanceAccess, async (req: AuthRequest, res) => {
   try {
     const limit = Math.min(Number(req.query.limit ?? 50), 100);
     const _scope = getBranchScope(req);
@@ -552,7 +554,7 @@ containerExpensesRouter.get("/container-expense-payments/recent", requireBranchA
 
 // ─── GET /containers/:id/reconciliation ──────────────────────────────────────
 
-containerExpensesRouter.get("/containers/:id/reconciliation", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+containerExpensesRouter.get("/containers/:id/reconciliation", requireFinanceAccess, async (req: AuthRequest, res) => {
   const containerId = Number(req.params.id);
   if (!Number.isFinite(containerId) || containerId <= 0) {
     return res.status(400).json({ error: "Invalid containerId" });

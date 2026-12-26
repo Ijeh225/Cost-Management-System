@@ -319,7 +319,7 @@ export default function ClientDetailPage() {
   const { id } = useParams<{ id: string }>();
   const clientId = parseInt(id ?? "");
   const { toast } = useToast();
-  const { isAdmin } = useAuth();
+  const { isAdmin, isAdminOrAbove } = useAuth();
   const { data: client, isLoading } = useGetClient(isNaN(clientId) ? null : clientId);
   const { data: receivables } = useGetClientReceivables(isNaN(clientId) ? null : clientId);
   const { data: walletSummary } = useGetClientWalletSummary(isNaN(clientId) ? null : clientId);
@@ -670,7 +670,8 @@ export default function ClientDetailPage() {
                               </td>
                               <td className="px-3 py-2 text-center">
                                 <div className="flex items-center justify-center gap-1.5">
-                                  {!isFullyAllocated && isAdmin && (
+                                  {/* Retest batch 3 (RT-39): Branch Admin may apply deposits; only managers remove them */}
+                                  {!isFullyAllocated && isAdminOrAbove && (
                                     <button
                                       onClick={() => setAllocateDeposit(d)}
                                       className="text-muted-foreground hover:text-sky-400 transition-colors p-0.5 rounded"
@@ -679,13 +680,13 @@ export default function ClientDetailPage() {
                                       <Link2 className="w-3.5 h-3.5" />
                                     </button>
                                   )}
-                                  <button
+                                  {isAdminOrAbove && <button
                                     onClick={() => setDeleteDepositId(d.id)}
                                     className="text-muted-foreground hover:text-red-400 transition-colors p-0.5 rounded"
                                     title="Remove deposit"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
+                                  </button>}
                                 </div>
                               </td>
                             </tr>

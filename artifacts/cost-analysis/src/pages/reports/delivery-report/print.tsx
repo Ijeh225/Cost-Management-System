@@ -1,7 +1,7 @@
 import { useGetDeliveryAnalytics, type DeliveryAnalyticsResponse } from "@workspace/api-client-react";
 import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
 
-const fmt = (n: number) =>
+const fmt = (n: number | null | undefined) => n == null ? "\u2014" :
   "\u20a6" + Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const fmtDate = (d: string | null | undefined) =>

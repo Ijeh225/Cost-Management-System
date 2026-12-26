@@ -510,7 +510,9 @@ clientsRouter.get("/clients/:id/deposits", requireAuth, async (req: AuthRequest,
 
 const ALLOWED_PAYMENT_METHODS = ["Cash", "Bank Transfer", "Cheque"] as const;
 
-clientsRouter.post("/clients/:id/deposits", requireBranchAdminOrAbove, async (req: AuthRequest, res) => {
+// Retest batch 3 (owner Q4, RT-40): the Accounts Officer may record customer deposits;
+// removing or allocating them stays with the Branch Admin and above.
+clientsRouter.post("/clients/:id/deposits", requireFinanceAccess, async (req: AuthRequest, res) => {
   try {
     const clientId = parseInt(String(req.params.id));
     if (isNaN(clientId)) return res.status(400).json({ error: "Invalid ID" });

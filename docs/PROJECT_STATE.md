@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 01:00 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 19:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 2 live and retested: all 8 steps pass. Next: Start Batch 3 (who can do what: owner Q4, hide money on the deliveries screen, Create Invoice button, Branch Admin screens).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 3 built (who can do what). Next: Put Batch 3 live and retest steps 46, 47, 68, 103, 108, 123, 130, 133, 136, 173.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 19:08 WAT - Batch 3 built (who can do what)
+- Built and tested, not live yet. Branch Admin: Add Container button shown (RT-12); may enter costs in every section of the branch (RT-26, server rule changed from Admin to Branch Admin); Container Payments, Overhead Expenses and Approvals screens open (RT-35); Apply Deposit, Apply Credit, Raise Credit Note and Reverse Payment buttons shown on invoices, and the Apply-to-invoice button on customer deposits (RT-39). Sidebar shows Upload Data only to people the upload page lets in (RT-13). Owner Q4: Accounts Officer may pay container costs (payment screen and its data opened to finance access, link added to the Accounts sidebar) and record customer deposits; removing deposits and reversing payments stay with the Branch Admin and above (RT-29, RT-40). Delivery figures hide the clearing fee and total revenue from users without price access (RT-56). Create Invoice and invoice links on the container page show only to users with finance (invoice) rights (RT-17). New batch3-access.integration.test.ts (4 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 192 passed; typecheck and build pass.
+- Next action: Put Batch 3 live and retest steps 46, 47, 68, 103, 108, 123, 130, 133, 136, 173.
 
 ## 2026-12-26 01:00 WAT - Batch 2 live and retested: all 8 steps pass
 - PR 18 merged (879af84), Railway deploy SUCCESS. Retest as Owner (Lagos): a repeated customer name typed with different capitals and spaces was refused 409 (step 38 PASS). The bulk upload listed both repeated names as duplicates and created none (step 44 PASS). No new customers were made. With steps 6, 14, 76, 110, 121 and 134 already passing on e363382, all 8 Batch 2 steps PASS live. Note: the earlier retest created two customers by mistake (ids 22 and 23); both were deleted at once, and neither had containers or money. Lesson: tests for name checks now use names with 's' and extra spaces. Evidence: `docs/evidence/2026-12-26-batch2-live-retest.json`.
