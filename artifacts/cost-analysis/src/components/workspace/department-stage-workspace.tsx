@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { DutyUnpaidChip } from "@/components/workspace/duty-unpaid-chip";
 import { useLocation } from "wouter";
 import {
   useGetPipeline,
@@ -111,6 +112,7 @@ function JobSummary({ c, config }: { c: DepartmentContainer; config: StageConfig
         <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
         {c.blNumber && <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>}
         <DaysChip days={c.daysInStage} />
+        <DutyUnpaidChip c={c} />
         {releasedAt && (
           <span className="inline-flex items-center gap-1 text-[10px] font-medium border rounded-full px-2 py-0.5 text-emerald-500 bg-emerald-500/10 border-emerald-500/30">
             <CheckCircle2 className="w-2.5 h-2.5" />

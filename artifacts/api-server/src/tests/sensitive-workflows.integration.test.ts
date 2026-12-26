@@ -23,6 +23,8 @@ import {
   usersTable,
   workflowNotificationsTable,
   auditLogTable,
+  clientDepositsTable,
+  dutyPaymentTransactionsTable,
 } from "@workspace/db";
 import { and, eq, inArray, or } from "drizzle-orm";
 
@@ -674,5 +676,48 @@ describe("sensitive workflow integration", () => {
     expect(cashFlow.body.outflows).toEqual(expect.arrayContaining([
       expect.objectContaining({ type: "payment_schedule", amount: 500, reference: "integration-standalone-schedule" }),
     ]));
+  });
+
+  // Retest batch 9 (RT-53, owner Q6): duty billed back to the customer is neither income nor cost.
+  it("leaves customs duty billed back to the customer out of P&L revenue and cost", async () => {
+    const [client] = await db.insert(clientsTable).values({ name: `PL Duty QA ${suffix}`, branchId: branchAId }).returning();
+    pricingClientIds.push(client.id);
+    const c = await gateFixture({ clientId: client.id, clearingCharges: "450000" });
+    await db.insert(customsChargesTable).values({ containerId: c.id, branchId: branchAId, duty: "1200000", dutyPaid: "1200000" });
+    await db.insert(dutyPaymentTransactionsTable).values({ branchId: branchAId, containerId: c.id, amount: "1200000", paymentMethod: "bank", reference: `PL-DUTY-${suffix}` });
+    const inv = await admin.agent.post("/api/invoices").set("X-CSRF-Token", admin.csrf).send({ containerIds: [c.id], vatRate: 7.5 });
+    expect(inv.status).toBe(201);
+    pricingInvoiceIds.push(inv.body.id);
+    await db.update(invoicesTable).set({ status: "sent" }).where(eq(invoicesTable.id, inv.body.id));
+    for (const costBasis of ["actual_paid", "budgeted"]) {
+      const pl = await admin.agent.get(`/api/reports/pl?clientId=${client.id}&costBasis=${costBasis}`);
+      expect(pl.status).toBe(200);
+      expect(pl.body.revenue).toMatchObject({ totalRevenue: 450000, dutyBilledExcluded: 1200000 });
+      expect(pl.body.costOfSales).toMatchObject({ customs: 0, dutyPassThroughExcluded: 1200000, dutyNotBilled: 0, dutyBilledNotYetPaid: 0 });
+      expect(pl.body.grossProfit).toBe(450000);
+    }
+    await db.delete(dutyPaymentTransactionsTable).where(eq(dutyPaymentTransactionsTable.containerId, c.id));
+  });
+
+  // Retest batch 9 (RT-42): extra money can be kept as customer credit, only when asked.
+  it("keeps money above the invoice balance as customer credit only when asked", async () => {
+    const [client] = await db.insert(clientsTable).values({ name: `Overpay QA ${suffix}`, branchId: branchAId }).returning();
+    pricingClientIds.push(client.id);
+    const [inv] = await db.insert(invoicesTable).values({ branchId: branchAId, clientId: client.id, invoiceNumber: `INT-OVERPAY-${suffix}`, status: "sent", subtotal: "1000", total: "1000" }).returning();
+    pricingInvoiceIds.push(inv.id);
+    const pay = (body: Record<string, unknown>) => admin.agent.post(`/api/invoices/${inv.id}/payments`).set("X-CSRF-Token", admin.csrf)
+      .send({ amount: 1100, paymentMethod: "transfer", bankId: collectionBankId, reference: `OVERPAY-${suffix}`, ...body });
+    const refused = await pay({});
+    expect(refused.status).toBe(400);
+    expect(refused.body.error).toMatch(/Keep the extra as customer credit/);
+    const kept = await pay({ keepExtraAsCredit: true });
+    expect(kept.status).toBe(201);
+    expect(kept.body).toMatchObject({ status: "paid", totalPaid: 1000, appliedAmount: 1000, extraCredit: 100 });
+    const payments = await db.select().from(invoicePaymentsTable).where(eq(invoicePaymentsTable.invoiceId, inv.id));
+    expect(payments.map(p => Number(p.amount))).toEqual([1000]);
+    const deposits = await db.select().from(clientDepositsTable).where(eq(clientDepositsTable.clientId, client.id));
+    expect(deposits).toHaveLength(1);
+    expect(deposits[0]).toMatchObject({ amount: "100.00", reference: `OVERPAY-${suffix}-CREDIT`, bankId: collectionBankId, branchId: branchAId });
+    await db.delete(clientDepositsTable).where(eq(clientDepositsTable.clientId, client.id));
   });
 });

@@ -10,6 +10,7 @@ import { getEffectiveInvoiceStatus, isInvoiceCollectable, isInvoiceEditable } fr
 import { getReversibleOverpaymentCredit } from "../lib/invoice-payment-reversal.js";
 import { hasRetainedInvoiceJournal } from "../lib/invoice-native-cancellation.js";
 import { invoiceMustBePostedFirst, POST_INVOICE_FIRST_MESSAGE } from "../lib/invoice-book-guard.js";
+import { hasCapability } from "../lib/authorization.js";
 import { settlementAmount, settlementRequestKey } from "../lib/invoice-cash.js";
 import { creditNoteSplit, financialDateKey, invoiceAging } from "../lib/financial-reporting.js";
 
@@ -1118,8 +1119,9 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
     const invoiceId = parseInt(String(req.params.id), 10);
     if (isNaN(invoiceId)) return res.status(400).json({ error: "Invalid id" });
 
-    const { amount, paymentMethod: rawPaymentMethod, reference, notes, paidAt, bankId: rawBankId } = req.body as {
+    const { amount, paymentMethod: rawPaymentMethod, reference, notes, paidAt, bankId: rawBankId, keepExtraAsCredit: rawKeepExtra } = req.body as {
       amount: number;
+      keepExtraAsCredit?: boolean;
       paymentMethod?: string;
       reference?: string;
       notes?: string;
@@ -1127,10 +1129,18 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
       bankId?: number | string | null;
     };
 
-    const paymentAmount = Number(amount);
-    if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) {
+    const receivedAmount = Number(amount);
+    if (!Number.isFinite(receivedAmount) || receivedAmount <= 0) {
       return res.status(400).json({ error: "Valid amount is required" });
     }
+    // Retest batch 9 (RT-42): when the customer sends more than the balance, staff may ask (on
+    // purpose) to keep the extra as the customer's credit. The invoice takes the balance and the
+    // extra is saved as a customer deposit in the same bank, in one step. Never automatic.
+    const keepExtraAsCredit = rawKeepExtra === true;
+    if (keepExtraAsCredit && !hasCapability(req.user!.accessProfile, "finance.access")) {
+      return res.status(403).json({ error: "Only finance staff can keep extra money as customer credit." });
+    }
+    let paymentAmount = receivedAmount;
 
     const paymentMethod = rawPaymentMethod ?? "transfer";
     if (!["transfer", "cash", "cheque", "pos"].includes(paymentMethod)) {
@@ -1176,8 +1186,14 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
     if (outstanding <= 0) {
       return { validationError: "Invoice is already fully paid and cannot receive another payment" };
     }
+    let extraCredit = 0;
     if (paymentAmount > outstanding + 0.000001) {
-      return { validationError: `Payment amount exceeds the outstanding balance (₦${outstanding.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })})` };
+      if (!keepExtraAsCredit) {
+        return { validationError: `Payment amount exceeds the outstanding balance (₦${outstanding.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}). To keep the extra as the customer's credit, tick "Keep the extra as customer credit".` };
+      }
+      if (!inv.clientId) return { validationError: "This invoice has no customer linked, so the extra money cannot be kept as customer credit." };
+      extraCredit = Math.round((receivedAmount - outstanding) * 100) / 100;
+      paymentAmount = Math.round(outstanding * 100) / 100;
     }
 
     // Bank guard: the chosen bank must also belong to the invoice's branch.
@@ -1192,6 +1208,18 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
     const usedBy = cleanReference ? await findActivePaymentReference(tx, "invoice", inv.branchId, cleanReference) : null;
     if (usedBy && cleanReference) return { duplicateReference: duplicateReferenceMessage(cleanReference, usedBy) };
 
+    // Checks for the extra-credit deposit run before anything is saved, so a refusal saves nothing.
+    const depositReference = extraCredit > 0 && cleanReference ? `${cleanReference}-CREDIT` : null;
+    if (extraCredit > 0) {
+      const [client] = await tx.select({ branchId: clientsTable.branchId }).from(clientsTable).where(eq(clientsTable.id, inv.clientId!));
+      if (!client || client.branchId !== inv.branchId) return { validationError: "Invoice and customer must belong to the same branch to keep customer credit." };
+      if (depositReference) {
+        await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`client_deposit_reference:${inv.branchId}`}))`);
+        const existing = await tx.execute(sql`SELECT id FROM client_deposits WHERE branch_id = ${inv.branchId} AND lower(trim(reference)) = lower(${depositReference}) LIMIT 1`);
+        if (existing.rows.length > 0) return { duplicateReference: `A customer deposit with reference "${depositReference}" already exists in this branch.` };
+      }
+    }
+
     await tx.insert(invoicePaymentsTable).values({
       invoiceId,
       amount: String(paymentAmount),
@@ -1202,6 +1230,21 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
       bankId,
       branchId: inv.branchId,
     });
+
+    let creditDepositId: number | null = null;
+    if (extraCredit > 0) {
+      const depositMethod = paymentMethod === "cash" ? "Cash" : paymentMethod === "cheque" ? "Cheque" : "Bank Transfer";
+      const [dep] = await tx.insert(clientDepositsTable).values({
+        clientId: inv.clientId!,
+        amount: extraCredit.toFixed(2),
+        paymentMethod: depositMethod,
+        reference: depositReference,
+        notes: `Extra money received with payment on ${inv.invoiceNumber} (received ₦${receivedAmount.toFixed(2)}, invoice balance ₦${paymentAmount.toFixed(2)}); kept as customer credit${paymentMethod === "pos" ? " (paid by POS)" : ""}.`,
+        bankId,
+        branchId: inv.branchId,
+      }).returning({ id: clientDepositsTable.id });
+      creditDepositId = dep.id;
+    }
 
     const totalPaid = prevTotalPaid + paymentAmount;
 
@@ -1223,7 +1266,7 @@ router.post("/invoices/:id/payments", requireAuth, async (req: AuthRequest, res)
         containerNumber: null,
         actionUrl: `/invoices/${invoiceId}`,
       });
-    return { totalPaid, status: newStatus };
+    return { totalPaid, status: newStatus, appliedAmount: paymentAmount, extraCredit, creditDepositId };
     });
     if ("validationError" in result) return res.status(400).json({ error: result.validationError });
     if ("duplicateReference" in result) return res.status(409).json({ error: result.duplicateReference, code: "DUPLICATE_PAYMENT_REFERENCE" });

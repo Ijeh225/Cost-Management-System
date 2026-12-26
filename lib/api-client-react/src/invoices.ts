@@ -135,6 +135,8 @@ export type RecordPaymentBody = {
   notes?: string;
   paidAt?: string;
   bankId?: number | null;
+  /** Retest batch 9 (RT-42): keep money above the balance as customer credit. */
+  keepExtraAsCredit?: boolean;
 };
 
 export const INVOICES_QUERY_KEY = ["/api/invoices"];
@@ -210,7 +212,7 @@ export function useRecordPayment() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ invoiceId, data }: { invoiceId: number; data: RecordPaymentBody }) =>
-      customFetch<{ success: boolean; totalPaid: number; status: string }>(
+      customFetch<{ success: boolean; totalPaid: number; status: string; appliedAmount?: number; extraCredit?: number; creditDepositId?: number | null }>(
         `/api/invoices/${invoiceId}/payments`,
         {
           method: "POST",

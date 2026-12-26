@@ -12,6 +12,7 @@ import { deliverReportSubscription } from "../lib/report-delivery.js";
 import { normalizeReportRecipients, normalizeReportSendAt, normalizeReportSendDayOfWeek, SCHEDULED_REPORT_FREQUENCIES, SCHEDULED_REPORT_KINDS } from "../lib/report-delivery-rules.js";
 import { FINANCIAL_BASIS, normalizeContainerCostBasis, profitLossBasis, roundMoney, financialDateBoundary, financialDateKey } from "../lib/financial-reporting.js";
 import { getInvoiceFinancialEffect, isInvoiceFinanciallyActive } from "../lib/invoice-status.js";
+import { DUTY_LINE_DESCRIPTION } from "../lib/invoice-vat.js";
 
 export const reportsRouter = Router();
 
@@ -1070,12 +1071,28 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
       .leftJoin(clientsTable, eq(invoicesTable.clientId, clientsTable.id))
       .where(and(...invConds));
 
+    // Retest batch 9 (RT-53, owner Q6): customs duty paid for the customer and billed back
+    // to them is not the company's income or cost. Duty lines are left out of revenue here,
+    // and the matching duty is left out of cost of sales below.
+    const isDutyLine = and(eq(invoiceItemsTable.vatExempt, true), eq(invoiceItemsTable.description, DUTY_LINE_DESCRIPTION));
+    const dutyByInvoice = new Map<number, number>();
+    if (invoiceRows.length > 0) {
+      const dutyLineRows = await db.select({ invoiceId: invoiceItemsTable.invoiceId, total: sql<string>`sum(${invoiceItemsTable.amount})` })
+        .from(invoiceItemsTable)
+        .where(and(inArray(invoiceItemsTable.invoiceId, invoiceRows.map(r => r.id)), isDutyLine))
+        .groupBy(invoiceItemsTable.invoiceId);
+      for (const r of dutyLineRows) dutyByInvoice.set(r.invoiceId, parseFloat(r.total ?? "0"));
+    }
+    let dutyBilledExcluded = 0;
+
     let totalRevenue = 0;          // ex-VAT net sales (recognised revenue)
     let totalInvoicedInclVat = 0;  // gross invoiced (for reference)
     let totalVatCollected = 0;
     const revenueByClient: Record<string, { clientId: number; clientName: string; revenue: number; invoiceCount: number }> = {};
     for (const inv of invoiceRows) {
-      const subtotal = parseFloat(inv.subtotal ?? "0");
+      const duty = dutyByInvoice.get(inv.id) ?? 0;
+      dutyBilledExcluded += duty;
+      const subtotal = parseFloat(inv.subtotal ?? "0") - duty;
       const vat = parseFloat(inv.vatAmount ?? "0");
       const total = parseFloat(inv.total ?? "0");
       totalRevenue += subtotal;
@@ -1146,6 +1163,32 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
     }
     const invoicedIds = [...containerToInvoiceDate.keys()];
 
+    // Duty billed back per container (all non-draft, non-cancelled invoices). The duty cost of
+    // a container is left out of cost of sales up to this amount; any duty never billed back
+    // stays as a real cost.
+    const dutyBilledByContainer = new Map<number, number>();
+    {
+      const rows = await db.select({ containerId: invoiceItemsTable.containerId, total: sql<string>`sum(${invoiceItemsTable.amount})` })
+        .from(invoiceItemsTable)
+        .innerJoin(invoicesTable, eq(invoiceItemsTable.invoiceId, invoicesTable.id))
+        .where(and(...allInvoiceItemConds, isDutyLine))
+        .groupBy(invoiceItemsTable.containerId);
+      for (const r of rows) if (r.containerId !== null) dutyBilledByContainer.set(r.containerId, parseFloat(r.total ?? "0"));
+    }
+    let dutyPassThroughExcluded = 0;
+    let dutyNotBilled = 0;
+    let dutyBilledNotYetPaid = 0;
+    const passThroughDuty = (id: number, dutyCost: number) => {
+      const billed = dutyBilledByContainer.get(id) ?? 0;
+      const excluded = Math.min(Math.max(dutyCost, 0), billed);
+      if (invoicedIdSet.has(id)) {
+        dutyPassThroughExcluded += excluded;
+        dutyNotBilled += Math.max(dutyCost - excluded, 0);
+        dutyBilledNotYetPaid += Math.max(billed - Math.max(dutyCost, 0), 0);
+      }
+      return excluded;
+    };
+
     // allInvoicedContainerIds: ALL containers ever on a non-draft invoice (for uninvoiced detection)
     const allInvoicedContainerIds = new Set(containerFirstInvoiceDate.keys());
 
@@ -1211,13 +1254,14 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
 
         for (const id of allCostIds) {
           const secMap = disbMap.get(id) ?? new Map<string, number>();
+          const dutyExcluded = passThroughDuty(id, dutyMap.get(id) ?? 0);
           const s = secMap.get("shipping")   ?? 0;
-          const c = (secMap.get("customs") ?? 0) + (dutyMap.get(id) ?? 0);
+          const c = (secMap.get("customs") ?? 0) + (dutyMap.get(id) ?? 0) - dutyExcluded;
           const t = secMap.get("terminal")   ?? 0;
           const d = secMap.get("delivery")   ?? 0;
           const o = secMap.get("operations") ?? 0;
           // Sum ALL section entries (including null-section → "other") so no payment is dropped
-          const total = [...secMap.values()].reduce((sum, v) => sum + v, 0) + (dutyMap.get(id) ?? 0);
+          const total = [...secMap.values()].reduce((sum, v) => sum + v, 0) + (dutyMap.get(id) ?? 0) - dutyExcluded;
           const unallocated = total - (s + c + t + d + o);
           if (invoicedIdSet.has(id)) {
             costShipping   += s;
@@ -1258,7 +1302,9 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
           if (invoicedIdSet.has(r.containerId)) costExtras += amt;
         }
         for (const id of allCostIds) {
-          const base = calcTotalCost(sMap2.get(id) ?? {}, cMap2.get(id) ?? {}, tMap2.get(id) ?? {}, dMap2.get(id) ?? {}, oMap2.get(id) ?? {});
+          const dutyExcluded = passThroughDuty(id, parseFloat(String(cMap2.get(id)?.duty ?? "0")) || 0);
+          if (invoicedIdSet.has(id)) costCustoms -= dutyExcluded;
+          const base = calcTotalCost(sMap2.get(id) ?? {}, cMap2.get(id) ?? {}, tMap2.get(id) ?? {}, dMap2.get(id) ?? {}, oMap2.get(id) ?? {}) - dutyExcluded;
           const extras = extrasByContainer.get(id) ?? 0;
           totalCostByContainer.set(id, base + extras);
           if (uninvoicedCreatedAt.has(id)) uninvoicedCogs += base + extras;
@@ -1324,7 +1370,7 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
 
     for (const inv of invoiceRows) {
       const d = inv.createdAt instanceof Date ? inv.createdAt : new Date(inv.createdAt);
-      ensureMonth(monthKey(d)).revenue += parseFloat(inv.subtotal ?? "0");
+      ensureMonth(monthKey(d)).revenue += parseFloat(inv.subtotal ?? "0") - (dutyByInvoice.get(inv.id) ?? 0);
     }
     for (const note of adjustments.creditNotes) ensureMonth(monthKey(note.createdAt)).revenue -= note.netAmount;
     for (const loss of adjustments.badDebts) ensureMonth(monthKey(loss.createdAt)).badDebts += loss.amount;
@@ -1372,6 +1418,7 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
         totalInvoicedInclVat,         // gross invoiced (informational)
         totalVatCollected,            // VAT liability (not revenue)
         invoiceCount: invoiceRows.length,
+        dutyBilledExcluded: roundMoney(dutyBilledExcluded), // duty billed back to customers, not income
         byClient: Object.values(revenueByClient).sort((a, b) => b.revenue - a.revenue),
         excludesDrafts: true,
       },
@@ -1384,6 +1431,9 @@ reportsRouter.get("/reports/pl", requireAuth, requireBranchMemberOrAbove, async 
         operations: costOperations,
         extras: costExtras,
         uninvoicedCogs,
+        dutyPassThroughExcluded: roundMoney(dutyPassThroughExcluded), // duty paid for customers and billed back, not a cost
+        dutyNotBilled: roundMoney(dutyNotBilled),                     // duty paid but never billed back: stays in Customs cost
+        dutyBilledNotYetPaid: roundMoney(dutyBilledNotYetPaid),       // duty billed to customers but not yet paid to Customs
         invoicedContainerCount: invoicedIds.length,
         uninvoicedContainerCount: uninvoicedIds.length,
       },

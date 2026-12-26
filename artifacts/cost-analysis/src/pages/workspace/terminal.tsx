@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { DutyUnpaidChip } from "@/components/workspace/duty-unpaid-chip";
 import { Link } from "wouter";
 import {
   useGetPipeline,
@@ -131,6 +132,7 @@ function FinalReleaseCard({ c, onAdvance, advancePending }: FinalReleaseCardProp
             <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
             <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
             <DaysChip days={c.daysInStage} />
+            <DutyUnpaidChip c={c} />
             {isReleased && (
               <span className="inline-flex items-center gap-1 text-[10px] font-medium border rounded-full px-2 py-0.5 text-emerald-400 bg-emerald-500/10 border-emerald-500/30">
                 <CheckCircle2 className="w-2.5 h-2.5" /> Released {fmtDisplay(c.releaseConfirmedAt)}
@@ -405,6 +407,7 @@ export default function TerminalWorkspace() {
                                 <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
                                 <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
                                 <DaysChip days={c.daysInStage} />
+                                <DutyUnpaidChip c={c} />
                               </div>
                               <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
                             </div>

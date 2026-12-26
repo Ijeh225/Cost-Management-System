@@ -1,0 +1,101 @@
+{
+ "batch": "8",
+ "recorded": "2026-12-26 21:58 WAT",
+ "running_version": "f4d3251",
+ "results": {
+  "20_post": [
+   200,
+   "{'id': 52, 'customerName': 'RT1225 Steady Importers Ltd', 'containerNumber': 'RTCU1225010', 'blNumber': 'RTBL1225A2', 'shipmentId': 35, 'equipmentId': 35, 'declaration': 'RT1225 SPARE PARTS (left idle"
+  ],
+  "20_pipeline": [
+   [
+    "registered",
+    "RTCU1225010",
+    null
+   ],
+   [
+    "transire_processing",
+    "RTCU1225010",
+    "RT1226 Transire officer"
+   ],
+   [
+    "shipping",
+    "RTCU1225010",
+    null
+   ],
+   [
+    "terminal",
+    "RTCU1225010",
+    null
+   ]
+  ],
+  "33_create": [
+   201,
+   26,
+   "owner name shown (not Unknown)"
+  ],
+  "33_cancel": [
+   200,
+   "cancelled",
+   "owner name shown (not Unknown)"
+  ],
+  "25_alerts": [
+   200,
+   []
+  ],
+  "52_reversals": [
+   200,
+   [
+    [
+     "Invoice INV-202612-004 payment reversal \u2014 RT1225 customer's cheque bounced",
+     "Payment reversal",
+     100000
+    ]
+   ]
+  ],
+  "6_banks": [
+   200,
+   [
+    [
+     "E2E-20260901 Lagos Test Bank",
+     1594
+    ],
+    [
+     "E2E-20260903 Lagos Transfer Destination",
+     0
+    ],
+    [
+     "FULLTEST-20261221 Bank One",
+     478749.5
+    ],
+    [
+     "FULLTEST-20261221 Bank Two",
+     5000.5
+    ],
+    [
+     "RT1225 Duty Account (GTBank)",
+     150000
+    ],
+    [
+     "RT1225 Operating Bank (Zenith)",
+     4999498
+    ]
+   ]
+  ],
+  "screens": {
+   "/ar": "/accounts-receivable",
+   "/credit-notes": "/accounts-receivable",
+   "schedules": "Payment Schedule Submit payment requests for MD approval, payment tracking, and rollover visibility. New Schedule Total Scheduled Today 0 Visible for today Pending Approval 2 Awaiting MD review Approved 3 Ready for payment Paid Today 0 Recorded today Overdue S",
+   "bankBalances": [
+    "Balance: \u20a642,499,997.00",
+    "Balance: \u20a61,594.00",
+    "Balance: \u20a60.00",
+    "Balance: \u20a6478,749.50",
+    "Balance: \u20a65,000.50"
+   ],
+   "save_Notifications": 0,
+   "save_Other Settings": 0,
+   "save_Workflow": 1
+  }
+ }
+}
