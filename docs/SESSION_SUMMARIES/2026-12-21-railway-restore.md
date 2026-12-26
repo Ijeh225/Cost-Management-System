@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-27 00:25 WAT - Discussion: why fixes 1-4 and not the Hold button (5)
+- **Owner asked:** why build 1 to 4 and not 1 to 5. Explained only; nothing built or changed.
+- **Reasons given:** a hold can already be shown today by leaving the job at Examination with a delay reason, so no money or work is lost without the button; a real Hold touches the working container desks and stage flow (and likely the database), so it is the riskiest of the five to a working module (owner rule 1) and adds the most testing time before launch. A judgement call, not a hard rule: building all 5 is fine if the owner wants it.
+- Next action: owner chooses 1-4 or 1-5.
+
 ## 2026-12-27 00:23 WAT - Discussion: the 5 bigger leftovers explained
 - **Owner asked:** explain the 5 bigger fixes in simple words. Explained only; nothing built or changed.
 - **Advice given (proposed, owner to decide):** RT-53 (P&L uses budgeted costs and counts customer duty as income) most important; RT-24 (My Tasks empty for desk staff) and RT-19 (no warning when duty is undone) recommended before launch; RT-42 (overpayment kept as credit in one step) good to have, a two-step workaround exists; RT-22 (real Hold button) can wait.
