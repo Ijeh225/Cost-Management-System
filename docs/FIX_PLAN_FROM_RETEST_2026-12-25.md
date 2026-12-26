@@ -182,7 +182,7 @@ we know exactly which change caused it.
 | 1 | LIVE 196661c and retested (2026-12-26 00:45 WAT) |
 | 2 | LIVE 879af84 and retested (2026-12-26 01:00 WAT) |
 | 3 | LIVE 05bf38b and retested (2026-12-26 19:18 WAT) |
-| 4 | Approved; waits for the batch before it |
+| 4 | Batch 4 built (uploads) (2026-12-26 20:39 WAT) |
 | 5 | Approved; waits for the batch before it |
 | 6 | Approved; waits for the batch before it |
 | 7 | Waiting (planned on its own) |

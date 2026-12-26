@@ -1638,6 +1638,8 @@ export interface UploadContainersResponse {
   created: number;
   duplicates: string[];
   errors: string[];
+  /** Retest batch 4: customer names in a General-mode file that match no customer in the branch. */
+  unmatchedCustomers?: string[];
 }
 
 export interface LockContainerRequest {

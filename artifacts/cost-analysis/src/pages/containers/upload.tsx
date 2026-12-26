@@ -215,7 +215,7 @@ export default function UploadPage() {
           declaration:     getVal(["declaration", "sgad"]),
           size:            getVal(["size", "containersize"]),
           vessel:          getVal(["vessel", "ship"]),
-          clearingCharges: Number(getVal(["clearingcharges", "agreedclearing"])) || 0,
+          clearingCharges: Number(String(getVal(["clearingcharges", "agreedclearing", "containerprice", "price"]) ?? "").replace(/[,\s₦]/g, "")) || 0,
           eta:             getVal(["eta", "arrivaldate", "arrival_date"]) ?? undefined,
           consignee:       getVal(["consignee", "recipient"]) ?? undefined,
         });
@@ -267,8 +267,10 @@ export default function UploadPage() {
     seenVisits.get(key)!.push(idx);
   });
 
-  const getRowStatus = (row: UploadRow): RowStatus => {
-    const fileDup = (seenVisits.get(containerVisitKey(row))?.length ?? 0) > 1;
+  // Retest batch 4 (RT-14): the first copy of a repeated row is kept; only the later copies
+  // are marked "Duplicate in file" (before, every copy was dropped).
+  const getRowStatus = (row: UploadRow, idx: number): RowStatus => {
+    const fileDup = (seenVisits.get(containerVisitKey(row))?.[0] ?? idx) !== idx;
     if (fileDup) return "file-dup";
     if (!checkResult) return "new";
     if (checkResult.existingVisits?.some(visit =>
@@ -276,7 +278,7 @@ export default function UploadPage() {
     return "new";
   };
 
-  const rowStatuses: RowStatus[] = parsedData.map(row => getRowStatus(row));
+  const rowStatuses: RowStatus[] = parsedData.map((row, idx) => getRowStatus(row, idx));
   const conflictIndices = rowStatuses
     .map((s, i) => (s !== "new" ? i : -1))
     .filter(i => i !== -1);
@@ -308,8 +310,13 @@ export default function UploadPage() {
           title: "Upload Complete",
           description: `Created ${res.created} record${res.created !== 1 ? "s" : ""}.${res.duplicates.length > 0 ? ` Skipped ${res.duplicates.length} duplicate${res.duplicates.length !== 1 ? "s" : ""}.` : ""}`,
         });
-        if (res.errors && res.errors.length > 0) {
-          setErrors(res.errors);
+        // Retest batch 4 (RT-15): tell the user which customer names matched no customer.
+        const unmatched = res.unmatchedCustomers ?? [];
+        const notes = unmatched.length > 0
+          ? [`Not linked to a customer (no customer with this name in the branch): ${unmatched.join(", ")}. Add the customer, then link these containers.`]
+          : [];
+        if ((res.errors && res.errors.length > 0) || notes.length > 0) {
+          setErrors([...(res.errors ?? []), ...notes]);
         } else {
           setTimeout(() => setLocation("/containers"), 1500);
         }

@@ -413,7 +413,7 @@ clientsRouter.post("/clients/bulk", requireAuth, async (req: AuthRequest, res) =
   try {
     const targetBranchId = resolveCreateBranch(req, res, req.body.branchId);
     if (targetBranchId === null) return;
-    const { rows } = req.body as { rows: Array<{ name: string; contactName?: string; contactEmail?: string; contactPhone?: string; address?: string; notes?: string }> };
+    const { rows } = req.body as { rows: Array<{ name: string; contactName?: string; contactEmail?: string; contactPhone?: string; address?: string; notes?: string; agreedClearingRate?: string | number | null }> };
     if (!Array.isArray(rows)) return res.status(400).json({ error: "rows must be an array" });
     let created = 0;
     const duplicates: string[] = [];
@@ -425,6 +425,13 @@ clientsRouter.post("/clients/bulk", requireAuth, async (req: AuthRequest, res) =
       const key = normalClientName(row.name);
       if (seenInFile.has(key) || await clientNameTaken(targetBranchId, row.name)) { duplicates.push(row.name.trim()); seenInFile.add(key); continue; }
       seenInFile.add(key);
+      // Retest batch 4 (RT-11): optional agreed clearing rate from the template.
+      let rate: string | null = null;
+      if (row.agreedClearingRate != null && String(row.agreedClearingRate).trim() !== "") {
+        const parsed = parseFloat(String(row.agreedClearingRate).replace(/[,\s₦]/g, ""));
+        if (isNaN(parsed) || parsed < 0) { errors.push(`"${row.name.trim()}": agreed clearing rate must be a number of 0 or more`); continue; }
+        rate = String(parsed);
+      }
       try {
         await db.insert(clientsTable).values({
           name: row.name.trim(),
@@ -433,6 +440,7 @@ clientsRouter.post("/clients/bulk", requireAuth, async (req: AuthRequest, res) =
           contactPhone: row.contactPhone ?? "",
           address: row.address ?? "",
           notes: row.notes ?? "",
+          agreedClearingRate: rate,
           branchId: targetBranchId,
         });
         created++;

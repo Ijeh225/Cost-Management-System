@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 19:18 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:39 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 3 live and retested: all 10 steps pass. Next: Start Batch 4 (container uploads).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 4 built (uploads). Next: Put Batch 4 live and retest steps 45, 51, 53, 54.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 20:39 WAT - Batch 4 built (uploads)
+- Built and tested, not live yet. Container upload: price follows the hand-form rule. A price in the file is used when the uploader may set prices; otherwise the customer's agreed clearing rate (RT-16). General mode links each row to the branch customer whose name matches, ignoring capitals and spaces; unmatched names come back and are shown on the page (RT-15). Customer-Linked mode also fills the customer name. The preview keeps the first copy of a repeated row and marks only later copies 'Duplicate in file' (RT-14). The customer template and upload carry an AGREED CLEARING RATE column; a rate that is not a number is listed as an error (RT-11). New batch4-uploads.integration.test.ts (3 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 195 passed; typecheck and build pass.
+- Next action: Put Batch 4 live and retest steps 45, 51, 53, 54.
 
 ## 2026-12-26 19:18 WAT - Batch 3 live and retested: all 10 steps pass
 - PR 20 merged (05bf38b); Railway deploy SUCCESS. The Branch Admin menu now shows Upload Data once, and the upload page opens. Test users 26, 27, 34 and 35 were switched off again (all four answered isActive false). Batch 3 is complete: all 10 retest steps PASS live. Evidence: `docs/evidence/2026-12-26-batch3-live-retest.json`.
