@@ -362,6 +362,12 @@ function BankCard({
                   {bank.bankCode && <p className="text-xs text-muted-foreground">Code: {bank.bankCode}</p>}
                   {!bank.accountNumber && !bank.bankCode && <p className="text-xs text-muted-foreground italic">No account details</p>}
                 </div>
+                {/* Retest batch 8 (RT-6): show the balance on each bank card. */}
+                {typeof (bank as { currentBalance?: number }).currentBalance === "number" && (
+                  <p className={`text-sm font-semibold mt-1 ${((bank as { currentBalance?: number }).currentBalance ?? 0) < 0 ? "text-destructive" : "text-foreground"}`} data-testid="bank-balance">
+                    Balance: ₦{((bank as { currentBalance?: number }).currentBalance ?? 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">

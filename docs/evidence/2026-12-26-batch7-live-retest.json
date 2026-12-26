@@ -1,0 +1,53 @@
+{
+ "batch": "7",
+ "recorded": "2026-12-26 21:47 WAT",
+ "running_version": "905037f",
+ "results": {
+  "screen_run": {
+   "A": {
+    "list": "Waiting for the Books (18) Show All To Prepare (18) To Check and Post (0) Refresh Step 1: one accountant presses Prepare, chooses the ledger lines and saves. Step 2: a different accountant presses Check and Post, checks the lines and posts, or returns it with a reason. Nothing here receives or pays money again. 25 older item(s) dated before the book start (2026-10-14) are not listed: the opening balances already cover them. Date Item Details Amount Status 2026-10-14 Overhead bill #13 INV-202610-003 200.00 Not in the books yet Prepare 2026-10-15 Overhead bill #14 INV-202610-008 1.00 Not in the books yet Prepare 2026-12-22 Credit note #7 CN-202612-001 20,000.00 Not in the books yet Prepare 2026-12-22 Invoice #25 INV-202612-002 150,000.00 Not in the books yet Prepare 2026-12-22 Invoice write-off #27 written_off 130,000.00 Not in the books yet Prepare 2026-12-22 Overhead bill #16 INV-202612-002 130,000.00 Not in the books yet Prepare 2026-12-24 Bank transfer #6 S5-LIVE-TR-1 1.00 Not in the books yet Prepare 2026-12-25 Container cost payment #9 RTCU1225001 delivery (RT1225-CP-003) 45,000.00 Not in the books yet Prepare 2026-12-25 Container cost payment #10 RTCU1225003 delivery (RT1225-CP-003) 35,000.00 Not in the books yet Prepare 2026-12-25 Container cost payment #11 RTCU1225007 delivery (RT1225-CP-003) 30,000.00 Not in the books yet Prepare 2026-12-25 Container cost payment #13 RTCU1225001 operations (RT1225-CP-005) 15,000.00 Not in the books yet Prepare 2026-12-25 Credit note #8 CN-202612-002 10,750.00 Not in the books yet Prepare 2026-12-25 Invoice #31 INV-202612-007 769,500",
+    "prepare_cp15": {
+     "preview": "Preview only | 2026-12-26 | Cash movement -1.00 5020 Test Shipping expense: Debit 1.00 | Credit 0.00 1010 TEST ONLY Bank accounts (one subaccount per bank): Debit 0.00 | Credit 1.00 Retained tax and source evidence",
+     "dialog": "Source Journal #122 Inspect retained figures and evidence before an independent decision. Posted history cannot be edited. draft | 2026-12-26 | Reviewed container_payment #15 5020 Test Shipping expense: Debit 1.00 | Credit 0.00 1010 TEST ONLY Bank accounts (one subaccount per bank): Debit 0.00 | Cre"
+    },
+    "prepare_trf6": "Transaction Review #55 Immutable source snapshot, balanced entry and independent decision history. Returning a review does not reverse money. submitted | Preparer #35 | Reviewer not yet assigned 2026-12-24 | source:bank_transfer:6:v1 | Source cash movement 0.00 Ledger head Debit Credit 1010 TEST ONLY Bank accounts (one subaccount per bank) 1.00 0.00 1011 STEP12 TEST ONLY second own bank 0.00 1.00 Retained source evidence Decision: not yet decided 2026-12-26 20:45:47.89212+00: source review prepa",
+    "list_after_prepare": "Waiting for the Books (18) Show All To Prepare (16) To Check and Post (0) Refresh Step 1: one accountant presses Prepare, chooses the ledger lines and saves. Step 2: a different accountant presses Check and Post, checks the lines and posts, or returns it with a reason. Nothing here receives or pays money again. 25 older item(s) dated before the book start (2026-10-14) are not listed: the opening balances already cover them. Date Item Details Amount Status 2026-10-14 Overhead bill #13 INV-202610-003 200.00 Not in the books yet Prepare 2026-10-15 Overhead bill #14 INV-202610-008 1.00 Not in the books yet Prepare 2026-12-22 Credit note #7 CN-202612-001 20,000.00 Not in the books yet Prepare 2026-12-22 Invoice #25 INV-202612-002 150,000.00 Not in the books yet Prepare 2026-12-22 Invoice write-off #27 written_off 130,000.00 Not in the books yet Prepare 2026-12-22 Overhead bill #16 INV-202612-"
+   },
+   "B": {
+    "to_check": "Waiting for the Books (18) Show All To Prepare (16) To Check and Post (2) Refresh Step 1: one accountant presses Prepare, chooses the ledger lines and saves. Step 2: a different accountant presses Check and Post, checks the lines and posts, or returns it with a reason. Nothing here receives or pays money again. 25 older item(s) dated before the book start (2026-10-14) are not listed: the opening balances already cover them. Date Item Details Amount Status 2026-12-24 Bank transfer #6 S5-LIVE-TR-1 1.00 Sent; waiting for a second accountant to check and post Check and Post 2026-12-26 Container cost payment #15 RTCU1225007 shipping (RT1226-B5-OVERBUDGET-CHECK) 1.00 Prepared; waiting for a second accountant to check and post Check and Post",
+    "post_cp15": {
+     "before": "Source Journal #122 Inspect retained figures and evidence before an independent decision. Posted history cannot be edited. draft | 2026-12-26 | Reviewed container_payment #15 5020 Test Shipping expense: Debit 1.00 | Credit 0.00 1010 TEST ONLY Bank accounts (one subaccount per bank): Debit 0.00 | Cre",
+     "after": "Source Journal #122 Inspect retained figures and evidence before an independent decision. Posted history cannot be edited. posted | 2026-12-26 | Reviewed container_payment #15 5020 Test Shipping expen"
+    },
+    "post_trf6": "Transaction Review #55 Immutable source snapshot, balanced entry and independent decision history. Returning a review does not reverse money. posted | Preparer #35 | Reviewer 36 | Native journal #123 2026-12-24 | source:bank_transfer:6:v1 | Source cash movement 0.00 Ledger head Debit Credit 1010 TEST ONLY Bank accounts (one subaccount per bank) 1.00 0.00 1011 STEP12 TEST ONLY second own bank 0.00 ",
+    "list_after_post": "Waiting for the Books (16) Show All To Prepare (16) To Check and Post (0) Refresh Step 1: one accountant presses Prepare, chooses the ledger lines and saves. Step 2: a different accountant presses Check and Post, checks the lines and posts, or returns it with a reason. Nothing here receives or pays money again. 25 older item(s) dated before the book start (2026-10-14) are not listed: the opening balances already cover them. Date Item Details Amount Status 2026-10-14 Overhead bill #13 INV-202610-003 200.00 Not in the books yet Prepare 2026-10-15 Overhead bill #14 INV-202610-008 1.00 Not in the books yet Prepare 2026-12-22 Credit note #7 CN-202612-001 20,000.00 Not in the books yet Prepare 2026-12-22 Invoice #25 INV-202612-002 150,000.00 Not in the books yet Prepare 2026-12-22 Invoice write-off #27 written_off 130,000.00 Not in the books yet Prepare 2026-12-22 Overhead bill #16 INV-202612-"
+   }
+  },
+  "trial_balance": [
+   200,
+   {
+    "totals": {
+     "openingDebit": "0.00",
+     "openingCredit": "0.00",
+     "debit": "44580602.84",
+     "credit": "44580602.84",
+     "closingDebit": "18448905.00",
+     "closingCredit": "18448905.00",
+     "openingDifference": "0.00",
+     "movementDifference": "0.00",
+     "closingDifference": "0.00"
+    },
+    "balanced": true
+   }
+  ],
+  "screens": [
+   "docs/evidence/B7_list_before.png",
+   "docs/evidence/B7_to_check.png",
+   "docs/evidence/B7_list_after.png"
+  ],
+  "users_switched_off": [
+   35,
+   36
+  ]
+ }
+}

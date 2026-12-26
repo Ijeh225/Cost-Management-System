@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:41 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:53 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `602b13a` (Batch 6, 2026-12-26).
+- Running version: `905037f` (Batch 7, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 7 follow-up: hide items dated before the book start. Next: Put the follow-up live, then rerun Part M on screen.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 8 programmed and tested: small notes. Next: Put Batch 8 live and check each fix on the live site.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 21:53 WAT - Batch 8 programmed and tested: small notes
+- Done (safe, small): RT-45 old links /ar and /credit-notes now open Accounts Receivable instead of a 404. RT-32 Payment Schedules opens the first tab that has schedules (Overdue, Today, Tomorrow, Upcoming, Completed) instead of an empty Today tab. RT-33 answers after approve/pay/cancel etc. now carry the requester's real name instead of 'Unknown'. RT-6 each bank card on the Banks page shows its balance (red if below zero). RT-3 Notifications and Other Settings tabs no longer show a Save button (only tabs that can save do). RT-25 'Negative profit' alerts (notifications and intelligence) leave out customs duty, which is billed back to the customer (owner Q1/Q6). RT-52 a reversed customer payment in the cash flow is labelled 'Payment reversal' instead of 'transfer'. RT-20 checked live, no code change: saving 'RT1226 Transire officer' as stage owner on RTCU1225010 answered 200 and the Transire desk list shows it (other desks unchanged); the first retest script simply did not catch the call. Left for the owner to decide (bigger or by design): RT-19 duty-reversal warning on desks, RT-22 a real Hold button, RT-24 My Tasks for desk staff, RT-42 overpayment kept as customer credit in one go, RT-53 P&L basis redesign, RT-21 (by design), RT-1 (book had no lines at the start). Unit 519 passed; integration 206 passed; typecheck and build pass. Not live yet.
+- Next action: Put Batch 8 live and check each fix on the live site.
+
+## 2026-12-26 21:47 WAT - Batch 7 live and retested on screen: Post to the Books works with two accountants
+- PR 24 (2585159) and follow-up PR 25 (905037f) merged; Railway deploy SUCCESS. Part M rerun on screen with the new 'Post to the Books' page (Lagos, TEST book): the Accounts Officer saw 'Waiting for the Books (18)' (25 older items before the book start hidden with a note). Accountant 1 pressed Prepare on Container cost payment #15 (N1 shipping), chose version #3, Exempt, 1.00 and bank line 1010: preview showed 5020 Shipping Dr 1.00 / 1010 Cr 1.00; prepared journal #122. Accountant 1 pressed Prepare on Bank transfer #6 (N1, banks 4 and 3 mapped to 1011 and 1010), previewed, saved and submitted it (review #55). The list then showed both items as waiting for a second accountant. The Senior Accountant pressed 'To Check and Post' (2 items), checked and posted journal #122 and review #55 (journal #123). List went from 18 to 16 waiting. Trial balance (Lagos, 2026-10-14 to 2026-12-31) still balanced: Dr = Cr 44,580,602.84. Limits: this is a sample of Part M (one item from each review family), not all 17 Part M steps; invoices 25 and 31 (adjusted before posting, the old RT-48 cases) and the four 25-Dec delivery/operations payments stay on the list because they can never be posted; the old receipt 44 depends on invoice 31. Screens: docs/evidence/B7_*.png. Test accountants switched off again. Evidence: `docs/evidence/2026-12-26-batch7-live-retest.json`.
+- Next action: Batch 8: the small notes (owner said to do them tonight; only safe ones).
 
 ## 2026-12-26 21:41 WAT - Batch 7 follow-up: hide items dated before the book start
 - On the live Post to the Books list, 22 old test items dated before the book start (2026-10-14) appeared as waiting, though they can never be posted (opening balances cover them). The page now hides them and shows a one-line note with their count. Frontend only; typecheck and build pass.

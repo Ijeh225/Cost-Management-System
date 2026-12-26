@@ -1644,7 +1644,8 @@ reportsRouter.get("/reports/cashflow", requireAuth, requireBranchMemberOrAbove, 
         description: isReversal
           ? `Invoice ${r.invoiceNumber ?? ""} payment reversal${r.reversalReason ? ` — ${r.reversalReason}` : ""}`
           : `Invoice ${r.invoiceNumber ?? ""} payment${r.clientName ? ` — ${r.clientName}` : ""}`,
-        category: r.paymentMethod ?? null,
+        // Retest batch 8 (RT-52): a reversed customer payment is money sent back, not a "transfer".
+        category: isReversal ? "Payment reversal" : r.paymentMethod ?? null,
         bankId: r.bankId,
         bankName: r.bankName,
         reference: r.reference ?? null,

@@ -38,8 +38,11 @@ intelligenceRouter.get("/intelligence/alerts", requireAuth, requireBranchMemberO
       const s = sMap[c.id] ?? {}; const cu = cMap[c.id] ?? {}; const t = tMap[c.id] ?? {};
       const d = dMap[c.id] ?? {}; const o = oMap[c.id] ?? {};
       const totalCost = calcTotalCost(s, cu, t, d, o);
+      // Retest batch 8 (RT-25, owner Q1/Q6): customs duty is billed back to the customer as a
+      // no-VAT line, so profit alerts leave it out instead of counting it as a loss.
+      const reimbursableDuty = parseFloat(String((cu as Record<string, unknown>).duty ?? "0")) || 0;
       const revenue = parseFloat(c.clearingCharges as string ?? "0");
-      const grossProfit = revenue - totalCost;
+      const grossProfit = revenue - (totalCost - reimbursableDuty);
       const margin = revenue > 0 ? grossProfit / revenue : 0;
       const terminalCost = sumTerminal(t);
       const deliveryCost = sumDelivery(d);
