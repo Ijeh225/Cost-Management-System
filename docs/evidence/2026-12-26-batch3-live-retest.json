@@ -1,0 +1,49 @@
+{
+ "batch": "3",
+ "recorded": "2026-12-26 19:15 WAT",
+ "running_version": "-",
+ "results": {
+  "s103_badmin_shipping": [
+   400,
+   "Label is required"
+  ],
+  "s103_badmin_terminal": [
+   400,
+   "Label is required"
+  ],
+  "s108_accounts_pay": [
+   400,
+   "{'error': 'Each item must have a positive amount'}"
+  ],
+  "s108_accounts_GET /container-expense-payments/recent": 200,
+  "s108_accounts_GET /containers/52/expense-payments/by-section": 200,
+  "s108_accounts_GET /containers/52/reconciliation": 200,
+  "s108_delivery_pay": [
+   403,
+   "{'error': 'You do not have permission to access this resource.'}"
+  ],
+  "q4_accounts_deposit": [
+   400,
+   "{'error': 'Amount must be positive with at most two decimal places'}"
+  ],
+  "s173_delivery_analytics": [
+   200,
+   null,
+   true,
+   [
+    true
+   ],
+   12
+  ],
+  "s173_owner_analytics": [
+   200,
+   true
+  ],
+  "s133_accounts_reverse": [
+   38,
+   403,
+   "{'error': 'Admin access required'}"
+  ],
+  "s133_no_change_paid": 510000
+ }
+}

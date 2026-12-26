@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-26 19:08 WAT: [Batch 3 built (who can do what)](2026-12-21-railway-restore.md). Next: Put Batch 3 live and retest steps 46, 47, 68, 103, 108, 123, 130, 133, 136, 173.
+- Latest 2026-12-26 19:15 WAT: [Batch 3 live (a990c09): all 10 steps pass; double menu link fixed](2026-12-21-railway-restore.md). Next: Put the menu fix live, check it, switch the four test users off again, then start Batch 4 
+- 2026-12-26 19:08 WAT: [Batch 3 built (who can do what)](2026-12-21-railway-restore.md). Next: Put Batch 3 live and retest steps 46, 47, 68, 103, 108, 123, 130, 133, 136, 173.
 - 2026-12-26 01:00 WAT: [Batch 2 live and retested: all 8 steps pass](2026-12-21-railway-restore.md). Next: Start Batch 3 (who can do what: owner Q4, hide money on the deliveries screen, Create Invo
 - 2026-12-26 00:57 WAT: [Batch 2 live (e363382): 6 of 8 pass; customer-name check fixed](2026-12-21-railway-restore.md). Next: Put the customer-name fix live and retest steps 38 and 44.
 - 2026-12-26 00:51 WAT: [Batch 2 built (repeats refused, clear messages)](2026-12-21-railway-restore.md). Next: Put Batch 2 live and retest steps 2/6, 14, 38, 44, 76, 110, 121, 134 live.

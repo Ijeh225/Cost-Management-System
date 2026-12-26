@@ -70,7 +70,8 @@ export function AppSidebar() {
   }, activeBranchId);
   const unreadCount: number = notifData?.unreadCount ?? 0;
 
-  const staffCanUpload = !isAdmin && !isDepartmentUser && (user?.canUpload ?? false);
+  // Retest batch 3 (RT-13): managers get Upload Data in the Administration list, so it is not shown twice.
+  const staffCanUpload = !isAdminOrAbove && !isDepartmentUser && (user?.canUpload ?? false);
 
   // Duty Payments is available to administrative users and the Accounts workspace.
   // Users without either access profile capability do not see this navigation item.
