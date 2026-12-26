@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-27 00:21 WAT - Discussion: what to do next
+- **Owner asked:** what comes next: is it cleaning up the test data?
+- **Advice given (no work done, nothing changed):** not yet. Test data is still needed to test any bigger fix the owner chooses; deleting it now would mean making it again. Clean-up should be the last step before real data goes in.
+- Next action: Recommended order (proposed, owner to confirm): 1) owner decides which of the 5 bigger leftovers (RT-19 duty-reversal warning, RT-22 Hold button, RT-24 My Tasks, RT-42 overpayment as credit, RT-53 P&L basis) are needed before launch; 2) build those; 3) owner gathers real launch data (banks, staff, customers, book start date and opening balances, VAT setup); 4) only then clean up test data, as the step just before entering real data; 5) final check and launch. Email, WhatsApp and AI stay on hold.
+
 ## 2026-12-26 21:58 WAT - Batch 8 live and retested: all small notes pass
 - PR 26 merged (f4d3251); Railway deploy SUCCESS; health ok. Live checks (Owner, Lagos): RT-45 /ar and /credit-notes open /accounts-receivable. RT-32 Payment Schedules opened straight on 'Overdue Schedules (3)' with the list showing (Today has 0). RT-33 a N1 test schedule (#26, created and cancelled straight away by me) answered with the requester's real name on create and on cancel, not 'Unknown'. RT-6 bank cards show 'Balance: N...' (5 cards checked). RT-3 Notifications and Other Settings show no Save button; Workflow still has one. RT-25 'Negative profit' alerts: none now (before: four RT1225 containers flagged only because duty was counted as a loss). RT-52 cash flow lists the bounced-cheque reversal (100,000) under 'Payment reversal'. RT-20 stage owner save confirmed earlier (200, shown on the Transire desk). Screens: docs/evidence/B8_schedules.png, B8_banks.png. Still for the owner to decide: RT-19, RT-21, RT-22, RT-24, RT-42, RT-53, RT-1.
 - Next action: Owner: decide on the bigger leftovers and say yes/no to the test-data tidy-up (morning).

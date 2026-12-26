@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:58 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 00:21 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,7 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 8 live and retested: all small notes pass. Next: Owner: decide on the bigger leftovers and say yes/no to the test-data tidy-up (morning).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 8 live and retested: all small notes pass. Next: Recommended order (proposed, owner to confirm): 1) owner decides which of the 5 bigger leftovers (RT-19 duty-reversal warning, RT-22 Hold button, RT-24 My Tasks, RT-42 overpayment as credit, RT-53 P&L basis) are needed before launch; 2) build those; 3) owner gathers real launch data (banks, staff, customers, book start date and opening balances, VAT setup); 4) only then clean up test data, as the step just before entering real data; 5) final check and launch. Email, WhatsApp and AI stay on hold.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
 
