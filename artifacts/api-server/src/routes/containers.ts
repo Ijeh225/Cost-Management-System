@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { BUILT_IN_COST_SECTIONS, getSectionChargedTotals } from "../lib/section-charges.js";
 import { db, containersTable, usersTable, clientsTable, shippingChargesTable, customsChargesTable, terminalChargesTable, deliveryChargesTable, operationsChargesTable, auditLogTable, sectionApprovalsTable, containerTasksTable, containerTimelineTable, containerDocumentsTable, customFieldValuesTable, invoicesTable, invoicePaymentsTable, containerExtraChargesTable, userClientAssignmentsTable, workflowNotificationsTable, containerStageNotesTable, settingsTable, expensePaymentsTable } from "@workspace/db";
 import { eq, ilike, or, sql, desc, and, inArray, ne, isNotNull } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, AuthRequest, getBranchScope, resolveCreateBranch, userCanAccessBranch } from "../lib/auth.js";
@@ -1344,6 +1345,10 @@ router.patch("/containers/:id/status", requireAuth, async (req: AuthRequest, res
       userId: req.user!.id,
       action: "status_advanced",
       section: "basic_info",
+      // Retest batch 5 (RT-23): keep the stage names so the Timeline can say what moved.
+      fieldChanged: "status",
+      oldValue: existing.status,
+      newValue: nextStatus,
     });
     // Notify: stage completed — replace any previous stage_complete for this container
     try {
@@ -2530,6 +2535,14 @@ router.post("/containers/:id/sections/:section/submit", requireAuth, async (req:
     if (approval.status === "submitted") {
       return res.status(400).json({ error: "Section already submitted" });
     }
+    // Retest batch 5 (RT-27): an empty cost section cannot be sent for approval, because
+    // approving it locks the section before the real costs are entered.
+    if ((BUILT_IN_COST_SECTIONS as readonly string[]).includes(section)) {
+      const totals = await getSectionChargedTotals(id);
+      if (!((totals[section] ?? 0) > 0)) {
+        return res.status(400).json({ error: "Enter at least one amount in this section before submitting it for approval." });
+      }
+    }
     const [updated] = await db.update(sectionApprovalsTable)
       .set({ status: "submitted", submittedById: user.id, submittedAt: new Date(), reviewedById: null, reviewedAt: null, rejectionReason: null, updatedAt: new Date() })
       .where(eq(sectionApprovalsTable.id, approval.id))
@@ -2673,6 +2686,12 @@ router.post("/containers/:id/sections/:section/unlock", requireBranchAdminOrAbov
     const user = req.user!;
     const [container] = await db.select().from(containersTable).where(eq(containersTable.id, id));
     if (!container || !userCanAccessBranch(req, container.branchId)) { res.status(404).json({ error: "Container not found" }); return; }
+    // Owner answer Q5 (RT-28): costs that were approved can only be unlocked by the Owner.
+    const [approvalRow] = await db.select({ status: sectionApprovalsTable.status }).from(sectionApprovalsTable)
+      .where(and(eq(sectionApprovalsTable.containerId, id), eq(sectionApprovalsTable.section, section)));
+    if (approvalRow?.status === "approved" && !hasAuthority(user.accessProfile, "super_admin")) {
+      return res.status(403).json({ error: "Only the Owner can unlock costs that were already approved." });
+    }
     let lockedSections: string[] = [];
     try { lockedSections = JSON.parse(container.lockedSections ?? "[]"); } catch {}
     lockedSections = lockedSections.filter(s => s !== section);

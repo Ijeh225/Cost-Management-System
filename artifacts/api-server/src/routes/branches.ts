@@ -199,6 +199,15 @@ async function applyBranchUpdate(id: number, body: BranchPayload, res: Response)
   // data-integrity hole of mode='own' with empty number.
   const [current] = await db.select().from(branchesTable).where(eq(branchesTable.id, id));
   if (!current) { res.status(404).json({ error: "Branch not found" }); return; }
+  // Retest batch 5 (RT-57): the edit used to answer OK while ignoring "switch off". Switching
+  // a branch off or on has its own action (with the default-branch protection), so say so.
+  const wantedActive = (body as { isActive?: unknown }).isActive;
+  if (typeof wantedActive === "boolean" && wantedActive !== current.isActive) {
+    res.status(400).json({ error: wantedActive
+      ? "To switch this branch back on, use the Reactivate action."
+      : "To switch this branch off, use the Deactivate action." });
+    return;
+  }
   const updates: Partial<typeof branchesTable.$inferInsert> & { updatedAt: Date } = {
     updatedAt: new Date(),
   };

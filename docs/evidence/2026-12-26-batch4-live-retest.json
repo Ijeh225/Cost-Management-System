@@ -1,0 +1,88 @@
+{
+ "batch": "4",
+ "recorded": "2026-12-26 20:43 WAT",
+ "running_version": "3df8881",
+ "results": {
+  "s51_54_linked_result": [
+   200,
+   {
+    "created": 2,
+    "duplicates": [
+     "RTBF1226001"
+    ],
+    "errors": [],
+    "unmatchedCustomers": []
+   }
+  ],
+  "s53_general_result": [
+   200,
+   {
+    "created": 2,
+    "duplicates": [],
+    "errors": [],
+    "unmatchedCustomers": [
+     "RT1226 Nobody Ltd"
+    ]
+   }
+  ],
+  "created": [
+   [
+    63,
+    "RTBF1226004",
+    null,
+    "RT1226 Nobody Ltd",
+    0
+   ],
+   [
+    62,
+    "RTBF1226003",
+    16,
+    "RT1225 Over Payer Pharma Ltd",
+    300000
+   ],
+   [
+    60,
+    "RTBF1226002",
+    17,
+    "RT1225 Bad Payer Traders",
+    275000
+   ],
+   [
+    59,
+    "RTBF1226001",
+    17,
+    "RT1225 Bad Payer Traders",
+    250000
+   ]
+  ],
+  "screens": {
+   "clientHelp": null,
+   "previewRows": [
+    "1 RT1225 Bad Payer Traders RTPV1226001 RT1226-PV-1 \u2014 \u2014 \u2014 New",
+    "2 RT1225 Bad Payer Traders RTPV1226002 RT1226-PV-2 \u2014 \u2014 \u2014 New",
+    "3 RT1225 Bad Payer Traders RTPV1226001 RT1226-PV-1 \u2014 \u2014 \u2014 Duplicate in file"
+   ],
+   "previewSummary": "2 new \u00b7 1 duplicate detected"
+  },
+  "cleanup_delete": [
+   [
+    63,
+    62,
+    60,
+    59
+   ],
+   200,
+   "{'deleted': 4}"
+  ],
+  "cleanup_left": [],
+  "template_columns": [
+   "CLIENT NAME",
+   "CONTACT PERSON",
+   "EMAIL",
+   "PHONE",
+   "ADDRESS",
+   "NOTES",
+   "AGREED CLEARING RATE"
+  ]
+ }
+}

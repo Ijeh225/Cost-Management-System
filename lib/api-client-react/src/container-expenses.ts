@@ -154,6 +154,8 @@ export type BatchCreatedExpensePayment = {
 export type BatchContainerExpensePaymentResponse = {
   ok: boolean;
   count: number;
+  /** Retest batch 5: over-budget notes; the payment was still recorded. */
+  warnings?: string[];
   payments: BatchCreatedExpensePayment[];
 };
 

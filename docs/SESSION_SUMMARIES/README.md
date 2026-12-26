@@ -1,6 +1,8 @@
 # Session Summaries
 
-- Latest 2026-12-26 20:39 WAT: [Batch 4 built (uploads)](2026-12-21-railway-restore.md). Next: Put Batch 4 live and retest steps 45, 51, 53, 54.
+- Latest 2026-12-26 20:59 WAT: [Batch 5 built (sections, timeline, small fixes)](2026-12-21-railway-restore.md). Next: Put Batch 5 live and retest steps 90, 104, 107, 112, 179.
+- 2026-12-26 20:43 WAT: [Batch 4 live and retested: all 4 steps pass](2026-12-21-railway-restore.md). Next: Start Batch 5 (cost sections, timeline and small server fixes; owner Q5).
+- 2026-12-26 20:39 WAT: [Batch 4 built (uploads)](2026-12-21-railway-restore.md). Next: Put Batch 4 live and retest steps 45, 51, 53, 54.
 - 2026-12-26 19:18 WAT: [Batch 3 live and retested: all 10 steps pass](2026-12-21-railway-restore.md). Next: Start Batch 4 (container uploads).
 - 2026-12-26 19:15 WAT: [Batch 3 live (a990c09): all 10 steps pass; double menu link fixed](2026-12-21-railway-restore.md). Next: Put the menu fix live, check it, switch the four test users off again, then start Batch 4 
 - 2026-12-26 19:08 WAT: [Batch 3 built (who can do what)](2026-12-21-railway-restore.md). Next: Put Batch 3 live and retest steps 46, 47, 68, 103, 108, 123, 130, 133, 136, 173.
