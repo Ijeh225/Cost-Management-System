@@ -1,0 +1,339 @@
+{
+ "batch": "6",
+ "recorded": "2026-12-26 21:29 WAT",
+ "running_version": "602b13a",
+ "results": {
+  "145": {
+   "1012": [
+    201,
+    {
+     "id": 29
+    }
+   ],
+   "1013": [
+    201,
+    {
+     "id": 30
+    }
+   ],
+   "1014": [
+    201,
+    {
+     "id": 31
+    }
+   ],
+   "5040": [
+    201,
+    {
+     "id": 32
+    }
+   ],
+   "5050": [
+    201,
+    {
+     "id": 33
+    }
+   ],
+   "dup_1010": [
+    409,
+    "{'error': 'Code 1010 is already used in this book. Choose another code.', 'code': 'DUPLICATE_ACCOUNT_CODE'}"
+   ],
+   "acc2_no_configure_in_abuja": [
+    403,
+    "{'error': 'User is outside this accounting branch', 'code': 'FORBIDDEN'}"
+   ]
+  },
+  "152": {
+   "old_version_cp9": [
+    400,
+    "{'error': 'This delivery cost needs a Delivery expense head. Approve a new VAT and cost setup version that names it, then try again.', 'code': 'SOURCE_REVIEW_REQUIRED'}"
+   ],
+   "prepare_version": [
+    200,
+    "{'id': 2}"
+   ],
+   "self_approve": [
+    400,
+    "{'error': 'Independent reviewer or original preparer cancellation required', 'code': 'SELF_APPROVAL'}"
+   ],
+   "approve_by_acc2": [
+    400,
+    "{'error': 'Choose a future effective date; posted historical tax/expense classifications cannot be silently overwritten', 'code': 'HISTORY_REVIEW_REQU"
+   ],
+   "cp9": {
+    "preview": 400,
+    "err": "{'error': 'Approved configuration required in this exact book and branch', 'code': 'TAX_CONFIGURATION_REQUIRED'}"
+   },
+   "cp10": {
+    "preview": 400,
+    "err": "{'error': 'Approved configuration required in this exact book and branch', 'code': 'TAX_CONFIGURATION_REQUIRED'}"
+   },
+   "cp11": {
+    "preview": 400,
+    "err": "{'error': 'Approved configuration required in this exact book and branch', 'code': 'TAX_CONFIGURATION_REQUIRED'}"
+   },
+   "cp13": {
+    "preview": 400,
+    "err": "{'error': 'Approved configuration required in this exact book and branch', 'code': 'TAX_CONFIGURATION_REQUIRED'}"
+   },
+   "version_id": 2
+  },
+  "152b": {
+   "cancel_v2": [
+    200,
+    "{'id': 2}"
+   ],
+   "prepare_v3": [
+    200,
+    "{'id': 3}"
+   ],
+   "approve_v3_by_acc2": [
+    200,
+    "{'id': 3}"
+   ],
+   "version_id": 3,
+   "cp9": {
+    "preview": 400,
+    "err": "{'error': 'Invalid transaction review request', 'code': 'INVALID_REQUEST'}"
+   },
+   "cp10": {
+    "preview": 400,
+    "err": "{'error': 'Invalid transaction review request', 'code': 'INVALID_REQUEST'}"
+   },
+   "cp11": {
+    "preview": 400,
+    "err": "{'error': 'Invalid transaction review request', 'code': 'INVALID_REQUEST'}"
+   },
+   "cp13": {
+    "preview": 400,
+    "err": "{'error': 'Invalid transaction review request', 'code': 'INVALID_REQUEST'}"
+   }
+  },
+  "152c": {
+   "pay": [
+    201,
+    "{'ok': True, 'count': 1, 'warnings': ['RTCU1225007: delivery payments are now \u20a61 over the budget (budget \u20a630,000, paid \u20a630,001).'], 'payments': [{'id': 16, 'containerId': 55, 'categoryId': None, 'section': 'delivery', 'amount': 1, 'paymentMethod': 'bank', 'bankId': 9, 'reference': 'RT1226-B6-DELIVER"
+   ],
+   "payment_id": 16
+  },
+  "152d": {
+   "preview": [
+    200,
+    [
+     [
+      32,
+      "1.00",
+      "0.00"
+     ],
+     [
+      2,
+      "0.00",
+      "1.00"
+     ]
+    ]
+   ],
+   "prepare": [
+    200,
+    {
+     "kind": "prepared",
+     "id": 121
+    }
+   ],
+   "post": [
+    200,
+    {
+     "id": 121
+    }
+   ]
+  },
+  "150_160": {
+   "create": [
+    201,
+    {
+     "id": 35,
+     "subtotal": 1650000,
+     "exemptSubtotal": 1200000,
+     "vatAmount": 33750,
+     "total": 1683750
+    }
+   ],
+   "issue": 200,
+   "items": [
+    [
+     55,
+     "Clearing Charges",
+     450000,
+     false
+    ],
+    [
+     56,
+     "Customs duty paid on your behalf (reimbursable, no VAT)",
+     1200000,
+     true
+    ]
+   ],
+   "150_credit_note_unposted": [
+    400,
+    "{'error': 'This invoice is not in the accounting books yet. Ask the accountant to post the invoice first, then try again.', 'code': 'INVOICE_NOT_POSTED'}"
+   ],
+   "150_write_off_unposted": [
+    400,
+    "{'error': 'This invoice is not in the accounting books yet. Ask the accountant to post the invoice first, then try again.', 'code': 'INVOICE_NOT_POSTED'}"
+   ],
+   "150_control_posted_inv32": [
+    400,
+    "{'error': 'Total active credit notes cannot exceed the invoice value'}"
+   ],
+   "160_preview": [
+    200,
+    [
+     [
+      3,
+      "1683750.00",
+      "0"
+     ],
+     [
+      4,
+      "0",
+      "1200000.00"
+     ],
+     [
+      15,
+      "0",
+      "450000.00"
+     ],
+     [
+      22,
+      "0",
+      "33750.00"
+     ]
+    ]
+   ],
+   "160_preview_old_version_for_compare": [
+    400,
+    "{'error': 'Recognition cannot precede source creation', 'code': 'SOURCE_REVIEW_REQUIRED'}"
+   ],
+   "cancel": [
+    200,
+    "{'success': True}"
+   ],
+   "invoice_id": 35
+  },
+  "12_30": {
+   "before_branches": [
+    {
+     "id": 1,
+     "name": "Don Climax (Head Office)",
+     "bookId": null
+    },
+    {
+     "id": 3,
+     "name": "E2E-20260901-Abuja",
+     "bookId": 1
+    },
+    {
+     "id": 2,
+     "name": "E2E-20260901-Lagos",
+     "bookId": 1
+    }
+   ],
+   "30_before_link": [
+    200,
+    "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1\" />\n    <title>Cost Analysis Per Contai"
+   ],
+   "12_no_reason": [
+    400,
+    "{'error': 'Choose a book, branch, person, right and write a reason.', 'code': 'INVALID_REQUEST'}"
+   ],
+   "12_link": [
+    201,
+    "{'ok': True}"
+   ],
+   "12_link_again": [
+    400,
+    "{'error': 'This branch is already in this book', 'code': 'BRANCH_IN_BOOK'}"
+   ],
+   "after_book": [
+    [
+     {
+      "id": 3,
+      "name": "E2E-20260901-Abuja"
+     },
+     {
+      "id": 2,
+      "name": "E2E-20260901-Lagos"
+     },
+     {
+      "id": 6,
+      "name": "RT1225 Apapa Branch"
+     }
+    ]
+   ],
+   "history_top": [
+    [
+     "branch_linked",
+     6,
+     "RT1226 batch 6 retest: add the RT1225 Apapa test branch to the TEST book (step 1"
+    ],
+    [
+     "account_created",
+     2,
+     "5050: Test Operations expense"
+    ],
+    [
+     "account_created",
+     2,
+     "5040: Test Delivery expense"
+    ]
+   ],
+   "grant_owner_read_6": [
+    201,
+    "{'ok': True}"
+   ],
+   "30_after_link": [
+    200,
+    "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1\" />\n    <title>Cost Analysis Per Container</title>\n    <meta name=\"description\" content=\"Container clearing cost analysis and management system for tracking shipping, customs, terminal, delivery and operations charges in Nigerian Naira.\" /"
+   ],
+   "30_after_link_correct_path": {
+    "30_branch6": [
+     200,
+     [
+      "book",
+      "branchId",
+      "permissions",
+      "accounts",
+      "ready",
+      "versions",
+      "truncated"
+     ]
+    ],
+    "30_branch6_detail": "{\"book\": {\"id\": 1, \"name\": \"STEP12 TEST ONLY - 20261014 - NOT OFFICIAL COMPANY BOOKS\", \"currency\": \"NGN\", \"cutoverDate\": \"2026-10-14\", \"policyVersion\": \"step12-dummy-20261014-v1\"}, \"branchId\": 6, \"permissions\": [], \"accounts\": [{\"id\": 1, \"code\": \"1000\", \"name\": \"TEST ONLY Cash\", \"category\": \"asset\", \"active\": true}, {\"id\": 2, \"code\": \"1010\", \"name\": \"TEST ONLY Bank accounts (one subaccount per ban",
+    "30_branch2": [
+     200,
+     [
+      "book",
+      "branchId",
+      "permissions",
+      "accounts",
+      "ready",
+      "versions",
+      "truncated"
+     ]
+    ],
+    "30_branch2_detail": "{\"book\": {\"id\": 1, \"name\": \"STEP12 TEST ONLY - 20261014 - NOT OFFICIAL COMPANY BOOKS\", \"currency\": \"NGN\", \"cutoverDate\": \"2026-10-14\", \"policyVersion\": \"step12-dummy-20261014-v1\"}, \"branchId\": 2, \"permissions\": [\"prepare\", \"post\"], \"accounts\": [{\"id\": 1, \"code\": \"1000\", \"name\": \"TEST ONLY Cash\", \"category\": \"asset\", \"active\": true}, {\"id\": 2, \"code\": \"1010\", \"name\": \"TEST ONLY Bank accounts (one s"
+   }
+  },
+  "screens": {
+   "files": [
+    "docs/evidence/B6_access_card.png",
+    "docs/evidence/B6_ledger_card.png",
+    "docs/evidence/B6_version3.png"
+   ],
+   "note": "Owner screen shows Add a branch card (Head Office offered; Apapa now in book); VAT page shows Add a Ledger Line and version 3 with Delivery/Operations/recoverable duty lines"
+  },
+  "users_switched_off": [
+   35,
+   36
+  ]
+ }
+}

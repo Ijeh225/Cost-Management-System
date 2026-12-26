@@ -87,7 +87,8 @@ export function AppSidebar() {
     ...(canSeeDutyPayments ? [{ title: "Duty Payments", url: "/duty-payments", icon: Banknote }] : []),
     ...(canAccessFinance ? [{ title: "Accounts Receivable", url: "/accounts-receivable", icon: BookOpen }] : []),
     ...(canAccessFinance ? [{ title: "Payment Schedule", url: "/payment-schedules", icon: CalendarClock }] : []),
-    ...(canAccessFinance ? [{ title: "General Ledger", url: "/accounting/general-ledger", icon: BookOpen },
+    ...(canAccessFinance ? [{ title: "Post to the Books", url: "/accounting/posting", icon: BookOpen },
+      { title: "General Ledger", url: "/accounting/general-ledger", icon: BookOpen },
       { title: "Trial Balance", url: "/accounting/trial-balance", icon: BarChart2 },
       { title: "Balance Sheet", url: "/accounting/balance-sheet", icon: BookOpen },
       { title: "Management Accounts", url: "/accounting/management-accounts", icon: BarChart2 },
@@ -149,7 +150,7 @@ export function AppSidebar() {
   ];
 
   const navItems = isDepartmentUser ? deptNav : mainNav;
-  if (isDepartmentUser && canAccessFinance) deptNav.push({title:"General Ledger",url:"/accounting/general-ledger",icon:BookOpen},
+  if (isDepartmentUser && canAccessFinance) deptNav.push({title:"Post to the Books",url:"/accounting/posting",icon:BookOpen},{title:"General Ledger",url:"/accounting/general-ledger",icon:BookOpen},
     {title:"Trial Balance",url:"/accounting/trial-balance",icon:BarChart2},
     {title:"Balance Sheet",url:"/accounting/balance-sheet",icon:BookOpen},
     {title:"Management Accounts",url:"/accounting/management-accounts",icon:BarChart2},
