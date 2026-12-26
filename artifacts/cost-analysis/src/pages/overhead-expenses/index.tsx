@@ -471,7 +471,8 @@ export default function OverheadExpensesPage() {
 }
 
 function OverheadExpensesPageContent() {
-  const { isAdmin } = useAuth();
+  // Retest batch 3 (RT-35): the Branch Admin manages overhead expenses (the server allows it).
+  const { isAdminOrAbove } = useAuth();
   const { activeBranchId, isSuperAdmin } = useBranchScope();
   const showBranchColumn = isSuperAdmin && activeBranchId === "all";
   const [, setLocation] = useLocation();
@@ -495,8 +496,8 @@ function OverheadExpensesPageContent() {
   const [editingCatId, setEditingCatId] = useState<number | null>(null);
   const [editingCatName, setEditingCatName] = useState("");
 
-  useEffect(() => { if (!isAdmin) setLocation("/"); }, [isAdmin]);
-  if (!isAdmin) return null;
+  useEffect(() => { if (!isAdminOrAbove) setLocation("/"); }, [isAdminOrAbove]);
+  if (!isAdminOrAbove) return null;
 
   const { data, isLoading, isFetching } = useGetOverheadExpenses({
     category: filterCategory !== "all" ? filterCategory : undefined,

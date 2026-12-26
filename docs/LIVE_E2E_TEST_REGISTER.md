@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-26 01:00 WAT - Batch 2 live and retested: all 8 steps pass
+- PR 18 merged (879af84), Railway deploy SUCCESS. Retest as Owner (Lagos): a repeated customer name typed with different capitals and spaces was refused 409 (step 38 PASS). The bulk upload listed both repeated names as duplicates and created none (step 44 PASS). No new customers were made. With steps 6, 14, 76, 110, 121 and 134 already passing on e363382, all 8 Batch 2 steps PASS live. Note: the earlier retest created two customers by mistake (ids 22 and 23); both were deleted at once, and neither had containers or money. Lesson: tests for name checks now use names with 's' and extra spaces. Evidence: docs/evidence/2026-12-26-batch2-live-retest.json
+
 ## 2026-12-26 00:45 WAT - Batch 1 live (196661c) and retested
 - PR 16 merged; Railway rebuilt in about 2.5 minutes. Live retest as Owner in Lagos: new draft for RTCU1225001 got the clearing line 450,000 (VAT) and a duty line 1,200,000 marked no VAT; VAT 33,750 = 7.5% of fees only; total 1,683,750 (step 126 PASS). Print and invoice page show 'Fees (VAT applies)', 'Reimbursable (no VAT)' and 'VAT (7.5%)' (step 128 PASS). Draft for RTCU1225004 used the container price 260,000, not the client rate 250,000 (step 138 PASS). After issuing the test invoice, the VAT summary for 26 Dec showed taxable 450,000, outside VAT 1,200,000, rate 7.5% on screen (step 142 PASS). Both test invoices removed afterwards (INV-202612-009 cancelled, the draft deleted); the 26 Dec VAT summary is back to 0. Small cosmetic slip found: the print shows '(no VAT)' twice on the duty line; fix goes with Batch 2. Evidence: docs/evidence/2026-12-26-batch1-live-retest.json
 

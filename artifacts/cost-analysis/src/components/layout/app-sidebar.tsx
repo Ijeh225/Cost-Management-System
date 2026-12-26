@@ -109,7 +109,8 @@ export function AppSidebar() {
     { title: "Bank Management",  url: "/banks",                  icon: Landmark        },
     { title: "Container Payments", url: "/container-payments",  icon: CreditCard      },
     { title: "Overhead Expenses", url: "/overhead-expenses",     icon: TrendingDown    },
-    { title: "Upload Data",      url: "/containers/upload",      icon: UploadCloud     },
+    // Retest batch 3 (RT-13): only show Upload Data to people the upload page lets in.
+    ...(isAdmin || (user?.canUpload ?? false) ? [{ title: "Upload Data", url: "/containers/upload", icon: UploadCloud }] : []),
     { title: "User Management",  url: "/users",                  icon: Users           },
     ...(isAdmin ? [{ title: "AI Assistant", url: "/ai-assistant", icon: Bot }] : []),
     ...(isSuperAdmin ? [{ title: "Branches", url: "/settings/branches", icon: Building2 }] : []),
@@ -132,6 +133,8 @@ export function AppSidebar() {
     ...(isDocumentationUser ? [{ title: "My Jobs",            url: "/documentation",           icon: FileCheck2  }] : []),
     ...(isAccountsUser      ? [{ title: "Duty Payments",      url: "/duty-payments",           icon: Banknote    },
                                 { title: "Payment Schedule",  url: "/payment-schedules",       icon: CalendarClock },
+                                // Retest batch 3 (owner Q4): the Accounts Officer pays container costs.
+                                ...(canAccessFinance ? [{ title: "Container Payments", url: "/container-payments", icon: CreditCard }] : []),
                                 { title: "Accounts Workspace", url: "/workspace/accounts",      icon: BookOpen    }] : []),
     ...(isTransireUser      ? [{ title: "Transire Jobs", url: "/workspace/transire", icon: FileCheck2 }] : []),
     ...(isShippingUser      ? [{ title: "Shipping Jobs", url: "/workspace/shipping", icon: Ship        }] : []),

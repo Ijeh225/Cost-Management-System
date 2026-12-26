@@ -52,7 +52,9 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
 
 export default function Containers() {
   const [, setLocation] = useLocation();
-  const { isAdmin, isBranchMember, canSeeContainerPrices } = useAuth();
+  const { isAdmin, isBranchAdmin, isBranchMember, canSeeContainerPrices } = useAuth();
+  // Retest batch 3 (RT-12): the Branch Admin may register a container by hand (the server allows it).
+  const canAddContainer = isAdmin || isBranchAdmin;
   const qc = useQueryClient();
   const { toast } = useToast();
 
@@ -208,7 +210,7 @@ export default function Containers() {
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Container Directory</h1>
           <p className="text-muted-foreground text-sm mt-1">Manage and track all container clearing records.</p>
         </div>
-        {isAdmin && (
+        {canAddContainer && (
           <Button onClick={() => setShowNewContainer(true)} className="gap-2 shrink-0">
             <Plus className="w-4 h-4" />
             Add Container
@@ -491,7 +493,7 @@ export default function Containers() {
                         <>
                           <p className="text-base font-medium text-foreground">No containers yet</p>
                           <p className="text-sm mt-1 mb-4">Get started by adding your first container.</p>
-                          {isAdmin && (
+                          {canAddContainer && (
                             <Button onClick={() => setShowNewContainer(true)} size="sm" className="gap-2">
                               <Plus className="w-4 h-4" />
                               Add your first container

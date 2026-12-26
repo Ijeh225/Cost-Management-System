@@ -157,7 +157,9 @@ async function requireAssignedBerthingOfficer(req: AuthRequest, container: { ber
 function canUserEditSection(user: AuthRequest["user"], section: string): boolean {
   if (!user) return false;
   const profile = user.accessProfile;
-  if (hasAuthority(profile, "admin")) return true;
+  // Retest batch 3 (RT-26): the Branch Admin runs the branch and may enter or correct
+  // any cost section there (branch scope is still checked on every request).
+  if (hasAuthority(profile, "branch_admin")) return true;
   const permitted: Record<string, boolean> = {
     shipping: hasWorkspace(profile, "shipping"),
     customs: hasWorkspace(profile, "documentation") || hasWorkspace(profile, "accounts"),

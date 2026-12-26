@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { canSeeContainerPrices } from "../lib/price-visibility.js";
 import { db, containersTable, usersTable, shippingChargesTable, customsChargesTable, terminalChargesTable, deliveryChargesTable, operationsChargesTable, containerExtraChargesTable, sectionApprovalsTable, branchesTable, invoicesTable, invoicePaymentsTable } from "@workspace/db";
 import { eq, desc, gte, lte, and, inArray, isNotNull, ne, type SQL } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, requireBranchMemberOrAbove, AuthRequest, getBranchScope } from "../lib/auth.js";
@@ -339,11 +340,15 @@ analyticsRouter.get("/analytics/deliveries", requireAuth, requireBranchMemberOrA
 
     items.sort((a, b) => new Date(b.deliveredAt).getTime() - new Date(a.deliveredAt).getTime());
 
+    // Retest batch 3 (RT-56): desk users without price access still see the deliveries,
+    // but not the clearing fee per container or the total revenue.
+    const showMoney = canSeeContainerPrices(req);
     return res.json({
       count: items.length,
-      totalRevenue,
+      totalRevenue: showMoney ? totalRevenue : null,
+      pricesHidden: !showMoney,
       avgDays: countWithDays > 0 ? Math.round(totalDays / countWithDays) : null,
-      items,
+      items: showMoney ? items : items.map((item) => ({ ...item, clearingCharges: null })),
       branchScope: { id: branchScope.id, name: branchScope.name },
     });
   } catch (err) {

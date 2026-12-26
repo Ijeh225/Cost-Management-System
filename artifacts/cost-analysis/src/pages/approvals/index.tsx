@@ -60,7 +60,7 @@ function RejectDialog({
 }
 
 export default function ApprovalsPage() {
-  const { isAdmin } = useAuth();
+  const { isAdminOrAbove } = useAuth(); // Retest batch 3 (RT-35): Branch Admin approves too
   const [, setLocation] = useLocation();
   const { data: queue, isLoading, isError } = useGetApprovalQueue();
   const approveSection = useApproveSection();
@@ -70,7 +70,7 @@ export default function ApprovalsPage() {
 
   const [rejectTarget, setRejectTarget] = useState<{ containerId: number; section: string } | null>(null);
 
-  if (!isAdmin) { setLocation("/"); return null; }
+  if (!isAdminOrAbove) { setLocation("/"); return null; }
 
   const submitted = queue?.filter(q => q.status === "submitted") ?? [];
   const reviewed = queue?.filter(q => q.status !== "submitted") ?? [];

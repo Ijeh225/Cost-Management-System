@@ -777,7 +777,9 @@ function EditItemDialog({
 export default function InvoiceDetailPage() {
   const params = useParams<{ id: string }>();
   const invoiceId = parseInt(params.id, 10);
-  const { isAdmin } = useAuth();
+  const { isAdmin, isAdminOrAbove } = useAuth();
+  // Retest batch 3 (RT-39): the server lets the Branch Admin apply deposits and credit,
+  // raise credit notes and reverse payments, so the buttons show for the Branch Admin too.
   const { toast } = useToast();
   const { data: invoice, isLoading } = useGetInvoice(isNaN(invoiceId) ? null : invoiceId);
   const updateMutation = useUpdateInvoice();
@@ -913,7 +915,7 @@ export default function InvoiceDetailPage() {
   const canCollect = !isLocked && !isDraft && invoice.total > 0;
   const canRecordPayment = canCollect && invoice.outstanding > 0;
   const remainingCredit = Math.max(0, Math.round((invoice.total - (invoice.creditNotes ?? []).filter(note => note.status !== "voided").reduce((sum, note) => sum + note.amount, 0)) * 100) / 100);
-  const canRaiseCreditNote = isAdmin && canCollect && remainingCredit > 0;
+  const canRaiseCreditNote = isAdminOrAbove && canCollect && remainingCredit > 0;
   const lagosToday = new Date(Date.now() + 3600000).toISOString().slice(0, 10);
   const isOverdue = !!invoice.dueDate && invoice.dueDate < lagosToday;
   const canWriteOff = isAdmin && canCollect && invoice.status !== "paid" && invoice.outstanding > 0 && isOverdue;
@@ -1186,7 +1188,7 @@ export default function InvoiceDetailPage() {
             </Button>
           )}
 
-          {isAdmin && canCollect && invoice.outstanding > 0 && (
+          {isAdminOrAbove && canCollect && invoice.outstanding > 0 && (
             <Button
               variant="outline"
               className="gap-2 border-blue-500/50 text-blue-400 hover:bg-blue-500/10"
@@ -1197,7 +1199,7 @@ export default function InvoiceDetailPage() {
             </Button>
           )}
 
-          {isAdmin && canCollect && invoice.outstanding > 0 && (
+          {isAdminOrAbove && canCollect && invoice.outstanding > 0 && (
             <Button
               variant="outline"
               className="gap-2 border-violet-500/50 text-violet-400 hover:bg-violet-500/10"
@@ -1395,7 +1397,7 @@ export default function InvoiceDetailPage() {
                       )}
                     </div>
                   </div>
-                  {isAdmin && !isReversal && payment.canReverse !== false && (
+                  {isAdminOrAbove && !isReversal && payment.canReverse !== false && (
                     <Button
                       variant="ghost"
                       size="icon"

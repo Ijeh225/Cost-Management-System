@@ -1211,7 +1211,7 @@ function OperationalContainerView({
   backHref: string;
 }) {
   const { toast } = useToast();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, canAccessFinance } = useAuth();
   const queryClient = useQueryClient();
   const confirmBerthingMutation = useConfirmBerthing();
   const reviseBerthingEtaMutation = useReviseBerthingEta();
@@ -2039,7 +2039,8 @@ export default function ContainerDetail() {
               {trackingOpen ? "Hide Tracking" : "Track Live"}
             </Button>
           )}
-          {containerInvoices.length > 0 ? (
+          {/* Retest batch 3 (RT-17): invoice buttons only for users with invoice (finance) rights. */}
+          {!canAccessFinance ? null : containerInvoices.length > 0 ? (
             <Link href="/invoices">
               <Button variant="outline" size="sm" className="gap-1.5 border-primary/40 text-primary hover:bg-primary/10">
                 <FileText className="w-3.5 h-3.5" />

@@ -1,0 +1,74 @@
+{
+ "batch": "2",
+ "recorded": "2026-12-26 01:00 WAT",
+ "running_version": "879af84",
+ "results": {
+  "s76_duty_ref": [
+   "RT1225-DUTY-001",
+   409,
+   "Reference \"rt1225-duty-001\" is already used on a duty payment for container RTCU1225002. Each bank payment needs its own reference."
+  ],
+  "s110_cost_ref": [
+   409,
+   "Reference \"RT1225-CP-001\" is already used on a container cost payment for container RTCU1225001. Each bank payment needs its own reference."
+  ],
+  "s134_invoice_ref": [
+   409,
+   "Reference \"rt1225-rcpt-b1\" is already used on a payment on invoice INV-202612-004. Each bank payment needs its own reference."
+  ],
+  "s14_email": [
+   409,
+   "The email \"rt.docs@example.com\" is already used by another user."
+  ],
+  "s121_category": [
+   "E2E-20260901 Test Overhead",
+   409,
+   "Category name already exists"
+  ],
+  "s38_client": [
+   201,
+   null
+  ],
+  "s44_bulk": [
+   200,
+   {
+    "created": 1,
+    "duplicates": [
+     "rt1225 bank payer foods ltd"
+    ],
+    "errors": []
+   }
+  ],
+  "s6_branch_code": [
+   409,
+   "Short code \"rt1225a\" is already used by another branch. Choose a different code."
+  ],
+  "no_side_effect_duty52": 0,
+  "removed_mistake_client_22": [
+   0,
+   200,
+   "{'success': True}"
+  ],
+  "removed_mistake_client_23": [
+   0,
+   200,
+   "{'success': True}"
+  ],
+  "s38_client_retest": [
+   409,
+   "A customer named \"rt1225 STEADY importers   ltd\" already exists in this branch. Open that customer instead, or use a different name."
+  ],
+  "s44_bulk_retest": [
+   200,
+   {
+    "created": 0,
+    "duplicates": [
+     "rt1225  steady IMPORTERS ltd",
+     "RT1225 Bulk Client Two Ltd"
+    ],
+    "errors": []
+   }
+  ],
+  "s38_44_new_clients": []
+ }
+}

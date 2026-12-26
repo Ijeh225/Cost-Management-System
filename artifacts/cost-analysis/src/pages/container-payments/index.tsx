@@ -560,7 +560,9 @@ function formatDate(iso: string) {
 
 export default function ContainerPaymentsPage() {
   const [, setLocation] = useLocation();
-  const { isAdmin } = useAuth();
+  const { isAdmin, canAccessFinance } = useAuth();
+  // Retest batch 3 (RT-35, owner Q4): Branch Admin and Accounts Officer pay container costs here.
+  const canPayContainerCosts = canAccessFinance;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
@@ -575,7 +577,7 @@ export default function ContainerPaymentsPage() {
 
   const sn = (sectionSettings ?? {}) as Record<string, string>;
 
-  if (!isAdmin) {
+  if (!canPayContainerCosts) {
     setLocation("/");
     return null;
   }

@@ -180,8 +180,8 @@ we know exactly which change caused it.
 | Batch | Status |
 | --- | --- |
 | 1 | LIVE 196661c and retested (2026-12-26 00:45 WAT) |
-| 2 | Batch 2 live (e363382): 6 of 8 pass; customer-name check fixed (2026-12-26 00:57 WAT) |
-| 3 | Approved; waits for the batch before it |
+| 2 | LIVE 879af84 and retested (2026-12-26 01:00 WAT) |
+| 3 | Batch 3 built (who can do what) (2026-12-26 19:08 WAT) |
 | 4 | Approved; waits for the batch before it |
 | 5 | Approved; waits for the batch before it |
 | 6 | Approved; waits for the batch before it |
