@@ -1,0 +1,90 @@
+{
+ "batch": "5",
+ "recorded": "2026-12-26 21:03 WAT",
+ "running_version": "80fe404",
+ "results": {
+  "s90_timeline": [
+   200,
+   28,
+   [
+    "Container verified",
+    "Stage owner set to \"Ada (Docs)\"",
+    "Moved to the next stage",
+    "Moved to the next stage",
+    "Moved to the next stage",
+    "Customs duty paid",
+    "Moved to the next stage",
+    "Released: Transire",
+    "Released: Delivery Order (DO)",
+    "Released: TDO",
+    "Released: Pullout",
+    "Moved to the next stage",
+    "Gate-in recorded",
+    "Moved to the next stage",
+    "Moved to the next stage",
+    "Released: Final Release",
+    "Moved to the next stage",
+    "Gate-out recorded",
+    "Moved to the next stage",
+    "Costs approved",
+    "Costs sent back",
+    "Costs approved",
+    "Costs unlocked",
+    "Costs unlocked",
+    "Costs unlocked",
+    "Costs approved",
+    "Costs sent back",
+    "Costs approved"
+   ]
+  ],
+  "s104_sections_52": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1\" />\n    <title>Cost Analysis Per Container</title>\n    <meta name=\"description\" content=\"Container clearing cost analysis and management sy",
+  "c48_approvals": [
+   [
+    "shipping",
+    "approved"
+   ],
+   [
+    "terminal",
+    "approved"
+   ]
+  ],
+  "c52_approvals": [],
+  "c52_operations_values": [],
+  "c52_extras": [],
+  "s104_empty_submit": [
+   400,
+   "Enter at least one amount in this section before submitting it for approval."
+  ],
+  "badmin_on": 200,
+  "s107_badmin_unlock": [
+   403,
+   "Only the Owner can unlock costs that were already approved."
+  ],
+  "s107_still_locked": [
+   [
+    "shipping",
+    "terminal"
+   ]
+  ],
+  "badmin_off": [
+   200,
+   false
+  ],
+  "s112_payment": [
+   201,
+   [
+    "RTCU1225007: shipping payments are now \u20a620,001 over the budget (budget \u20a680,000, paid \u20a6100,001)."
+   ],
+   [
+    15
+   ]
+  ],
+  "s179_branch_edit": [
+   400,
+   "To switch this branch back on, use the Reactivate action."
+  ],
+  "s179_branch6_active": [
+   false
+  ]
+ }
+}

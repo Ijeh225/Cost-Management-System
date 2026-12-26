@@ -183,7 +183,7 @@ we know exactly which change caused it.
 | 2 | LIVE 879af84 and retested (2026-12-26 01:00 WAT) |
 | 3 | LIVE 05bf38b and retested (2026-12-26 19:18 WAT) |
 | 4 | LIVE 3df8881 and retested (2026-12-26 20:43 WAT) |
-| 5 | Batch 5 built (sections, timeline, small fixes) (2026-12-26 20:59 WAT) |
+| 5 | LIVE 80fe404 and retested (2026-12-26 21:03 WAT) |
 | 6 | Approved; waits for the batch before it |
 | 7 | Waiting (planned on its own) |
 | 8 | Owner picks which notes |

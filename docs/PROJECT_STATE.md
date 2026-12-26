@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:59 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:03 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `3df8881` (Batch 4, 2026-12-26).
+- Running version: `80fe404` (Batch 5, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 5 built (sections, timeline, small fixes). Next: Put Batch 5 live and retest steps 90, 104, 107, 112, 179.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 5 live and retested: all 5 steps pass. Next: Batch 6 (accounting books rules, owner Q6) is next. It is the largest batch, so start it in a fresh step.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 21:03 WAT - Batch 5 live and retested: all 5 steps pass
+- PR 22 merged (80fe404); Railway deploy SUCCESS. Live retest (Lagos). Container RTCU1225001's Timeline now shows 28 steps instead of 1: verified, duty paid, the four desk releases, gate-in, final release, gate-out, stage moves and cost approvals (step 90 PASS). Submitting the empty Operations section on RTCU1225010 was refused with 'Enter at least one amount...' (step 104 PASS). With the Branch Admin switched on briefly (then off again), unlocking the approved Shipping costs on RTCU1225001 was refused: 'Only the Owner can unlock costs that were already approved'; shipping and terminal stay locked (step 107 PASS). A 1 naira shipping payment on RTCU1225007 (reference RT1226-B5-OVERBUDGET-CHECK, payment id 15) was recorded with the warning '... N20,001 over the budget (budget N80,000, paid N100,001)' (step 112 PASS). This 1 naira test payment stays in the test data. Editing branch 6 with isActive=true answered 'use the Reactivate action' and the branch stayed off (step 179 PASS). Note: one retest call first failed with 'Session expired' because a second Owner sign-in ends the first (the app allows one session at a time); it was redone. Evidence: `docs/evidence/2026-12-26-batch5-live-retest.json`.
+- Next action: Batch 6 (accounting books rules, owner Q6) is next. It is the largest batch, so start it in a fresh step.
 
 ## 2026-12-26 20:59 WAT - Batch 5 built (sections, timeline, small fixes)
 - Built and tested, not live yet. An empty cost section cannot be sent for approval: 'Enter at least one amount in this section before submitting it for approval' (RT-27). Owner Q5: approved costs can only be unlocked by the Owner; the Unlock button is hidden from others on approved sections (RT-28). The Container Payments answer now warns when a section is paid above its budget ('... is now N20,000 over the budget'), or when no budget was entered; the payment is still recorded, and the screen shows the warning (RT-31). The Timeline tab also shows the main steps from the Audit Trail: verified, duty paid, desk releases, stage moves (now with from/to stage names), gate-in/out, costs approved, sent back or unlocked. No money amounts are shown, and these rows cannot be deleted (RT-23). Also fixed: the Timeline answered for containers in other branches; it now checks the branch. Editing a branch with isActive=false now says 'use the Deactivate action' instead of answering OK and changing nothing (RT-57). The section sums moved unchanged into lib/section-charges.ts so both checks use them. New batch5-sections.integration.test.ts (5 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 200 passed; typecheck and build pass.
