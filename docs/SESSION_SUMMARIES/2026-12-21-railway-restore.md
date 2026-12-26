@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-26 21:41 WAT - Batch 7 follow-up: hide items dated before the book start
+- On the live Post to the Books list, 22 old test items dated before the book start (2026-10-14) appeared as waiting, though they can never be posted (opening balances cover them). The page now hides them and shows a one-line note with their count. Frontend only; typecheck and build pass.
+- Next action: Put the follow-up live, then rerun Part M on screen.
+
 ## 2026-12-26 21:36 WAT - Batch 7 programmed and tested: Post to the Books screen
 - Code: new page 'Post to the Books' (/accounting/posting, in the finance menu above General Ledger). It lists everything in one book branch that is not in the books yet, from the book start date: invoices, duty payments and Shipping/Terminal/Delivery/Operations cost payments (new server list GET .../tax-configuration/waiting, which first checks the user's read right), plus deposits, receipts, credit notes, write-offs, overheads, bill payments, schedule payments, bank funding and transfers (existing transaction-review list). Each row shows its status (not in the books yet / prepared, waiting for a second accountant / returned with the reason) and one button: Prepare, Check and Post, Fix or View. The button opens the item in the existing, already-tested review panels on the same page (the VAT page panels are reused; tax setup parts are hidden here), so the two-person rule, audit and posting checks are unchanged. Filters: Show All / To Prepare / To Check and Post. New batch7-waiting.integration.test.ts (1 test). Unit 519 passed; integration 206 passed; typecheck and build pass. Not live yet.
 - Next action: Put Batch 7 live, then rerun Part M on screen (prepare and post items through the new page with two accountants).
