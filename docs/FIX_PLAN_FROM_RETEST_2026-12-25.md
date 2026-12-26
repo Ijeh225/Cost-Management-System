@@ -181,7 +181,7 @@ we know exactly which change caused it.
 | --- | --- |
 | 1 | LIVE 196661c and retested (2026-12-26 00:45 WAT) |
 | 2 | LIVE 879af84 and retested (2026-12-26 01:00 WAT) |
-| 3 | Batch 3 built (who can do what) (2026-12-26 19:08 WAT) |
+| 3 | Batch 3 live (a990c09): all 10 steps pass; double menu link fixed (2026-12-26 19:15 WAT) |
 | 4 | Approved; waits for the batch before it |
 | 5 | Approved; waits for the batch before it |
 | 6 | Approved; waits for the batch before it |
