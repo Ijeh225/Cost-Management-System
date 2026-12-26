@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-27 00:23 WAT - Discussion: the 5 bigger leftovers explained
+- **Owner asked:** explain the 5 bigger fixes in simple words. Explained only; nothing built or changed.
+- **Advice given (proposed, owner to decide):** RT-53 (P&L uses budgeted costs and counts customer duty as income) most important; RT-24 (My Tasks empty for desk staff) and RT-19 (no warning when duty is undone) recommended before launch; RT-42 (overpayment kept as credit in one step) good to have, a two-step workaround exists; RT-22 (real Hold button) can wait.
+- Next action: owner picks which of RT-19, RT-22, RT-24, RT-42, RT-53 to build before launch.
+
 ## 2026-12-27 00:21 WAT - Discussion: what to do next
 - **Owner asked:** what comes next: is it cleaning up the test data?
 - **Advice given (no work done, nothing changed):** not yet. Test data is still needed to test any bigger fix the owner chooses; deleting it now would mean making it again. Clean-up should be the last step before real data goes in.
