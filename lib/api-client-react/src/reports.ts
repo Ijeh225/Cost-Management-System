@@ -173,6 +173,7 @@ export type ProfitLossResponse = {
   revenue: {
     totalRevenue: number;
     totalInvoicedInclVat: number;
+    dutyBilledExcluded?: number;
     totalVatCollected: number;
     invoiceCount: number;
     byClient: Array<{ clientId: number; clientName: string; revenue: number; invoiceCount: number }>;
@@ -187,6 +188,9 @@ export type ProfitLossResponse = {
     operations: number;
     extras: number;
     uninvoicedCogs?: number;
+    dutyPassThroughExcluded?: number;
+    dutyNotBilled?: number;
+    dutyBilledNotYetPaid?: number;
     invoicedContainerCount?: number;
     uninvoicedContainerCount?: number;
   };

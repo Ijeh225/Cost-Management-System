@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { DutyUnpaidChip } from "@/components/workspace/duty-unpaid-chip";
 import { Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -404,6 +405,7 @@ function ContainerJobCard({
             <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
             <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
             <DaysChip days={c.daysInStage} />
+            <DutyUnpaidChip c={c as { duty?: number | null; dutyNotPaid?: number | null }} />
             <CustodyChip days={c.lifespanDays} closed={c.lifespanClosed} />
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>

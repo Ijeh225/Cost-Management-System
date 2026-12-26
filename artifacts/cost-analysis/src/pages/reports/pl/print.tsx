@@ -23,7 +23,7 @@ function useQueryParams() {
     from: p.get("from") ?? undefined,
     to: p.get("to") ?? undefined,
     clientId: p.get("clientId") ?? undefined,
-    costBasis: p.get("costBasis") ?? undefined,
+    costBasis: p.get("costBasis") ?? "actual_paid", // Retest batch 9 (RT-53): real money by default
   };
 }
 
@@ -202,6 +202,9 @@ export default function ProfitLossPrint() {
         <div style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 14px", marginBottom: 20, background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 8, fontSize: 12, color: "#166534", lineHeight: 1.5 }}>
           <span style={{ fontWeight: 700, flexShrink: 0 }}>ℹ</span>
           <div>
+            {/* Retest batch 9 (RT-53): short, plain summary first; the long notes are folded away. */}
+            <strong>How to read this:</strong> income is what you invoiced (without VAT). Costs are {financialBasis?.containerCosts.label === "Actual Paid" ? "the money you actually paid" : "the planned (budgeted) amounts"} for those containers. Customs duty you paid for customers and billed back to them is not income and not a cost, so it is left out of both.
+            <details style={{ marginTop: 6 }}><summary style={{ cursor: "pointer" }}>More detail</summary>
             Revenue is recognised from <strong>issued invoices</strong> (net of VAT). Draft invoices are excluded.
             Net profit deducts <strong>actual paid branch overheads and separate non-cash bad debts</strong> from gross profit.
             <p>{data.adjustments?.policy}</p>
@@ -209,6 +212,7 @@ export default function ProfitLossPrint() {
             {!!data.adjustments?.undatedBadDebts.length && <p>Review required: {data.adjustments.undatedBadDebts.length} legacy write-offs have no audited recognition date and are excluded from dated loss totals.</p>}
             {!!data.adjustments?.legacyBadDebtPayments?.length && <p>Review required: {data.adjustments.legacyBadDebtPayments.length} historical cash payments labelled Bad Debt remain in cash records but are excluded from overhead here to avoid double-counting non-cash losses. Review their classification and any required reversal.</p>}
             Financial Dashboard matches this Actual Paid P&amp;L. Operations Dashboard and Analytics retain their labelled budgeted estimates.
+            </details>
           </div>
         </div>
 
@@ -251,10 +255,16 @@ export default function ProfitLossPrint() {
                 <td className="lbl indent">Total Invoiced (incl. VAT)</td>
                 <td className="amt" style={{ color: "#94a3b8" }}>{fmt(revenue.totalInvoicedInclVat)}</td>
               </tr>
+              {!!revenue.dutyBilledExcluded && (
+                <tr>
+                  <td className="lbl indent">Customs duty billed back to customers (not income, left out)</td>
+                  <td className="amt" style={{ color: "#94a3b8" }}>{fmt(revenue.dutyBilledExcluded)}</td>
+                </tr>
+              )}
 
               <tr className="section-header"><td colSpan={2}>Cost of Sales ({financialBasis?.containerCosts.label ?? "Budgeted"})</td></tr>
               <tr><td className="lbl indent">Shipping</td><td className="amt">{fmt(costOfSales.shipping)}</td></tr>
-              <tr><td className="lbl indent">Customs (incl. duty)</td><td className="amt">{fmt(costOfSales.customs)}</td></tr>
+              <tr><td className="lbl indent">Customs{costOfSales.dutyNotBilled ? " (incl. duty not billed back)" : ""}</td><td className="amt">{fmt(costOfSales.customs)}</td></tr>
               <tr><td className="lbl indent">Terminal</td><td className="amt">{fmt(costOfSales.terminal)}</td></tr>
               <tr><td className="lbl indent">Delivery</td><td className="amt">{fmt(costOfSales.delivery)}</td></tr>
               <tr><td className="lbl indent">Operations</td><td className="amt">{fmt(costOfSales.operations)}</td></tr>
@@ -263,6 +273,12 @@ export default function ProfitLossPrint() {
                 <td className="lbl">Total Cost of Sales</td>
                 <td className="amt">{fmt(costOfSales.total)}</td>
               </tr>
+              {!!costOfSales.dutyPassThroughExcluded && (
+                <tr><td className="lbl indent" style={{ color: "#94a3b8" }}>Customs duty paid for customers and billed back (not a cost, left out)</td><td className="amt" style={{ color: "#94a3b8" }}>{fmt(costOfSales.dutyPassThroughExcluded)}</td></tr>
+              )}
+              {!!costOfSales.dutyBilledNotYetPaid && (
+                <tr><td className="lbl indent" style={{ color: "#94a3b8" }}>Customs duty billed to customers but not yet paid to Customs</td><td className="amt" style={{ color: "#94a3b8" }}>{fmt(costOfSales.dutyBilledNotYetPaid)}</td></tr>
+              )}
 
               <tr className={`gross ${grossProfit < 0 ? "negative" : ""}`}>
                 <td className="lbl">Gross Profit ({fmtPct(grossMarginPct)})</td>

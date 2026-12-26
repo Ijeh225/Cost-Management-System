@@ -61,6 +61,6 @@ export function profitLossBasis(costBasis: ContainerCostBasis) {
     revenue: FINANCIAL_BASIS.accrual,
     containerCosts: FINANCIAL_BASIS[costBasis],
     overheads: FINANCIAL_BASIS.actual_paid,
-    summary: `Revenue is ${FINANCIAL_BASIS.accrual.label}, net of dated credit notes; container costs are ${FINANCIAL_BASIS[costBasis].label}; overhead is ${FINANCIAL_BASIS.actual_paid.label}. Audited bad debts are separate non-cash losses on write-off date, not bank payments.`,
+    summary: `Revenue is ${FINANCIAL_BASIS.accrual.label}, net of dated credit notes; container costs are ${FINANCIAL_BASIS[costBasis].label}; overhead is ${FINANCIAL_BASIS.actual_paid.label}. Audited bad debts are separate non-cash losses on write-off date, not bank payments. Customs duty paid for customers and billed back to them is left out of both revenue and cost.`,
   };
 }

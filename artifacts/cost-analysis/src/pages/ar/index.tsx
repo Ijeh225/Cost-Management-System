@@ -98,8 +98,8 @@ function RecordPaymentDialog({
       return;
     }
     try {
-      await recordMutation.mutateAsync({ invoiceId, data: form });
-      toast({ title: "Payment recorded" });
+      const result = await recordMutation.mutateAsync({ invoiceId, data: form });
+      toast({ title: "Payment recorded", description: result.extraCredit ? `₦${result.extraCredit.toLocaleString("en-NG", { minimumFractionDigits: 2 })} extra was kept as the customer's credit.` : undefined });
       onSuccess();
       handleClose();
     } catch (err) {
@@ -184,6 +184,11 @@ function RecordPaymentDialog({
               className="mt-1"
             />
           </div>
+          <label className="flex items-start gap-2 text-sm" data-testid="keep-extra-credit">
+            <input type="checkbox" className="mt-1" checked={form.keepExtraAsCredit === true}
+              onChange={e => setForm(f => ({ ...f, keepExtraAsCredit: e.target.checked }))} />
+            <span>If the customer paid more than the balance, keep the extra as the customer's credit (saved as a customer deposit in the same bank).</span>
+          </label>
           <div>
             <Label htmlFor="ar-notes">Notes</Label>
             <Textarea

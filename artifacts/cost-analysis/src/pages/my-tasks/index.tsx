@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { useDailyQueue, type WorkBucket } from "@workspace/api-client-react";
+import { useDailyQueue, useGetPipeline, type WorkBucket } from "@workspace/api-client-react";
 import { useAuth } from "@/components/layout/auth-provider";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,42 @@ const buckets: Array<{ key: "all" | WorkBucket; label: string }> = [
   { key: "today", label: "Today" }, { key: "undated", label: "No due date" }, { key: "upcoming", label: "Upcoming" },
 ];
 
+// Retest batch 9 (RT-24): desk staff saw an empty My Tasks page while jobs were waiting on
+// their desks. These are the same desk lists the workspace pages use (from /containers/pipeline).
+const DESKS: Array<{ workspace: string; label: string; href: string; stages: string[] }> = [
+  { workspace: "transire", label: "Transire desk", href: "/workspace/transire", stages: ["transire_processing"] },
+  { workspace: "shipping", label: "Shipping desk", href: "/workspace/shipping", stages: ["shipping"] },
+  { workspace: "terminal", label: "Terminal desk", href: "/workspace/terminal-ops", stages: ["terminal"] },
+  { workspace: "pullout", label: "Pull-out desk", href: "/workspace/pull-out", stages: ["pull_out"] },
+  { workspace: "terminal_manager", label: "Terminal Manager desk", href: "/workspace/terminal", stages: ["gate_in", "examination", "final_release"] },
+  { workspace: "delivery", label: "Delivery desk", href: "/workspace/delivery", stages: ["delivery"] },
+];
+
+function DeskQueue({ workspaces }: { workspaces: string[] }) {
+  const myDesks = DESKS.filter(d => workspaces.includes(d.workspace));
+  const { data, isLoading } = useGetPipeline({ query: { enabled: myDesks.length > 0, refetchInterval: 60_000 } });
+  if (myDesks.length === 0) return null;
+  const stages = (data as { stages?: Record<string, Array<{ id: number; containerNumber: string; customerName: string; daysInStage: number; status: string }>> } | undefined)?.stages ?? {};
+  return <section className="space-y-3" data-testid="my-desk-queue">
+    <h2 className="text-lg font-semibold">Jobs waiting on your desks</h2>
+    {isLoading && <p role="status" className="text-sm">Loading desk jobs...</p>}
+    {myDesks.map(d => {
+      const seen = new Set<number>();
+      const jobs = d.stages.flatMap(st => (stages[st] ?? []).map(c => ({ ...c, stage: st }))).filter(c => !seen.has(c.id) && (seen.add(c.id), true));
+      return <Card key={d.workspace}><CardContent className="p-4 space-y-2">
+        <div className="flex justify-between gap-2 flex-wrap"><Link className="font-semibold text-primary underline" href={d.href}>{d.label}</Link><Badge variant="outline">{jobs.length} waiting</Badge></div>
+        {jobs.length === 0 ? <p className="text-sm text-muted-foreground">Nothing waiting here now.</p> :
+          <ul className="text-sm space-y-1">{jobs.slice(0, 15).map(c => <li key={c.id}>
+            <Link className="text-primary underline" href={`/containers/${c.id}`}>{c.containerNumber}</Link> | {c.customerName} | {c.stage.replaceAll("_", " ")} | {c.daysInStage} day{c.daysInStage === 1 ? "" : "s"} here
+          </li>)}{jobs.length > 15 && <li className="text-muted-foreground">and {jobs.length - 15} more on the desk.</li>}</ul>}
+      </CardContent></Card>;
+    })}
+  </section>;
+}
+
 export default function MyTasksPage() {
   const { data, isPending, isError, isFetching, refetch } = useDailyQueue();
-  const { isAdminOrAbove, workspaceHome } = useAuth();
+  const { isAdminOrAbove, workspaceHome, accessProfile } = useAuth();
   const [bucket, setBucket] = useState<"all" | WorkBucket>("all");
   const [search, setSearch] = useState("");
   const [unblockedOnly, setUnblockedOnly] = useState(false);
@@ -35,6 +68,8 @@ export default function MyTasksPage() {
       <Link className="text-primary underline" href={workspaceHome ?? "/operations"}>My department workspace</Link>
       {isAdminOrAbove && <Link className="text-primary underline" href="/approvals">Approval Queue</Link>}
     </div>
+    <DeskQueue workspaces={(accessProfile?.workspaces ?? []) as string[]} />
+    <h2 className="text-lg font-semibold">Tasks assigned to you</h2>
     <Input aria-label="Search my tasks" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search task, container, B/L or client" />
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={unblockedOnly} onChange={e => setUnblockedOnly(e.target.checked)} />No recorded blockers only (verify readiness in the workspace)</label>
     <div className="flex gap-2 flex-wrap" aria-label="Task date filters">{buckets.map(b => <Button key={b.key} variant={bucket === b.key ? "default" : "outline"} aria-pressed={bucket === b.key} onClick={() => setBucket(b.key)}>

@@ -924,7 +924,7 @@ function PrintableReportsSection() {
   const [plFrom, setPlFrom] = useState("");
   const [plTo, setPlTo] = useState("");
   const [plClientId, setPlClientId] = useState("all");
-  const [plCostBasis, setPlCostBasis] = useState<"budgeted" | "actual_paid">("budgeted");
+  const [plCostBasis, setPlCostBasis] = useState<"budgeted" | "actual_paid">("actual_paid"); // Retest batch 9 (RT-53): real money by default
   const [, setLocation] = useLocation();
 
   const openReport = (path: string, params: Record<string, string>) => {
@@ -1131,7 +1131,7 @@ function PrintableReportsSection() {
             <div className="space-y-1">
               <Label className="text-xs">Cost Basis</Label>
               <div className="flex gap-1.5">
-                {(["budgeted", "actual_paid"] as const).map(v => (
+                {(["actual_paid", "budgeted"] as const).map(v => (
                   <button
                     key={v}
                     type="button"
