@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { useSourceReviewWorkspace,useSourceReviewDetails,useSourceReviewCommand,useSourceReviewCandidate,SourceReviewRefKind,formatAccountingMoney,
   type AccountingScope,type SourceReviewMapping,type SourceReviewRequest,type SourceReviewPayload,type SourceReviewCommand,type SourceReviewAction,type SourceReviewRef } from '@workspace/api-client-react';
@@ -9,7 +9,8 @@ const field='w-full min-w-0 rounded-lg border bg-background px-3 py-2 text-sm';
 const label=(value:string)=>value.replaceAll('_',' ');
 const error=(e:unknown)=>e instanceof Error?e.message:'Unable to complete transaction review';
 type MapKey='cashAccountId'|'receivableAccountId'|'depositLiabilityAccountId'|'accountId'|'controlAccountId'|'clientCreditAccountId'|'vatAccountId';
-export function SourceReviewWorkspace({scope,userId}:{scope:AccountingScope;userId:number}) {
+export type SourcePreset={kind:SourceReviewRef['kind'];id:number;nonce:number};
+export function SourceReviewWorkspace({scope,userId,preset}:{scope:AccountingScope;userId:number;preset?:SourcePreset}) {
   const query=useSourceReviewWorkspace(scope),data=query.data,command=useSourceReviewCommand(scope);
   const [sourceKey,setSourceKey]=useState(''),[requestId,setRequestId]=useState(()=>crypto.randomUUID()),[replaces,setReplaces]=useState<number|undefined>();
   const [mapping,setMapping]=useState<SourceReviewMapping>({currency:'NGN',policyVersion:'',evidence:'',bankAccounts:{}});
@@ -29,6 +30,10 @@ export function SourceReviewWorkspace({scope,userId}:{scope:AccountingScope;user
     else{setMessage('Decision saved. Ledger changes only after independent posting.');setInspect((result.value as {id:number}).id);setReason('');setPreview(null);}
   }catch{/* Preserve request identity and unsaved evidence for retry. */}}
   function copyCorrection(){const r=details.data;if(!r)return;choose(`${r.source.kind}:${r.source.id}`);setLookupRef(r.source);setMapping(r.payload.request.mapping);setReplaces(r.id);setInspect(null);setMessage(`Correcting retained review #${r.id}. Original evidence stays unchanged.`);}
+  // Retest batch 7 (fix 28): open the item chosen on the Post to the Books page.
+  useEffect(()=>{if(!preset)return;setLookupKind(preset.kind);setLookupId(String(preset.id));setLookupRef({kind:preset.kind,id:preset.id} as SourceReviewRef);choose(`${preset.kind}:${preset.id}`);
+    const active=data?.reviews.find(r=>r.source.kind===preset.kind&&r.source.id===preset.id&&['draft','submitted'].includes(r.state));if(active){setInspect(active.id);setReason('');}
+    setTimeout(()=>document.getElementById('receipts-review')?.scrollIntoView({behavior:'smooth',block:'start'}),50);},[preset?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   const receipt=source?.kind==='client_deposit'||source?.kind==='invoice_payment';
   const effects=source?.kind==='bank_funding'?(source.classification==='bad_debt_recovery'?['income_funding']:['equity_funding','loan_funding','asset_funding','income_funding','liability_funding']):
     source?.kind==='schedule_payment'?[({operating_expense:'expense',asset:'asset',advance:'advance',loan_repayment:'loan_repayment',other_non_expense:'other_non_expense'} as Record<string,string>)[source.classification??'']].filter(Boolean):
@@ -36,7 +41,7 @@ export function SourceReviewWorkspace({scope,userId}:{scope:AccountingScope;user
   const effect=mapping.effect,accountCategory=effect==='expense'||effect==='overhead'||effect==='writeoff'?'expense':effect==='asset'||effect==='advance'||effect==='asset_funding'?'asset':effect==='equity_funding'?'equity':effect==='income_funding'?'income':effect==='other_non_expense'?mapping.accountCategory??'asset':'liability';
   const needsAccount=['expense','asset','advance','loan_repayment','other_non_expense','equity_funding','loan_funding','asset_funding','income_funding','liability_funding','writeoff'].includes(effect??'')||effect==='overhead'&&source?.kind!=='expense_payment';
   function lines(p:SourceReviewPayload){return <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="text-left py-2">{p.input.accountingDate} | {p.input.eventKey} | Source cash movement {formatAccountingMoney(p.cashMovement)}</caption><thead><tr><th className="text-left">Ledger head</th><th>Debit</th><th>Credit</th></tr></thead><tbody>{p.input.lines.map((l,i)=><tr key={i} className="border-t"><td className="py-2">{name(l.accountId)}</td><td className="text-right">{formatAccountingMoney(l.debit)}</td><td className="text-right">{formatAccountingMoney(l.credit)}</td></tr>)}</tbody></table><details className="py-2"><summary>Retained source evidence</summary><pre className="whitespace-pre-wrap break-all text-xs">{p.input.evidence}</pre></details></div>;}
-  return <section className="rounded-xl border bg-card p-4 space-y-4 min-w-0"><h2 className="font-semibold text-lg">Receipts, Expenses and Bank Review</h2>
+  return <section id="receipts-review" className="rounded-xl border bg-card p-4 space-y-4 min-w-0 scroll-mt-4"><h2 className="font-semibold text-lg">Receipts, Expenses and Bank Review</h2>
     <p className="text-sm text-muted-foreground">Select an existing recorded transaction. Preview and submission never collect money or post to the ledger. A different named reviewer approves posting. Invoice and direct-payment VAT use the review controls above.</p>
     {query.isLoading&&<p role="status">Loading this branch's transactions...</p>}{query.isFetching&&data&&<p role="status">Refreshing; existing records remain visible and writes are disabled.</p>}
     {query.error&&<p role="alert">{error(query.error)}</p>}{command.error&&<p role="alert">{error(command.error)}</p>}{message&&<p role="status">{message}</p>}
