@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:53 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 21:58 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `905037f` (Batch 7, 2026-12-26).
+- Running version: `f4d3251` (Batch 8, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 8 programmed and tested: small notes. Next: Put Batch 8 live and check each fix on the live site.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 8 live and retested: all small notes pass. Next: Owner: decide on the bigger leftovers and say yes/no to the test-data tidy-up (morning).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 21:58 WAT - Batch 8 live and retested: all small notes pass
+- PR 26 merged (f4d3251); Railway deploy SUCCESS; health ok. Live checks (Owner, Lagos): RT-45 /ar and /credit-notes open /accounts-receivable. RT-32 Payment Schedules opened straight on 'Overdue Schedules (3)' with the list showing (Today has 0). RT-33 a N1 test schedule (#26, created and cancelled straight away by me) answered with the requester's real name on create and on cancel, not 'Unknown'. RT-6 bank cards show 'Balance: N...' (5 cards checked). RT-3 Notifications and Other Settings show no Save button; Workflow still has one. RT-25 'Negative profit' alerts: none now (before: four RT1225 containers flagged only because duty was counted as a loss). RT-52 cash flow lists the bounced-cheque reversal (100,000) under 'Payment reversal'. RT-20 stage owner save confirmed earlier (200, shown on the Transire desk). Screens: docs/evidence/B8_schedules.png, B8_banks.png. Still for the owner to decide: RT-19, RT-21, RT-22, RT-24, RT-42, RT-53, RT-1. Evidence: `docs/evidence/2026-12-26-batch8-live-retest.json`.
+- Next action: Owner: decide on the bigger leftovers and say yes/no to the test-data tidy-up (morning).
 
 ## 2026-12-26 21:53 WAT - Batch 8 programmed and tested: small notes
 - Done (safe, small): RT-45 old links /ar and /credit-notes now open Accounts Receivable instead of a 404. RT-32 Payment Schedules opens the first tab that has schedules (Overdue, Today, Tomorrow, Upcoming, Completed) instead of an empty Today tab. RT-33 answers after approve/pay/cancel etc. now carry the requester's real name instead of 'Unknown'. RT-6 each bank card on the Banks page shows its balance (red if below zero). RT-3 Notifications and Other Settings tabs no longer show a Save button (only tabs that can save do). RT-25 'Negative profit' alerts (notifications and intelligence) leave out customs duty, which is billed back to the customer (owner Q1/Q6). RT-52 a reversed customer payment in the cash flow is labelled 'Payment reversal' instead of 'transfer'. RT-20 checked live, no code change: saving 'RT1226 Transire officer' as stage owner on RTCU1225010 answered 200 and the Transire desk list shows it (other desks unchanged); the first retest script simply did not catch the call. Left for the owner to decide (bigger or by design): RT-19 duty-reversal warning on desks, RT-22 a real Hold button, RT-24 My Tasks for desk staff, RT-42 overpayment kept as customer credit in one go, RT-53 P&L basis redesign, RT-21 (by design), RT-1 (book had no lines at the start). Unit 519 passed; integration 206 passed; typecheck and build pass. Not live yet.

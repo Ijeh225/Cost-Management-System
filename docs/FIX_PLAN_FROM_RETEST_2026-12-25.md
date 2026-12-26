@@ -186,4 +186,4 @@ we know exactly which change caused it.
 | 5 | LIVE 80fe404 and retested (2026-12-26 21:03 WAT) |
 | 6 | LIVE 602b13a and retested (2026-12-26 21:29 WAT) |
 | 7 | LIVE 905037f and retested (2026-12-26 21:47 WAT) |
-| 8 | Batch 8 programmed and tested: small notes (2026-12-26 21:53 WAT) |
+| 8 | LIVE f4d3251 and retested (2026-12-26 21:58 WAT) |
