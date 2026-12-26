@@ -185,5 +185,5 @@ we know exactly which change caused it.
 | 4 | LIVE 3df8881 and retested (2026-12-26 20:43 WAT) |
 | 5 | LIVE 80fe404 and retested (2026-12-26 21:03 WAT) |
 | 6 | LIVE 602b13a and retested (2026-12-26 21:29 WAT) |
-| 7 | Batch 7 follow-up: hide items dated before the book start (2026-12-26 21:41 WAT) |
+| 7 | LIVE 905037f and retested (2026-12-26 21:47 WAT) |
 | 8 | Owner picks which notes |
