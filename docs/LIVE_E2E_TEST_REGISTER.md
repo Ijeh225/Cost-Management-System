@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-26 19:18 WAT - Batch 3 live and retested: all 10 steps pass
+- PR 20 merged (05bf38b); Railway deploy SUCCESS. The Branch Admin menu now shows Upload Data once, and the upload page opens. Test users 26, 27, 34 and 35 were switched off again (all four answered isActive false). Batch 3 is complete: all 10 retest steps PASS live. Evidence: docs/evidence/2026-12-26-batch3-live-retest.json
+
 ## 2026-12-26 19:15 WAT - Batch 3 live (a990c09): all 10 steps pass; double menu link fixed
 - PR 19 merged (a990c09); Railway deploy SUCCESS. Test users 26, 27, 34 and 35 were switched on for the retest. Nothing was saved: each check sent one empty field, so 400 means 'allowed', 403 means 'refused'. Branch Admin: shipping and terminal costs reached the 'Label is required' check (step 103 PASS); screens show Add Container (46), Container Payments, Overhead Expenses and Approvals stay open (123), invoice INV-202612-004 shows Raise Credit Note, Apply Deposit and Apply Credit (130); Upload Data opens (47). Accounts Officer: container-cost payment reached validation and its three data screens answered 200 (108); deposit reached validation (136); reversing a payment on INV-202612-004 refused 403, paid total unchanged at 510,000 (133); sidebar shows Container Payments and the page opens. Delivery user: paying refused 403; delivery figures show 12 deliveries with no clearing fee and no total revenue, Owner still sees money (173). Documentation user: container 48 has no Create Invoice button (68). All 10 steps PASS. Small flaw found: the Branch Admin menu listed Upload Data twice (the user also has 'can upload' on); fixed in the code, typecheck and build pass. Evidence: docs/evidence/2026-12-26-batch3-live-retest.json
 

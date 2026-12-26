@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 19:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 19:18 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `879af84` (Batch 2, 2026-12-26).
+- Running version: `05bf38b` (Batch 3, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 3 live (a990c09): all 10 steps pass; double menu link fixed. Next: Put the menu fix live, check it, switch the four test users off again, then start Batch 4 (uploads).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 3 live and retested: all 10 steps pass. Next: Start Batch 4 (container uploads).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 19:18 WAT - Batch 3 live and retested: all 10 steps pass
+- PR 20 merged (05bf38b); Railway deploy SUCCESS. The Branch Admin menu now shows Upload Data once, and the upload page opens. Test users 26, 27, 34 and 35 were switched off again (all four answered isActive false). Batch 3 is complete: all 10 retest steps PASS live. Evidence: `docs/evidence/2026-12-26-batch3-live-retest.json`.
+- Next action: Start Batch 4 (container uploads).
 
 ## 2026-12-26 19:15 WAT - Batch 3 live (a990c09): all 10 steps pass; double menu link fixed
 - PR 19 merged (a990c09); Railway deploy SUCCESS. Test users 26, 27, 34 and 35 were switched on for the retest. Nothing was saved: each check sent one empty field, so 400 means 'allowed', 403 means 'refused'. Branch Admin: shipping and terminal costs reached the 'Label is required' check (step 103 PASS); screens show Add Container (46), Container Payments, Overhead Expenses and Approvals stay open (123), invoice INV-202612-004 shows Raise Credit Note, Apply Deposit and Apply Credit (130); Upload Data opens (47). Accounts Officer: container-cost payment reached validation and its three data screens answered 200 (108); deposit reached validation (136); reversing a payment on INV-202612-004 refused 403, paid total unchanged at 510,000 (133); sidebar shows Container Payments and the page opens. Delivery user: paying refused 403; delivery figures show 12 deliveries with no clearing fee and no total revenue, Owner still sees money (173). Documentation user: container 48 has no Create Invoice button (68). All 10 steps PASS. Small flaw found: the Branch Admin menu listed Upload Data twice (the user also has 'can upload' on); fixed in the code, typecheck and build pass. Evidence: `docs/evidence/2026-12-26-batch3-live-retest.json`.
