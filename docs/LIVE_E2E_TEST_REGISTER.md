@@ -1,5 +1,8 @@
 # Live End-to-End Test Register
 
+## 2026-12-26 20:43 WAT - Batch 4 live and retested: all 4 steps pass
+- PR 21 merged (3df8881); Railway deploy SUCCESS. Live retest as Owner (Lagos). Customer-Linked upload for RT1225 Bad Payer Traders (agreed rate 250,000), 3 rows with one repeat: 2 created, the repeat listed as a duplicate. The container without a file price got 250,000; the one with 275,000 in the file kept it (steps 51 and 54 PASS). General upload: '  rt1225 over payer   PHARMA ltd ' linked to RT1225 Over Payer Pharma Ltd with its 300,000 rate; 'RT1226 Nobody Ltd' came back as not matched and was left unlinked at 0 (step 53 PASS). Upload page preview (nothing imported): first copy 'New', the later copy 'Duplicate in file', '2 new · 1 duplicate detected'. Customer template download has the AGREED CLEARING RATE column, and the upload help text names it (step 45 PASS). The 4 test containers (ids 59, 60, 62, 63) were deleted straight after; none left. Evidence: docs/evidence/2026-12-26-batch4-live-retest.json
+
 ## 2026-12-26 19:18 WAT - Batch 3 live and retested: all 10 steps pass
 - PR 20 merged (05bf38b); Railway deploy SUCCESS. The Branch Admin menu now shows Upload Data once, and the upload page opens. Test users 26, 27, 34 and 35 were switched off again (all four answered isActive false). Batch 3 is complete: all 10 retest steps PASS live. Evidence: docs/evidence/2026-12-26-batch3-live-retest.json
 

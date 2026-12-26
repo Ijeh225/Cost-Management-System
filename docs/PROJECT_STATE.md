@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:39 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-26 20:43 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `05bf38b` (Batch 3, 2026-12-26).
+- Running version: `3df8881` (Batch 4, 2026-12-26).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 4 built (uploads). Next: Put Batch 4 live and retest steps 45, 51, 53, 54.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 4 live and retested: all 4 steps pass. Next: Start Batch 5 (cost sections, timeline and small server fixes; owner Q5).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-26 20:43 WAT - Batch 4 live and retested: all 4 steps pass
+- PR 21 merged (3df8881); Railway deploy SUCCESS. Live retest as Owner (Lagos). Customer-Linked upload for RT1225 Bad Payer Traders (agreed rate 250,000), 3 rows with one repeat: 2 created, the repeat listed as a duplicate. The container without a file price got 250,000; the one with 275,000 in the file kept it (steps 51 and 54 PASS). General upload: '  rt1225 over payer   PHARMA ltd ' linked to RT1225 Over Payer Pharma Ltd with its 300,000 rate; 'RT1226 Nobody Ltd' came back as not matched and was left unlinked at 0 (step 53 PASS). Upload page preview (nothing imported): first copy 'New', the later copy 'Duplicate in file', '2 new · 1 duplicate detected'. Customer template download has the AGREED CLEARING RATE column, and the upload help text names it (step 45 PASS). The 4 test containers (ids 59, 60, 62, 63) were deleted straight after; none left. Evidence: `docs/evidence/2026-12-26-batch4-live-retest.json`.
+- Next action: Start Batch 5 (cost sections, timeline and small server fixes; owner Q5).
 
 ## 2026-12-26 20:39 WAT - Batch 4 built (uploads)
 - Built and tested, not live yet. Container upload: price follows the hand-form rule. A price in the file is used when the uploader may set prices; otherwise the customer's agreed clearing rate (RT-16). General mode links each row to the branch customer whose name matches, ignoring capitals and spaces; unmatched names come back and are shown on the page (RT-15). Customer-Linked mode also fills the customer name. The preview keeps the first copy of a repeated row and marks only later copies 'Duplicate in file' (RT-14). The customer template and upload carry an AGREED CLEARING RATE column; a rate that is not a number is listed as an error (RT-11). New batch4-uploads.integration.test.ts (3 tests) fails on the old code and passes on the new. Unit 519 passed / 3 skipped; integration 195 passed; typecheck and build pass.
