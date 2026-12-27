@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:11 WAT - Discussion: the new look covers every page, not only the dashboard
+- **Owner asked:** is it only the dashboard that changes? Explained (no work done): the draft shows the dashboard only as a sample; the chosen look would change the whole app, because colours, fonts, buttons, cards, tables and forms come from one shared style file (`artifacts/cost-analysis/src/index.css`, 156 style settings) and 56 shared parts; about 25 page files also have a few hand-set colours that need a touch-up. Printed invoices and reports stay white paper. Offered to draft more pages (containers list, one invoice, a desk, phone view) in the chosen look before any build.
+- Next action: owner picks a look; then more page drafts, then a plan for approval.
+
 ## 2026-12-27 13:10 WAT - Proposal: new look (UI) options and smart feature ideas (draft only)
 - **Owner asked:** upgrade the app's look to a modern style (maybe "glass"), a smaller search box, and ideas to make the system smarter. Owner then said: show a draft before implementing anything new.
 - **Checked first (read-only):** screenshots of the live login, dashboard, containers list and phone view (`docs/evidence/UI_current_dashboard_2026-12-27.png`). Today: dark navy theme, one long flat menu (about 20 items), many equal cards, wide search bar.
