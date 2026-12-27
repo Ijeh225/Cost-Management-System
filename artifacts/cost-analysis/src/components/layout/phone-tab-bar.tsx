@@ -8,11 +8,12 @@ import { useNavGroups, isNavItemActive, type NavGroup } from "./use-nav";
  * It only shows folders this person already has in the menu (same rules),
  * one main page per folder, plus "More" to open the full menu.
  */
-const TABS: { id: string; label: string; prefer?: string }[] = [
+// Owner 2026-12-27: Money opens Banks; people who cannot open Banks get Invoices instead.
+const TABS: { id: string; label: string; prefer?: string | string[] }[] = [
   { id: "home", label: "Home", prefer: "/" },
   { id: "desk", label: "My desk" },
   { id: "jobs", label: "Jobs", prefer: "/containers" },
-  { id: "money", label: "Money", prefer: "/invoices" },
+  { id: "money", label: "Money", prefer: ["/banks", "/invoices"] },
   { id: "books", label: "Books", prefer: "/accounting/posting" },
 ];
 
@@ -25,7 +26,8 @@ export function PhoneTabBar() {
   const tabs = TABS.flatMap(t => {
     const g: NavGroup | undefined = groups.find(x => x.id === t.id);
     if (!g || g.items.length === 0) return [];
-    const main = g.items.find(i => i.url === t.prefer) ?? g.items[0];
+    const prefs = ([] as string[]).concat(t.prefer ?? []);
+    const main = prefs.map(p => g.items.find(i => i.url === p)).find(Boolean) ?? g.items[0];
     const active = g.items.some(i => isNavItemActive(location, i));
     return [{ ...t, href: main.url, icon: g.icon, active }];
   }).slice(0, 4);

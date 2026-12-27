@@ -1,5 +1,17 @@
 # Railway Outage and Restore
 
+## 2026-12-27 20:47 WAT - Owner asked: Money tab on the phone opens Invoices; should it open Banks? (proposal, nothing changed)
+- Checked: phone-tab-bar.tsx sends Money to /invoices; the Money group ('Customers & money') holds Clients, Invoices, Accounts Receivable, Duty, Payment Schedule, and for Admin and above Container Payments, Overhead and Bank Management. Agreed with owner: 'Money' reads as money in the bank. Proposed: Money tab opens Bank Management; anyone who cannot open Banks goes to Invoices instead (then the first money page). Invoices stay in the side menu (More). Phone only; desktop menu unchanged.
+- Next action: owner yes/no.
+
+## 2026-12-27 20:45 WAT - Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now
+- Nothing changed. AI stays on hold.
+- Next action: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+
+## 2026-12-27 20:27 WAT - Batch UI-F LIVE (PR 33, `c3d3dec`): plain words on every page
+- Owner said yes: fix the wording, remove what is not useful. Changed words and small layout only (no money, data or permission change) per `docs/WORDING_REVIEW_2026-12-27.md`: My Tasks rewritten (plain words, no clutter when empty, Owner/Admin see 'Needs your attention', right link names); container page developer notes removed and plain labels; desk updates shown as 'Transire: person in charge changed'; Home long notes folded; Users migration box removed and roles in words; empty Settings tabs hidden; accounting, report, finance and desk pages given plain top lines with long notes folded; old UI check scripts updated. AI pages untouched (owner decision pending). Code `4b3f1b7`, PR 33 merged `c3d3dec`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner 13/13 PASS; live Delivery staff PASS (user 34 on, checked, off).
+- Next action: Owner reviews the new words on the phone; decide whether to hide the AI Assistant page and AI settings tab while AI is on hold; then next unfinished item (Hold button RT-22, real launch data).
+
 ## 2026-12-27 20:08 WAT - Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes
 - Owner said many pages, like My Tasks, show words that don't fit the business, and that the earlier review missed this. Accepted: the earlier review checked function, not wording. Read every sentence on all 50 pages and their tabs on the live app as Owner (694 lines). Wrote `docs/WORDING_REVIEW_2026-12-27.md`: old words beside plain replacements. Worst: My Tasks, Container page (e.g. 'Stage action: update_stage_owner for Transire', 'A shared snapshot...'), Dashboard accounting notes, Users (developer migration notes, 'staff | operations | Shipping'), Settings (empty tabs, 'server clock'), AI pages (AI on hold), accounting/report top lines. Owner decision asked: hide AI Assistant page and AI settings tab while AI is on hold. Nothing changed.
 - Next action: Owner says yes to the wording fixes (with My Tasks), and yes/no to hiding the AI pages while AI is on hold.

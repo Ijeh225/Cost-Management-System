@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:08 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:45 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `43391ec` (Batch UI-E back arrow, 2026-12-27).
+- Running version: `c3d3dec` (Batch UI-F plain words, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes. Next: Owner says yes to the wording fixes (with My Tasks), and yes/no to hiding the AI pages while AI is on hold.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now. Next: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 20:45 WAT - Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now
+- Owner said: 'For now, leave the AI assistant page.' Nothing changed; AI stays on hold and its pages stay visible with their current words.
+- Next action: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+
+## 2026-12-27 20:27 WAT - Batch UI-F LIVE (PR 33, `c3d3dec`): plain words on every page
+- Owner said yes: fix the wording, remove what is not useful. Changed words and small layout only (no money, data or permission change) per `docs/WORDING_REVIEW_2026-12-27.md`: My Tasks rewritten (plain words, no clutter when empty, Owner/Admin see 'Needs your attention', right link names); container page developer notes removed and plain labels; desk updates shown as 'Transire: person in charge changed'; Home long notes folded; Users migration box removed and roles in words; empty Settings tabs hidden; accounting, report, finance and desk pages given plain top lines with long notes folded; old UI check scripts updated. AI pages untouched (owner decision pending). Code `4b3f1b7`, PR 33 merged `c3d3dec`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner 13/13 PASS; live Delivery staff PASS (user 34 on, checked, off). Evidence: `docs/evidence/2026-12-27-uif-words-live-check.json`, `docs/evidence/UIF_preview_phone_words.png`.
+- Next action: Owner reviews the new words on the phone; decide whether to hide the AI Assistant page and AI settings tab while AI is on hold; then next unfinished item (Hold button RT-22, real launch data).
 
 ## 2026-12-27 20:08 WAT - Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes
 - Owner said many pages, like My Tasks, show words that don't fit the business, and that the earlier review missed this. Accepted: the earlier review checked function, not wording. Read every sentence on all 50 pages and their tabs on the live app as Owner (694 lines). Wrote `docs/WORDING_REVIEW_2026-12-27.md`: old words beside plain replacements. Worst: My Tasks, Container page (e.g. 'Stage action: update_stage_owner for Transire', 'A shared snapshot...'), Dashboard accounting notes, Users (developer migration notes, 'staff | operations | Shipping'), Settings (empty tabs, 'server clock'), AI pages (AI on hold), accounting/report top lines. Owner decision asked: hide AI Assistant page and AI settings tab while AI is on hold. Nothing changed.

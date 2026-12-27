@@ -10,7 +10,7 @@ tab on them, and collected every sentence of 5 words or more (694 lines; full li
 `docs/evidence/WORDING_all_pages_text_2026-12-27.txt`). Test-data lines (test
 clients, test notes) were set aside: they go away with the test-data clean-up.
 
-**Status: PROPOSAL. Nothing changed. Owner's "yes" needed before any edit.**
+**Status: DONE and LIVE** (`c3d3dec`, PR 33, 2026-12-27 20:27 WAT). Owner said yes. AI Assistant page and AI Governance tab left as they are: owner decided 2026-12-27 20:45 WAT to leave the AI page for now.
 
 ## The rule we will use
 1. Say what the page is for, in the words of a clearing and forwarding office.

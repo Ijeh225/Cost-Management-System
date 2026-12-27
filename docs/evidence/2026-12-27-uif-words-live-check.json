@@ -1,0 +1,16 @@
+{
+ "batch": "UI-F",
+ "recorded": "2026-12-27 20:27 WAT",
+ "running_version": "c3d3dec",
+ "code_commit": "4b3f1b7",
+ "pr": 33,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed",
+  "preview": "25 pages read back; remaining old-style lines are only inside folded 'More detail' notes, the hidden email block, and the AI settings tab (owner to decide)",
+  "live_owner": "13/13 PASS: new plain lines show on My Tasks, container 52, Users, Invoices, Reports, General Ledger, Shipping desk, Overhead, Settings; old lines gone on My Tasks, container 52, Users, Settings",
+  "live_delivery_staff": "PASS on phone: My Tasks shows 'Jobs waiting on your desk', link 'My desk', no Owner box, plain empty note, 0 page errors. Test user 34 on then off (200)."
+ }
+}
