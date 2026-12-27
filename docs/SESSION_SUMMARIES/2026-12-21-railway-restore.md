@@ -1,5 +1,12 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:10 WAT - Proposal: new look (UI) options and smart feature ideas (draft only)
+- **Owner asked:** upgrade the app's look to a modern style (maybe "glass"), a smaller search box, and ideas to make the system smarter. Owner then said: show a draft before implementing anything new.
+- **Checked first (read-only):** screenshots of the live login, dashboard, containers list and phone view (`docs/evidence/UI_current_dashboard_2026-12-27.png`). Today: dark navy theme, one long flat menu (about 20 items), many equal cards, wide search bar.
+- **Draft made (no app code changed):** a private design canvas "Cost app: new look options" (https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG) showing the same dashboard in four looks: 1 Glass, 2 Clean light, 3 Modern dark (bento), 4 Warm professional. All use a grouped menu (Work, Money, Books, Admin), a small search box with Ctrl K, a 'Needs your attention' list and live test numbers.
+- **Recommendation given (proposed):** Look 2 as the main light look with Look 3 as its dark mode (the app already has a light/dark switch); glass only for the login page if wanted. Smart feature ideas listed for the owner to choose; none built.
+- Next action: Owner picks a look (1 Glass, 2 Clean light, 3 Modern dark, 4 Warm professional, or a mix) and which smart features to plan; then a detailed plan for owner approval before any app code changes. Real launch data and test-data clean-up still pending.
+
 ## 2026-12-27 13:05 WAT - Decision: test-data clean-up waits until real data is ready
 - **Owner decided:** clean up the test data "when real data is ready". Nothing deleted or changed now.
 - Next action: Owner gathers real launch data (banks, staff, customers, book start date and opening balances, VAT setup). Test-data clean-up happens only when that real data is ready (owner decided 2026-12-27), then real data goes in, final check, launch. Hold button (RT-22) later. Email, WhatsApp and AI stay on hold.
