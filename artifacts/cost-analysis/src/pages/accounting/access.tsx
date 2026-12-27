@@ -150,7 +150,7 @@ export default function AccountingAccessPage() {
       <Card className="p-4 space-y-3">
         <h2 className="text-sm font-semibold">Who has rights here</h2>
         {grants.length === 0 ? <p className="text-sm text-muted-foreground">Nobody has rights in this book and branch yet.</p> : (
-          <table className="w-full text-sm" data-testid="accounting-grants">
+          <div className="overflow-x-auto"><table className="w-full min-w-[36rem] text-sm" data-testid="accounting-grants">
             <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">Person</th><th>Right</th><th>Reason</th><th>Given by</th><th /></tr></thead>
             <tbody>
               {grants.map(g => (
@@ -168,7 +168,7 @@ export default function AccountingAccessPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
 

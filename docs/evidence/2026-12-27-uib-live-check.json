@@ -1,0 +1,24 @@
+{
+ "batch": "UI-B",
+ "recorded": "2026-12-27 14:07 WAT",
+ "running_version": "7bcf972",
+ "code_commit": "cdd8338",
+ "pr": 29,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed (first run showed 'no tests' because the local test database was not started; rerun after starting it passed)",
+  "preview": "dashboard in Glass and Clean light, phone home and invoices",
+  "live_owner_desktop": "PASS: greeting 'Good afternoon, Christian'; Needs your attention: 11 containers waiting for verification, N2,618,000.00 past due (2,617,000 + 1,000 from AR ageing), top alerts; Where the jobs are bars with note '27 open jobs...'; Money in the banks heading; old cards and views still below",
+  "live_owner_phone": "PASS: bottom bar Home / Jobs / Money / Books / More",
+  "live_staff_accounts_phone": "PASS: lands on /workspace/accounts; bar My desk / Books / More",
+  "live_staff_delivery_phone": "PASS: lands on /workspace/delivery; bar My desk / More",
+  "test_users": "ids 35, 34 switched on for the check and switched off again (200)"
+ },
+ "findings": [
+  "AR 'totalOverdue' only counts 31+ days late; the attention list uses all past-due ageing buckets instead (no server change)",
+  "Pipeline counts one job at several parallel desks; note added under the bars",
+  "For UI-C: Delivery desk job card buttons overflow on phone (existing layout)"
+ ]
+}
