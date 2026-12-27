@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 00:42 WAT: [Batch 9 live and retested: four bigger fixes pass on the live site](2026-12-21-railway-restore.md). Next: Owner: decide whether old hand-typed duty lines should also count as duty in the P&L (or l
+- Latest 2026-12-27 13:49 WAT: [New look Batch UI-A LIVE and checked (PR 28, `3ee8758`)](2026-12-21-railway-restore.md). Next: Owner looks at the new look live and says go for Batch UI-B (new dashboard and phone botto
+- 2026-12-27 00:42 WAT: [Batch 9 live and retested: four bigger fixes pass on the live site](2026-12-21-railway-restore.md). Next: Owner: decide whether old hand-typed duty lines should also count as duty in the P&L (or l
 - 2026-12-27 00:37 WAT: [Batch 9 programmed and tested: the four bigger fixes the owner chose](2026-12-21-railway-restore.md). Next: Put Batch 9 live and check each fix on the live site.
 - 2026-12-26 21:58 WAT: [Batch 8 live and retested: all small notes pass](2026-12-21-railway-restore.md). Next: Owner: decide on the bigger leftovers and say yes/no to the test-data tidy-up (morning).
 - 2026-12-26 21:53 WAT: [Batch 8 programmed and tested: small notes](2026-12-21-railway-restore.md). Next: Put Batch 8 live and check each fix on the live site.

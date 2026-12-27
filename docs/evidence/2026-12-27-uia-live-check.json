@@ -1,0 +1,20 @@
+{
+ "batch": "UI-A",
+ "recorded": "2026-12-27 13:49 WAT",
+ "running_version": "3ee8758",
+ "code_commit": "db1108f",
+ "pr": 28,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed",
+  "preview_all_4_themes": "dashboard, containers, invoices, trial balance; phone; print pages stay white",
+  "live_owner": "PASS: 7 folders (Home 2, Jobs 6, Desks 4, Customers & money 8, Accounting books 10, Reports 3, Admin 4); theme picker; search 'trial' finds Trial Balance page; no page errors",
+  "live_staff_delivery": "PASS: lands on /workspace/delivery; menu My desk (1): Deliveries",
+  "live_staff_accounts": "PASS: lands on /workspace/accounts; menu My desk (4): Duty Payments, Payment Schedule, Container Payments, Accounts Workspace; Accounting books (9)",
+  "live_staff_terminal_manager": "PASS: lands on /workspace/terminal; menu My desk (1): Terminal Workspace",
+  "test_users": "ids 34, 35, 32 switched on for the check and switched off again (200)"
+ },
+ "known_left_for_UI_C": "some yellow/amber status text is pale on the two light themes (Clean light, Warm)"
+}
