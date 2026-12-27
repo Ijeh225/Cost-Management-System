@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:32 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:54 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished. Next: New look done (UI-A, UI-B, UI-C live). Owner reviews it. Then choose: the smart-feature plan (late-job warning, return countdown, payment reminder drafts, bank statement matching, profit check before invoicing, morning summary), the Hold button (RT-22), or real launch data.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes. Next: Owner says yes or no to the 6 phone fixes (Batch UI-D, looks only). Then the smart-upgrade of existing features.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 14:54 WAT - Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes
+- Owner said some words and numbers overlap on a phone. Checked all 50 pages on the live app at phone size (390 px wide) with a new automatic check for text running into other text, text spilling out of its box and numbers cut short, then looked at each flagged spot. Real problems: (1) Dashboard Berthing Overview: client name runs under the ETA date; (2) Bank Management list: bank name cut to 'chris Ba' by the 5 small buttons, balance wraps; (3) Reports container list: branch badge breaks over 3 lines and its border cuts through the words; (4) Client page wallet: 5 money boxes squeezed in one row; (5) Big money amounts on Cash Flow and Reports fill their box edge to edge (a larger amount would spill); (6) Bank detail: bank name squeezed beside CSV/Print. Not problems: long names shortened with '...' on purpose, wide tables and the Pipeline board that slide sideways. No code changed. Evidence: docs/evidence/UID_phone_overlap_check_*.png.
+- Next action: Owner says yes or no to the 6 phone fixes (Batch UI-D, looks only). Then the smart-upgrade of existing features.
 
 ## 2026-12-27 14:32 WAT - New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished
 - Looks only. Light themes: page status colours made for dark backgrounds (amber-400, emerald-400, zinc-400 ...) swap to Tailwind's darker shades in one place (`index.css`, `html.light` only). Phone: Delivery and Terminal Manager job cards put buttons under the details; Documentation header wraps; Accounting Access table scrolls; Reports ledger cards wrap and stay inside the screen; bank detail amounts no longer cut off. Code `00a1f4c`, PR 30 merged `8894a36`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests pass; automatic sweep of 50 pages (Clean light computer, Glass phone) with nothing cut off and no faint text left on Clean light; Warm on 4 pages. Live: Owner Clean light 5 pages and phone 4 pages PASS; Delivery and Terminal Manager phone PASS (test users 34, 32 switched on, checked, switched off). Small remaining: bank name squeezed beside buttons on the bank detail page on phone. Evidence: `docs/evidence/2026-12-27-uic-live-check.json`, `docs/evidence/UIC_*`.

@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 14:32 WAT: [New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished](2026-12-21-railway-restore.md). Next: New look done (UI-A, UI-B, UI-C live). Owner reviews it. Then choose: the smart-feature pl
+- Latest 2026-12-27 14:54 WAT: [Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on 6 phone fixes
+- 2026-12-27 14:32 WAT: [New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished](2026-12-21-railway-restore.md). Next: New look done (UI-A, UI-B, UI-C live). Owner reviews it. Then choose: the smart-feature pl
 - 2026-12-27 14:07 WAT: [New look Batch UI-B LIVE and checked (PR 29, `7bcf972`)](2026-12-21-railway-restore.md). Next: Owner looks at the new dashboard and phone bar live and says go for Batch UI-C (every page
 - 2026-12-27 13:49 WAT: [New look Batch UI-A LIVE and checked (PR 28, `3ee8758`)](2026-12-21-railway-restore.md). Next: Owner looks at the new look live and says go for Batch UI-B (new dashboard and phone botto
 - 2026-12-27 00:42 WAT: [Batch 9 live and retested: four bigger fixes pass on the live site](2026-12-21-railway-restore.md). Next: Owner: decide whether old hand-typed duty lines should also count as duty in the P&L (or l
