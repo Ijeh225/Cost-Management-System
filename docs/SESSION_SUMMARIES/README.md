@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 20:27 WAT: [Batch UI-F LIVE (PR 33, `c3d3dec`): plain words on every page](2026-12-21-railway-restore.md). Next: owner reviews; AI pages decision
+- Latest 2026-12-27 20:45 WAT: [Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now](2026-12-21-railway-restore.md). Next: owner review; Hold button or launch data
+- 2026-12-27 20:27 WAT: [Batch UI-F LIVE (PR 33, `c3d3dec`): plain words on every page](2026-12-21-railway-restore.md). Next: owner reviews; AI pages decision
 - 2026-12-27 20:08 WAT: [Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes](2026-12-21-railway-restore.md). Next: owner yes on wording fixes
 - 2026-12-27 20:01 WAT: [My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on My Tasks fix
 - 2026-12-27 19:49 WAT: [Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from](2026-12-21-railway-restore.md). Next: owner tries it; next unfinished item
