@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:30 WAT - Plan written: new look build plan (waiting for owner yes)
+- **Owner asked:** write the build plan. Written as `docs/UI_UPGRADE_PLAN.md` after a read-only code check: 67 page files, 56 shared parts, colours in `index.css`, theme switch in `theme-provider.tsx`, 38-line menu in `app-sidebar.tsx`, search already has Ctrl K, 23 files with hard-set grey/white, about 900 status-colour uses made for dark backgrounds (main risk on the light themes).
+- **Plan:** 3 batches, each tested and put live with screenshots: UI-A themes + picker + 7-folder menu + top bar + login; UI-B dashboard + phone bottom bar; UI-C every page tidied with shared status colours, checked in all 4 themes. Looks only: no server, database, money or permission change; printed pages stay white; test markers kept; old dark choice becomes Glass, light becomes Clean light.
+- Next action: Owner approves docs/UI_UPGRADE_PLAN.md; then build Batch UI-A (themes, picker, 7-folder menu, top bar, login), test, go live, screenshots; then UI-B (dashboard, phone), then UI-C (every page tidy-up).
+
 ## 2026-12-27 13:28 WAT - Draft: Glass on more pages, plus the theme picker (proposal only)
 - **Owner asked:** draft more pages first, remembering the change touches every page.
 - **Added to the private canvas (no app code changed):** https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG, section "Glass (default theme) on more pages": Containers list (folder menu with Jobs open, waiting-for-verification banner, filter chips, table on a more solid glass panel so it stays readable), one invoice (INV-202612-008 from live test data: fees with 7.5% VAT, reimbursable duty with no VAT, balance, history, books status), phone home with a bottom bar (Home, Jobs, Money, Books, More), and a theme picker (Glass marked Default; choice saved on the device; printed pages stay white).

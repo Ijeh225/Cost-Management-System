@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 13:23 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 13:30 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,7 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner approves the build plan (or asks for Glass drafts of the containers list, an invoice and the phone view first). Then build in steps: theme system with 4 themes and a picker, new 7-folder menu, top bar, dashboard, page tidy-up, tests, live, screenshots.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner approves docs/UI_UPGRADE_PLAN.md; then build Batch UI-A (themes, picker, 7-folder menu, top bar, login), test, go live, screenshots; then UI-B (dashboard, phone), then UI-C (every page tidy-up).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
 
