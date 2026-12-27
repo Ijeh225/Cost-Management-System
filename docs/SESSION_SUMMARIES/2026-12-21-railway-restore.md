@@ -1,5 +1,10 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:17 WAT - Draft: the real menu, before and after (proposal only)
+- **Owner asked:** is the short menu in the draft how the real one will look? The real Owner menu has 38 lines in one list (checked in `artifacts/cost-analysis/src/components/layout/app-sidebar.tsx`).
+- **Draft added (no app code changed):** a board "The real menu: before and after" on the private canvas https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG. Every page kept, put into 7 folders that open and close: Home (2), Jobs (6), Desks (4), Customers & money (8), Accounting books (10), Reports (3), Admin (4); Notifications move to the top bell; Ctrl K search opens any page; staff keep today's job-based rules (Delivery example: Home, My desk, Jobs).
+- Next action: owner reviews the menu and picks a look; then more page drafts, then a plan for approval.
+
 ## 2026-12-27 13:11 WAT - Discussion: the new look covers every page, not only the dashboard
 - **Owner asked:** is it only the dashboard that changes? Explained (no work done): the draft shows the dashboard only as a sample; the chosen look would change the whole app, because colours, fonts, buttons, cards, tables and forms come from one shared style file (`artifacts/cost-analysis/src/index.css`, 156 style settings) and 56 shared parts; about 25 page files also have a few hand-set colours that need a touch-up. Printed invoices and reports stay white paper. Offered to draft more pages (containers list, one invoice, a desk, phone view) in the chosen look before any build.
 - Next action: owner picks a look; then more page drafts, then a plan for approval.
