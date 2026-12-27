@@ -1,0 +1,112 @@
+{
+ "change": "bank lines fix (one ledger line per bank)",
+ "recorded": "2026-12-27 21:51 WAT",
+ "running_version": "f5a7708",
+ "code_commit": "1588a14",
+ "pr": 35,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "211 passed (3 new bank-line tests; old fixtures now link their banks; one old refusal now BANK_LINE_MISMATCH)"
+ },
+ "live_TEST_book": {
+  "links_made": {
+   "bank 9 Zenith": "1012",
+   "bank 10 GTBank": "1013",
+   "bank 11 Petty Cash": "1014"
+  },
+  "link_results": [
+   201,
+   201,
+   201
+  ],
+  "refused": {
+   "shared_line": {
+    "error": "This line already belongs to RT1225 Operating Bank (Zenith). Each bank needs its own line",
+    "code": "BANK_LINE_TAKEN"
+   },
+   "vat_line": {
+    "error": "This line is used for VAT or duty. Choose the bank's own line",
+    "code": "INVALID_ACCOUNT"
+   },
+   "no_reason": {
+    "error": "Choose a book, branch, person, right and write a reason.",
+    "code": "INVALID_REQUEST"
+   },
+   "wrong_line_on_posting": {
+    "error": "RT1225 Operating Bank (Zenith) must use its own ledger line 1012 RT1225 Operating bank (bank 9). It is set on Accounting Access",
+    "code": "BANK_LINE_MISMATCH"
+   }
+  },
+  "posted": "client deposit 13 (N1, bank 9) prepared by test accountant 35, checked and posted by 36: review 56, journal 124; debit went to line 29 (1012 Zenith), not 1010",
+  "books_vs_banks_after": {
+   "3": [
+    null,
+    "1594.00",
+    null,
+    null,
+    0
+   ],
+   "4": [
+    null,
+    "0.00",
+    null,
+    null,
+    0
+   ],
+   "7": [
+    null,
+    "478749.50",
+    null,
+    null,
+    0
+   ],
+   "8": [
+    null,
+    "5000.50",
+    null,
+    null,
+    0
+   ],
+   "10": [
+    "1013",
+    "150000.00",
+    "0.00",
+    "150000.00",
+    0
+   ],
+   "9": [
+    "1012",
+    "4999899.00",
+    "1.00",
+    "4999898.00",
+    5
+   ],
+   "11": [
+    "1014",
+    "85000.00",
+    "0.00",
+    "85000.00",
+    1
+   ],
+   "5": [
+    null,
+    "10153.50",
+    null,
+    null,
+    0
+   ],
+   "6": [
+    null,
+    "25.00",
+    null,
+    null,
+    0
+   ]
+  },
+  "note": "Large gaps remain because older test money for these banks was posted to the general 1010 line before this fix; posted history is not changed (owner answer 3: leave test data). Bank with no line refused is covered by database tests; no unposted item from an unlinked bank after the book start existed live to try.",
+  "users": "test accountants 35 and 36 switched on, then off (200)"
+ },
+ "screens": "docs/evidence/BANKLINES_access_box_live.png (9 banks listed, 0 page errors)"
+}

@@ -1,6 +1,6 @@
 # Draft: One Ledger Line per Bank (2026-12-27)
 
-**Status: DRAFT. Nothing changed. Owner's "yes" needed before any edit.**
+**Status: DONE and LIVE** (`f5a7708`, PR 35, 2026-12-27 21:51 WAT). Owner said yes with the 3 recommended answers.
 
 ## The problem, in simple words
 
