@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 19:34 WAT - Back arrow problem found from owner's phone video; fix proposed, waiting for yes
+- Owner sent a phone video: Dashboard 'Money in the banks' -> chris Bank detail -> tapped the back arrow -> landed on Bank Management (not the dashboard), and Bank Management has no back arrow at all. Checked the code: only 6 detail pages have a back arrow (bank, client, container, invoice, operations job, cash flow) and each always goes to one fixed page (e.g. bank detail always -> /banks), not where you came from; list pages and most others have none. Proposed (Batch UI-E, looks/navigation only): (A) one Back arrow in the top bar on every page except Home, going back to the page you came from, or to the page's parent if there is none (e.g. opened from a shared link); (B) the 6 existing in-page arrows do the same. Frames from the video: docs/evidence/BACK_owner_video_frames.png. No code changed.
+- Next action: Owner says yes or no to the back arrow fix (A and B).
+
 ## 2026-12-27 19:33 WAT - Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)
 - Owner said hold on, save the list as the coming upgrade, and finish some other things first. Saved the 8 ideas in `docs/SMART_UPGRADE_IDEAS.md` (status ON HOLD; draft and owner yes needed before any build).
 - Next action: Owner says which unfinished things to finish first. Known open items: Hold button (RT-22); bank name squeezed on bank detail on phone was fixed in UI-D; real launch data and clean-up of test data when real data is ready; final check and launch. Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.

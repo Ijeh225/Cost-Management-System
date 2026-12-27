@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 19:33 WAT: [Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)](2026-12-21-railway-restore.md). Next: owner names what to finish first
+- Latest 2026-12-27 19:34 WAT: [Back arrow problem found from owner's phone video; fix proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on back arrow fix
+- 2026-12-27 19:33 WAT: [Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)](2026-12-21-railway-restore.md). Next: owner names what to finish first
 - 2026-12-27 19:05 WAT: [Smarter existing features: 8 ideas listed for the owner to choose (proposal only)](2026-12-21-railway-restore.md). Next: owner picks ideas
 - 2026-12-27 16:22 WAT: [New look Batch UI-D LIVE (PR 31, `9b84102`): phone fixes for overlapping words and numbers](2026-12-21-railway-restore.md). Next: smarter existing features
 - 2026-12-27 14:54 WAT: [Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on 6 phone fixes

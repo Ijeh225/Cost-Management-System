@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 19:33 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 19:34 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Smart upgrade ideas saved and put ON HOLD (owner: finish other things first). Next: Owner says which unfinished things to finish first. Known open items: Hold button (RT-22); bank name squeezed on bank detail on phone was fixed in UI-D; real launch data and clean-up of test data when real data is ready; final check and launch. Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Back arrow problem found from owner's phone video; fix proposed, waiting for yes. Next: Owner says yes or no to the back arrow fix (A and B).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 19:34 WAT - Back arrow problem found from owner's phone video; fix proposed, waiting for yes
+- Owner sent a phone video: Dashboard 'Money in the banks' -> chris Bank detail -> tapped the back arrow -> landed on Bank Management (not the dashboard), and Bank Management has no back arrow at all. Checked the code: only 6 detail pages have a back arrow (bank, client, container, invoice, operations job, cash flow) and each always goes to one fixed page (e.g. bank detail always -> /banks), not where you came from; list pages and most others have none. Proposed (Batch UI-E, looks/navigation only): (A) one Back arrow in the top bar on every page except Home, going back to the page you came from, or to the page's parent if there is none (e.g. opened from a shared link); (B) the 6 existing in-page arrows do the same. Frames from the video: docs/evidence/BACK_owner_video_frames.png. No code changed.
+- Next action: Owner says yes or no to the back arrow fix (A and B).
 
 ## 2026-12-27 19:33 WAT - Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)
 - Owner said hold on, save the list as the coming upgrade, and finish some other things first. Saved the 8 ideas in `docs/SMART_UPGRADE_IDEAS.md` (status ON HOLD; draft and owner yes needed before any build).
