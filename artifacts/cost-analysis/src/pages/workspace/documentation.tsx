@@ -540,7 +540,7 @@ export default function DocumentationWorkspace() {
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
       {/* Page header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center shrink-0">
             <FileCheck2 className="w-6 h-6 text-yellow-400" />

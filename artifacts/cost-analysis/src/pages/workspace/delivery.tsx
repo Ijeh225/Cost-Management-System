@@ -399,7 +399,8 @@ function ContainerJobCard({
 
   return (
     <Card className="overflow-hidden border-border/60">
-      <div className="p-4 flex items-center gap-4">
+      {/* New look (Batch UI-C): on a phone the buttons go under the job details instead of off the edge. */}
+      <div className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
@@ -415,7 +416,7 @@ function ContainerJobCard({
             </p>
           )}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
           <button
             onClick={() => setExpanded(v => !v)}
             className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition-colors ${
