@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
+- Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off.
+- Next action: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).
+
 ## 2026-12-27 20:47 WAT - Owner asked: Money tab on the phone opens Invoices; should it open Banks? (proposal, nothing changed)
 - Checked: phone-tab-bar.tsx sends Money to /invoices; the Money group ('Customers & money') holds Clients, Invoices, Accounts Receivable, Duty, Payment Schedule, and for Admin and above Container Payments, Overhead and Bank Management. Agreed with owner: 'Money' reads as money in the bank. Proposed: Money tab opens Bank Management; anyone who cannot open Banks goes to Invoices instead (then the first money page). Invoices stay in the side menu (More). Phone only; desktop menu unchanged.
 - Next action: owner yes/no.

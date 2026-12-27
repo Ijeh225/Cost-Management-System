@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:45 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:57 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `c3d3dec` (Batch UI-F plain words, 2026-12-27).
+- Running version: `b44b360` (phone Money tab opens Banks, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now. Next: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Phone Money tab opens Banks LIVE (PR 34, `b44b360`). Next: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
+- Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off. Evidence: `docs/evidence/2026-12-27-money-tab-live-check.json`, `docs/evidence/UIG_money_tab_opens_banks.png`.
+- Next action: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).
 
 ## 2026-12-27 20:45 WAT - Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now
 - Owner said: 'For now, leave the AI assistant page.' Nothing changed; AI stays on hold and its pages stay visible with their current words.
