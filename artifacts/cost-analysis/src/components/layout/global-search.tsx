@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
-import { Search, Loader2, Package, FileText, X, Clock, Trash2 } from "lucide-react";
+import { Search, Loader2, Package, FileText, X, Clock, Trash2, LayoutGrid } from "lucide-react";
 import { useSearch } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { getRecentItems, clearRecentItems, type RecentItem } from "@/lib/recent-items";
+import { useNavGroups } from "./use-nav";
 
 const STATUS_LABEL: Record<string, string> = {
   pending: "Pending",
@@ -45,8 +46,26 @@ export function GlobalSearch() {
   }, [query]);
 
   const { data, isFetching } = useSearch(debouncedQuery);
+  const { groups: navGroups, extraPages } = useNavGroups();
+
+  // New look (Batch UI-A): search can also open any page the person may use, by its name.
+  const q = query.trim().toLowerCase();
+  const pageResults = q.length >= 2
+    ? [...navGroups.flatMap(g => g.items.map(item => ({ item, folder: g.title }))), ...extraPages.map(item => ({ item, folder: "" }))]
+        .filter(({ item }) => item.title.toLowerCase().includes(q))
+        .filter(({ item }, i, arr) => arr.findIndex(x => x.item.url === item.url) === i)
+        .slice(0, 6)
+        .map(({ item, folder }) => ({
+          type: "page" as const,
+          id: item.url,
+          label: item.title,
+          sub: folder ? `Menu · ${folder}` : "Page",
+          href: item.url,
+        }))
+    : [];
 
   const allResults = [
+    ...pageResults,
     ...(data?.containers ?? []).map(c => ({
       type: "container" as const,
       id: c.id,
@@ -152,19 +171,21 @@ export function GlobalSearch() {
   };
 
   const typeIcon = (type: string) => {
+    if (type === "page") return <LayoutGrid className="w-3.5 h-3.5 text-primary shrink-0" />;
     if (type === "container") return <Package className="w-3.5 h-3.5 text-primary/70 shrink-0" />;
     if (type === "client") return <FileText className="w-3.5 h-3.5 text-blue-400 shrink-0" />;
     return <FileText className="w-3.5 h-3.5 text-amber-400 shrink-0" />;
   };
 
   const typeLabel = (type: string) => {
+    if (type === "page") return "Page";
     if (type === "container") return "Container";
     if (type === "client") return "Client";
     return "Invoice";
   };
 
-  const groups = ["container", "client", "invoice"] as const;
-  const groupLabel: Record<string, string> = { container: "Containers", client: "Clients", invoice: "Invoices" };
+  const groups = ["page", "container", "client", "invoice"] as const;
+  const groupLabel: Record<string, string> = { page: "Pages", container: "Containers", client: "Clients", invoice: "Invoices" };
   const mac = isMac();
 
   return (
@@ -185,7 +206,7 @@ export function GlobalSearch() {
           : "hidden md:flex items-center"
         }
       `}>
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full md:w-56 lg:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
           <Input
             ref={inputRef}
@@ -193,8 +214,9 @@ export function GlobalSearch() {
             onChange={e => { setQuery(e.target.value); setOpen(true); }}
             onFocus={handleFocus}
             onKeyDown={handleKeyDown}
-            placeholder="Search containers, clients, invoices…"
-            className="pl-9 pr-16 h-9 text-sm bg-accent/20 border-border/50 focus:border-primary/50 focus:bg-background transition-colors w-full rounded-lg"
+            placeholder="Search"
+            aria-label="Search pages, containers, clients and invoices"
+            className="pl-9 pr-16 h-9 text-sm bg-accent/30 border-border/60 focus:border-primary/50 transition-colors w-full rounded-xl"
             autoComplete="off"
           />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -211,8 +233,8 @@ export function GlobalSearch() {
               </button>
             )}
             {!query && (
-              <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono text-muted-foreground/60 bg-muted/40 border border-border/40 select-none pointer-events-none">
-                {mac ? "⌘K" : "Ctrl+K"}
+              <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] text-muted-foreground bg-muted/40 border border-border/60 select-none pointer-events-none">
+                {mac ? "⌘K" : "Ctrl K"}
               </kbd>
             )}
           </div>

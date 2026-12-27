@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
 import { useAuth } from "./auth-provider";
 import { Button } from "@/components/ui/button";
 import { useLogout } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, User as UserIcon } from "lucide-react";
+import { LogOut, Palette, User as UserIcon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,11 +17,13 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { GlobalSearch } from "./global-search";
 import { NotificationBeepBell } from "./notification-beep";
+import { ThemePickerDialog } from "./theme-picker";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const logout = useLogout();
   const queryClient = useQueryClient();
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const handleLogout = () => {
     logout.mutate(undefined, {
@@ -43,17 +45,17 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider style={style}>
-      <div className="flex h-screen w-full bg-background overflow-hidden selection:bg-primary/30">
+      <div className="app-canvas flex h-screen w-full overflow-hidden selection:bg-primary/30">
         <AppSidebar />
         
         <div className="flex flex-col flex-1 relative min-w-0">
-          <header className="h-14 sm:h-16 flex-shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 lg:px-6 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-10">
+          <header className="h-14 sm:h-16 flex-shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 lg:px-6 glass-bar border-b border-border/60 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-10">
             <div className="flex min-w-0 items-center gap-2 sm:gap-4">
               <SidebarTrigger className="text-muted-foreground hover:text-foreground transition-colors" />
               <div className="h-6 w-px bg-border/50 hidden md:block"></div>
-              <h2 className="text-sm font-medium text-muted-foreground hidden md:block font-mono">
-                {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-              </h2>
+              <p className="text-sm text-muted-foreground hidden md:block">
+                {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              </p>
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
@@ -64,7 +66,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:ring-2 ring-primary/50 transition-all">
                     <Avatar className="h-10 w-10 border border-border/50">
-                      <AvatarFallback className="bg-primary/10 text-primary font-medium">
+                      <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
                         {user ? getInitials(user.name) : <UserIcon className="w-5 h-5" />}
                       </AvatarFallback>
                     </Avatar>
@@ -83,6 +85,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   <DropdownMenuItem className="text-xs font-mono uppercase text-muted-foreground">
                     Role: {user?.role}
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setPickerOpen(true)} className="cursor-pointer" data-testid="profile-theme">
+                    <Palette className="mr-2 h-4 w-4" />
+                    <span>Theme…</span>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:bg-destructive/10 cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
@@ -90,10 +96,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              <ThemePickerDialog open={pickerOpen} onOpenChange={setPickerOpen} />
             </div>
           </header>
 
-          <main className="flex-1 overflow-x-hidden overflow-y-auto bg-background p-3 sm:p-4 lg:p-8 scroll-smooth">
+          <main className="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:p-8 scroll-smooth">
             <div className="mx-auto h-full w-full max-w-[90rem] pb-8 sm:pb-12">
               {children}
             </div>
