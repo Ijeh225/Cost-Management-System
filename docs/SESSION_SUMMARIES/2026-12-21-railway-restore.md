@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 19:33 WAT - Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)
+- Owner said hold on, save the list as the coming upgrade, and finish some other things first. Saved the 8 ideas in `docs/SMART_UPGRADE_IDEAS.md` (status ON HOLD; draft and owner yes needed before any build).
+- Next action: Owner says which unfinished things to finish first. Known open items: Hold button (RT-22); bank name squeezed on bank detail on phone was fixed in UI-D; real launch data and clean-up of test data when real data is ready; final check and launch. Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+
 ## 2026-12-27 19:05 WAT - Smarter existing features: 8 ideas listed for the owner to choose (proposal only)
 - Owner said yes to a list. Checked the app first: it already has intelligence alerts (loss, low margin, high terminal/delivery cost, unpaid duty, 30-day delay, overdue next action, overdue task, stale approval), an empty-return due date on containers, and a duplicate check on container upload. Ideas, all building on these and none needing AI, email or WhatsApp (still on hold): 1 Empty-return countdown (days left, warning 3 days before); 2 Profit check before an invoice is saved; 3 Mistake catcher when entering payments/expenses (looks like a repeat, or far above the usual amount for that charge); 4 Tidier alerts (one line per job, biggest money risk first, 'I am handling it' snooze); 5 Late-job warning by each desk's normal time instead of a fixed 30 days; 6 Client payment habits on the client page plus a reminder message to copy; 7 'Since yesterday' summary on the dashboard; 8 Bank statement matching (bigger, later). Recommended first: 1, 2, 3 (stop money leaking), then 4, 5. Nothing built.
 - Next action: Owner picks which ideas to build; then a short plan and draft for those, and wait for yes before any code.
