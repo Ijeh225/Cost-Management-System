@@ -46,7 +46,8 @@ export function greeting(name?: string | null) {
   return first ? `${part}, ${first.charAt(0).toUpperCase()}${first.slice(1)}` : part;
 }
 
-export function TodayPanel() {
+// attentionOnly: just the "Needs your attention" card (used on My Tasks, wording review 2026-12-27).
+export function TodayPanel({ attentionOnly = false }: { attentionOnly?: boolean } = {}) {
   const { isAdminOrAbove, isBranchMember, canAccessFinance } = useAuth();
   const { activeBranchId } = useBranchScope();
 
@@ -59,7 +60,8 @@ export function TodayPanel() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const approvals = useGetApprovalQueue({ query: { enabled: isAdminOrAbove } } as any);
   const ar = useGetArLedger(undefined, activeBranchId);
-  const pipeline = useGetPipeline({ query: { refetchInterval: 60_000 } });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const pipeline = useGetPipeline({ query: { refetchInterval: 60_000, enabled: !attentionOnly } } as any);
 
   const items: Item[] = [];
   const pendingCount = isBranchMember ? (pending.data?.total ?? 0) : 0;
@@ -114,9 +116,8 @@ export function TodayPanel() {
       .flatMap(([, list]) => (list ?? []).map((c: { id: number }) => c.id)),
   ).size;
 
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-4" data-testid="today-panel">
-      <Card className="lg:col-span-3">
+  const attentionCard = (
+      <Card className={attentionOnly ? "" : "lg:col-span-3"}>
         <CardContent className="p-5">
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-4 h-4 text-primary" />
@@ -152,6 +153,12 @@ export function TodayPanel() {
           {moreAlerts > 0 && <p className="pt-2 text-xs text-muted-foreground">And {moreAlerts} more in the Alerts button above.</p>}
         </CardContent>
       </Card>
+  );
+  if (attentionOnly) return attentionCard;
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-4" data-testid="today-panel">
+      {attentionCard}
 
       <Card className="lg:col-span-2">
         <CardContent className="p-5">

@@ -10,7 +10,7 @@ export default function TransireWorkspace() {
       config={{
         stage: "transire_processing",
         title: "Transire Jobs",
-        subtitle: "Manage Transire work independently for verified jobs.",
+        subtitle: "Your Transire jobs.",
         activeLabel: "Active",
         submittedLabel: "Submitted",
         emptyActive: "No active Transire jobs at this time.",

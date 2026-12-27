@@ -162,7 +162,7 @@ export function DocumentsTab({ containerId }: { containerId: number }) {
         <Upload className="w-8 h-8 text-muted-foreground" />
         <div className="text-center">
           <p className="text-sm font-medium">Upload Document</p>
-          <p className="text-xs text-muted-foreground mt-0.5">PDF, images, Excel, Word — up to 20MB. Versions are retained, never silently replaced. Local English OCR: up to 6 scanned PDF pages or 12MP images.</p>
+          <p className="text-xs text-muted-foreground mt-0.5">PDF, pictures, Excel or Word, up to 20 MB. Old versions are kept.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 w-full">
           <label className="text-sm">Document type<select aria-label="Upload document type" className="w-full border rounded p-2 bg-background" value={documentType} onChange={e => setDocumentType(e.target.value)}>{Object.entries(DOCUMENT_TYPES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>

@@ -78,11 +78,11 @@ function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|"all"
     .affairs-snapshot{width:100%;color:black}.affairs-snapshot *{color:black!important;background:transparent!important;box-shadow:none!important}
     .affairs-snapshot .grid,.affairs-snapshot .break-inside-avoid{break-inside:avoid}.affairs-snapshot h3,.affairs-snapshot h4{break-after:avoid}
   }`}</style>
-    <header className="print:hidden"><h1 className="text-2xl font-bold">Statement of Affairs</h1><p className="text-muted-foreground">Dated asset and liability valuations, supporting evidence and independent review. Separate from the posted Balance Sheet.</p><Link href="/accounting/balance-sheet" className="text-primary underline text-sm">View Posted Balance Sheet</Link></header>
+    <header className="print:hidden"><h1 className="text-2xl font-bold">Statement of Affairs</h1><p className="text-muted-foreground">What the business owns and owes on a date, with proof, checked by a second person.</p><Link href="/accounting/balance-sheet" className="text-primary underline text-sm">Open the Balance Sheet</Link></header>
     {catalog.isLoading?<Notice>Checking accounting access...</Notice>:catalog.error?<Notice error>{failure(catalog.error)}</Notice>:catalog.data?.status==="inactive"?<Notice>Official accounting is inactive. Valuation preparation is unavailable until separately approved setup. No postings or activation occur here.</Notice>:<>
       <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2 print:hidden"><label>Accounting book<select aria-label="Accounting book" className={field} value={bookId??""} onChange={e=>{setBookId(Number(e.target.value)||undefined);setBranchId(activeBranchId);}}><option value="">Select authorised approved book</option>{books.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
         <label>Valuation branch<select aria-label="Valuation branch" className={field} value={branchId} disabled={activeBranchId!=="all"} onChange={e=>setBranchId(Number(e.target.value)||"all")}><option value="all">Select one branch</option>{catalog.data?.books.filter(b=>b.id===bookId).map(b=><option key={b.branchId} value={b.branchId}>{b.branchName}</option>)}</select></label></div>
-      {bookId&&branchId!=="all"?<Workspace key={`${bookId}:${branchId}`} scope={scope} userId={userId}/>:<Notice>Select one authorised book and branch. Different company books and locations are not silently consolidated.</Notice>}
+      {bookId&&branchId!=="all"?<Workspace key={`${bookId}:${branchId}`} scope={scope} userId={userId}/>:<Notice>Choose a book and a branch to start.</Notice>}
     </>}
   </div>;
 }

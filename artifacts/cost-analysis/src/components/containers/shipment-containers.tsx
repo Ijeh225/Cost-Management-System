@@ -18,7 +18,7 @@ export function ShipmentContainers({ containerId }: { containerId: number }) {
             <Link href={`/containers/${row.id}`} aria-current={row.id === containerId ? "page" : undefined}
               className={`block rounded-xl border p-4 text-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 break-words ${row.id === containerId ? "border-primary/30 bg-primary/5" : "border-border/60 bg-card"}`}>
               <span className="font-mono font-semibold">{row.containerNumber}</span>
-              <span className="block text-muted-foreground">{row.size} | {getStatusLabel(row.status)} | Visit #{row.id}</span>
+              <span className="block text-muted-foreground">{row.size} · {getStatusLabel(row.status)} · Job {row.id}</span>
             </Link>
           </li>)}
         </ul>

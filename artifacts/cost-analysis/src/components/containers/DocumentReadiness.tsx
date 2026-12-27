@@ -64,8 +64,8 @@ export function DocumentReadiness({ containerId, reviewId, onReview, onChanged }
   if (!data) return <div role="alert">Unable to load readiness. <Button variant="outline" onClick={() => refetch()}>Retry</Button></div>;
   return <section className="rounded-xl border p-4 space-y-4">
     <div><h3 className="font-semibold">Document readiness</h3>
-      <p className="text-sm text-muted-foreground">{!data.configured ? "Not configured: an upload is not a reviewed checklist." : data.ready ? "Required documents reviewed and current" : "Documents need attention"}</p>
-      <p className="text-xs text-muted-foreground">Applies to this container visit only. Reviews do not release jobs or approve payments. Expiry uses Lagos dates.</p></div>
+      <p className="text-sm text-muted-foreground">{!data.configured ? "No checklist set up for this job yet." : data.ready ? "Required documents reviewed and current" : "Documents need attention"}</p>
+      </div>
     {error && <p role="alert">Refresh failed; showing the previous snapshot.</p>}
     {data.applications[0] && <p className="text-sm">Profile: {data.applications[0].profile.name} ({data.applications[0].profile.jobType} / {data.applications[0].profile.cargoType})</p>}
     <div className="grid gap-2 sm:grid-cols-2">{data.items.map(item => <div key={item.documentType} className="rounded-lg border p-3">

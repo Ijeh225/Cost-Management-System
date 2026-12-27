@@ -483,11 +483,11 @@ function DashboardScopeLabel() {
   const { isSuperAdmin, activeBranchId, branches } = useBranchScope();
   if (!isSuperAdmin) return null;
   const label = activeBranchId === "all"
-    ? "All Branches — Consolidated"
+    ? "All branches together"
     : (branches.find((b: { id: number; name: string }) => b.id === activeBranchId)?.name ?? `Branch #${activeBranchId}`);
   return (
     <span className="ml-2 text-[11px] uppercase tracking-wider text-primary/80 font-semibold">
-      · Scope: {label}
+      · Showing: {label}
     </span>
   );
 }
@@ -556,10 +556,10 @@ function FinancialDashboardView({
                 <h2 className="text-base font-semibold">Financial period</h2>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Accrual revenue from issued invoices, less actual paid container costs and actual paid overhead. These figures use the same calculation as P&amp;L.
+                Money invoiced, minus container costs and office costs actually paid. Same figures as Profit and Loss.
               </p>
               <Link href="/accounting/management-accounts" className="mt-2 inline-block text-xs font-medium text-primary underline">
-                Native accounting dashboard and management reports (posted ledger; separate approved setup)
+                Accounting books reports
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] sm:items-end">
@@ -657,15 +657,15 @@ function FinancialDashboardView({
             />
           </div>
 
-          <p className="text-xs text-muted-foreground">{data.adjustments?.policy}</p>
+          {data.adjustments?.policy && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">How credit notes and bad debts are counted</summary><p className="mt-1 leading-relaxed">{data.adjustments.policy}</p></details>}
           <PaymentClassificationNote data={data.paymentClassification} />
-          {!!data.adjustments?.undatedBadDebts.length && <p className="text-sm text-destructive">Review required: {data.adjustments.undatedBadDebts.length} legacy write-offs lack an audited date and are excluded from dated loss totals.</p>}
-          {!!data.adjustments?.legacyBadDebtPayments?.length && <p className="text-sm text-destructive">Review historical Bad Debt cash postings: {data.adjustments.legacyBadDebtPayments.length}. Cash history is retained; these are not also counted as paid overhead.</p>}
+          {!!data.adjustments?.undatedBadDebts.length && <p className="text-sm text-destructive">To check: {data.adjustments.undatedBadDebts.length} old bad-debt write-off(s) have no date, so they are left out of the totals.</p>}
+          {!!data.adjustments?.legacyBadDebtPayments?.length && <p className="text-sm text-destructive">To check: {data.adjustments.legacyBadDebtPayments.length} old bad-debt payment(s) recorded as cash. They are kept, but not counted again as office costs.</p>}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card className="border-border/40 bg-card/40 lg:col-span-2">
               <CardHeader className="pb-2">
-                <CardTitle className="text-base font-semibold">Accrual Revenue, Actual Costs and Net Profit</CardTitle>
-                <p className="text-xs text-muted-foreground">Monthly finance trend from the same P&amp;L records.</p>
+                <CardTitle className="text-base font-semibold">Invoiced, Costs Paid and Profit</CardTitle>
+                <p className="text-xs text-muted-foreground">Month by month.</p>
               </CardHeader>
               <CardContent>
                 {data.monthly.length > 0 ? (
@@ -677,7 +677,7 @@ function FinancialDashboardView({
                         <YAxis tickFormatter={(value) => `₦${(value / 1_000_000).toFixed(1)}M`} stroke="hsl(var(--muted-foreground))" fontSize={11} width={58} />
                         <Tooltip
                           contentStyle={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", borderRadius: "8px" }}
-                          formatter={(value: number, name: string) => [formatCurrency(value), name === "revenue" ? "Accrual Revenue" : name === "costOfSales" ? "Actual Paid Costs" : name === "overheads" ? "Actual Paid Overhead" : name === "badDebts" ? "Non-cash Bad Debt" : name==='recoveries'?'Recovery Income':"Net Profit"]}
+                          formatter={(value: number, name: string) => [formatCurrency(value), name === "revenue" ? "Invoiced" : name === "costOfSales" ? "Container costs paid" : name === "overheads" ? "Office costs paid" : name === "badDebts" ? "Bad debt" : name==='recoveries'?'Recovery Income':"Net Profit"]}
                         />
                         <Legend iconType="circle" wrapperStyle={{ fontSize: "11px" }} formatter={(value) => value === "revenue" ? "Revenue" : value === "costOfSales" ? "Costs" : value === "overheads" ? "Overhead" : value === "badDebts" ? "Non-cash Bad Debt" : value==='recoveries'?'Recovery Income':"Net Profit"} />
                         <Bar dataKey="revenue" fill="hsl(var(--chart-1))" radius={[3, 3, 0, 0]} />
@@ -690,7 +690,7 @@ function FinancialDashboardView({
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="flex h-[260px] items-center justify-center text-sm text-muted-foreground">No issued-invoice finance activity in this period.</div>
+                  <div className="flex h-[260px] items-center justify-center text-sm text-muted-foreground">No invoices in this period.</div>
                 )}
               </CardContent>
             </Card>
@@ -702,9 +702,10 @@ function FinancialDashboardView({
                 <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">Net Margin</span><span className="font-mono font-semibold">{data.netMarginPct.toFixed(1)}%</span></div>
                 <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">Issued Invoices</span><span className="font-mono font-semibold">{formatNumber(data.revenue.invoiceCount)}</span></div>
                 <div className="flex items-center justify-between gap-3"><span className="text-muted-foreground">Invoiced Containers</span><span className="font-mono font-semibold">{formatNumber(data.costOfSales.invoicedContainerCount ?? data.containerCount)}</span></div>
-                <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs leading-relaxed text-muted-foreground">
-                  <span className="font-medium text-foreground">Basis:</span> {data.financialBasis?.summary ?? "Accrual revenue less actual paid costs and overhead."}
-                </div>
+                <details className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs leading-relaxed text-muted-foreground">
+                  <summary className="cursor-pointer font-medium text-foreground">How profit is worked out</summary>
+                  <p className="mt-1">{data.financialBasis?.summary ?? "Money invoiced, minus costs and office costs paid."}</p>
+                </details>
                 <Link href={matchingProfitLossUrl} className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-accent">
                   View matching P&amp;L <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -713,9 +714,9 @@ function FinancialDashboardView({
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Link href="/invoices" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><ReceiptText className="mb-2 h-4 w-4 text-primary" /><p className="text-sm font-medium">Revenue evidence</p><p className="mt-1 text-xs text-muted-foreground">Issued invoices used for accrual revenue.</p></CardContent></Card></Link>
-            <Link href="/reports/disbursement-reconciliation" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><DollarSign className="mb-2 h-4 w-4 text-orange-400" /><p className="text-sm font-medium">Cost evidence</p><p className="mt-1 text-xs text-muted-foreground">Actual payments against container costs.</p></CardContent></Card></Link>
-            <Link href="/overhead-expenses" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><Wallet className="mb-2 h-4 w-4 text-amber-400" /><p className="text-sm font-medium">Overhead evidence</p><p className="mt-1 text-xs text-muted-foreground">Recorded overhead expenses and payments.</p></CardContent></Card></Link>
+            <Link href="/invoices" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><ReceiptText className="mb-2 h-4 w-4 text-primary" /><p className="text-sm font-medium">Invoices</p><p className="mt-1 text-xs text-muted-foreground">The invoices behind the money figures.</p></CardContent></Card></Link>
+            <Link href="/reports/disbursement-reconciliation" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><DollarSign className="mb-2 h-4 w-4 text-orange-400" /><p className="text-sm font-medium">Container costs</p><p className="mt-1 text-xs text-muted-foreground">What was really paid for each container.</p></CardContent></Card></Link>
+            <Link href="/overhead-expenses" className="block"><Card className="h-full border-border/40 hover:bg-accent/40"><CardContent className="p-4"><Wallet className="mb-2 h-4 w-4 text-amber-400" /><p className="text-sm font-medium">Office costs</p><p className="mt-1 text-xs text-muted-foreground">Rent, salaries and other running costs.</p></CardContent></Card></Link>
           </div>
         </>
       )}
@@ -728,7 +729,7 @@ export default function Dashboard() {
   const { isSuperAdmin: scopeIsSuperAdmin, activeBranchId, branches } = useBranchScope();
   const branchLabel = scopeIsSuperAdmin
     ? (activeBranchId === "all"
-        ? "All Branches — Consolidated"
+        ? "All branches together"
         : (branches.find((b: { id: number; name: string }) => b.id === activeBranchId)?.name ?? `Branch #${activeBranchId}`))
     : undefined;
   const [terminalDrillOpen, setTerminalDrillOpen] = useState(false);

@@ -61,21 +61,21 @@ try {
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(data) });
   });
   await page.goto(`${origin}/my-tasks`);
-  await page.getByRole("link", { name: "Task #7: Follow-up overdue", exact: true }).waitFor();
+  await page.getByRole("link", { name: "Follow-up overdue", exact: true }).waitFor();
   await page.getByRole("button", { name: "Today (1)", exact: true }).click();
-  assert.equal(await page.getByRole("link", { name: /Task #\d+: Follow-up/ }).count(), 1);
-  await page.getByRole("button", { name: "All open (4)", exact: true }).click();
+  assert.equal(await page.getByRole("link", { name: /^Follow-up/ }).count(), 1);
+  await page.getByRole("button", { name: "All (4)", exact: true }).click();
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Queue overflow ${width}`);
     if (width === 390) await page.screenshot({ path: resolve(process.env.TEMP, "cap01-queue-mobile.png") });
   }
-  await page.getByRole("link", { name: "Task #7: Follow-up overdue", exact: true }).click();
+  await page.getByRole("link", { name: "Follow-up overdue", exact: true }).click();
   await page.getByRole("button", { name: "Complete task 7", exact: true }).waitFor();
   await page.getByRole("heading", { name: "Job Overview", exact: true }).waitFor();
   const disclosure = page.locator("#job-overview > details > summary");
   assert.equal(await page.locator("#job-overview > details").getAttribute("open"), null);
-  assert.equal(await page.getByRole("heading", { name: "Financial context", exact: true }).isVisible(), false);
+  assert.equal(await page.getByRole("heading", { name: "Money on this job", exact: true }).isVisible(), false);
   assert.equal(await page.getByRole("button", { name: "Complete task 7", exact: true }).isVisible(), true);
   await disclosure.focus(); await page.keyboard.press("Enter");
   await page.getByRole("link", { name: "INV-MULTI", exact: true }).waitFor();
@@ -96,7 +96,7 @@ try {
     await page.evaluate(theme => { document.documentElement.classList.remove("dark", "light"); document.documentElement.classList.add(theme); }, theme);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const [name, target] of [["header", disclosure], ["departments", page.getByRole("heading", { name: "Independent department milestones", exact: true })], ["finance", page.getByRole("heading", { name: "Financial context", exact: true })]]) {
+      for (const [name, target] of [["header", disclosure], ["departments", page.getByRole("heading", { name: "Desks", exact: true })], ["finance", page.getByRole("heading", { name: "Money on this job", exact: true })]]) {
         await target.evaluate(el => el.scrollIntoView({ block: "center" }));
         await page.screenshot({ path: resolve(process.env.TEMP, `cap01-${theme}-${width}-${name}.png`) });
       }
@@ -104,9 +104,9 @@ try {
   }
   await page.getByRole("button", { name: "Complete task 7", exact: true }).click();
   await page.getByRole("button", { name: "Reopen task 7", exact: true }).waitFor();
-  await page.getByRole("heading", { name: "Assigned follow-ups (3 open)", exact: true }).waitFor();
+  await page.getByRole("heading", { name: "Tasks (3 open)", exact: true }).waitFor();
   await page.goto(`${origin}/my-tasks`);
-  await page.getByRole("button", { name: "All open (3)", exact: true }).waitFor();
+  await page.getByRole("button", { name: "All (3)", exact: true }).waitFor();
   console.log("PASS: task identity, Today filtering, completion invalidation, shared overview and responsive widths");
   owner = false;
   await page.goto(`${origin}/containers/32?tab=tasks&taskId=8`);
@@ -114,14 +114,14 @@ try {
   assert.equal(await page.locator("#job-overview > details").getAttribute("open"), null);
   await page.locator("#job-overview > details > summary").click();
   await page.getByRole("button", { name: "Complete task 8", exact: true }).waitFor();
-  assert.equal(await page.getByRole("heading", { name: "Financial context", exact: true }).count(), 0);
+  assert.equal(await page.getByRole("heading", { name: "Money on this job", exact: true }).count(), 0);
   assert.equal(await page.getByRole("link", { name: "Transire", exact: true }).count(), 0);
   await page.goto(`${origin}/my-tasks`);
-  await page.getByRole("button", { name: "All open (3)", exact: true }).waitFor();
+  await page.getByRole("button", { name: "All (3)", exact: true }).waitFor();
   failQueue = true;
-  await page.getByRole("button", { name: "Refresh tasks", exact: true }).click();
-  await page.getByRole("alert").filter({ hasText: "previous snapshot" }).waitFor();
-  assert.equal(await page.getByRole("link", { name: /Task #\d+: Follow-up/ }).count(), 3);
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await page.getByRole("alert").filter({ hasText: "out of date" }).waitFor();
+  assert.equal(await page.getByRole("link", { name: /^Follow-up/ }).count(), 3);
   assert.deepEqual(errors, []);
   console.log("PASS: department task link, finance/workspace restrictions, retained snapshot on refresh failure");
   console.log("PASS: overview collapsed by default, Enter/Space/click toggle, independent task editor and responsive expanded panel");

@@ -255,9 +255,7 @@ export default function InvoicesPage() {
         ))}
       </div>
       <p className="text-xs text-muted-foreground">
-        Summary covers all invoices in your current branch scope. Issued Outstanding excludes drafts,
-        cancelled and written-off invoices and is before client deposits. Draft Value is not a receivable.
-        Search and status filters below affect the list only.
+        Totals are for your branch. Draft, cancelled and written-off invoices are not counted as money owed.
       </p>
 
       <div className="flex flex-col gap-3 sm:flex-row">

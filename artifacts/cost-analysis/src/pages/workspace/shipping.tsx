@@ -10,7 +10,7 @@ export default function ShippingWorkspace() {
       config={{
         stage: "shipping",
         title: "Shipping Jobs",
-        subtitle: "Manage Delivery Order work without moving the whole job away from other departments.",
+        subtitle: "Your Delivery Order (DO) jobs.",
         activeLabel: "Active",
         submittedLabel: "Released",
         emptyActive: "No active Shipping jobs at this time.",
