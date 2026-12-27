@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:07 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:32 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `7bcf972` (New look Batch UI-B, 2026-12-27).
+- Running version: `8894a36` (New look Batch UI-C, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: New look Batch UI-B LIVE and checked (PR 29, `7bcf972`). Next: Owner looks at the new dashboard and phone bar live and says go for Batch UI-C (every page tidy-up: shared status colours for the light themes, phone layout fixes such as the Delivery job card buttons).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished. Next: New look done (UI-A, UI-B, UI-C live). Owner reviews it. Then choose: the smart-feature plan (late-job warning, return countdown, payment reminder drafts, bank statement matching, profit check before invoicing, morning summary), the Hold button (RT-22), or real launch data.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 14:32 WAT - New look Batch UI-C LIVE and checked (PR 30, `8894a36`); new look finished
+- Looks only. Light themes: page status colours made for dark backgrounds (amber-400, emerald-400, zinc-400 ...) swap to Tailwind's darker shades in one place (`index.css`, `html.light` only). Phone: Delivery and Terminal Manager job cards put buttons under the details; Documentation header wraps; Accounting Access table scrolls; Reports ledger cards wrap and stay inside the screen; bank detail amounts no longer cut off. Code `00a1f4c`, PR 30 merged `8894a36`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests pass; automatic sweep of 50 pages (Clean light computer, Glass phone) with nothing cut off and no faint text left on Clean light; Warm on 4 pages. Live: Owner Clean light 5 pages and phone 4 pages PASS; Delivery and Terminal Manager phone PASS (test users 34, 32 switched on, checked, switched off). Small remaining: bank name squeezed beside buttons on the bank detail page on phone. Evidence: `docs/evidence/2026-12-27-uic-live-check.json`, `docs/evidence/UIC_*`.
+- Next action: New look done (UI-A, UI-B, UI-C live). Owner reviews it. Then choose: the smart-feature plan (late-job warning, return countdown, payment reminder drafts, bank statement matching, profit check before invoicing, morning summary), the Hold button (RT-22), or real launch data.
 
 ## 2026-12-27 14:07 WAT - New look Batch UI-B LIVE and checked (PR 29, `7bcf972`)
 - Looks only (no server, database, money or permission change). Dashboard: greeting with first name; 'Needs your attention' (verification for branch members, approvals for managers, money past its due date only with finance access, then top alerts); 'Where the jobs are' stage bars with a note that one job can be at several desks at once; 'Money in the banks' heading; all old dashboard cards and views kept below. Phone bottom bar from the same menu rules. Code `cdd8338`, PR 29 merged `7bcf972`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests pass. Live: Owner desktop and phone PASS; Accounts staff bar My desk/Books/More and Delivery staff bar My desk/More PASS (test users 35, 34 switched on, checked, switched off). Found for UI-C: Delivery desk job card buttons overflow on phone. Evidence: `docs/evidence/2026-12-27-uib-live-check.json`, `docs/evidence/UIB_*`.

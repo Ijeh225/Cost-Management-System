@@ -1,0 +1,21 @@
+{
+ "batch": "UI-C",
+ "recorded": "2026-12-27 14:32 WAT",
+ "running_version": "8894a36",
+ "code_commit": "00a1f4c",
+ "pr": 30,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed",
+  "preview_sweep": "50 pages on Clean light (computer) and Glass (phone): automatic check for buttons cut off at the screen edge and text with contrast below 3:1 (light theme). After fixes: nothing cut off; no faint text on Clean light. Glass checked by eye (the automatic contrast check cannot read the Glass gradient). Warm checked on 4 pages.",
+  "live_owner_clean": "PASS: dashboard, containers, invoice 32, accounts receivable, reports: nothing cut off, no faint text, no page errors",
+  "live_owner_phone": "PASS: reports, bank 2, accounting access, documentation: nothing cut off",
+  "live_staff_phone": "PASS: Delivery job card buttons under details (Mark as Closed visible); Terminal Manager cards same; bars My desk / More",
+  "test_users": "ids 34, 32 switched on for the check and switched off again (200)"
+ },
+ "small_remaining": [
+  "Bank detail page on phone: bank name is squeezed beside the CSV and Print buttons (readable)"
+ ]
+}
