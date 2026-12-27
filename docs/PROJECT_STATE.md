@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 00:42 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 08:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,7 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner: decide whether old hand-typed duty lines should also count as duty in the P&L (or leave them, since test data will be cleared); Hold button (RT-22) later; test-data clean-up before real data.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner to decide when to do the test-data clean-up (just before real data goes in) and to gather real launch data (banks, staff, customers, book start date and opening balances, VAT setup). Hold button (RT-22) later. Email, WhatsApp and AI stay on hold. (Owner decided 2026-12-27: old hand-typed duty lines on test invoices left as they are.)
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
 
