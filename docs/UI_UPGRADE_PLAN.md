@@ -1,6 +1,6 @@
 # New Look (UI Upgrade) Build Plan
 
-Status: **PLAN ONLY, waiting for the owner's "yes".** No app code has been changed.
+Status: owner said yes 2026-12-27. **Batch UI-A LIVE** (`3ee8758`, PR 28, checked 2026-12-27 13:49 WAT). UI-B and UI-C not started.
 Written 2026-12-27 (WAT). Drafts: private canvas https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG
 
 ## What the owner decided

@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:49 WAT - New look Batch UI-A LIVE and checked (PR 28, `3ee8758`)
+- Owner said: start building Batch UI-A. Looks only (no server, database, money or permission change). Four themes with Glass as default and a theme picker; 7-folder menu with every access rule copied unchanged (`use-nav.ts`); smaller search (Ctrl K) that also opens pages by name; Glass login; tables and form boxes on a darker panel in Glass; printed pages stay white. Code `db1108f`, PR 28 merged `3ee8758`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests all pass; local preview in all 4 themes and phone. Live: Owner menu, picker and page search PASS; staff Delivery, Accounts, Terminal Manager menus match today's rules (test users 34, 35, 32 switched on, checked, switched off). Known: some yellow text pale on the 2 light themes, fixed in UI-C.
+- Next action: Owner looks at the new look live and says go for Batch UI-B (new dashboard and phone bottom bar), then UI-C (every page tidy-up).
+
 ## 2026-12-27 13:30 WAT - Plan written: new look build plan (waiting for owner yes)
 - **Owner asked:** write the build plan. Written as `docs/UI_UPGRADE_PLAN.md` after a read-only code check: 67 page files, 56 shared parts, colours in `index.css`, theme switch in `theme-provider.tsx`, 38-line menu in `app-sidebar.tsx`, search already has Ctrl K, 23 files with hard-set grey/white, about 900 status-colour uses made for dark backgrounds (main risk on the light themes).
 - **Plan:** 3 batches, each tested and put live with screenshots: UI-A themes + picker + 7-folder menu + top bar + login; UI-B dashboard + phone bottom bar; UI-C every page tidied with shared status colours, checked in all 4 themes. Looks only: no server, database, money or permission change; printed pages stay white; test markers kept; old dark choice becomes Glass, light becomes Clean light.
