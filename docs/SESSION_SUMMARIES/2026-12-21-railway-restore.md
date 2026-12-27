@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 19:54 WAT - Owner asked what the Hold button is (explained, nothing changed)
+- Explained RT-22 from docs/FIX_LIST_FROM_RETEST_2026-12-25.md: during the retest, when Customs held a container at Examination, the app had no Hold / Release button; the hold could only be shown by leaving the job at Examination and typing a delay reason. Proposed shape if wanted: a Hold button with a reason, a clear red 'ON HOLD' label on the job, desk card and lists, the days-on-hold count, and a Release button; history kept. Nothing built.
+- Next action: Owner decides: build the Hold button, or move to real launch data.
+
 ## 2026-12-27 19:49 WAT - Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from
 - Owner said yes, and stressed: back must return to whichever page you came from, not one fixed page. Built `lib/back-nav.ts` (numbers each page change, so the app knows if there is an earlier page; if not, e.g. opened from a link, it goes one step up; leaving sign-in starts fresh), a back arrow in the top bar of every page (hidden on the home page when there is nowhere to go back to), and switched the 6 existing in-page arrows (bank, client, invoice, container, job, cash flow) to the same behaviour. Code `9001bb1`, PR 32 merged `43391ec`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests pass; 12 phone journeys PASS on preview and live (incl. the owner's video path Home -> bank -> back -> Home, opened-from-link, after reload); Delivery staff live PASS (test user 34 on, checked, off).
 - Next action: Owner tries the back arrow on the phone. Then name the next unfinished thing (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
