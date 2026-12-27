@@ -66,10 +66,10 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-background relative overflow-hidden">
+    <div className="app-canvas min-h-screen w-full flex relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary/5 z-10" />
         <img 
           src={`${import.meta.env.BASE_URL}images/auth-bg.png`}
           alt="Abstract Network"
@@ -84,7 +84,7 @@ export default function Login() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-card/60 backdrop-blur-xl border border-border/50 rounded-2xl p-8 shadow-2xl shadow-black/50"
+          className="bg-card backdrop-blur-xl border border-border rounded-3xl p-8 shadow-2xl shadow-black/30"
         >
           <div className="flex flex-col items-center mb-8 text-center">
             <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center mb-6 shadow-inner">

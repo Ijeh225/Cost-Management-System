@@ -8,7 +8,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      /* New look: apply the saved theme before the page draws (Glass is the default). */
+      (function () {
+        var t = "glass";
+        try { t = localStorage.getItem("theme") || "glass"; } catch (e) {}
+        if (t === "dark") t = "glass";
+        if (t === "light") t = "clean";
+        if (["glass", "clean", "modern", "warm"].indexOf(t) < 0) t = "glass";
+        var r = document.documentElement;
+        r.classList.add(t === "clean" || t === "warm" ? "light" : "dark");
+        r.setAttribute("data-theme", t);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
