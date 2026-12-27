@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:28 WAT - Draft: Glass on more pages, plus the theme picker (proposal only)
+- **Owner asked:** draft more pages first, remembering the change touches every page.
+- **Added to the private canvas (no app code changed):** https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG, section "Glass (default theme) on more pages": Containers list (folder menu with Jobs open, waiting-for-verification banner, filter chips, table on a more solid glass panel so it stays readable), one invoice (INV-202612-008 from live test data: fees with 7.5% VAT, reimbursable duty with no VAT, balance, history, books status), phone home with a bottom bar (Home, Jobs, Money, Books, More), and a theme picker (Glass marked Default; choice saved on the device; printed pages stay white).
+- Rule kept: tables and forms in Glass use a darker, more solid panel than the cards, so numbers are easy to read on every page.
+- Next action: owner reviews the drafts; then a build plan for approval (theme system first, then menu, top bar, then every page in turn).
+
 ## 2026-12-27 13:23 WAT - Decision: Glass is the default theme; the other three are optional themes; menu approved
 - **Owner decided:** the 7-folder menu is okay. Look 1 (Glass) becomes the default theme. Looks 2 (Clean light), 3 (Modern dark) and 4 (Warm professional) stay as extra themes anyone can switch to.
 - **Checked (read-only):** today the app has a light/dark switch saved in each browser (`components/layout/theme-provider.tsx`, localStorage key `theme`, default dark). Plan: replace it with a 4-theme picker saved the same way (no database change); a person's choice stays on their device.
