@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useGoBack } from "@/lib/back-nav";
 import { DebtRecovery } from '@/components/invoices/DebtRecovery';
 import { Link, useParams } from "wouter";
 import {
@@ -780,6 +781,7 @@ function EditItemDialog({
 }
 
 export default function InvoiceDetailPage() {
+  const goBack = useGoBack();
   const params = useParams<{ id: string }>();
   const invoiceId = parseInt(params.id, 10);
   const { isAdmin, isAdminOrAbove } = useAuth();
@@ -932,11 +934,9 @@ export default function InvoiceDetailPage() {
   return (
     <div className="p-6 space-y-6 max-w-4xl mx-auto">
       <div className="flex items-center gap-3">
-        <Link href="/invoices">
-          <Button variant="ghost" size="icon" className="h-8 w-8">
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
-        </Link>
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => goBack("/invoices")} aria-label="Back">
+          <ArrowLeft className="w-4 h-4" />
+        </Button>
         <div className="flex-1">
           <h1 className="text-xl font-bold text-foreground font-mono">{invoice.invoiceNumber}</h1>
           <p className="text-sm text-muted-foreground">Invoice Details</p>

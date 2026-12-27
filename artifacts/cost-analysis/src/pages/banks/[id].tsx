@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useGoBack } from "@/lib/back-nav";
 import { useParams, useLocation, Link } from "wouter";
 import { useGetBankTransactions, type BankTransaction } from "@workspace/api-client-react";
 import { useAuth } from "@/components/layout/auth-provider";
@@ -186,6 +187,7 @@ function downloadPrint(
 }
 
 export default function BankDetailPage() {
+  const goBack = useGoBack();
   const params = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const { isAdmin } = useAuth();
@@ -225,11 +227,9 @@ export default function BankDetailPage() {
     <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
       {/* Back + Header. Phone: the CSV and Print buttons move under the bank name so the name has room. */}
       <div className="flex flex-wrap items-start gap-4">
-        <Link href="/banks">
-          <Button variant="ghost" size="icon" className="w-9 h-9 shrink-0 mt-0.5">
-            <ArrowLeft className="w-4 h-4" />
-          </Button>
-        </Link>
+        <Button variant="ghost" size="icon" className="w-9 h-9 shrink-0 mt-0.5" onClick={() => goBack("/banks")} aria-label="Back">
+          <ArrowLeft className="w-4 h-4" />
+        </Button>
         <div className="flex-1 min-w-[14rem]">
           <div className="flex items-center gap-3 flex-wrap">
             <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
