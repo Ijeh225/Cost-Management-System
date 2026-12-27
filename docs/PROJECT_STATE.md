@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 13:49 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:07 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `3ee8758` (New look Batch UI-A, 2026-12-27).
+- Running version: `7bcf972` (New look Batch UI-B, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Latest: New look Batch UI-A LIVE and checked (PR 28, `3ee8758`). Next: Owner looks at the new look live and says go for Batch UI-B (new dashboard and phone bottom bar), then UI-C (every page tidy-up).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: New look Batch UI-B LIVE and checked (PR 29, `7bcf972`). Next: Owner looks at the new dashboard and phone bar live and says go for Batch UI-C (every page tidy-up: shared status colours for the light themes, phone layout fixes such as the Delivery job card buttons).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 14:07 WAT - New look Batch UI-B LIVE and checked (PR 29, `7bcf972`)
+- Looks only (no server, database, money or permission change). Dashboard: greeting with first name; 'Needs your attention' (verification for branch members, approvals for managers, money past its due date only with finance access, then top alerts); 'Where the jobs are' stage bars with a note that one job can be at several desks at once; 'Money in the banks' heading; all old dashboard cards and views kept below. Phone bottom bar from the same menu rules. Code `cdd8338`, PR 29 merged `7bcf972`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests pass. Live: Owner desktop and phone PASS; Accounts staff bar My desk/Books/More and Delivery staff bar My desk/More PASS (test users 35, 34 switched on, checked, switched off). Found for UI-C: Delivery desk job card buttons overflow on phone. Evidence: `docs/evidence/2026-12-27-uib-live-check.json`, `docs/evidence/UIB_*`.
+- Next action: Owner looks at the new dashboard and phone bar live and says go for Batch UI-C (every page tidy-up: shared status colours for the light themes, phone layout fixes such as the Delivery job card buttons).
 
 ## 2026-12-27 13:49 WAT - New look Batch UI-A LIVE and checked (PR 28, `3ee8758`)
 - Looks only (no server, database, money or permission change). Four themes with Glass as default and a theme picker; 7-folder menu with every access rule copied unchanged (`use-nav.ts`); smaller search (Ctrl K) that also opens pages by name; Glass login; tables and form boxes on a darker panel in Glass; printed pages stay white. Code `db1108f`, PR 28 merged `3ee8758`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit tests (3 skipped), 208 database tests all pass; local preview in all 4 themes and phone. Live: Owner menu, picker and page search PASS; staff Delivery, Accounts, Terminal Manager menus match today's rules (test users 34, 35, 32 switched on, checked, switched off). Known: some yellow text pale on the 2 light themes, fixed in UI-C. Evidence: `docs/evidence/2026-12-27-uia-live-check.json`, `docs/evidence/UIA_*`.
