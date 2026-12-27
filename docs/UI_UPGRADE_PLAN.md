@@ -1,6 +1,6 @@
 # New Look (UI Upgrade) Build Plan
 
-Status: owner said yes 2026-12-27. **Batch UI-A LIVE** (`3ee8758`, PR 28). **Batch UI-B LIVE** (`7bcf972`, PR 29, checked 2026-12-27 14:07 WAT). UI-C not started.
+Status: owner said yes 2026-12-27. **Batch UI-A LIVE** (`3ee8758`, PR 28). **Batch UI-B LIVE** (`7bcf972`, PR 29, checked 2026-12-27 14:07 WAT). **Batch UI-C LIVE** (`8894a36`, PR 30, checked 2026-12-27 14:32 WAT). All 3 batches done.
 Written 2026-12-27 (WAT). Drafts: private canvas https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG
 
 ## What the owner decided

@@ -37,9 +37,10 @@ function getDefaultDates() {
 
 function StatCard({ label, value, color, sub }: { label: string; value: string; color?: string; sub?: string }) {
   return (
-    <div className="bg-card/40 border border-border/40 rounded-lg px-4 py-3">
+    <div className="bg-card/40 border border-border/40 rounded-lg px-3 py-3 sm:px-4 min-w-0">
       <div className="text-xs text-muted-foreground mb-1">{label}</div>
-      <div className={`font-bold font-mono text-base ${color ?? ""}`}>{value}</div>
+      {/* Phone: a little smaller, and may break onto a 2nd line rather than spill out of the box. */}
+      <div className={`font-bold font-mono text-sm sm:text-base [overflow-wrap:anywhere] ${color ?? ""}`}>{value}</div>
       {sub && <div className="text-[10px] text-muted-foreground mt-0.5">{sub}</div>}
     </div>
   );

@@ -53,9 +53,10 @@ function buildQueryString(params: Record<string, string>) {
 
 function SumCard({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   return (
-    <div className="bg-card/40 border border-border/40 rounded-lg px-4 py-3">
+    <div className="bg-card/40 border border-border/40 rounded-lg px-3 py-3 sm:px-4 min-w-0">
       <div className="text-xs text-muted-foreground mb-1">{label}</div>
-      <div className={`font-bold font-mono text-lg ${color ?? ""}`}>{value}</div>
+      {/* Phone: a little smaller, and may break onto a 2nd line rather than spill out of the box. */}
+      <div className={`font-bold font-mono text-base sm:text-lg [overflow-wrap:anywhere] ${color ?? ""}`}>{value}</div>
       {sub && <div className="text-[10px] text-muted-foreground mt-0.5">{sub}</div>}
     </div>
   );
@@ -91,12 +92,12 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
               </td>
               {showBranch && (
                 <td className="px-5 py-3 text-xs">
-                  <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                  <span className="px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-500/10 text-blue-300 border border-blue-500/20">
                     {(c as ReportRow & WithBranchName).branchName ?? "—"}
                   </span>
                 </td>
               )}
-              <td className="px-5 py-3 font-medium">{c.customerName}</td>
+              <td className="px-5 py-3 font-medium min-w-[10rem]">{c.customerName}</td>
               <td className="px-5 py-3 text-muted-foreground">
                 <div>{c.vessel || "—"}</div>
                 <div className="text-xs">{c.size || ""}</div>
@@ -520,7 +521,7 @@ function DeliveryReportSection() {
                           </td>
                           {showBranchColumn && (
                             <td className="px-4 py-2.5 text-xs">
-                              <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                              <span className="px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-500/10 text-blue-300 border border-blue-500/20">
                                 {item.branchName ?? "—"}
                               </span>
                             </td>
@@ -744,7 +745,7 @@ function FxHistorySection() {
                       <td className="px-4 py-3 font-mono text-xs font-semibold">{e.containerNumber}</td>
                       {showBranchColumn && (
                         <td className="px-4 py-3 text-xs">
-                          <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                          <span className="px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-500/10 text-blue-300 border border-blue-500/20">
                             {(e as FxHistoryEntry & WithBranchName).branchName ?? "—"}
                           </span>
                         </td>

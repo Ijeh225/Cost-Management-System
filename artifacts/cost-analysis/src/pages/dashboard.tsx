@@ -311,6 +311,15 @@ function BerthingWidget() {
     return d.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
   };
 
+  const RowDate = ({ row, group }: { row: BerthingRow; group: "awaiting" | "berthed" | "upcoming" }) =>
+    group === "berthed" ? (
+      <span className="text-xs text-emerald-400 font-medium">Berthed {fmtDate(row.berthingConfirmedAt)}</span>
+    ) : (
+      <span className={`text-xs font-medium ${group === "awaiting" ? "text-amber-400" : "text-muted-foreground"}`}>
+        ETA {fmtDate(row.eta)}
+      </span>
+    );
+
   const Row = ({ row, group }: { row: BerthingRow; group: "awaiting" | "berthed" | "upcoming" }) => (
     <Link href={`/containers/${row.id}`} asChild>
       <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer group/row">
@@ -318,19 +327,17 @@ function BerthingWidget() {
           group === "berthed"  ? "bg-emerald-400" :
           group === "awaiting" ? "bg-amber-400"   : "bg-muted-foreground/40"
         }`} />
+        {/* Phone: the date sits on its own line under the job, so it never covers the client name. */}
         <div className="flex-1 min-w-0">
-          <span className="font-mono text-sm font-semibold group-hover/row:text-primary transition-colors">{row.containerNumber}</span>
-          <span className="text-xs text-muted-foreground ml-2 truncate">{row.customerName}</span>
-          {row.vessel && <span className="text-[11px] text-muted-foreground/70 ml-2">· {row.vessel}</span>}
+          <div className="font-mono text-sm font-semibold group-hover/row:text-primary transition-colors">{row.containerNumber}</div>
+          <div className="text-xs text-muted-foreground truncate">
+            {row.customerName}
+            {row.vessel && <span className="text-[11px] text-muted-foreground/70"> · {row.vessel}</span>}
+          </div>
+          <div className="sm:hidden mt-0.5"><RowDate row={row} group={group} /></div>
         </div>
-        <div className="text-right flex-shrink-0">
-          {group === "berthed" ? (
-            <span className="text-xs text-emerald-400 font-medium">Berthed {fmtDate(row.berthingConfirmedAt)}</span>
-          ) : (
-            <span className={`text-xs font-medium ${group === "awaiting" ? "text-amber-400" : "text-muted-foreground"}`}>
-              ETA {fmtDate(row.eta)}
-            </span>
-          )}
+        <div className="hidden sm:block text-right flex-shrink-0">
+          <RowDate row={row} group={group} />
         </div>
         <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/40 group-hover/row:text-primary transition-colors flex-shrink-0" />
       </div>
@@ -339,8 +346,8 @@ function BerthingWidget() {
 
   return (
     <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-      <CardHeader className="pb-2 flex flex-row items-center justify-between">
-        <CardTitle className="text-sm font-semibold flex items-center gap-2">
+      <CardHeader className="pb-2 flex flex-row flex-wrap items-center justify-between gap-2 space-y-0">
+        <CardTitle className="text-sm font-semibold flex flex-wrap items-center gap-2">
           <Anchor className="w-4 h-4 text-cyan-400" />
           Berthing Overview
           <span className="text-[11px] font-normal text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-full">Next 7 days</span>
@@ -981,7 +988,7 @@ export default function Dashboard() {
       {/* VAT Liability Widget — admin only */}
       {isAdmin && vatLiability && (
         <Card className="border-blue-500/25 bg-blue-500/5 backdrop-blur-sm">
-          <CardHeader className="pb-3 flex flex-row items-center justify-between">
+          <CardHeader className="pb-3 flex flex-row flex-wrap items-center justify-between gap-2 space-y-0">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Percent className="w-4 h-4 text-blue-400" />
               VAT Liability
@@ -995,7 +1002,8 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
-              <div className="rounded-lg p-3 bg-blue-500/10 border border-blue-500/20 sm:col-span-2">
+              {/* Full width on a phone too, so the big VAT amount fits its box. */}
+              <div className="rounded-lg p-3 bg-blue-500/10 border border-blue-500/20 col-span-2">
                 <div className="text-[10px] text-muted-foreground font-medium mb-1">Current Quarter VAT</div>
                 <div className="text-xl font-bold font-mono text-blue-400">
                   {formatCurrency(vatLiability.currentQuarter.vatCollected)}

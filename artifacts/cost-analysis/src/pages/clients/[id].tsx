@@ -537,7 +537,8 @@ export default function ClientDetailPage() {
           </div>
         </CardHeader>
         <CardContent className="p-4">
-          <div className="grid grid-cols-5 gap-3 mb-4">
+          {/* Phone: 2 boxes per row so the words and amounts are not squeezed. */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
             {/* Total Deposited */}
             <div className="text-center">
               <p className="text-xs text-muted-foreground mb-1 flex items-center justify-center gap-1">
@@ -548,7 +549,7 @@ export default function ClientDetailPage() {
               </p>
             </div>
             {/* Total Expenses */}
-            <div className="text-center border-x border-border/40">
+            <div className="text-center sm:border-x border-border/40">
               <p className="text-xs text-muted-foreground mb-1 flex items-center justify-center gap-1">
                 <TrendingDown className="w-3 h-3 text-amber-400" /> Total Invoiced
               </p>
@@ -558,7 +559,7 @@ export default function ClientDetailPage() {
               <p className="text-[10px] text-muted-foreground/60 mt-0.5">From invoices issued</p>
             </div>
             {/* Balance */}
-            <div className="text-center border-r border-border/40">
+            <div className="text-center sm:border-r border-border/40">
               <p className="text-xs text-muted-foreground mb-1 flex items-center justify-center gap-1">
                 <CreditCard className="w-3 h-3" /> Net Balance
               </p>
@@ -569,7 +570,7 @@ export default function ClientDetailPage() {
               <p className="text-[10px] text-muted-foreground/60 mt-0.5">Unused deposits + credit − still owed ({formatCurrency(walletSummary?.stillOwed ?? 0)})</p>
             </div>
             {/* Unallocated Deposits */}
-            <div className="text-center border-r border-border/40">
+            <div className="text-center sm:border-r border-border/40">
               <p className="text-xs text-muted-foreground mb-1 flex items-center justify-center gap-1">
                 <Banknote className="w-3 h-3 text-sky-400" /> Unallocated
               </p>

@@ -344,14 +344,15 @@ function BankCard({
     <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
       <Card className={`border-border/40 bg-card/40 backdrop-blur-sm transition-all ${!bank.isActive ? "opacity-50" : ""}`}>
         <CardContent className="p-4">
-          <div className="flex items-start justify-between gap-3">
+          {/* Phone: the buttons go on their own row under the bank, so the name and balance have room. */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                 <Landmark className="w-5 h-5 text-primary" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="font-semibold text-foreground truncate flex items-center">{bank.name}<BranchChip branchId={(bank as { branchId?: number }).branchId} /></p>
+                  <p className="font-semibold text-foreground break-words flex flex-wrap items-center">{bank.name}<BranchChip branchId={(bank as { branchId?: number }).branchId} /></p>
                   {bank.isActive
                     ? <Badge className="text-[10px] px-1.5 py-0 bg-emerald-500/10 text-emerald-400 border-emerald-500/30">Active</Badge>
                     : <Badge className="text-[10px] px-1.5 py-0 bg-muted/60 text-muted-foreground border-border/40">Inactive</Badge>
@@ -365,12 +366,12 @@ function BankCard({
                 {/* Retest batch 8 (RT-6): show the balance on each bank card. */}
                 {typeof (bank as { currentBalance?: number }).currentBalance === "number" && (
                   <p className={`text-sm font-semibold mt-1 ${((bank as { currentBalance?: number }).currentBalance ?? 0) < 0 ? "text-destructive" : "text-foreground"}`} data-testid="bank-balance">
-                    Balance: ₦{((bank as { currentBalance?: number }).currentBalance ?? 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    Balance: <span className="whitespace-nowrap">₦{((bank as { currentBalance?: number }).currentBalance ?? 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </p>
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
               {bank.isActive && (
                 <Button
                   variant="ghost" size="icon"

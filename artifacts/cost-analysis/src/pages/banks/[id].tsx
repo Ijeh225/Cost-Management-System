@@ -223,14 +223,14 @@ export default function BankDetailPage() {
 
   return (
     <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6">
-      {/* Back + Header */}
-      <div className="flex items-start gap-4">
+      {/* Back + Header. Phone: the CSV and Print buttons move under the bank name so the name has room. */}
+      <div className="flex flex-wrap items-start gap-4">
         <Link href="/banks">
           <Button variant="ghost" size="icon" className="w-9 h-9 shrink-0 mt-0.5">
             <ArrowLeft className="w-4 h-4" />
           </Button>
         </Link>
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-[14rem]">
           <div className="flex items-center gap-3 flex-wrap">
             <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
               <Landmark className="w-5 h-5 text-primary" />
@@ -257,7 +257,7 @@ export default function BankDetailPage() {
           </div>
         </div>
         {data && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
             <Button
               variant="outline"
               size="sm"
