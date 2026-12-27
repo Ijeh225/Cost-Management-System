@@ -1,0 +1,18 @@
+{
+ "recorded": "2026-12-27 21:22 WAT",
+ "type": "read-only live check as Owner, TEST book 1, Lagos branch, 2026-10-14 to 2026-12-31; nothing changed",
+ "pages_open": "10/10 book pages open with 0 page errors and 0 failed server calls",
+ "general_ledger": "33 accounts; every account's entries add up to its totals and its last running balance equals the Trial Balance closing (0 mismatches); GL totals = TB totals 44,580,602.84",
+ "journals": "123 journals in the ledger, every one balanced (debit = credit)",
+ "trial_balance": "balanced, 44,580,602.84 each side",
+ "balance_sheet": "assets 9,687,729.50 = liabilities 398,000 + equity 8,660,001 + profit 629,728.50; difference 0",
+ "management_accounts": "profit 629,728.50 = P&L; receivables 4,134,250 agree with control account",
+ "manual_journals": "7, all posted (3 originals reversed by 3 reversal journals, plus 1 more); every posted one is in the ledger, nothing unposted leaked in",
+ "post_to_books": "39 posted source journals and 53 posted reviews all in the ledger; 2 reviews returned; waiting list shows 6 invoice/container items, other unposted items (deposits, payments, credit notes, write-offs, overheads, schedule payments, one funding, one transfer) are in the review list",
+ "vat": "register output VAT 228,000 = ledger 2210; recoverable input VAT 3.00 = ledger 1400; register net sales 9,390,904 = ledger income",
+ "opening_balances": "one version checked by two people, all zero (TEST), never posted (journalId null); books start from zero",
+ "statement_of_affairs": "one approved TEST valuation as of 2026-10-14 (assets 100.01, liabilities 20); by design it is a separate list and is not posted to the ledger",
+ "months": "Oct, Nov, Dec 2026 all still open; none closed",
+ "confirmed_issue": "payments from bank 9 post to the general 1010 bank line (journal 121), so lines 1012-1014 stay 0: the books cannot show each bank separately",
+ "branches": "book holds Lagos, Abuja, Apapa; branch 1 (chris Bank) is in no book"
+}
