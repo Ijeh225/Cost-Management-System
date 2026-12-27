@@ -1,5 +1,11 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:23 WAT - Decision: Glass is the default theme; the other three are optional themes; menu approved
+- **Owner decided:** the 7-folder menu is okay. Look 1 (Glass) becomes the default theme. Looks 2 (Clean light), 3 (Modern dark) and 4 (Warm professional) stay as extra themes anyone can switch to.
+- **Checked (read-only):** today the app has a light/dark switch saved in each browser (`components/layout/theme-provider.tsx`, localStorage key `theme`, default dark). Plan: replace it with a 4-theme picker saved the same way (no database change); a person's choice stays on their device.
+- **Proposed plan (not started, needs owner yes):** 1 theme system + picker; 2 new 7-folder menu; 3 small search and top bar; 4 dashboard 'Needs your attention' and bank balances from existing data; 5 tidy the ~25 pages with hand-set colours and make tables and forms easy to read on glass; 6 check every main page in all 4 themes and on phone, tests, put live, screenshots. Printed pages stay white.
+- Next action: Owner approves the build plan (or asks for Glass drafts of the containers list, an invoice and the phone view first). Then build in steps: theme system with 4 themes and a picker, new 7-folder menu, top bar, dashboard, page tidy-up, tests, live, screenshots.
+
 ## 2026-12-27 13:17 WAT - Draft: the real menu, before and after (proposal only)
 - **Owner asked:** is the short menu in the draft how the real one will look? The real Owner menu has 38 lines in one list (checked in `artifacts/cost-analysis/src/components/layout/app-sidebar.tsx`).
 - **Draft added (no app code changed):** a board "The real menu: before and after" on the private canvas https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG. Every page kept, put into 7 folders that open and close: Home (2), Jobs (6), Desks (4), Customers & money (8), Accounting books (10), Reports (3), Admin (4); Notifications move to the top bell; Ctrl K search opens any page; staff keep today's job-based rules (Delivery example: Home, My desk, Jobs).

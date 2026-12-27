@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 13:10 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 13:23 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,7 +58,7 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner picks a look (1 Glass, 2 Clean light, 3 Modern dark, 4 Warm professional, or a mix) and which smart features to plan; then a detailed plan for owner approval before any app code changes. Real launch data and test-data clean-up still pending.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch 9 live and retested: four bigger fixes pass on the live site. Next: Owner approves the build plan (or asks for Glass drafts of the containers list, an invoice and the phone view first). Then build in steps: theme system with 4 themes and a picker, new 7-folder menu, top bar, dashboard, page tidy-up, tests, live, screenshots.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
 
