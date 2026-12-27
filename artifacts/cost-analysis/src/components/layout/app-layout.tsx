@@ -18,6 +18,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { GlobalSearch } from "./global-search";
 import { NotificationBeepBell } from "./notification-beep";
 import { ThemePickerDialog } from "./theme-picker";
+import { PhoneTabBar } from "./phone-tab-bar";
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -101,10 +102,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </header>
 
           <main className="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:p-8 scroll-smooth">
-            <div className="mx-auto h-full w-full max-w-[90rem] pb-8 sm:pb-12">
+            <div className="mx-auto h-full w-full max-w-[90rem] pb-24 md:pb-12">
               {children}
             </div>
           </main>
+          <PhoneTabBar />
         </div>
       </div>
     </SidebarProvider>

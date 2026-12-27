@@ -21,6 +21,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
+import { TodayPanel, greeting } from "@/components/dashboard/today-panel";
 
 const COLORS = [
   "hsl(var(--chart-1))",
@@ -716,7 +717,7 @@ function FinancialDashboardView({
 }
 
 export default function Dashboard() {
-  const { isAdmin, canSeeContainerPrices } = useAuth();
+  const { isAdmin, canSeeContainerPrices, user } = useAuth();
   const { isSuperAdmin: scopeIsSuperAdmin, activeBranchId, branches } = useBranchScope();
   const branchLabel = scopeIsSuperAdmin
     ? (activeBranchId === "all"
@@ -773,22 +774,31 @@ export default function Dashboard() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-6"
     >
-      {/* Bank balance quick-view bar */}
-      <BankBalanceBar />
-
-      {/* Header row: title + alert beacon + search */}
+      {/* Header row: greeting + alert beacon (New look, Batch UI-B) */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">Overview</h1>
+            <p className="text-sm text-muted-foreground">
+              {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground" data-testid="dashboard-greeting">{greeting(user?.name)}</h1>
             <p className="text-muted-foreground mt-0.5 text-sm">
-              Real-time insights into container logistics and financials.
+              Overview of container logistics and financials.
               <DashboardScopeLabel />
             </p>
           </div>
           <AlertBeacon />
         </div>
       </div>
+
+      {/* Needs your attention + Where the jobs are */}
+      <TodayPanel />
+
+      {/* Bank balance quick-view bar */}
+      <section aria-label="Money in the banks" className="space-y-2">
+        <h2 className="text-base font-semibold text-foreground">Money in the banks</h2>
+        <BankBalanceBar />
+      </section>
 
       <div className="inline-flex w-full rounded-lg border border-border/50 bg-muted/30 p-1 sm:w-auto" role="tablist" aria-label="Dashboard view">
         <button
