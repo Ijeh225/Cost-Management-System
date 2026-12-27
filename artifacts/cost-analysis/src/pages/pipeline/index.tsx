@@ -173,7 +173,7 @@ export default function PipelinePage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Pipeline Board</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            {total} active container{total !== 1 ? "s" : ""} &middot; auto-refreshes every 60s
+            {total} active container{total !== 1 ? "s" : ""} &middot; updates by itself
           </p>
         </div>
         <div className="flex items-center gap-4">

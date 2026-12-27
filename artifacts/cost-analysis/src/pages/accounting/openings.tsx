@@ -82,11 +82,11 @@ function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|"all"
   const [bookId,setBookId]=useState<number|undefined>(),[branchId,setBranchId]=useState<number|"all">(activeBranchId);
   const scope={userId,activeBranchId,bookId,branchId},catalog=useAccountingCatalog(scope);
   const books=[...new Map((catalog.data?.books??[]).map(b=>[b.id,b])).values()];
-  return <div className="min-w-0 space-y-6"><header><h1 className="text-2xl font-bold">Opening Balances</h1><p className="text-muted-foreground">Enter and independently verify the complete starting ledger schedule before accounting transactions.</p></header>
+  return <div className="min-w-0 space-y-6"><header><h1 className="text-2xl font-bold">Opening Balances</h1><p className="text-muted-foreground">Type the starting balance of every account. A second person checks them before the book starts.</p></header>
     {catalog.isLoading?<Notice>Checking accounting access...</Notice>:catalog.error?<Notice error>{failure(catalog.error)}</Notice>:catalog.data?.status==='inactive'?<Notice>Official accounting is inactive. Opening entry will be available only for authorised approved books after separately controlled setup. No live balances, posting or activation occur on this page.</Notice>:<>
       <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2"><label className="text-sm">Accounting book<select aria-label="Accounting book" className={field} value={bookId??""} onChange={e=>{setBookId(Number(e.target.value)||undefined);setBranchId(activeBranchId);}}><option value="">Select authorised approved book</option>{books.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
         <label className="text-sm">Opening branch<select aria-label="Opening branch" className={field} value={branchId} disabled={activeBranchId!=='all'} onChange={e=>setBranchId(Number(e.target.value)||'all')}><option value="all">Select one branch</option>{catalog.data?.books.filter(b=>b.id===bookId).map(b=><option key={b.branchId} value={b.branchId}>{b.branchName}</option>)}</select></label></div>
-      {bookId&&branchId!=='all'?<Workspace key={`${bookId}:${branchId}`} scope={scope} userId={userId}/>:<Notice>Select one authorised book and branch. No opening is shared across branches.</Notice>}
+      {bookId&&branchId!=='all'?<Workspace key={`${bookId}:${branchId}`} scope={scope} userId={userId}/>:<Notice>Choose a book and a branch to start. Each branch has its own starting balances.</Notice>}
     </>}
   </div>;
 }

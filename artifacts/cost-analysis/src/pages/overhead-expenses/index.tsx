@@ -664,7 +664,7 @@ function OverheadExpensesPageContent() {
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Overhead Expenses</h1>
-            <p className="text-sm text-muted-foreground">Track costs with partial payment support and bank sync</p>
+            <p className="text-sm text-muted-foreground">Office and running costs. You can pay a cost in parts.</p>
           </div>
         </div>
         {mainTab === "expenses" && (
@@ -847,7 +847,7 @@ function OverheadExpensesPageContent() {
                               )}
                               <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className="w-7 h-7" onClick={() => setEditTarget(e)}><Pencil className="w-3.5 h-3.5" /></Button>
                               <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className="w-7 h-7 text-destructive hover:text-destructive" onClick={() => setDeleteId(e.id)}><Trash2 className="w-3.5 h-3.5" /></Button>
-                              {e.status === "non_cash" && <span className="text-xs text-muted-foreground">Audit evidence only; not payable.</span>}
+                              {e.status === "non_cash" && <span className="text-xs text-muted-foreground">Kept as a record; nothing to pay.</span>}
                             </div>
                           </div>
                         </div>

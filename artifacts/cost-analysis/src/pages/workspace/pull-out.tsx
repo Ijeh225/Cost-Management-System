@@ -10,7 +10,7 @@ export default function PullOutWorkspace() {
       config={{
         stage: "pull_out",
         title: "Pull-Out Jobs",
-        subtitle: "Pull-Out starts after Terminal/TDO work has been submitted.",
+        subtitle: "Your Pull-Out jobs. They arrive here after Terminal (TDO) is submitted.",
         activeLabel: "Active",
         submittedLabel: "Released",
         emptyActive: "No active Pull-Out jobs at this time.",

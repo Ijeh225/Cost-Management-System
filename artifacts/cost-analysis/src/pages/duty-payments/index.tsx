@@ -333,7 +333,7 @@ export default function DutyPaymentsPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold">Duty Payments</h1>
-            <p className="text-muted-foreground text-sm mt-0.5">Centralised duty assessment, payments, and balances.</p>
+            <p className="text-muted-foreground text-sm mt-0.5">Customs duty for every container: assessed, paid and still owed.</p>
           </div>
         </div>
       </div>

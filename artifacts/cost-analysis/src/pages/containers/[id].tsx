@@ -1151,6 +1151,19 @@ function AuditTrail({ containerId }: { containerId: number }) {
     section_rejected: "Section Rejected",
     section_locked: "Section Locked",
     section_unlocked: "Section Unlocked",
+    stage_control: "Desk update",
+  };
+  // Desk updates are saved as "Stage action: <code> for <desk>"; show them in plain words.
+  const STAGE_ACTION_WORDS: Record<string, string> = {
+    set_expected_date: "expected date set",
+    mark_released: "released",
+    record_delay: "delay recorded",
+    update_stage_owner: "person in charge changed",
+  };
+  const plainReason = (reason: string) => {
+    const m = /^Stage action: (\w+) for ([^—]+?)(?:\s+—\s+(.*))?$/.exec(reason);
+    if (!m) return reason;
+    return `${m[2]}: ${STAGE_ACTION_WORDS[m[1]] ?? m[1].replace(/_/g, " ")}${m[3] ? ` (${m[3]})` : ""}`;
   };
   return (
     <div className="space-y-3">
@@ -1164,11 +1177,11 @@ function AuditTrail({ containerId }: { containerId: number }) {
               <div>
                 <p className="text-sm font-medium text-foreground">
                   {ACTION_LABELS[(entry as any).action] ?? (entry as any).action?.replace(/_/g, " ") ?? "Update"}
-                  {(entry as any).section && <span className="text-muted-foreground text-xs ml-2 capitalize">({(entry as any).section})</span>}
+                  {(entry as any).section && (entry as any).action !== "stage_control" && <span className="text-muted-foreground text-xs ml-2 capitalize">({String((entry as any).section).replace(/_/g, " ")})</span>}
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   by <span className="font-medium text-foreground/80">{(entry as any).userName ?? "System"}</span>
-                  {(entry as any).reason && <> — <span className="italic">{(entry as any).reason}</span></>}
+                  {(entry as any).reason && <> — <span className="italic">{plainReason(String((entry as any).reason))}</span></>}
                 </p>
               </div>
               <span className="text-xs font-mono text-muted-foreground/60 shrink-0">

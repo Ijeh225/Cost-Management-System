@@ -159,9 +159,11 @@ function formatPermissionsSummary(user: UserRow): string {
   if (user.accessProfile?.source === "modern") {
     const workspaceNames = user.accessProfile.workspaces
       .map((workspace) => WORKSPACE_OPTIONS.find((option) => option.value === workspace)?.label ?? workspace);
-    return `${user.accessProfile.authorityLevel} | ${user.accessProfile.jobFunction}${workspaceNames.length ? ` | ${workspaceNames.join(", ")}` : ""}`;
+    const level = AUTHORITY_OPTIONS.find((option) => option.value === user.accessProfile!.authorityLevel)?.label ?? user.accessProfile.authorityLevel;
+    const job = JOB_FUNCTION_OPTIONS.find((option) => option.value === user.accessProfile!.jobFunction)?.label ?? user.accessProfile.jobFunction;
+    return `${level} · ${job}${workspaceNames.length ? ` · ${workspaceNames.join(", ")}` : ""}`;
   }
-  return "Access profile needs configuration";
+  return "Access not set up yet";
 }
 
 function AccessProfileDialog({ user, onClose }: { user: UserRow; onClose: () => void }) {
@@ -865,46 +867,17 @@ export default function Users() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">User Management</h1>
-          <p className="text-muted-foreground text-sm mt-1">Manage access profiles, workspaces, and branch membership.</p>
+          <p className="text-muted-foreground text-sm mt-1">Your staff: who they are, what they can open, and their branch.</p>
         </div>
         {isAdminOrAbove && <CreateUserDialog />}
       </div>
 
-      {isSuperAdmin && migrationAudit && (
-        <Card className="border-primary/20 bg-primary/[0.03] p-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 font-semibold text-foreground">
-                <ShieldCheck className="h-4 w-4 text-primary" /> Access control status
-              </div>
-              <p className="max-w-2xl text-sm text-muted-foreground">
-                Access profiles are now the only source of permission checks. Historical role fields are retained only as recovery data and cannot grant access.
-              </p>
-            </div>
-            <Badge variant="outline" className={migrationAudit.summary.migration.activeProfileMigrationComplete
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-              : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"}>
-              {migrationAudit.summary.migration.activeProfilesMigrated}/{migrationAudit.summary.activeUsers} active profiles migrated
-            </Badge>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-border/50 bg-card/60 px-4 py-3">
-              <p className="text-xs text-muted-foreground">Modern profiles</p>
-              <p className="mt-1 text-lg font-semibold">{migrationAudit.summary.migration.modernProfiles}</p>
-            </div>
-            <div className="rounded-lg border border-border/50 bg-card/60 px-4 py-3">
-              <p className="text-xs text-muted-foreground">Legacy access paths</p>
-              <p className="mt-1 text-lg font-semibold">{migrationAudit.summary.migration.legacyProfiles}</p>
-            </div>
-            <div className="rounded-lg border border-border/50 bg-card/60 px-4 py-3">
-              <p className="text-xs text-muted-foreground">Profiles needing correction</p>
-              <p className="mt-1 text-lg font-semibold">{migrationAudit.summary.migration.invalidProfiles}</p>
-            </div>
-          </div>
-          <div className="mt-4 flex items-start gap-2 rounded-lg border border-border/50 bg-card/40 px-3 py-2.5 text-xs text-muted-foreground">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>{migrationAudit.summary.migration.retirementBlockers[0] ?? "All accounts have valid modern access profiles."}</span>
-          </div>
+      {/* Wording review 2026-12-27: the old access-migration box was a developer note; now only a
+          warning shows, and only when a staff account's access needs fixing. */}
+      {isSuperAdmin && migrationAudit && migrationAudit.summary.migration.invalidProfiles > 0 && (
+        <Card className="border-amber-500/30 bg-amber-500/5 p-4 text-sm flex items-start gap-2">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+          <span>{migrationAudit.summary.migration.invalidProfiles} staff account{migrationAudit.summary.migration.invalidProfiles === 1 ? " needs its" : "s need their"} access set up again. Open the person and save their access.</span>
         </Card>
       )}
 

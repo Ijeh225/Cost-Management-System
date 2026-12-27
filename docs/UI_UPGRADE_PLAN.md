@@ -1,6 +1,6 @@
 # New Look (UI Upgrade) Build Plan
 
-Status: owner said yes 2026-12-27. **Batch UI-A LIVE** (`3ee8758`, PR 28). **Batch UI-B LIVE** (`7bcf972`, PR 29, checked 2026-12-27 14:07 WAT). **Batch UI-C LIVE** (`8894a36`, PR 30, checked 2026-12-27 14:32 WAT). All 3 batches done. **Batch UI-D LIVE** (`9b84102`, PR 31, 2026-12-27 16:22 WAT): phone fixes for overlapping words and numbers.
+Status: owner said yes 2026-12-27. **Batch UI-A LIVE** (`3ee8758`, PR 28). **Batch UI-B LIVE** (`7bcf972`, PR 29, checked 2026-12-27 14:07 WAT). **Batch UI-C LIVE** (`8894a36`, PR 30, checked 2026-12-27 14:32 WAT). All 3 batches done. **Batch UI-D LIVE** (`9b84102`, PR 31, 2026-12-27 16:22 WAT): phone fixes for overlapping words and numbers. **Batch UI-E LIVE** (`43391ec`, PR 32, 2026-12-27 19:49 WAT): back arrow goes back to where you came from.
 Written 2026-12-27 (WAT). Drafts: private canvas https://claude.ai/artifact/MnoTqjdsvfxCM5LVfvmjoG
 
 ## What the owner decided

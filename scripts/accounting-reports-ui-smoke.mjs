@@ -135,7 +135,7 @@ try{
   await page.getByRole("button",{name:"Apply Filters",exact:true}).click();
   await page.getByRole("alert").filter({hasText:"Dummy report unavailable"}).waitFor();assert.equal(await page.locator("#native-accounting-report").count(),0);
   fail=false;inactive=true;await page.goto(origin);await page.getByRole('tab',{name:'Financial View',exact:true}).click();
-  await page.getByRole('link',{name:'Native accounting dashboard and management reports (posted ledger; separate approved setup)',exact:true}).click();
+  await page.getByRole('link',{name:'Accounting books reports',exact:true}).click();
   await page.getByText('Official Accounting Is Inactive',{exact:true}).waitFor();assert.equal(await page.locator('#native-accounting-report').count(),0);
   console.log('PASS financial dashboard entry opens native accounting without activating it or showing invented balances');
   assert.ok(requested.some(r=>r.path.includes("/reports/")&&r.active==="2"&&r.branch==="2"));assert.deepEqual(errors,[]);

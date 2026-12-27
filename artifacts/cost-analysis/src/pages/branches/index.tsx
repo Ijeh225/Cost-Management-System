@@ -288,7 +288,7 @@ export default function BranchesPage() {
             <Building2 className="w-6 h-6 text-primary" /> Branches
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            Manage every bonded terminal branch. Each branch keeps its data fully isolated.
+            Your branches. Each branch sees only its own work.
           </p>
         </div>
         <Button onClick={() => setCreateOpen(true)} className="hover-elevate active:scale-95 shadow-md shadow-primary/20">

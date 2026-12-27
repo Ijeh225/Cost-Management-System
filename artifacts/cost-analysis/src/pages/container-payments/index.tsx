@@ -597,7 +597,7 @@ export default function ContainerPaymentsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Container Payments</h1>
           <p className="text-sm text-muted-foreground">
-            Log disbursements per section · charges sync live with Breakdown of Charges
+            Record money paid out for each container.
           </p>
         </div>
       </div>

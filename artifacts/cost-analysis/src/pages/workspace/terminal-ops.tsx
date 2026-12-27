@@ -10,7 +10,7 @@ export default function TerminalOpsWorkspace() {
       config={{
         stage: "terminal",
         title: "Terminal Jobs",
-        subtitle: "Manage Terminal/TDO work independently. Pull-Out starts after Terminal is submitted.",
+        subtitle: "Your Terminal (TDO) jobs. Pull-Out starts after you submit.",
         activeLabel: "Active",
         submittedLabel: "Released",
         emptyActive: "No active Terminal jobs at this time.",

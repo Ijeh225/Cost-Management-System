@@ -30,16 +30,15 @@ const DEFAULTS = {
 type DocumentSection = { id: string; label: string };
 type SettingsTab = "company" | "general" | "aging" | "documentation" | "email" | "notifications" | "workflow" | "ai_governance" | "other";
 
+// Wording review 2026-12-27: the empty tabs (General, Notifications, Other Settings) are no
+// longer listed; they only said "nothing to set yet". Their code stays for when they get settings.
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string }> = [
   { id: "company", label: "Company Profile" },
-  { id: "general", label: "General" },
   { id: "aging", label: "Container Aging" },
   { id: "documentation", label: "Documentation" },
   { id: "email", label: "Email Alerts" },
-  { id: "notifications", label: "Notifications" },
   { id: "workflow", label: "Workflow" },
   { id: "ai_governance", label: "AI Governance" },
-  { id: "other", label: "Other Settings" },
 ];
 
 type AiAssistantDataDomain = "dashboard" | "operations" | "documentation" | "containers" | "finance" | "banking" | "reports" | "notifications" | "documents";
@@ -326,7 +325,7 @@ export default function SettingsPage() {
   const [documentSections, setDocumentSections] = useState<DocumentSection[]>(DEFAULT_DOCUMENT_SECTIONS);
   const [aiGovernance, setAiGovernance] = useState<AiAssistantGovernance>(DEFAULT_AI_GOVERNANCE);
   const [aiProactiveBriefings, setAiProactiveBriefings] = useState<AiProactiveBriefingPreferences>(DEFAULT_AI_PROACTIVE_BRIEFINGS);
-  const [activeTab, setActiveTab] = useState<SettingsTab>("general");
+  const [activeTab, setActiveTab] = useState<SettingsTab>("company");
   const [evaluationDraft, setEvaluationDraft] = useState({ caseKey: "", question: "", businessInterpretation: "", expectedTool: "operations_overview", expectedAnswer: "", correctionGuidance: "" });
   const [savingTab, setSavingTab] = useState<SettingsTab | null>(null);
   const [sendingEmail, setSendingEmail] = useState(false);
@@ -488,7 +487,7 @@ export default function SettingsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground">System Settings</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Configure workflow assignments, container aging rules, notifications and email alerts.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Your company details, who can verify containers, aging warnings and email alerts.</p>
         </div>
         {/* Fix 12 (2026-12-24) and retest batch 8 (RT-3): tabs with nothing to save show no Save button. */}
         {canSaveActiveTab && (

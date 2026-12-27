@@ -201,7 +201,7 @@ function BankBreakdownCard({ byBank, totalIn, totalOut, transfersEliminated }: {
         </CardTitle>
         {transfersEliminated && (
           <p className="text-xs text-muted-foreground mt-1">
-            Internal transfers are excluded in All Banks mode, so this net movement is not a bank-statement closing balance.
+            Money moved between your own banks is not counted here, so this will not match one bank statement.
           </p>
         )}
       </CardHeader>

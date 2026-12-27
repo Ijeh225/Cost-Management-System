@@ -1,0 +1,16 @@
+{
+ "batch": "UI-E",
+ "recorded": "2026-12-27 19:49 WAT",
+ "running_version": "43391ec",
+ "code_commit": "9001bb1",
+ "pr": 32,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed (database restarted first; first run showed 'no tests' because it was stopped)",
+  "preview_journeys": "12/12 PASS (phone size)",
+  "live_owner_journeys": "12/12 PASS (phone size): Home: no back arrow right after sign-in; Home -> tap chris Bank -> top back -> Home; Home -> Invoices -> invoice 32 -> back -> Invoices -> back -> Home; Containers -> container 52 -> own arrow -> Containers; Reports -> Cash Flow -> own Back -> Reports; Banks -> bank 2 -> own arrow -> Banks -> top back -> Reports (the page before); Bank 2 opened straight from a link -> back -> Bank Management -> back -> Home; Clients -> client 21 -> reload -> back -> Clients",
+  "live_delivery_staff": "PASS: no back arrow on the desk; desk -> View Job (/operations/47) -> back -> /workspace/delivery. Test user 34 switched on and off (200)."
+ }
+}

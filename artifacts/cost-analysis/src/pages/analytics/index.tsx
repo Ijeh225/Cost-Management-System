@@ -94,7 +94,7 @@ export default function AnalyticsPage() {
           <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <BarChart2 className="w-6 h-6 text-primary" /> Analytics
           </h1>
-          <p className="text-muted-foreground text-sm mt-1">Financial performance, cost breakdown, and staff productivity.</p>
+          <p className="text-muted-foreground text-sm mt-1">How the business is doing: money, costs and staff.</p>
         </div>
         <Link href="/reports">
           <button className="text-xs text-primary hover:underline flex items-center gap-1">
