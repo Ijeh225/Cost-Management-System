@@ -1,0 +1,25 @@
+{
+ "batch": "UI-D",
+ "recorded": "2026-12-27 16:22 WAT",
+ "running_version": "9b84102",
+ "code_commit": "0edd47e",
+ "pr": 31,
+ "fixes": [
+  "Dashboard Berthing Overview: ETA on own line on phones (covered client name)",
+  "Dashboard VAT box full width on phones",
+  "Bank list: buttons under bank on phones, full name and balance",
+  "Reports: branch badge on one line",
+  "Client wallet: 2 boxes per row on phones",
+  "Reports and Cash Flow amount boxes smaller on phones",
+  "Bank detail: CSV/Print under bank name on phones"
+ ],
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed",
+  "preview_phone_sweep": "50 pages at 390 px: berthing overlap gone, no text spilling out of boxes; remaining automatic flags are names shortened with '...' on purpose and rows hidden inside scroll boxes (checked by eye)",
+  "live_phone": "PASS on /, /banks, /banks/2, /clients/21, /reports, /reports/cashflow: no text spilling out of boxes; same harmless flags only",
+  "note": "2 later sign-ins for extra live screenshots timed out (likely the sign-in rate guard after many checks); stopped signing in. Preview screenshots used as picture evidence."
+ }
+}
