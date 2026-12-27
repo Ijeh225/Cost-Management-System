@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 20:47 WAT - Owner asked: Money tab on the phone opens Invoices; should it open Banks? (proposal, nothing changed)
+- Checked: phone-tab-bar.tsx sends Money to /invoices; the Money group ('Customers & money') holds Clients, Invoices, Accounts Receivable, Duty, Payment Schedule, and for Admin and above Container Payments, Overhead and Bank Management. Agreed with owner: 'Money' reads as money in the bank. Proposed: Money tab opens Bank Management; anyone who cannot open Banks goes to Invoices instead (then the first money page). Invoices stay in the side menu (More). Phone only; desktop menu unchanged.
+- Next action: owner yes/no.
+
 ## 2026-12-27 20:45 WAT - Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now
 - Nothing changed. AI stays on hold.
 - Next action: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
