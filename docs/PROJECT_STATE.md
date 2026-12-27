@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 19:49 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:01 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from. Next: Owner tries the back arrow on the phone. Then name the next unfinished thing (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes. Next: Owner says yes or no to the My Tasks fix.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 20:01 WAT - My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes
+- Owner sent 2 phone screenshots of My Tasks and asked what the issue is. Checked the page (pages/my-tasks/index.tsx) and how tasks are made (only on a container's Tasks tab, assigned by hand). Problems: (1) for the Owner it is always empty (all 0) even while 11 containers wait for verification and payment schedules wait for approval, because it lists only hand-made tasks assigned to you; it looks broken; (2) hard words: 'assigned task records, ordered by overdue work, today, undated work...', 'Department owner names do not automatically assign tasks', 'No recorded blockers only (verify readiness in the workspace)', 'This does not mean all jobs are complete'; (3) 'My department workspace' link for the Owner, who has no department (goes to the Operations Board); (4) a search box, a tick box and 5 filter buttons fill the screen even when there is nothing to show. Proposed (looks and words only, no data or permission change): plain short words; hide search/filters when there are no tasks and say how to give someone a task; for Owner/Admin show 'Waiting for you' using the same list as the dashboard 'Needs your attention'; link named 'Operations Board' for Owner, 'My desk' for staff. No code changed. Evidence: docs/evidence/MYTASKS_owner_phone.jpg.
+- Next action: Owner says yes or no to the My Tasks fix.
 
 ## 2026-12-27 19:49 WAT - Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from
 - Owner said yes, and stressed: back must return to whichever page you came from, not one fixed page. Built `lib/back-nav.ts` (numbers each page change, so the app knows if there is an earlier page; if not, e.g. opened from a link, it goes one step up; leaving sign-in starts fresh), a back arrow in the top bar of every page (hidden on the home page when there is nowhere to go back to), and switched the 6 existing in-page arrows (bank, client, invoice, container, job, cash flow) to the same behaviour. Code `9001bb1`, PR 32 merged `43391ec`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests pass; 12 phone journeys PASS on preview and live (incl. the owner's video path Home -> bank -> back -> Home, opened-from-link, after reload); Delivery staff live PASS (test user 34 on, checked, off). Evidence: `docs/evidence/2026-12-27-uie-back-arrow-live-check.json`, `docs/evidence/UIE_preview_back_arrow.png`, `docs/evidence/BACK_owner_video_frames.png`.

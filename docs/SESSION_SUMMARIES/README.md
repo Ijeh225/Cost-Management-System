@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 19:49 WAT: [Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from](2026-12-21-railway-restore.md). Next: owner tries it; next unfinished item
+- Latest 2026-12-27 20:01 WAT: [My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on My Tasks fix
+- 2026-12-27 19:49 WAT: [Batch UI-E LIVE (PR 32, `43391ec`): back arrow goes back to where you came from](2026-12-21-railway-restore.md). Next: owner tries it; next unfinished item
 - 2026-12-27 19:34 WAT: [Back arrow problem found from owner's phone video; fix proposed, waiting for yes](2026-12-21-railway-restore.md). Next: owner yes/no on back arrow fix
 - 2026-12-27 19:33 WAT: [Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)](2026-12-21-railway-restore.md). Next: owner names what to finish first
 - 2026-12-27 19:05 WAT: [Smarter existing features: 8 ideas listed for the owner to choose (proposal only)](2026-12-21-railway-restore.md). Next: owner picks ideas
