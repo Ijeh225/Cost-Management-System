@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 21:16 WAT - Owner asked: are the accounting books in step and working like real accounting? (read-only check, nothing changed)
+- Live read-only check of the TEST book: Trial Balance balances (44.58M each side); Balance Sheet balances (assets 9.69M = liabilities 0.40M + equity 8.66M + profit 0.63M); receivables in the books match the open invoices. The books do NOT fill by themselves: each item waits until one accountant prepares it and a second posts it (Post to the Books). Now 14 Lagos items wait plus 3 old ones needing review, so the books show 177k less bank money than the bank pages. Bank lines 1012-1014 show 0 (money goes to the general 1010 line). Branch 1 (chris Bank, 42.5M) is in no book. Proposed (not done): a 'waiting to post' reminder for accountants, a 'books vs banks' check per bank, and launch setup with every branch and one line per bank.
+- Next action: Owner decides on the proposed accounting reminders and books-vs-banks check; then Hold button or launch data.
+
 ## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
 - Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off.
 - Next action: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).

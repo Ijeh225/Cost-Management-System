@@ -1,0 +1,22 @@
+{
+ "recorded": "2026-12-27 21:16 WAT",
+ "type": "read-only live check as Owner, book 1 (TEST book), 2026-10-14 to 2026-12-31",
+ "trial_balance_lagos": {
+  "debit": "44,580,602.84",
+  "credit": "44,580,602.84",
+  "balanced": true
+ },
+ "balance_sheet_lagos": {
+  "assets": "9,687,729.50",
+  "liabilities": "398,000.00",
+  "equity": "8,660,001.00",
+  "current_year_profit": "629,728.50",
+  "difference": "0.00",
+  "balanced": true
+ },
+ "receivables": "books control 4,134,250 = open items 4,134,250 (agree)",
+ "not_in_books_yet_lagos": "14 items (2 invoices, 1 deposit, 2 customer payments, 2 credit notes, 2 write-offs, 4 container payments, 1 overhead) + 3 old schedule payments needing review",
+ "books_vs_app_banks_lagos": "books cash+bank 5,553,426.50 vs app bank balances 5,730,421.50: gap 176,995.00, expected from the unposted items (not proven line by line)",
+ "bank_lines": "lines 1012/1013/1014 for banks 9/10/11 show 0 while those banks hold money; their postings appear to go to the general 1010 bank line (not yet confirmed in code)",
+ "branches_not_in_a_book": "branch 1 (bank 'chris Bank', 42,499,997) is in no accounting book; Abuja is in the book but has no entries"
+}
