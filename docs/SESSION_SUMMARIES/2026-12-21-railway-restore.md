@@ -1,5 +1,21 @@
 # Railway Outage and Restore
 
+## 2026-12-27 21:29 WAT - Bank lines fix drafted (proposal, nothing changed)
+- Owner asked for a draft. Cause found in code: the app never remembers which ledger line belongs to which bank; the accountant picks it by hand each time from all asset lines (box says only 'Bank #9 ledger head'), so 1010 was picked for bank 9. Draft `docs/BANK_LINES_FIX_DRAFT_2026-12-27.md`: Owner links each bank to one line once (audited, no sharing, locked after posting); the line fills itself and the server refuses a different one; no link means no posting; a books-against-banks table. Posted history unchanged. 3 owner questions.
+- Next action: Owner answers the 3 questions and says yes or no to the bank lines fix.
+
+## 2026-12-27 21:22 WAT - Owner asked to check every accounting book page (read-only, nothing changed)
+- All 10 book pages open with no errors. General Ledger agrees with Trial Balance on all 33 accounts; all 123 journals balance; Balance Sheet and Management Accounts agree; all 7 manual journals and every posted item are in the ledger; VAT page agrees with the ledger. Points: opening balances were checked but are all zero and never posted; Statement of Affairs is a separate valuation (by design); no month closed yet; payments from the new banks go into one general bank line (confirmed); branch 1 is in no book; items still wait to be posted.
+- Next action: Owner decides: posting reminder, books-vs-banks check, one ledger line per bank; then Hold button or launch data.
+
+## 2026-12-27 21:16 WAT - Owner asked: are the accounting books in step and working like real accounting? (read-only check, nothing changed)
+- Live read-only check of the TEST book: Trial Balance balances (44.58M each side); Balance Sheet balances (assets 9.69M = liabilities 0.40M + equity 8.66M + profit 0.63M); receivables in the books match the open invoices. The books do NOT fill by themselves: each item waits until one accountant prepares it and a second posts it (Post to the Books). Now 14 Lagos items wait plus 3 old ones needing review, so the books show 177k less bank money than the bank pages. Bank lines 1012-1014 show 0 (money goes to the general 1010 line). Branch 1 (chris Bank, 42.5M) is in no book. Proposed (not done): a 'waiting to post' reminder for accountants, a 'books vs banks' check per bank, and launch setup with every branch and one line per bank.
+- Next action: Owner decides on the proposed accounting reminders and books-vs-banks check; then Hold button or launch data.
+
+## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
+- Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off.
+- Next action: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).
+
 ## 2026-12-27 20:47 WAT - Owner asked: Money tab on the phone opens Invoices; should it open Banks? (proposal, nothing changed)
 - Checked: phone-tab-bar.tsx sends Money to /invoices; the Money group ('Customers & money') holds Clients, Invoices, Accounts Receivable, Duty, Payment Schedule, and for Admin and above Container Payments, Overhead and Bank Management. Agreed with owner: 'Money' reads as money in the bank. Proposed: Money tab opens Bank Management; anyone who cannot open Banks goes to Invoices instead (then the first money page). Invoices stay in the side menu (More). Phone only; desktop menu unchanged.
 - Next action: owner yes/no.

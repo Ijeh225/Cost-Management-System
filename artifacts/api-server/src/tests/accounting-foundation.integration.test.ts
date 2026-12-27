@@ -53,7 +53,7 @@ beforeAll(async () => {
     CREATE TABLE users(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL REFERENCES branches(id),name TEXT,
     authority_level TEXT,job_function TEXT,workspace_access TEXT,access_profile_migrated_at TIMESTAMPTZ,is_active BOOLEAN NOT NULL DEFAULT true)`);
   await sql(`CREATE TABLE clients(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL);
-    CREATE TABLE banks(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL,is_active BOOLEAN NOT NULL DEFAULT true);
+    CREATE TABLE banks(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL,name TEXT NOT NULL DEFAULT 'Test bank',is_active BOOLEAN NOT NULL DEFAULT true);
     CREATE TABLE invoices(id SERIAL PRIMARY KEY,branch_id INTEGER NOT NULL,client_id INTEGER,status TEXT NOT NULL,
       total NUMERIC(15,2) NOT NULL,written_off_amount NUMERIC(15,2),subtotal NUMERIC(15,2) NOT NULL DEFAULT 0,
       vat_amount NUMERIC(15,2) NOT NULL DEFAULT 0,created_at TIMESTAMP NOT NULL DEFAULT '2026-10-09 10:00:00',updated_at TIMESTAMP,invoice_number TEXT,due_date DATE);
@@ -101,6 +101,8 @@ async function settlementFixture() {
     VALUES($1,$2,100,$3,'transfer','2026-10-10 10:00:00') RETURNING id`, [f.branch, client, bank])).rows[0].id;
   const mapping = { currency: "NGN" as const, policyVersion: "isolated-only-v1", evidence: "Dummy reviewed source mapping; not production",
     bankAccounts: { [String(bank)]: f.debit }, cashAccountId: f.debit, receivableAccountId: ar, depositLiabilityAccountId: f.credit };
+  // Bank lines fix 2026-12-27: like a real setup, the bank is linked to its own ledger line first.
+  await service.linkBankLine(f.book, bank, f.debit, f.owner, "Dummy bank ledger line");
   return { ...f, ar, client, bank, invoice, deposit, mapping };
 }
 type SettlementFixture = Awaited<ReturnType<typeof settlementFixture>>;
@@ -140,6 +142,9 @@ async function operationalFixture() {
   const container=(await sql("INSERT INTO containers(branch_id,bl_number) VALUES($1,'DUMMY-OPERATIONAL') RETURNING id",[f.branch])).rows[0].id;
   const mapping:OperationalMapping={currency:"NGN",policyVersion:"isolated-only-v1",evidence:"Dummy reviewed operational mapping; not production",
     effect:"expense",accountId:expense!,controlAccountId:f.credit,bankAccounts:{[banks[0]!.id]:f.debit,[banks[1]!.id]:secondBankAccount!},cashAccountId:f.debit};
+  // Bank lines fix 2026-12-27: each bank is linked to its own ledger line first.
+  await service.linkBankLine(f.book,banks[0]!.id,f.debit,f.owner,"Dummy bank ledger line");
+  await service.linkBankLine(f.book,banks[1]!.id,secondBankAccount!,f.owner,"Dummy second bank ledger line");
   return {...f,expense:expense!,secondBankAccount:secondBankAccount!,equity:equity!,advance:advance!,bank:banks[0]!.id,secondBank:banks[1]!.id,container,mapping};
 }
 type OperationalFixture=Awaited<ReturnType<typeof operationalFixture>>;
@@ -342,7 +347,7 @@ describe("VAT/direct expense configuration integration",()=>{
     const replacement=await approveTax(f,{...f.request,requestId:randomBytes(8).toString('hex'),effectiveFrom:'2026-10-10'});
     await expect(service.postConfiguredSource(f.book,f.branch,f.approver,draft.id,'Refuse stale applicable version')).rejects.toMatchObject({code:'TAX_CONFIGURATION_CHANGED'});
     await expect(service.reviewConfiguredSource(f.book,f.branch,f.operations,request)).rejects.toMatchObject({code:'FORBIDDEN'});
-    await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,configurationId:replacement,settlementAccountId:f.input})).rejects.toMatchObject({code:'INVALID_MAPPING'});
+    await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,configurationId:replacement,settlementAccountId:f.input})).rejects.toMatchObject({code:'BANK_LINE_MISMATCH'}); // bank lines fix: refused first because the bank has its own line
     const other=await taxFixture();await expect(service.configuredSource(f.book,f.branch,f.preparer,'duty_payment',await taxPayment(other))).rejects.toMatchObject({code:'NOT_FOUND'});
     await service.revokeAccess(f.book,f.branch,f.owner,f.approver,'configure','Dummy revocation');
     const next=await service.prepareTaxConfiguration(f.book,f.branch,f.owner,{...f.request,requestId:randomBytes(8).toString('hex'),effectiveFrom:'2026-10-11'});
@@ -1669,5 +1674,64 @@ describe("retest batch 6: accounting book rules",()=>{
     expect((await sql("SELECT book_id FROM accounting_book_branches WHERE branch_id=$1",[extra])).rows[0].book_id).toBe(f.book);
     expect((await sql("SELECT count(*)::int n FROM accounting_audit WHERE book_id=$1 AND branch_id=$2 AND action='branch_linked'",[f.book,extra])).rows[0].n).toBe(1);
     await expect(service.linkBranch(f.book,extra,f.owner,"Again")).rejects.toMatchObject({code:"BRANCH_IN_BOOK"});
+  },120000);
+});
+
+// Bank lines fix (owner approved 2026-12-27): each bank has one ledger line in a book.
+describe("bank lines fix: one ledger line per bank",()=>{
+  it("lets only the Owner link a bank once, refuses shared, VAT and non-asset lines, and locks a used link",async()=>{
+    const f=await taxFixture();await approveTax(f);
+    const third=(await sql("INSERT INTO banks(branch_id,name) VALUES($1,'Dummy third bank') RETURNING id",[f.branch])).rows[0].id as number;
+    const own=await service.addAccount(f.book,f.branch,f.owner,"1015","Dummy third bank line","asset");
+    const spare=await service.addAccount(f.book,f.branch,f.owner,"1016","Dummy spare bank line","asset");
+    await expect(service.linkBankLine(f.book,third,own,f.preparer,"Not the owner")).rejects.toMatchObject({code:"FORBIDDEN"});
+    await expect(service.linkBankLine(f.book,third,own,f.owner," ")).rejects.toMatchObject({code:"EVIDENCE_REQUIRED"});
+    await expect(service.linkBankLine(f.book,third,f.expense,f.owner,"Expense line")).rejects.toMatchObject({code:"INVALID_ACCOUNT"});
+    await expect(service.linkBankLine(f.book,third,f.input,f.owner,"VAT line")).rejects.toMatchObject({code:"INVALID_ACCOUNT"});
+    await expect(service.linkBankLine(f.book,third,f.debit,f.owner,"Already the first bank's line")).rejects.toMatchObject({code:"BANK_LINE_TAKEN"});
+    expect(await service.linkBankLine(f.book,third,spare,f.owner,"First choice")).toEqual({unchanged:false});
+    expect(await service.linkBankLine(f.book,third,spare,f.owner,"Same again")).toEqual({unchanged:true});
+    expect(await service.linkBankLine(f.book,third,own,f.owner,"Corrected before any entry")).toEqual({unchanged:false});
+    expect((await sql("SELECT count(*)::int n FROM accounting_audit WHERE book_id=$1 AND action='bank_line_linked'",[f.book])).rows[0].n).toBe(4);
+    const cfg=(await sql("SELECT id FROM accounting_tax_configurations WHERE book_id=$1 AND state='approved' ORDER BY id DESC LIMIT 1",[f.book])).rows[0].id as number;
+    const pay=(await sql(`INSERT INTO container_expense_payments(branch_id,container_id,bank_id,amount,payment_method,paid_at,section)
+      VALUES($1,$2,$3,'50.00','transfer','2026-10-10 12:00:00','shipping') RETURNING id`,[f.branch,f.container,third])).rows[0].id as number;
+    const drafted=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,{kind:'container_payment',id:pay,evidence:'Dummy voucher',configurationId:cfg,taxCode:'COST',basis:'inclusive',taxAmount:'50.00',settlementAccountId:own},true);
+    if(drafted.kind!=='prepared')throw Error('missing draft');
+    await service.postConfiguredSource(f.book,f.branch,f.approver,drafted.id,'Dummy independent review');
+    expect((await balances(f)).get(own)).toBe('-5000');
+    await expect(service.linkBankLine(f.book,third,spare,f.owner,"Too late")).rejects.toMatchObject({code:"BANK_LINE_LOCKED"});
+  },180000);
+
+  it("fills each bank's own line in a transaction review, refuses a different line, and refuses a bank with no line",async()=>{
+    const f=await settlementFixture();
+    const r:SourceReviewRequest={requestId:randomBytes(8).toString('hex'),source:{kind:'client_deposit',id:f.deposit},mapping:{...f.mapping,bankAccounts:{}}};
+    const preview=await service.previewSourceReview(f.book,f.branch,f.preparer,r);
+    expect(preview.input.lines.find(l=>Number(l.debit)>0)?.accountId).toBe(f.debit);
+    const other=await service.addAccount(f.book,f.branch,f.owner,"1019","Dummy other asset","asset");
+    await expect(service.previewSourceReview(f.book,f.branch,f.preparer,{...r,mapping:{...f.mapping,bankAccounts:{[String(f.bank)]:other}}})).rejects.toMatchObject({code:"BANK_LINE_MISMATCH"});
+    const unlinked=(await sql("INSERT INTO banks(branch_id,name) VALUES($1,'Dummy unlinked bank') RETURNING id",[f.branch])).rows[0].id as number;
+    const deposit=(await sql(`INSERT INTO client_deposits(branch_id,client_id,amount,bank_id,payment_method,created_at)
+      VALUES($1,$2,10,$3,'transfer','2026-10-10 10:30:00') RETURNING id`,[f.branch,f.client,unlinked])).rows[0].id as number;
+    await expect(service.previewSourceReview(f.book,f.branch,f.preparer,{requestId:randomBytes(8).toString('hex'),source:{kind:'client_deposit',id:deposit},
+      mapping:{...f.mapping,bankAccounts:{[String(unlinked)]:other}}})).rejects.toMatchObject({code:"BANK_LINE_REQUIRED",message:expect.stringContaining("Dummy unlinked bank has no ledger line yet")});
+  },120000);
+
+  it("refuses a different line or no line for configured payments, and checks again when an old draft is posted",async()=>{
+    const f=await taxFixture(),cfg=await approveTax(f);
+    const id=await taxPayment(f,'shipping');
+    const request={kind:'container_payment' as const,id,evidence:'Dummy voucher',configurationId:cfg,taxCode:'COST',basis:'inclusive' as const,taxAmount:'107.50',settlementAccountId:f.debit};
+    await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,settlementAccountId:f.secondBankAccount})).rejects.toMatchObject({code:"BANK_LINE_MISMATCH"});
+    const unlinked=(await sql("INSERT INTO banks(branch_id,name) VALUES($1,'Dummy unlinked bank') RETURNING id",[f.branch])).rows[0].id as number;
+    const loose=(await sql(`INSERT INTO container_expense_payments(branch_id,container_id,bank_id,amount,payment_method,paid_at,section)
+      VALUES($1,$2,$3,'10.00','transfer','2026-10-10 12:00:00','shipping') RETURNING id`,[f.branch,f.container,unlinked])).rows[0].id as number;
+    await expect(service.reviewConfiguredSource(f.book,f.branch,f.preparer,{...request,id:loose})).rejects.toMatchObject({code:"BANK_LINE_REQUIRED"});
+    const drafted=await service.reviewConfiguredSource(f.book,f.branch,f.preparer,request,true);
+    if(drafted.kind!=='prepared')throw Error('missing draft');
+    // A draft made before the link changed (simulated directly) must not post to the old line.
+    const spare=await service.addAccount(f.book,f.branch,f.owner,"1017","Dummy new bank line","asset");
+    await sql("UPDATE accounting_bank_links SET account_id=$3 WHERE book_id=$1 AND bank_id=$2",[f.book,f.bank,spare]);
+    await expect(service.postConfiguredSource(f.book,f.branch,f.approver,drafted.id,'Dummy review')).rejects.toMatchObject({code:"BANK_LINE_MISMATCH"});
+    expect((await sql("SELECT status FROM accounting_journals WHERE id=$1",[drafted.id])).rows[0].status).toBe('draft');
   },120000);
 });

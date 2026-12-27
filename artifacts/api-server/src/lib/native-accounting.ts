@@ -1,6 +1,6 @@
 import type { pool } from "@workspace/db";
 import { resolveAccessProfile } from "./authorization.js";
-import { ACCOUNTING_PERMISSIONS, accountingDate, journalHash, minorToMoney, normalizeJournal,
+import { ACCOUNTING_PERMISSIONS, AccountingError, accountingDate, journalHash, minorToMoney, normalizeJournal,
   requireAccounting, requireAccountingEnabled, validatePolicy, moneyToMinor, type AccountingPermission, type JournalInput } from "./accounting-rules.js";
 import { financialDateKey } from "./financial-reporting.js";
 import { isInvoiceFinanciallyActive } from "./invoice-status.js";
@@ -23,7 +23,7 @@ import { buildTaxRegister, type TaxRegisterJournal } from "./accounting-tax-regi
 import { buildAccountingStatements, type StatementLine, type JobBudget } from "./accounting-statements.js";
 import type { AccountingReportKind } from "./accounting-reports.js";
 import { BUDGET_CHARGE_FIELDS } from "./calculations.js";
-import { sourceReviewRequestSchema, SOURCE_REVIEW_KINDS, type SourceReviewRequest, type SourceReviewPayload } from "./accounting-source-review.js";
+import { sourceReviewRequestSchema, SOURCE_REVIEW_KINDS, type SourceReviewKind, type SourceReviewRequest, type SourceReviewPayload } from "./accounting-source-review.js";
 import { sourceCandidates } from './accounting-source-candidates.js';
 
 type Database = Pick<typeof pool, "connect">;
@@ -150,6 +150,68 @@ export class NativeAccounting {
       await this.audit(client, bookId, actorId, "account_created", `${code}: ${name}`, branchId);
       return account;
     });
+  }
+  // Bank lines fix (owner approved 2026-12-27): the Owner links each bank to its own ledger line, once.
+  async linkBankLine(bookId: number, bankId: number, accountId: number, ownerId: number, reason: string) {
+    requireAccounting([bookId, bankId, accountId].every(v => Number.isSafeInteger(v) && v > 0), "INVALID_SCOPE", "Choose a book, a bank and a ledger line");
+    requireAccounting(typeof reason === "string" && reason.trim().length > 0 && reason.length <= 2000, "EVIDENCE_REQUIRED", "Write a reason for linking this bank");
+    return this.transaction(bookId, async client => {
+      requireAccounting((await this.actor(client, ownerId)).authority_level === "super_admin", "FORBIDDEN", "Only the Owner can link a bank to a ledger line");
+      const bank = (await client.query(`SELECT b.id,b.name,b.branch_id FROM banks b JOIN accounting_book_branches ab ON ab.branch_id=b.branch_id AND ab.book_id=$1
+        WHERE b.id=$2 FOR SHARE OF b`, [bookId, bankId])).rows[0];
+      requireAccounting(bank, "NOT_FOUND", "This bank is not in a branch of this book");
+      const account = (await client.query("SELECT id,code,name,category,active FROM accounting_accounts WHERE id=$1 AND book_id=$2", [accountId, bookId])).rows[0];
+      requireAccounting(account, "NOT_FOUND", "Ledger line not found in this book");
+      requireAccounting(account.category === "asset" && account.active, "INVALID_ACCOUNT", "Choose an active asset line for a bank");
+      const special = (await client.query(`SELECT 1 FROM accounting_tax_configurations WHERE book_id=$1 AND state='approved'
+        AND $2::text IN (payload->>'inputVatAccountId',payload->>'outputVatAccountId',coalesce(payload->>'recoverableDutyAccountId','')) LIMIT 1`, [bookId, String(accountId)])).rowCount;
+      requireAccounting(!special, "INVALID_ACCOUNT", "This line is used for VAT or duty. Choose the bank's own line");
+      const taken = (await client.query(`SELECT b.name FROM accounting_bank_links l JOIN banks b ON b.id=l.bank_id
+        WHERE l.book_id=$1 AND l.account_id=$2 AND l.bank_id<>$3`, [bookId, accountId, bankId])).rows[0];
+      requireAccounting(!taken, "BANK_LINE_TAKEN", `This line already belongs to ${taken?.name}. Each bank needs its own line`);
+      const current = (await client.query("SELECT account_id,created_at FROM accounting_bank_links WHERE book_id=$1 AND bank_id=$2 FOR UPDATE", [bookId, bankId])).rows[0];
+      if (current && Number(current.account_id) === accountId) return { unchanged: true };
+      if (current) {
+        const used = (await client.query(`SELECT 1 FROM accounting_journal_lines l JOIN accounting_journals j ON j.id=l.journal_id AND j.book_id=l.book_id
+          WHERE l.book_id=$1 AND l.account_id=$2 AND j.status IN ('draft','posted') AND j.created_at>=$3 LIMIT 1`, [bookId, current.account_id, current.created_at])).rowCount;
+        requireAccounting(!used, "BANK_LINE_LOCKED", "This bank already has entries on its line, so the link cannot change. Fix a mistake with a correction entry");
+        await client.query("UPDATE accounting_bank_links SET account_id=$3,linked_by=$4,reason=$5,created_at=now() WHERE book_id=$1 AND bank_id=$2",
+          [bookId, bankId, accountId, ownerId, reason.trim()]);
+      } else {
+        await client.query("INSERT INTO accounting_bank_links(book_id,bank_id,account_id,linked_by,reason) VALUES($1,$2,$3,$4,$5)",
+          [bookId, bankId, accountId, ownerId, reason.trim()]);
+      }
+      await this.audit(client, bookId, ownerId, "bank_line_linked", `${bank.name} -> ${account.code} ${account.name}: ${reason.trim()}`, bank.branch_id);
+      return { unchanged: false };
+    });
+  }
+  /** The book's bank links, for screens: bank id, bank name and its ledger line. */
+  private async bankLineList(client: Client, bookId: number) {
+    return (await client.query(`SELECT l.bank_id AS "bankId",b.name AS "bankName",l.account_id AS "accountId",a.code AS "accountCode",a.name AS "accountName"
+      FROM accounting_bank_links l JOIN banks b ON b.id=l.bank_id JOIN accounting_accounts a ON a.id=l.account_id WHERE l.book_id=$1 ORDER BY b.name`, [bookId])).rows as
+      { bankId: number; bankName: string; accountId: number; accountCode: string; accountName: string }[];
+  }
+  /**
+   * Fills each bank's own line into a mapping. With strict, every bank must have a link and any
+   * line that was chosen must be that link. Reversals of old entries are not checked (they reuse
+   * the original entry's lines), so posted history is never rewritten.
+   */
+  private async linkedBankAccounts(client: Client, bookId: number, bankIds: number[], given: Record<string, number> | undefined, strict: boolean) {
+    const links = new Map((await this.bankLineList(client, bookId)).map(l => [Number(l.bankId), l]));
+    const out: Record<string, number> = { ...(given ?? {}) };
+    for (const bankId of bankIds) {
+      const link = links.get(bankId);
+      if (!link) {
+        if (!strict) continue;
+        const name = (await client.query("SELECT name FROM banks WHERE id=$1", [bankId])).rows[0]?.name ?? `Bank #${bankId}`;
+        throw new AccountingError("BANK_LINE_REQUIRED", `${name} has no ledger line yet. Ask the Owner to link it on Accounting Access`);
+      }
+      const chosen = given?.[String(bankId)];
+      requireAccounting(!strict || chosen === undefined || Number(chosen) === Number(link.accountId), "BANK_LINE_MISMATCH",
+        `${link.bankName} must use its own ledger line ${link.accountCode} ${link.accountName}. It is set on Accounting Access`);
+      if (chosen === undefined) out[String(bankId)] = Number(link.accountId);
+    }
+    return out;
   }
   async approveBook(bookId: number, branchId: number, actorId: number, approval: {
     policy: unknown; version: string; ownerEvidence: string; accountantEvidence: string;
@@ -957,13 +1019,20 @@ export class NativeAccounting {
     return config;
   }
   private async sourceReviewDraft(client:Client,bookId:number,branchId:number,actorId:number,request:SourceReviewRequest,permission:"read"|"prepare"):Promise<SourceReviewPayload> {
-    const parsed=sourceReviewRequestSchema.parse(request);
+    let parsed=sourceReviewRequestSchema.parse(request);
+    // Bank lines fix: each bank's own line is filled in, and checked unless this reverses an older entry.
+    const bankIds=(await sourceCandidates(client,bookId,branchId,parsed.source.kind as SourceReviewKind,parsed.source.id)).candidates[0]?.bankIds??[];
+    if(bankIds.length) parsed={...parsed,mapping:{...parsed.mapping,bankAccounts:await this.linkedBankAccounts(client,bookId,bankIds,parsed.mapping.bankAccounts,false)}} as typeof parsed;
+    const checkBanks=async(originalId:number|null|undefined)=>{if(bankIds.length&&!originalId)await this.linkedBankAccounts(client,bookId,bankIds,parsed.mapping.bankAccounts,true);};
     if(!("effect" in parsed.mapping)) {
       const ref=parsed.source as AccountingSettlementRef;
       const draft=await this.settlementDraft(client,bookId,branchId,actorId,ref,parsed.mapping,permission);
-      return {request:parsed,input:draft.input,cashMovement:draft.cashMovement,originalId:await this.settlementOriginal(client,bookId,branchId,draft)};
+      const originalId=await this.settlementOriginal(client,bookId,branchId,draft);
+      await checkBanks(originalId);
+      return {request:parsed,input:draft.input,cashMovement:draft.cashMovement,originalId};
     }
     const draft=await this.operationalDraft(client,bookId,branchId,actorId,parsed.source as OperationalRef,parsed.mapping,permission);
+    await checkBanks(draft.originalId);
     return {request:parsed,input:draft.input,cashMovement:draft.cashMovement,originalId:draft.originalId};
   }
   async previewSourceReview(bookId:number,branchId:number,actorId:number,request:SourceReviewRequest) {
@@ -1068,7 +1137,7 @@ export class NativeAccounting {
         truncated||=result.truncated;sources.push(...result.candidates);
       }
       return {book:{id:bookId,name:book.name,policyVersion:book.policy_version,cutoverDate:book.policy.cutoverDate},branchId,permissions,
-        accounts:await this.openingChart(client,bookId),sources,reviews:reviews.slice(0,200).map(r=>this.sourceReviewSummary(r)),truncated};
+        accounts:await this.openingChart(client,bookId),bankLines:await this.bankLineList(client,bookId),sources,reviews:reviews.slice(0,200).map(r=>this.sourceReviewSummary(r)),truncated};
     },true);
   }
   async sourceReviewCandidate(bookId:number,branchId:number,actorId:number,kind:typeof SOURCE_REVIEW_KINDS[number],id:number) {
@@ -1092,7 +1161,7 @@ export class NativeAccounting {
           CASE WHEN event_key LIKE 'source:%' THEN (evidence::jsonb->'mapping' ? 'tax' OR evidence::jsonb->'mapping' ? 'purchaseTax') ELSE false END
         ORDER BY id DESC LIMIT 201`,[bookId,branchId])).rows;
       return {book:{id:bookId,name:scope.book.name,policyVersion:scope.book.policy_version,cutoverDate:scope.book.policy.cutoverDate},branchId,
-        permissions,accounts:await this.openingChart(client,bookId),versions:versions.slice(0,200),journals:journals.slice(0,200),truncated:versions.length>200||journals.length>200};
+        permissions,accounts:await this.openingChart(client,bookId),bankLines:await this.bankLineList(client,bookId),versions:versions.slice(0,200),journals:journals.slice(0,200),truncated:versions.length>200||journals.length>200};
     },true);
   }
   async prepareTaxConfiguration(bookId:number,branchId:number,actorId:number,request:TaxConfiguration) {
@@ -1188,7 +1257,8 @@ export class NativeAccounting {
     const head=directHead(source.kind,source.facts.section,config.payload);
     const mapping:OperationalMapping={currency:"NGN",policyVersion:config.payload.policyVersion,evidence:request.evidence,effect:head.effect,
       accountId:config.payload[head.key]!,
-      ...(source.bankId===null?{cashAccountId:request.settlementAccountId}:{bankAccounts:{[String(source.bankId)]:request.settlementAccountId}}),
+      ...(source.bankId===null?{cashAccountId:request.settlementAccountId}:{bankAccounts:source.originalKey?{[String(source.bankId)]:request.settlementAccountId}
+        :await this.linkedBankAccounts(client,bookId,[Number(source.bankId)],{[String(source.bankId)]:request.settlementAccountId},true)}),
       purchaseTax:{configurationId:config.id,code:rule.code,basis:request.basis,amount:request.taxAmount,evidence:request.evidence,
         rule,inputVatAccountId:config.payload.inputVatAccountId}};
     return this.operationalDraft(client,bookId,branchId,actorId,{kind:request.kind,id:request.id},mapping,"read");
@@ -1208,6 +1278,10 @@ export class NativeAccounting {
       requireAccounting(row?.event_key.startsWith('source:'),"NOT_FOUND","Source draft not found in this scope");
       const saved=JSON.parse(row.evidence);
       requireAccounting(saved.mapping?.tax||saved.mapping?.purchaseTax,"NOT_FOUND","Only configured tax source drafts use this posting action");
+      // Bank lines fix: a draft made before a bank was linked must still use that bank's own line.
+      const isReversal=(await client.query("SELECT reversal_of FROM accounting_journals WHERE id=$1",[id])).rows[0]?.reversal_of!=null;
+      const banks=saved.mapping?.bankAccounts as Record<string,number>|undefined;
+      if(banks&&!isReversal&&!saved.source?.originalKey) await this.linkedBankAccounts(client,bookId,Object.keys(banks).map(Number),banks,true);
       return {id:(await this.postJournal(client,bookId,branchId,actorId,id,reason)).id};
     });
   }

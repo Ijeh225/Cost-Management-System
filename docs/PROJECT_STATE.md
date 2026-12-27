@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:45 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 21:29 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `c3d3dec` (Batch UI-F plain words, 2026-12-27).
+- Running version: `b44b360` (phone Money tab opens Banks, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,25 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now. Next: Owner reviews the new words on the phone; then next unfinished item (Hold button RT-22, real launch data, final check). Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Bank lines fix drafted (proposal, nothing changed). Next: Owner answers the 3 questions and says yes or no to the bank lines fix.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 21:29 WAT - Bank lines fix drafted (proposal, nothing changed)
+- Owner asked for a draft. Cause found in code: the app never remembers which ledger line belongs to which bank; the accountant picks it by hand each time from all asset lines (box says only 'Bank #9 ledger head'), so 1010 was picked for bank 9. Draft `docs/BANK_LINES_FIX_DRAFT_2026-12-27.md`: Owner links each bank to one line once (audited, no sharing, locked after posting); the line fills itself and the server refuses a different one; no link means no posting; a books-against-banks table. Posted history unchanged. 3 owner questions.
+- Next action: Owner answers the 3 questions and says yes or no to the bank lines fix.
+
+## 2026-12-27 21:22 WAT - Owner asked to check every accounting book page (read-only, nothing changed)
+- All 10 book pages open with no errors. General Ledger agrees with Trial Balance on all 33 accounts; all 123 journals balance; Balance Sheet and Management Accounts agree; all 7 manual journals and every posted item are in the ledger; VAT page agrees with the ledger. Points: opening balances were checked but are all zero and never posted; Statement of Affairs is a separate valuation (by design); no month closed yet; payments from the new banks go into one general bank line (confirmed); branch 1 is in no book; items still wait to be posted. Evidence: `docs/evidence/2026-12-27-accounting-all-book-pages-check.json`.
+- Next action: Owner decides: posting reminder, books-vs-banks check, one ledger line per bank; then Hold button or launch data.
+
+## 2026-12-27 21:16 WAT - Owner asked: are the accounting books in step and working like real accounting? (read-only check, nothing changed)
+- Live read-only check of the TEST book: Trial Balance balances (44.58M each side); Balance Sheet balances (assets 9.69M = liabilities 0.40M + equity 8.66M + profit 0.63M); receivables in the books match the open invoices. The books do NOT fill by themselves: each item waits until one accountant prepares it and a second posts it (Post to the Books). Now 14 Lagos items wait plus 3 old ones needing review, so the books show 177k less bank money than the bank pages. Bank lines 1012-1014 show 0 (money goes to the general 1010 line). Branch 1 (chris Bank, 42.5M) is in no book. Proposed (not done): a 'waiting to post' reminder for accountants, a 'books vs banks' check per bank, and launch setup with every branch and one line per bank. Evidence: `docs/evidence/2026-12-27-accounting-books-health-check.json`.
+- Next action: Owner decides on the proposed accounting reminders and books-vs-banks check; then Hold button or launch data.
+
+## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
+- Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off. Evidence: `docs/evidence/2026-12-27-money-tab-live-check.json`, `docs/evidence/UIG_money_tab_opens_banks.png`.
+- Next action: Owner tries the Money button on the phone; then next unfinished item (Hold button RT-22, real launch data, final check).
 
 ## 2026-12-27 20:45 WAT - Owner decided: leave the AI Assistant page (and AI settings tab) as they are for now
 - Owner said: 'For now, leave the AI assistant page.' Nothing changed; AI stays on hold and its pages stay visible with their current words.

@@ -19,7 +19,10 @@ export function SourceReviewWorkspace({scope,userId,preset}:{scope:AccountingSco
   const [lookupKind,setLookupKind]=useState<SourceReviewRef['kind']>('client_deposit'),[lookupId,setLookupId]=useState(''),[lookupRef,setLookupRef]=useState<SourceReviewRef|null>(null),lookup=useSourceReviewCandidate(scope,lookupRef);
   const source=data?.sources.find(s=>`${s.kind}:${s.id}`===sourceKey)??(lookup.data&&`${lookup.data.kind}:${lookup.data.id}`===sourceKey?lookup.data:undefined),busy=query.isFetching||!!query.error||command.isPending||lookup.isFetching||!!lookup.error;
   const active=data?.reviews.find(r=>r.source.kind===source?.kind&&r.source.id===source.id&&['draft','submitted'].includes(r.state));
-  const request=():SourceReviewRequest=>({requestId,source:{kind:source!.kind as SourceReviewRequest['source']['kind'],id:source!.id},mapping:{...mapping,policyVersion:data!.book.policyVersion},...(replaces?{replacesReviewId:replaces}:{})});
+  // Bank lines fix 2026-12-27: each bank's own ledger line is filled in from Accounting Access.
+  const bankLineOf=(bank:number)=>data?.bankLines?.find(l=>l.bankId===bank);
+  const linkedBanks=Object.fromEntries((source?.bankIds??[]).flatMap(b=>{const l=bankLineOf(b);return l?[[String(b),l.accountId]]:[];}));
+  const request=():SourceReviewRequest=>({requestId,source:{kind:source!.kind as SourceReviewRequest['source']['kind'],id:source!.id},mapping:{...mapping,bankAccounts:{...mapping.bankAccounts,...linkedBanks},policyVersion:data!.book.policyVersion},...(replaces?{replacesReviewId:replaces}:{})});
   function change(next:SourceReviewMapping){setMapping(next);setPreview(null);setRequestId(crypto.randomUUID());setMessage('');}
   function choose(key:string){setSourceKey(key);setReplaces(undefined);setPreview(null);setRequestId(crypto.randomUUID());setMessage('');setMapping({currency:'NGN',policyVersion:data?.book.policyVersion??'',evidence:'',bankAccounts:{}});}
   const name=(id:number)=>{const a=data?.accounts.find(a=>a.id===id);return a?`${a.code} ${a.name}`:`Account #${id}`;};
@@ -63,7 +66,8 @@ export function SourceReviewWorkspace({scope,userId,preset}:{scope:AccountingSco
         {effect==='overhead'&&select('controlAccountId','Original accounts payable control','liability')}
         {['credit_note','client_credit','writeoff'].includes(effect??'')&&select('receivableAccountId','Original receivables control','asset')}
         {['credit_note','client_credit'].includes(effect??'')&&select('clientCreditAccountId','Client credit liability','liability')}
-        {source.bankIds.map(bank=><label className="text-sm" key={bank}>Bank #{bank} ledger head<select aria-label={`Bank #${bank} ledger head`} className={field} required value={mapping.bankAccounts?.[String(bank)]??''} onChange={e=>change({...mapping,bankAccounts:{...mapping.bankAccounts,[String(bank)]:Number(e.target.value)}})}><option value="">Select actual bank asset</option>{options('asset')}</select></label>)}
+        {source.bankIds.map(bank=>{const l=bankLineOf(bank);return l?<p className="text-sm" key={bank} data-testid="review-bank-line">Bank line: <b>{l.bankName}</b> goes to <b>{l.accountCode} {l.accountName}</b> (set on Accounting Access).</p>
+          :<p role="alert" className="text-sm text-destructive" key={bank} data-testid="review-bank-line-missing">Bank #{bank} has no ledger line yet. Ask the Owner to link it on Accounting Access.</p>;})}
         {source.bankIds.length===0&&receipt&&source.paymentMethod!=='deposit'&&select('cashAccountId','Cash asset (only for cash receipt)','asset',true)}
         {source.bankIds.length===0&&['expense_payment','schedule_payment'].includes(source.kind)&&select('cashAccountId','Cash settlement asset','asset')}
         {['overhead','overhead_topup'].includes(source.kind)&&<><label className="text-sm">Obligation recognition date<input className={field} required type="date" min={data.book.cutoverDate} value={mapping.recognitionDate??''} onChange={e=>change({...mapping,recognitionDate:e.target.value})}/></label><label className="text-sm">Recognition evidence<input className={field} required maxLength={300} value={mapping.recognitionEvidence??''} onChange={e=>change({...mapping,recognitionEvidence:e.target.value})}/></label></>}

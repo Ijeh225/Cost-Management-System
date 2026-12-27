@@ -489,4 +489,12 @@ DO $$ DECLARE t TEXT; BEGIN
    END IF;
  END LOOP;
 END $$;
+-- Bank lines fix (owner approved 2026-12-27): each bank has one ledger line in a book.
+CREATE TABLE IF NOT EXISTS accounting_bank_links (
+ id SERIAL PRIMARY KEY, book_id INTEGER NOT NULL REFERENCES accounting_books(id), bank_id INTEGER NOT NULL REFERENCES banks(id),
+ account_id INTEGER NOT NULL, linked_by INTEGER NOT NULL REFERENCES users(id),
+ reason TEXT NOT NULL CHECK(length(trim(reason))>0), created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ FOREIGN KEY(account_id,book_id) REFERENCES accounting_accounts(id,book_id),
+ UNIQUE(book_id,bank_id), UNIQUE(book_id,account_id)
+);
 `;

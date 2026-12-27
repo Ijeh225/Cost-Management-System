@@ -240,11 +240,15 @@ export interface OpeningSetupAccount {
   active: boolean;
 }
 
+export type BankLedgerLine = { bankId: number; bankName: string; accountId: number; accountCode: string; accountName: string };
+
 export interface SourceReviewWorkspace {
   book: SourceReviewWorkspaceBook;
   branchId: number;
   permissions: string[];
   accounts: OpeningSetupAccount[];
+  /** Bank lines fix 2026-12-27: each bank's own ledger line. */
+  bankLines?: BankLedgerLine[];
   sources: SourceReviewCandidate[];
   reviews: SourceReviewSummary[];
   truncated: boolean;
@@ -532,6 +536,7 @@ export interface TaxConfigurationWorkspace {
   branchId: number;
   permissions: string[];
   accounts: OpeningSetupAccount[];
+  bankLines?: BankLedgerLine[];
   versions: TaxConfigurationVersion[];
   journals: TaxConfigurationWorkspaceJournalsItem[];
   truncated: boolean;

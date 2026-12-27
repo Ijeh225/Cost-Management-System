@@ -1,5 +1,11 @@
 # Live End-to-End Test Register
 
+## 2026-12-27 21:22 WAT - Owner asked to check every accounting book page (read-only, nothing changed)
+- All 10 book pages open with no errors. General Ledger agrees with Trial Balance on all 33 accounts; all 123 journals balance; Balance Sheet and Management Accounts agree; all 7 manual journals and every posted item are in the ledger; VAT page agrees with the ledger. Points: opening balances were checked but are all zero and never posted; Statement of Affairs is a separate valuation (by design); no month closed yet; payments from the new banks go into one general bank line (confirmed); branch 1 is in no book; items still wait to be posted. Evidence: docs/evidence/2026-12-27-accounting-all-book-pages-check.json
+
+## 2026-12-27 20:57 WAT - Phone Money tab opens Banks LIVE (PR 34, `b44b360`)
+- Owner said yes: the phone Money button opens Bank Management instead of Invoices; anyone who cannot open Banks gets Invoices, then the first money page. Phone bar only; side menu unchanged. Code `2c85110`, PR 34 merged `b44b360`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner PASS; Delivery and Accounts staff have no Money tab (unchanged), 0 errors, both switched back off. Evidence: docs/evidence/2026-12-27-money-tab-live-check.json
+
 ## 2026-12-27 20:27 WAT - Batch UI-F LIVE (PR 33, `c3d3dec`): plain words on every page
 - Owner said yes: fix the wording, remove what is not useful. Changed words and small layout only (no money, data or permission change) per `docs/WORDING_REVIEW_2026-12-27.md`: My Tasks rewritten (plain words, no clutter when empty, Owner/Admin see 'Needs your attention', right link names); container page developer notes removed and plain labels; desk updates shown as 'Transire: person in charge changed'; Home long notes folded; Users migration box removed and roles in words; empty Settings tabs hidden; accounting, report, finance and desk pages given plain top lines with long notes folded; old UI check scripts updated. AI pages untouched (owner decision pending). Code `4b3f1b7`, PR 33 merged `c3d3dec`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests; live Owner 13/13 PASS; live Delivery staff PASS (user 34 on, checked, off). Evidence: docs/evidence/2026-12-27-uif-words-live-check.json
 

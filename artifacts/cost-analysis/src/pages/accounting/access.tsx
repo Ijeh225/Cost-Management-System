@@ -16,7 +16,12 @@ type Grant = { bookId: number; branchId: number; userId: number; userName: strin
 type Person = { id: number; name: string; email: string; branchId: number | null; authorityLevel: string; jobFunction: string };
 type History = { id: number; bookId: number; branchId: number | null; action: string; reason: string; createdAt: string; actorName: string };
 type Period = { id: number; bookId: number; name: string; from: string; to: string; status: "open" | "closed" };
-type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[]; periods?: Period[]; branches?: { id: number; name: string; bookId: number | null }[] };
+type BankLine = { bookId: number; bankId: number; bankName: string; branchId: number; branchName: string; accountId: number | null; accountCode: string | null; accountName: string | null;
+  appBalance: string; booksBalance: string | null; gap: string | null; waiting: number };
+type LedgerLine = { id: number; bookId: number; code: string; name: string };
+type AccessData = { status: "active" | "inactive"; permissions: string[]; books: Book[]; grants?: Grant[]; users?: Person[]; history?: History[]; periods?: Period[]; branches?: { id: number; name: string; bookId: number | null }[];
+  accounts?: LedgerLine[]; bankLines?: BankLine[] };
+const naira = (v: string | null) => v == null ? "-" : `₦${Number(v).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const RIGHT_HELP: Record<string, string> = {
   read: "See the book and its reports",
@@ -51,6 +56,9 @@ export default function AccountingAccessPage() {
   const [reason, setReason] = useState("");
   const [newBranchId, setNewBranchId] = useState<number | null>(null);
   const [linkReason, setLinkReason] = useState("");
+  const [lineBankId, setLineBankId] = useState<number | null>(null);
+  const [lineAccountId, setLineAccountId] = useState<number | null>(null);
+  const [lineReason, setLineReason] = useState("");
 
   const book = data?.books.find(b => b.id === (bookId ?? data?.books[0]?.id)) ?? null;
   const branch = book?.branches.find(b => b.id === (branchId ?? book?.branches[0]?.id)) ?? null;
@@ -75,6 +83,15 @@ export default function AccountingAccessPage() {
     mutationFn: () => send(`/api/accounting/access/books/${book!.id}/branches`, { branchId: newBranchId, reason: linkReason.trim() }),
     onSuccess: () => { toast({ title: "Branch added to the book", description: "Next: give people rights in it and enter its opening balances." }); setNewBranchId(null); setLinkReason(""); refresh(); },
     onError: (e: Error) => toast({ variant: "destructive", title: "Could not add the branch", description: e.message }),
+  });
+  // Bank lines fix (owner approved 2026-12-27): link each bank to its own ledger line, once.
+  const bankLines = (data?.bankLines ?? []).filter(l => l.bookId === book?.id);
+  const takenLines = new Map(bankLines.filter(l => l.accountId != null).map(l => [l.accountId!, l.bankName]));
+  const freeLines = (data?.accounts ?? []).filter(a => a.bookId === book?.id && (!takenLines.has(a.id) || bankLines.find(l => l.bankId === lineBankId)?.accountId === a.id));
+  const linkLine = useMutation({
+    mutationFn: () => send(`/api/accounting/access/books/${book!.id}/bank-lines`, { bankId: lineBankId, accountId: lineAccountId, reason: lineReason.trim() }),
+    onSuccess: () => { toast({ title: "Bank linked to its ledger line", description: "Its payments will now go to this line in the books." }); setLineBankId(null); setLineAccountId(null); setLineReason(""); refresh(); },
+    onError: (e: Error) => toast({ variant: "destructive", title: "Could not link the bank", description: e.message }),
   });
   const periods = (data?.periods ?? []).filter(p => p.bookId === book?.id);
   const openNext = useMutation({
@@ -126,6 +143,44 @@ export default function AccountingAccessPage() {
             {book.branches.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
           </select>
         </label>
+      </Card>
+
+      <Card className="p-4 space-y-3" data-testid="accounting-bank-lines">
+        <h2 className="text-sm font-semibold">Banks and their ledger lines</h2>
+        <p className="text-xs text-muted-foreground">Each bank needs its own line in the books, so the books can be matched to each bank statement. Payments from a bank go to its line by themselves. A bank with no line cannot be posted. Once a bank has entries on its line, the link cannot change.</p>
+        {bankLines.length === 0 ? <p className="text-sm text-muted-foreground">No banks in this book's branches.</p> : (
+          <div className="overflow-x-auto"><table className="w-full min-w-[44rem] text-sm">
+            <thead><tr className="text-left text-xs text-muted-foreground border-b"><th className="py-2 pr-2">Bank</th><th className="pr-2">Ledger line</th><th className="pr-2 text-right">Money in the app</th><th className="pr-2 text-right">Money in the books</th><th className="pr-2 text-right">Gap</th><th className="text-right">Not posted yet</th></tr></thead>
+            <tbody>{bankLines.map(l => <tr key={l.bankId} className="border-b border-border/40 align-top" data-testid={`bank-line-${l.bankId}`}>
+              <td className="py-2 pr-2"><div className="font-medium">{l.bankName}</div><div className="text-xs text-muted-foreground">{l.branchName}</div></td>
+              <td className="pr-2">{l.accountId == null ? <span className="text-destructive">Not linked yet</span> : `${l.accountCode} ${l.accountName}`}</td>
+              <td className="pr-2 text-right whitespace-nowrap">{naira(l.appBalance)}</td>
+              <td className="pr-2 text-right whitespace-nowrap">{naira(l.booksBalance)}</td>
+              <td className={`pr-2 text-right whitespace-nowrap ${l.gap != null && Number(l.gap) !== 0 ? "text-amber-600 dark:text-amber-400 font-semibold" : ""}`}>{l.gap == null ? "-" : Number(l.gap) === 0 ? "None" : naira(l.gap)}</td>
+              <td className="text-right">{l.waiting > 0 ? `${l.waiting} item${l.waiting === 1 ? "" : "s"}` : "None"}</td>
+            </tr>)}</tbody>
+          </table></div>
+        )}
+        <p className="text-xs text-muted-foreground">A gap is normal while items are not posted yet. If there is a gap and nothing is waiting, check the bank's entries in the General Ledger.</p>
+        {bankLines.length > 0 && <div className="grid gap-3 sm:grid-cols-4 items-end">
+          <label className="text-sm space-y-1">Bank
+            <select aria-label="Bank to link" className={field} value={lineBankId ?? ""} onChange={e => { setLineBankId(Number(e.target.value) || null); setLineAccountId(null); }}>
+              <option value="">Choose a bank</option>
+              {bankLines.map(l => <option key={l.bankId} value={l.bankId}>{l.bankName}{l.accountId != null ? " (linked)" : ""}</option>)}
+            </select>
+          </label>
+          <label className="text-sm space-y-1">Its ledger line
+            <select aria-label="Ledger line for the bank" className={field} value={lineAccountId ?? ""} onChange={e => setLineAccountId(Number(e.target.value) || null)}>
+              <option value="">Choose a line</option>
+              {freeLines.map(a => <option key={a.id} value={a.id}>{a.code} {a.name}</option>)}
+            </select>
+          </label>
+          <label className="text-sm space-y-1">Reason
+            <input aria-label="Reason for linking the bank" className={field} maxLength={2000} value={lineReason} onChange={e => setLineReason(e.target.value)} />
+          </label>
+          <Button disabled={!lineBankId || !lineAccountId || !lineReason.trim() || linkLine.isPending} onClick={() => linkLine.mutate()}>Link Bank</Button>
+        </div>}
+        <p className="text-xs text-muted-foreground">No line for a bank yet? Add one on the VAT and Direct Expenses page with "Add a Ledger Line" (an asset line, for example 1015 GTBank).</p>
       </Card>
 
       <Card className="p-4 space-y-3" data-testid="accounting-add-branch">
@@ -231,7 +286,7 @@ export default function AccountingAccessPage() {
         {history.length === 0 ? <p className="text-sm text-muted-foreground">No changes recorded yet.</p> : (
           <ul className="text-xs space-y-1" data-testid="accounting-access-history">
             {history.map(h => { const d = describeHistory(h); return (
-              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : h.action === "access_revoked" ? "removed" : h.action === "period_created" ? "opened a month" : h.action === "period_closed" ? "closed a month" : h.action === "branch_linked" ? "added this branch to the book" : h.action === "account_created" ? "added a ledger line" : "reopened a month"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
+              <li key={h.id}>{new Date(h.createdAt).toLocaleString("en-NG")}: {h.actorName} {h.action === "access_granted" ? "gave" : h.action === "access_revoked" ? "removed" : h.action === "period_created" ? "opened a month" : h.action === "period_closed" ? "closed a month" : h.action === "branch_linked" ? "added this branch to the book" : h.action === "account_created" ? "added a ledger line" : h.action === "bank_line_linked" ? "linked a bank to its ledger line" : "reopened a month"} <b>{d.permission}</b>{d.targetUserId ? ` ${h.action === "access_granted" ? "to" : "from"} ${names.get(d.targetUserId) ?? `user ${d.targetUserId}`}` : ""}{d.note ? ` (${d.note})` : ""}</li>
             ); })}
           </ul>
         )}

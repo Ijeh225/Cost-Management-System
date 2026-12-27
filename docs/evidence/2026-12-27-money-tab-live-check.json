@@ -1,0 +1,16 @@
+{
+ "change": "phone Money tab opens Banks",
+ "recorded": "2026-12-27 20:57 WAT",
+ "running_version": "b44b360",
+ "code_commit": "2c85110",
+ "pr": 34,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "208 passed",
+  "preview_owner": "Money opens /banks, tab highlighted, 0 page errors",
+  "live_owner": "PASS: Money opens /banks, tab highlighted, 0 page errors",
+  "live_staff": "Delivery (34) and Accounts (35) staff: no Money tab on their phone bar (same as before; this change does not alter who sees it), 0 page errors. Both switched on then off (200)."
+ }
+}
