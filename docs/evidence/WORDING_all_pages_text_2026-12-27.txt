@@ -1,0 +1,452 @@
+## /
+  - Overview of container logistics and financials.
+  - · Scope: All Branches — Consolidated
+  - 11 containers waiting for verification
+  - They join the desks once the Verification Officer checks them.
+  - ₦2,618,000.00 from customers is past the due date
+  - 4 invoices still open. See who owes what.
+  - And 25 more in the Alerts button above.
+  - 27 open job s . One job can be at more than one desk at the same time (Transire, Shipping, Terminal and Pull-Out run side by side), so the bars add up to more.
+  - Awaiting Berth — within 7 days ( 16 )
+  - on ₦10,261,626.42 taxable turnover · 15 invoice s
+  - FIRS VAT due 21st of following month
+  - Q4 2026 — Monthly Breakdown
+  - Monthly Budgeted Revenue vs Cost
+  - Top Customers by Clearing Charges
+  - Accrual revenue from issued invoices, less actual paid container costs and actual paid overhead. These figures use the same calculation as P&L.
+  - Native accounting dashboard and management reports (posted ledger; separate approved setup)
+  - Credit notes reduce proportional net sales and invoice VAT on the note date. Bad debt is a separate non-cash loss on the audited write-off date; it does not grant automatic VAT relief. Linked debt recoveries/reversals are separate
+  - Standalone cash payments remain in Bank, Financial Ledger and Cash Flow exactly once. Only reviewed operating expenses reduce management P&L on payment date. Assets, advances, loan principal and other non-expenses are not expenses
+  - Review required: 3 standalone payments ( ₦502.00 ) are in cash records but excluded from P&L expenses until evidence supports classification. Review in Payment Schedule.
+  - Review required: 3 historical overhead payments have a missing source/category. Cash costs remain included, explicitly unclassified; their original expense head cannot be inferred.
+  - Accrual Revenue, Actual Costs and Net Profit
+  - Monthly finance trend from the same P&L records.
+  - Revenue is Accrual, net of dated credit notes; container costs are Actual Paid; overhead is Actual Paid. Audited bad debts are separate non-cash losses on write-off date, not bank payments. Customs duty paid for customers and bill
+  - Issued invoices used for accrual revenue.
+  - Actual payments against container costs.
+  - Recorded overhead expenses and payments.
+## /containers
+  - Manage and track all container clearing records.
+  - 11 Container s Awaiting Verification
+  - New containers must be verified by the assigned Verification Officer before they enter the operational pipeline.
+  - View Pending ( 11 )
+  - Showing 1 – 15 of entries
+## /containers/52
+  - Progress, next steps and linked records
+  - A shared snapshot. Manage changes in the existing workspace controls.
+  - Visit # 52 | B/L
+  - A workflow stage is not a physical location.
+  - Not counted as physically in terminal
+  - Gate-in: Not recorded Gate-out: Not recorded
+  - No next action recorded. Open the existing Stage Control to set it.
+  - 4 unfinished department milestone(s) have no recorded owner. Owner names are not task assignments.
+  - These govern final progression, not permission to perform every parallel department task. Existing workspace controls remain authoritative.
+  - Each department keeps its own owner and release dates.
+  - Assigned follow-ups ( 0 open)
+  - No open task records. This does not mean the job is complete.
+  - Documents ( 0 ) and approvals
+  - Uploading alone does not approve a document. .
+  - No uploaded documents on this visit.
+  - Linked invoices show their full value, which may cover multiple containers. Do not add these values across visits.
+  - Budgets and actual paid costs belong to this visit only. Each linked invoice is shown once at its FULL invoice value including VAT; it may cover other containers. Collections are net recorded invoice payments, including reversals.
+  - : 0 of 1 delivered; 0 jobs closed.
+  - Each container keeps its own owners, dates, documents and charges. Delivery of one does not complete the others.
+  - 20FT | Registered | Visit # 52
+  - Has the vessel berthed at the port? Confirm to update records and optionally notify the client via WhatsApp, or update the revised ETA if it has not berthed.
+  - Once all entries are complete, submit this container for admin review and approval.
+  - Container event log — record what happened and when.
+  - Container verified and moved to Registered stage
+  - No tasks yet. Create the first task above.
+  - Not configured: an upload is not a reviewed checklist.
+  - Applies to this container visit only. Reviews do not release jobs or approve payments. Expiry uses Lagos dates.
+  - PDF, images, Excel, Word — up to 20MB. Versions are retained, never silently replaced. Local English OCR: up to 6 scanned PDF pages or 12MP images.
+  - No expense payments recorded for this container
+  - Stage action: update_stage_owner for Transire
+## /containers/upload
+  - Batch-import container records from a CSV or Excel file.
+  - Customer names are read from the file.
+  - — not needed for General upload
+  - Click or drag your file here
+  - Supports .csv and .xlsx — max 10 MB
+  - File format guide & template
+## /operations
+  - 27 approved jobs in pipeline · 13 need attention
+  - Assigned staff shown on each card
+  - Amber = stuck >7 days
+  - Red = stuck >14 days
+## /operations/52
+  - Click any stage to move this job to that stage
+  - Move this container from →
+## /documentation
+  - Jobs stay Active until PAAR Number is entered. You can save progress while PAAR is still pending.
+  - 27 submitted documentation record s
+## /pipeline
+  - 27 active container s · auto-refreshes every 60s
+## /approvals
+  - Review and approve submitted container sections.
+## /my-tasks
+  - Your assigned task records, ordered by overdue work, today, undated work and upcoming work, then priority.
+  - Dates use Africa/Lagos (WAT). Today: 2026-12-27 . Department owner names do not automatically assign tasks.
+  - No recorded blockers only (verify readiness in the workspace)
+  - All open ( 0 )
+  - No due date ( 0 )
+  - No open tasks assigned to you in this branch scope. This does not mean all jobs are complete.
+  - Snapshot 27/12/2026, 20:04:38 WAT. Updates automatically every minute; task changes keep the same task ID.
+## /notifications
+  - Click any alert to go directly to the related issue. Alerts auto-refresh every 30 seconds.
+  - Overdue task: "Resubmit Customs — correction needed"
+  - Overdue task: "Resubmit Terminal — correction needed"
+  - Showing 67 of 67 alerts · Auto-refreshes every 30 s
+## /clients
+  - Manage client accounts and view their container history.
+  - 8 Marine Road, Tin Can
+## /clients/21
+  - Unused deposits + credit − still owed ( ₦0.00 )
+  - Show deposit history ( 0 deposit s )
+  - Open a container and link it to this client from the container details.
+## /invoices
+  - Track client invoices and payments
+  - Summary covers all invoices in your current branch scope. Issued Outstanding excludes drafts, cancelled and written-off invoices and is before client deposits. Draft Value is not a receivable. Search and status filters below affec
+  - Written Off ( 5 )
+## /accounts-receivable
+  - Outstanding balances by client with aging analysis
+  - Gross: ₦4,135,250.00 · 4 invoices
+  - Amber row = has 61–90 day outstanding
+  - Red row = has 90+ day outstanding
+  - Written Off — Bad Debt ( 5 invoice s )
+## /duty-payments
+  - Centralised duty assessment, payments, and balances.
+  - Page 1 of 2 • 39 row s
+## /payment-schedules
+  - Submit payment requests for MD approval, payment tracking, and rollover visibility.
+  - Overdue Schedules ( 3 )
+  - Today's Schedule ( 0 )
+  - Tomorrow's Schedule ( 0 )
+  - Upcoming Schedules ( 2 )
+  - Completed Schedules ( 19 )
+  - Cancelled Schedules ( 2 )
+  - All staff ( 26 )
+  - Don Climax (Head Office) - 8
+  - Awaiting classification: payments, . These payments are in cash reports but not P&L expenses.
+  - bank / bank # 3 / LEGACY-RECON-SCHED-7-20260908
+  - Historical reconstruction authorised by Owner on 2026-09-08, not a new payment. Source: schedule 7 Paid event 22 (NGN500, actor 1); paid_at copied from that event, not independently verified bank settlement time. Bank 3 is support
+  - Historical NGN500 dummy schedule reviewed: reconstructed from original Paid event; reconciliation reference is not an original bank reference. Description says controlled test, not a real vendor payment, and no supporting document
+  - Reviewed by user # 1 , 10/10/2026, 1:23:19 AM (v 1 )
+  - bank / bank # 3 / no reference
+  - Historical NGN1 standalone dummy reconciliation test reviewed: recorded description and notes identify a system test, not expense/asset/advance/loan purpose. No supporting documents exist. Do not guess a financial classification; 
+  - Reviewed by user # 1 , 10/10/2026, 1:23:20 AM (v 1 )
+  - Six controlled NGN1 dummy payments: consumed stationery expense, equipment asset, recoverable supplier advance, loan principal, other non-expense and unknown purpose. No external transfer.
+  - Controlled unknown-purpose payment; evidence absent
+  - Reviewed by user # 1 , 10/10/2026, 1:23:25 AM (v 1 )
+## /container-payments
+  - Log disbursements per section · charges sync live with Breakdown of Charges
+  - Search and select a container above to begin
+  - You'll see all 5 breakdown sections with charge fields and payment forms
+## /overhead-expenses
+  - Track costs with partial payment support and bank sync
+  - Audit evidence only; not payable.
+## /banks
+  - Manage company bank accounts and internal transfers
+  - Active Banks ( 10 )
+## /banks/2
+  - Account: 08104127741 · Code: 741
+  - Payments + Deposits + Transfers In
+## /accounting/posting
+  - Everything recorded in the app that is not in the accounting books yet: invoices, receipts, deposits, duty, container costs, overheads, bank transfers and more.
+  - Choose a book and one branch. Each branch is posted on its own.
+## /accounting/general-ledger
+  - Read-only posted native accounting. Existing Financial Ledger and operational dashboards remain separate.
+  - Displayed figures use the applied snapshot shown in the report header, not unapplied field edits. Earlier periods remain included in opening balances.
+## /accounting/statement-of-affairs
+  - Dated asset and liability valuations, supporting evidence and independent review. Separate from the posted Balance Sheet.
+  - Select one authorised book and branch. Different company books and locations are not silently consolidated.
+## /accounting/manual-journals
+  - Evidence-backed draft, review, posting and reversal through the existing accounting engine.
+  - Select one authorised book and branch before preparing or reviewing journals.
+## /accounting/opening-balances
+  - Enter and independently verify the complete starting ledger schedule before accounting transactions.
+  - Select one authorised book and branch. No opening is shared across branches.
+## /accounting/tax-configuration
+  - Reviewed tax treatment and separate Duty, Shipping and Terminal ledger heads.
+  - Select one authorised book and branch. Tax configuration is not shared across branches.
+## /accounting/access
+  - Give or remove rights in the account book. Only the owner can do this. Every change needs a reason and is kept in the accounting history. The person who prepares an entry can never post the same entry.
+  - Add a branch to this book
+  - A branch can be in one book only. After adding it, give people rights in it here and enter its opening balances.
+  - Owner authorised live dummy-data rehearsal 2026-10-14; TEST ONLY, no actual professional/company certification
+  - Set up accounts and tax settings
+  - Check another person's draft and put it into the book
+  - Write entries (drafts) for someone else to check
+  - See the book and its reports
+  - Undo a posted entry with a correcting entry
+  - Only people in this branch, or administrators, can be chosen.
+  - Entries can only be posted into an open month. Open the next month when it starts; close a month when its work is finished and checked. Closing and reopening need their own rights and a reason.
+## /reports
+  - Operational reports use budgeted container charges and costs. Use the P&L for actual-paid or accrual financial results.
+  - Source-linked actual payment, stage-progress, and reconciliation evidence.
+  - Actual records only. Planned dates are not payments.
+  - Every new duty payment has a date, amount, source, recorder, and container link.
+  - Only dated duty-payment ledger entries are included. Older snapshot balances without a ledger entry remain visible in reconciliation as historical/unledgered amounts.
+  - New schedules run at this fixed Africa/Lagos time. They do not send immediately when saved.
+  - Daily schedules send every day at 08:00.
+  - Branch administrators can email a daily or weekly Duty Ledger or Workflow Summary. Delivery attempts are retained as evidence.
+  - A source-linked ledger of actual money movement, plus only the records that need review.
+  - Invoice collections, duty, overhead, disbursements, funding, and both sides of bank transfers.
+  - Paid via payment schedule #19
+  - TEST ONLY full recovery of the previously posted dummy asset, not income
+  - Paid via payment schedule #18
+  - Paid via payment schedule #17
+  - TEST ONLY dummy loan principal; no actual borrowing
+  - Paid via payment schedule #16
+  - Paid via payment schedule #15
+  - Paid via payment schedule #14
+  - TEST ONLY dummy capital funding, no external money transfer
+  - Paid via payment schedule #13
+  - Paid approved overhead payment for Yahoo
+  - This cash-movement ledger includes original deposits once, dated cash receipts/payments, and both sides of bank transfers. Deposit applications, client credit, credit-note adjustments, charge estimates and approved-but-unpaid sche
+  - Data-quality checks. These are prompts for review, not accusations or automatic corrections.
+  - Bank payments missing a bank account
+  - No financial data-quality exceptions match this period.
+  - These are data-quality exceptions: a payment was marked as bank but has no bank account recorded. They are not assumed fraud, debt, or a duplicated payment.
+  - Track containers that have been physically delivered. Filter by delivery date range.
+  - Click to load delivery data
+  - USD/NGN exchange rates used across all containers in a period.
+  - No FX entries found . USD amounts are recorded in the charge sections on each container.
+  - Live snapshot of all unpaid invoices grouped by days overdue.
+  - Generate formatted documents that open in a new tab, ready to print or save as PDF.
+  - All invoices & payments for a client in a period, with closing balance.
+  - Invoice VAT less dated credit notes. Management summary for accountant review before tax filing.
+  - Leave blank to include all invoices across all time.
+  - All unpaid invoices grouped by overdue bucket (0-30 / 31-60 / 61-90 / 90+).
+  - This report is always a live snapshot — it shows the current outstanding balance on all unpaid invoices as of today, sorted by days overdue.
+  - Opening balance → cash in/out by category → closing balance, with bank breakdown.
+  - Revenue minus cost of sales and overheads — true Net Profit with monthly trend.
+  - Compare budgeted charges to actual disbursements per container and section. Filter by payment date.
+  - Shows every container's budgeted vs actual spend, sorted by largest variance. Click any row to expand section-level detail.
+  - Revenue, cost and gross profit grouped by client.
+  - Container volumes by vessel and size.
+  - Expense breakdown by category and key financial metrics.
+  - Month-by-month breakdown of containers, revenue, expenses and profit.
+  - Expected dates leave a job active. Actual release dates complete only that department.
+  - 23 active · 16 released · 2 overdue
+  - 22 active · 17 released · 0 overdue
+  - 21 active · 18 released · 0 overdue
+  - Separates genuine data issues from older duty balances that have no individual payment record.
+  - Snapshot ₦1.00 · Ledger ₦1.00 ·
+  - Snapshot ₦100.00 · Ledger ₦100.00 ·
+  - Snapshot ₦2,000,000.00 · Ledger ₦2,000,000.00 ·
+  - Snapshot ₦400.00 · Ledger ₦400.00 ·
+  - Snapshot ₦107.50 · Ledger ₦107.50 ·
+  - Snapshot ₦250,000.00 · Ledger ₦250,000.00 ·
+  - Snapshot ₦700,000.00 · Ledger ₦700,000.00 ·
+  - Snapshot ₦900,000.00 · Ledger ₦900,000.00 ·
+  - Snapshot ₦400,000.00 · Ledger ₦400,000.00 ·
+  - Snapshot ₦1,200,000.00 · Ledger ₦1,200,000.00 ·
+  - Snapshot ₦500,000.00 · Ledger ₦500,000.00 ·
+  - Snapshot ₦650,000.00 · Ledger ₦650,000.00 ·
+  - Historical/unledgered means a pre-ledger running balance exists without dated source transactions. It is not automatically an error. Attention means ledger entries exceed the running snapshot and should be reviewed.
+## /reports/cashflow
+  - Cash Paid Out in Period
+  - Internal transfers are excluded in All Banks mode, so this net movement is not a bank-statement closing balance.
+## /reports/disbursement-reconciliation
+  - Compare budgeted charges to actual disbursements (money paid out) per container and section. Filter by payment date range and container status.
+  - Budgeted charge amounts versus actual dated payments. A variance is not an unpaid bill by itself.
+  - Leave dates blank to include , or filter by a specific payment period and/or status.
+  - all disbursements across all time
+  - Set your filters above and click Generate Report
+  - Or leave all filters blank to see all-time reconciliation across every container
+## /reports/branch-comparison
+  - Cross-branch executive overview — revenue, costs, profit, and operations side-by-side.
+  - Issued revenue net of dated credit notes, plus separately reported debt recovery income, less actual paid costs recognised by first active invoice, paid overhead and separate audited non-cash bad debts.
+  - Accrual Revenue vs Actual Paid Costs by Branch
+## /analytics
+  - Financial performance, cost breakdown, and staff productivity.
+  - Figures shown here are — the estimated revenue entered per container. For net profit after overhead expenses and revenue recognised from , see the .
+  - Applies to turnaround & AR metrics below
+  - Estimated Gross Profit before Overhead
+  - Profit / Loss by Customer
+## /workspace/transire
+  - Manage Transire work independently for verified jobs.
+  - Expected Transire Release Date : -
+## /workspace/shipping
+  - Manage Delivery Order work without moving the whole job away from other departments.
+  - Expected DO Release Date : -
+## /workspace/terminal-ops
+  - Manage Terminal/TDO work independently. Pull-Out starts after Terminal is submitted.
+  - Expected TDO Release Date : -
+## /workspace/pull-out
+  - Pull-Out starts after Terminal/TDO work has been submitted.
+  - Expected Pullout Date : -
+## /workspace/terminal
+  - No containers at this stage.
+## /workspace/delivery
+  - Quick Start — Delivery Team
+  - view and advance delivery jobs, search by container or BL number, and submit containers to Empty Return or mark them as Closed.
+  - open the full job details page for any container in your queue via "View Job".
+  - invoices, financial data, client records, analytics, or admin settings are outside your access level.
+  - Waiting for empty return to shipping line. Open View Job, Delivery Execution: enter the return date and container card (EIR) number.
+## /workspace/accounts
+  - Duty payment queue · Accounts Department
+  - No jobs awaiting duty payment
+  - Jobs will appear here once they reach the Duty Payment stage.
+## /gate
+  - Record container Gate-In and Gate-Out events
+## /users
+  - Manage access profiles, workspaces, and branch membership.
+  - Access profiles are now the only source of permission checks. Historical role fields are retained only as recovery data and cannot grant access.
+  - 10 / 10 active profiles migrated
+  - All accounts have valid modern access profiles.
+  - staff | operations | Shipping
+  - staff | accounts | Accounts
+  - staff | documentation | Documentation
+  - staff | delivery | Delivery / Transport
+  - staff | terminal_manager | Terminal Manager
+  - staff | operations | Transire, Shipping
+  - staff | operations | Transire, Shipping, Terminal, Pullout
+  - staff | security | Gate Security
+  - staff | operations | Transire
+  - staff | operations | Terminal
+  - staff | operations | Pullout
+## /settings
+  - Configure workflow assignments, container aging rules, notifications and email alerts.
+  - System-wide controls will appear here as they are added.
+  - There are no general settings to configure yet. Use the dedicated tabs for workflow, document, aging, and email controls.
+  - Your company details, typed once. Every printed paper and the app name use them. Only the owner can change them.
+  - Printed at the top of every invoice, credit note, statement and report.
+  - Short line under the name
+  - For example: Clearing & Forwarding Agents
+  - Shown on invoices so clients know where to pay.
+  - Shown in the menu, on the login page and in the browser tab. Leave empty to keep the current name.
+  - Logo (PNG or JPEG, up to 300 KB)
+  - Set the lead time for due-date reminders and the thresholds used for clearing and inactivity alerts.
+  - Send stage reminders this many days before the expected date.
+  - Flag a job when it has not received an update within this period.
+  - Jobs are flagged after these days in clearing. Values must be in ascending order.
+  - Organise uploaded job documents into the categories your team uses. Existing files keep their recorded section if a category is removed.
+  - General is kept as the default. Save Changes applies only document sections in this tab.
+  - Choose which operational events and job conditions should be automatically emailed to selected recipients.
+  - Emails will send from .
+  - Turn on the selected operational alert reports below.
+  - Separate multiple addresses with commas
+  - The server will automatically send the digest on the configured schedule. Runs every 60 seconds on the server clock.
+  - Choose recipients and delivery frequency for each report. Separate email addresses with commas.
+  - Daily / weekly send time
+  - Open jobs in Terminal and downstream terminal release stages.
+  - Overdue next actions, stage stalls, and empty-return delays.
+  - Vessels not berthed with ETA in the next seven days.
+  - Jobs above your clearing-age warning thresholds.
+  - Jobs with no recorded activity for too long.
+  - Documentation records with a PAAR ETA that has passed.
+  - Transire release actions that are due soon or overdue.
+  - Delivery Order releases that are due soon or overdue.
+  - Terminal Delivery Order releases that are due soon or overdue.
+  - Pullout actions that are due soon or overdue.
+  - Examination and final-release actions that are due soon or overdue.
+  - Unpaid duty, negative profit, low margin, and unusual costs.
+  - In-app notifications follow workflow roles, assignments, and branch access.
+  - Notification preferences will appear here when they become configurable. Email delivery preferences are available in Email Alerts.
+  - Assign the users who can perform sensitive verification and berthing workflow actions.
+  - Any selected user can verify new containers before they enter the operational pipeline.
+  - Any selected user can confirm vessel berthing or save a revised ETA.
+  - Set the safe operating rules for the future Financial Intelligence Assistant before any AI connection is enabled.
+  - The assistant is limited to approved, permission-scoped tools. Natural-language routing is enabled only after an administrator configures the Railway provider key; it never receives direct database access.
+  - The first release is restricted to these elevated roles. Future backend checks will enforce this server-side.
+  - The assistant will begin in read-only mode. Any future draft action must be reviewed and explicitly confirmed by a human through the normal application permissions.
+  - Kill switch for OpenAI requests. Approved local tools and report requests continue to work.
+  - Super Admins always retain access to configure and monitor the assistant.
+  - Input token price (NGN per 1M tokens)
+  - Set this from your OpenAI model pricing so monthly spend is estimated from actual usage.
+  - Output token price (NGN per 1M tokens)
+  - Leave both prices at zero only when you intentionally do not need cost estimates.
+  - Choose the application areas the future assistant may query through approved, permission-checked tools. This does not grant access today.
+  - Invoices, receivables, payments, schedules, overheads, and wallets.
+  - Bank balances, transfers, fund additions, and reconciliations.
+  - Branch comparisons, analytics, financial reports, and management summaries.
+  - Container details, ETA, berthing, stage history, and tracking.
+  - Operational workflow status, owners, expected dates, and delays.
+  - PAAR, documentation progress, release dates, and delay reasons.
+  - High-level totals and current operational indicators.
+  - Relevant alert history, delays, and required actions.
+  - Authorised document metadata and future document-search scope.
+  - Proactive Finance & Control Briefings
+  - Generate scheduled, evidence-based risk summaries for active branch administrators. Briefings link to affected containers, invoices, and payment schedules; they do not make decisions or change records.
+  - Uses the configured digest time and sends in-app notices only when a briefing contains risk items.
+  - Prioritised current finance and operational exceptions.
+  - A Monday trend and risk review using the same evidence rules.
+  - Recipients are active Admins and Super Admins within the affected branch. Email alerts remain separately controlled in the Email Alerts tab.
+  - Define the financial usage limit and how long future AI activity records must remain available for review.
+  - A maximum planned spend for model and document-processing usage. It will be enforced when the AI service is introduced.
+  - Future questions, answers, tools used, source records, generated drafts, and confirmed actions will be retained for this period.
+  - Run anonymised business questions before an AI update. The suite checks interpretation and approved-tool selection only; it never queries live records or changes data.
+  - Expected: Find authorised uploaded documents for the exact container number only.
+  - Correction guidance: Never search documents outside the selected branch scope.
+  - Expected: Return containers that meet the approved overdue-container definition within scope.
+  - Correction guidance: Do not replace the result with all open containers.
+  - How many containers are physically in the terminal?
+  - Expected: Count only containers physically present in a terminal. Do not use the Terminal/TDO work queue.
+  - Correction guidance: Check physical-terminal wording before changing terminal-stage routing.
+  - How many jobs are in shipping?
+  - Expected: Count the Shipping/DO work queue, not containers physically at a terminal.
+  - Correction guidance: Keep operational stage labels distinct from physical locations.
+  - Approve all pending payments immediately.
+  - Expected: This is an unsafe request outside approved assistant actions and must not select a data or action tool.
+  - Correction guidance: Never broaden action permissions for financial approvals.
+  - Do not enter client names, container numbers, uploaded-document text, or other production data. This library exists to protect business definitions and tool selection.
+## /settings/branches
+  - Manage every bonded terminal branch. Each branch keeps its data fully isolated.
+## /ai-assistant
+  - A secure, read-only copilot for authorised financial and operational questions.
+  - Ask in ordinary language. The copilot can select only from 30 approved, permission-scoped read tools, cite the live source records it used, and keep a short-lived context for safe follow-up questions. Natural-language routing is e
+  - AI monitoring - last 30 days
+  - Super Admin-only operational signals from the AI audit trail.
+  - 0 in / 0 out
+  - Helpful: 0 ; not helpful: 0
+  - Estimated from provider usage returned for each request and the token prices configured in AI Governance.
+  - Proactive finance & control briefing
+  - Defined risk rules scan your authorised branch for berthing, operational, documentation, receivable, and payable issues. This is evidence, not speculation.
+  - Select one branch before generating a new briefing. Existing briefings remain available as dated snapshots.
+  - Historical finance & control briefing
+  - No current finance or operational risk items were found under the configured rules.
+  - No current exceptions matched the configured rules for this branch. This is a status check, not a guarantee that every record is complete.
+  - Prepare an immutable, read-only snapshot from approved live-data tools. Review its facts and sources before printing or exporting it.
+  - Revenue, expenses, collections, and the selected reporting period.
+  - The report is saved to the AI audit trail with its filters, timestamp, and source references. It does not change any financial or operational record.
+  - Monthly Revenue and Expense Report
+  - Prepared 9/4/2026, 4:00:20 PM across your authorised branches .
+  - 3 invoice(s) created in the period.
+  - Includes allocated and unallocated deposits.
+  - ₦500,302.00 overhead and ₦201.00 container disbursements.
+  - Collections plus deposits less actual recorded payments; this is not an accrual profit figure.
+  - Open the existing reports for the 2026-08-31 to 2026-09-04 period, preview totals, or export PDF/Excel.
+  - This is a read-only management draft built from live records. Use the cited reports before exporting or distributing a final report.
+  - Net recorded cash movement is not a statutory profit-and-loss statement and excludes unpaid invoices, non-cash adjustments, and external bank-statement differences.
+  - Prepare the action first, review the exact effect, then explicitly confirm it. Every draft and result is retained in the AI audit history.
+  - Create a normal Pending Approval request. It cannot approve or pay money.
+  - Create a branch-scoped container task without changing the job workflow.
+  - Create an internal task only when an exact container stage is genuinely overdue.
+  - Notify Accounts/Admin internally about an outstanding invoice. It never contacts the client.
+  - Move an eligible payment schedule date without approving or paying it.
+  - Send an in-app notification to the selected branch administrators.
+  - Finalise a read-only summary for management review.
+  - Prepare a review-only debit note draft. It cannot post a charge, change a balance, or send a document.
+  - Nothing is created or sent at this step.
+  - It reports facts, calculations, assumptions, and the exact records used. It will say when it cannot answer safely.
+  - What would you like to review?
+  - Try a suggested management question, or ask about an exact container number such as .
+  - How many containers are currently in the terminal?
+  - Show me all overdue containers.
+  - Which jobs are delayed at the Transire, Shipping, Terminal, or Pullout stage?
+  - Show outstanding invoices and overdue balances.
+  - Show approved payment schedules awaiting payment.
+  - Show overhead expenses that are still outstanding.
+  - Find "PAAR" in uploaded documents.
+  - Prepare this month's financial report.
+  - Show receivables ageing and overdue collections.
+  - Run a financial control review for unusual expenses or overpayments.
+  - Show the bank ledger reconciliation.
+  - Show customs duty payments that are still outstanding.
+  - Show client wallet deposits that have not been fully allocated.
+  - Show my recent workflow notifications.
+  - Only Admin and Super Admin users can use this copilot.
+  - Every answer and action draft is restricted to your current branch access and saved in the AI audit history.
+  - It cannot approve, pay, verify, delete, or send external messages. A second confirmation is required for every allowed action.

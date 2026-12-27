@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:01 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 20:08 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes. Next: Owner says yes or no to the My Tasks fix.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes. Next: Owner says yes to the wording fixes (with My Tasks), and yes/no to hiding the AI pages while AI is on hold.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 20:08 WAT - Wording review of every page written (owner: pages say things that don't fit our work); waiting for yes
+- Owner said many pages, like My Tasks, show words that don't fit the business, and that the earlier review missed this. Accepted: the earlier review checked function, not wording. Read every sentence on all 50 pages and their tabs on the live app as Owner (694 lines). Wrote `docs/WORDING_REVIEW_2026-12-27.md`: old words beside plain replacements. Worst: My Tasks, Container page (e.g. 'Stage action: update_stage_owner for Transire', 'A shared snapshot...'), Dashboard accounting notes, Users (developer migration notes, 'staff | operations | Shipping'), Settings (empty tabs, 'server clock'), AI pages (AI on hold), accounting/report top lines. Owner decision asked: hide AI Assistant page and AI settings tab while AI is on hold. Nothing changed.
+- Next action: Owner says yes to the wording fixes (with My Tasks), and yes/no to hiding the AI pages while AI is on hold.
 
 ## 2026-12-27 20:01 WAT - My Tasks page problems found from owner's phone screenshots; fix proposed, waiting for yes
 - Owner sent 2 phone screenshots of My Tasks and asked what the issue is. Checked the page (pages/my-tasks/index.tsx) and how tasks are made (only on a container's Tasks tab, assigned by hand). Problems: (1) for the Owner it is always empty (all 0) even while 11 containers wait for verification and payment schedules wait for approval, because it lists only hand-made tasks assigned to you; it looks broken; (2) hard words: 'assigned task records, ordered by overdue work, today, undated work...', 'Department owner names do not automatically assign tasks', 'No recorded blockers only (verify readiness in the workspace)', 'This does not mean all jobs are complete'; (3) 'My department workspace' link for the Owner, who has no department (goes to the Operations Board); (4) a search box, a tick box and 5 filter buttons fill the screen even when there is nothing to show. Proposed (looks and words only, no data or permission change): plain short words; hide search/filters when there are no tasks and say how to give someone a task; for Owner/Admin show 'Waiting for you' using the same list as the dashboard 'Needs your attention'; link named 'Operations Board' for Owner, 'My desk' for staff. No code changed. Evidence: docs/evidence/MYTASKS_owner_phone.jpg.
