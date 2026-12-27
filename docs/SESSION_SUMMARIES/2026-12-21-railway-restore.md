@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-27 13:05 WAT - Decision: test-data clean-up waits until real data is ready
+- **Owner decided:** clean up the test data "when real data is ready". Nothing deleted or changed now.
+- Next action: Owner gathers real launch data (banks, staff, customers, book start date and opening balances, VAT setup). Test-data clean-up happens only when that real data is ready (owner decided 2026-12-27), then real data goes in, final check, launch. Hold button (RT-22) later. Email, WhatsApp and AI stay on hold.
+
 ## 2026-12-27 08:08 WAT - Decision: old hand-typed duty lines left as they are
 - **Owner decided:** "Leave them as they are." The old RT1225 test invoices (26-32) with hand-typed duty lines stay counted as sales in the P&L; no code change. Reason: they are test data that will be cleared before launch, and new invoices use the standard no-VAT duty line, which the P&L already leaves out.
 - Next action: Owner to decide when to do the test-data clean-up (just before real data goes in) and to gather real launch data (banks, staff, customers, book start date and opening balances, VAT setup). Hold button (RT-22) later. Email, WhatsApp and AI stay on hold.
