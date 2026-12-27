@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useGoBack, canGoBackInApp } from "@/lib/back-nav";
 import { Link, useLocation } from "wouter";
 import {
   useGetContainer,
@@ -1816,6 +1817,7 @@ function AuditLog({ containerId }: { containerId: number }) {
 }
 
 export default function OperationDetailPage({ params }: { params: { id: string } }) {
+  const goBack = useGoBack();
   const containerId = parseInt(params.id, 10);
   const { isAdmin, isOperationsUser, isDocumentationUser, isAccountsUser, isTerminalManager, isDeliveryUser, isSecurityUser, isShippingUser, isTerminalUser, isPullOutUser } = useAuth();
   const [, navigate] = useLocation();
@@ -1932,12 +1934,11 @@ export default function OperationDetailPage({ params }: { params: { id: string }
             : isPullOutUser     ? "Pull-Out Jobs"
             : "Operations Board";
           return (
-            <Link href={fromUrl ?? defaultHref}>
-              <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground h-8 px-2">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                {fromUrl ? "Back" : defaultLabel}
-              </Button>
-            </Link>
+            <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground h-8 px-2"
+              onClick={() => goBack(fromUrl ?? defaultHref)}>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              {canGoBackInApp() || fromUrl ? "Back" : defaultLabel}
+            </Button>
           );
         })()}
         <span className="text-border/40">/</span>

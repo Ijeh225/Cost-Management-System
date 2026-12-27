@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 14:54 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-27 19:34 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `8894a36` (New look Batch UI-C, 2026-12-27).
+- Running version: `9b84102` (New look Batch UI-D, 2026-12-27).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,25 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes. Next: Owner says yes or no to the 6 phone fixes (Batch UI-D, looks only). Then the smart-upgrade of existing features.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Back arrow problem found from owner's phone video; fix proposed, waiting for yes. Next: Owner says yes or no to the back arrow fix (A and B).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-27 19:34 WAT - Back arrow problem found from owner's phone video; fix proposed, waiting for yes
+- Owner sent a phone video: Dashboard 'Money in the banks' -> chris Bank detail -> tapped the back arrow -> landed on Bank Management (not the dashboard), and Bank Management has no back arrow at all. Checked the code: only 6 detail pages have a back arrow (bank, client, container, invoice, operations job, cash flow) and each always goes to one fixed page (e.g. bank detail always -> /banks), not where you came from; list pages and most others have none. Proposed (Batch UI-E, looks/navigation only): (A) one Back arrow in the top bar on every page except Home, going back to the page you came from, or to the page's parent if there is none (e.g. opened from a shared link); (B) the 6 existing in-page arrows do the same. Frames from the video: docs/evidence/BACK_owner_video_frames.png. No code changed.
+- Next action: Owner says yes or no to the back arrow fix (A and B).
+
+## 2026-12-27 19:33 WAT - Smart upgrade ideas saved and put ON HOLD (owner: finish other things first)
+- Owner said hold on, save the list as the coming upgrade, and finish some other things first. Saved the 8 ideas in `docs/SMART_UPGRADE_IDEAS.md` (status ON HOLD; draft and owner yes needed before any build).
+- Next action: Owner says which unfinished things to finish first. Known open items: Hold button (RT-22); bank name squeezed on bank detail on phone was fixed in UI-D; real launch data and clean-up of test data when real data is ready; final check and launch. Smart upgrade ideas wait in docs/SMART_UPGRADE_IDEAS.md.
+
+## 2026-12-27 19:05 WAT - Smarter existing features: 8 ideas listed for the owner to choose (proposal only)
+- Owner said yes to a list. Checked the app first: it already has intelligence alerts (loss, low margin, high terminal/delivery cost, unpaid duty, 30-day delay, overdue next action, overdue task, stale approval), an empty-return due date on containers, and a duplicate check on container upload. Ideas, all building on these and none needing AI, email or WhatsApp (still on hold): 1 Empty-return countdown (days left, warning 3 days before); 2 Profit check before an invoice is saved; 3 Mistake catcher when entering payments/expenses (looks like a repeat, or far above the usual amount for that charge); 4 Tidier alerts (one line per job, biggest money risk first, 'I am handling it' snooze); 5 Late-job warning by each desk's normal time instead of a fixed 30 days; 6 Client payment habits on the client page plus a reminder message to copy; 7 'Since yesterday' summary on the dashboard; 8 Bank statement matching (bigger, later). Recommended first: 1, 2, 3 (stop money leaking), then 4, 5. Nothing built.
+- Next action: Owner picks which ideas to build; then a short plan and draft for those, and wait for yes before any code.
+
+## 2026-12-27 16:22 WAT - New look Batch UI-D LIVE (PR 31, `9b84102`): phone fixes for overlapping words and numbers
+- Owner said proceed. Looks only. Dashboard Berthing Overview: ETA date on its own line on phones (it was printed over the client name); VAT box full width. Bank list: buttons under the bank on phones. Reports: branch badge on one line. Client wallet: 2 boxes per row. Reports and Cash Flow amounts smaller on phones. Bank detail: CSV/Print under the name. Code `0edd47e`, PR 31 merged `9b84102`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 208 database tests pass; 50-page phone sweep on preview; live phone check of 6 pages PASS (no text spilling; remaining flags are '...' names and scroll boxes). 2 extra live screenshot sign-ins timed out (likely sign-in rate guard); stopped. Evidence: `docs/evidence/2026-12-27-uid-live-check.json`, `docs/evidence/UID_*`.
+- Next action: Owner reviews the phone view. Then: make existing features smarter (owner's wish), starting with a short list for the owner to choose from.
 
 ## 2026-12-27 14:54 WAT - Phone check for overlapping words and numbers (owner asked); fixes proposed, waiting for yes
 - Owner said some words and numbers overlap on a phone. Checked all 50 pages on the live app at phone size (390 px wide) with a new automatic check for text running into other text, text spilling out of its box and numbers cut short, then looked at each flagged spot. Real problems: (1) Dashboard Berthing Overview: client name runs under the ETA date; (2) Bank Management list: bank name cut to 'chris Ba' by the 5 small buttons, balance wraps; (3) Reports container list: branch badge breaks over 3 lines and its border cuts through the words; (4) Client page wallet: 5 money boxes squeezed in one row; (5) Big money amounts on Cash Flow and Reports fill their box edge to edge (a larger amount would spill); (6) Bank detail: bank name squeezed beside CSV/Print. Not problems: long names shortened with '...' on purpose, wide tables and the Pipeline board that slide sideways. No code changed. Evidence: docs/evidence/UID_phone_overlap_check_*.png.

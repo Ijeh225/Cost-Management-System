@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGoBack } from "@/lib/back-nav";
 import { useLocation } from "wouter";
 import { useGetCashFlow, useListBanks, type CashFlowTxn } from "@workspace/api-client-react";
 import { useBranchScope } from "@/components/layout/branch-provider";
@@ -242,6 +243,7 @@ function BankBreakdownCard({ byBank, totalIn, totalOut, transfersEliminated }: {
 }
 
 export default function CashFlowPage() {
+  const goBack = useGoBack();
   const [, setLocation] = useLocation();
   const { activeBranchId, isSuperAdmin, branches, setActiveBranch } = useBranchScope();
   const { from: defaultFrom, to: defaultTo } = getDefaultDates();
@@ -302,9 +304,9 @@ export default function CashFlowPage() {
               <button
                 type="button"
                 className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 text-xs"
-                onClick={() => setLocation("/reports")}
+                onClick={() => goBack("/reports")}
               >
-                <ArrowLeft className="w-3 h-3" /> Reports
+                <ArrowLeft className="w-3 h-3" /> Back
               </button>
             </div>
             <h1 className="text-xl font-bold text-foreground">Cash Flow Statement</h1>

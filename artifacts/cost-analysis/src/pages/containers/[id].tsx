@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useGoBack } from "@/lib/back-nav";
 import { ShipmentContainers } from "@/components/containers/shipment-containers";
 import { WorkspaceFollowups } from "@/components/containers/workspace-followups";
 import type { ReactNode } from "react";
@@ -1211,6 +1212,7 @@ function OperationalContainerView({
   containerId: number;
   backHref: string;
 }) {
+  const goBack = useGoBack();
   const { toast } = useToast();
   const { user, isAdmin, canAccessFinance } = useAuth();
   const queryClient = useQueryClient();
@@ -1277,11 +1279,9 @@ function OperationalContainerView({
   return (
     <div className="space-y-6 max-w-3xl mx-auto pb-16">
       <div className="flex items-center gap-4">
-        <Link href={backHref}>
-          <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full">
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-        </Link>
+        <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full" onClick={() => goBack(backHref)} aria-label="Back">
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight font-mono truncate">{container.containerNumber}</h1>
           <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
@@ -1453,6 +1453,7 @@ function OperationalContainerView({
 }
 
 export default function ContainerDetail() {
+  const goBack = useGoBack();
   const { id } = useParams();
   const containerId = Number(id);
   const {
@@ -1669,11 +1670,9 @@ export default function ContainerDetail() {
     return (
       <div className="space-y-6 max-w-xl mx-auto pb-16">
         <div className="flex items-center gap-4">
-          <Link href="/gate">
-            <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-          </Link>
+          <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full" onClick={() => goBack("/gate")} aria-label="Back">
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
           <div>
             <h1 className="text-xl font-bold tracking-tight font-mono">{container.containerNumber}</h1>
             <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
@@ -1995,9 +1994,10 @@ export default function ContainerDetail() {
     <div className="space-y-6 max-w-6xl mx-auto pb-24">
       {/* Header */}
       <div data-testid="container-header" className="flex flex-wrap items-start gap-3 sm:gap-4">
-        <Link href={typeof window !== "undefined" ? (new URLSearchParams(window.location.search).get("from") ?? "/containers") : "/containers"}>
-          <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full"><ArrowLeft className="w-5 h-5" /></Button>
-        </Link>
+        <Button variant="ghost" size="icon" className="hover:bg-accent rounded-full" aria-label="Back"
+          onClick={() => goBack(typeof window !== "undefined" ? (new URLSearchParams(window.location.search).get("from") ?? "/containers") : "/containers")}>
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
         <div className="min-w-0 flex-1">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="break-all">{container.containerNumber}</span>

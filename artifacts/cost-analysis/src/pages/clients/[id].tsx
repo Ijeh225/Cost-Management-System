@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef } from "react";
+import { useGoBack } from "@/lib/back-nav";
 import { useParams, Link } from "wouter";
 import {
   useGetClient, useUpdateClient, useGetClientReceivables,
@@ -316,6 +317,7 @@ function RecordDepositDialog({
 }
 
 export default function ClientDetailPage() {
+  const goBack = useGoBack();
   const { id } = useParams<{ id: string }>();
   const clientId = parseInt(id ?? "");
   const { toast } = useToast();
@@ -478,11 +480,9 @@ export default function ClientDetailPage() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-4 flex-wrap">
-        <Link href="/clients">
-          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
-            <ArrowLeft className="w-4 h-4" /> Clients
-          </Button>
-        </Link>
+        <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" onClick={() => goBack("/clients")}>
+          <ArrowLeft className="w-4 h-4" /> Back
+        </Button>
         <div className="flex items-center gap-2 ml-1">
           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <Building2 className="w-4 h-4 text-primary" />

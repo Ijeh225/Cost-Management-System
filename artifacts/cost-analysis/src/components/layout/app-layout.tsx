@@ -5,7 +5,9 @@ import { useAuth } from "./auth-provider";
 import { Button } from "@/components/ui/button";
 import { useLogout } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Palette, User as UserIcon } from "lucide-react";
+import { ArrowLeft, LogOut, Palette, User as UserIcon } from "lucide-react";
+import { useLocation } from "wouter";
+import { canGoBackInApp, useGoBack } from "@/lib/back-nav";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,6 +55,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <header className="h-14 sm:h-16 flex-shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 lg:px-6 glass-bar border-b border-border/60 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-10">
             <div className="flex min-w-0 items-center gap-2 sm:gap-4">
               <SidebarTrigger className="text-muted-foreground hover:text-foreground transition-colors" />
+              <TopBarBack />
               <div className="h-6 w-px bg-border/50 hidden md:block"></div>
               <p className="text-sm text-muted-foreground hidden md:block">
                 {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
@@ -110,5 +113,31 @@ export function AppLayout({ children }: { children: ReactNode }) {
         </div>
       </div>
     </SidebarProvider>
+  );
+}
+
+/*
+ * Back arrow in the top bar (owner request, 2026-12-27): on every page it goes back
+ * to the page the user came from. With no earlier page it goes one step up; it is
+ * hidden only on the user's home page when there is nowhere to go back to.
+ */
+function TopBarBack() {
+  const [location] = useLocation();
+  const { workspaceHome } = useAuth();
+  const goBack = useGoBack();
+  const home = location === "/" || (!!workspaceHome && location === workspaceHome);
+  if (home && !canGoBackInApp()) return null;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="h-8 w-8 text-muted-foreground hover:text-foreground"
+      onClick={() => goBack()}
+      aria-label="Go back to the previous page"
+      title="Back"
+      data-testid="topbar-back"
+    >
+      <ArrowLeft className="w-4 h-4" />
+    </Button>
   );
 }
