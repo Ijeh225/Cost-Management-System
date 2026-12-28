@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-28 17:54 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-28 20:49 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner decided: leave the other 6 test banks unlinked. Next: Remaining launch items: real opening balances, close checked months, post waiting items, add the chris Bank branch to a book; then Hold button or launch data.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Hold button (RT-22) drafted (proposal, nothing changed). Next: Owner answers the 4 questions and says yes or no to the Hold button.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-28 20:49 WAT - Hold button (RT-22) drafted (proposal, nothing changed)
+- Owner asked for the draft. Checked code: at Examination the Terminal Manager desk has only 'Submit to Final Release'; holds are not stored, only a typed delay reason. Draft `docs/HOLD_BUTTON_DRAFT_2026-12-28.md`: Put on Hold (reason list, required note, optional expected date), red ON HOLD with days on desk, container page, list and Pipeline; Final Release blocked while held; Lift Hold with note; full history; app alerts to Owner/Admin; Home warning after 3 days. New table, no old data changed. 4 owner questions.
+- Next action: Owner answers the 4 questions and says yes or no to the Hold button.
 
 ## 2026-12-28 17:54 WAT - Owner decided: leave the other 6 test banks unlinked
 - Owner said: 'Leave them, they are test banks.' Nothing changed. Banks 3, 4, 5, 6, 7 and 8 stay unlinked in the TEST book, so their items cannot be posted (expected). The real book will link every bank before the first posting.
