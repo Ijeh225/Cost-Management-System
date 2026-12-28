@@ -15,6 +15,7 @@ import { FINANCIAL_BASIS } from "../lib/financial-reporting.js";
 import { loadStandalonePayments } from "../lib/payment-classification.js";
 import { shipmentWriteError } from "../lib/shipment-schema.js";
 import { canSeeContainerPrices, stripPriceFromBody } from "../lib/price-visibility.js";
+import { holdMoveError } from "../lib/container-holds.js";
 
 const router = Router();
 const VERIFICATION_OFFICER_SETTING_KEY = "verificationOfficerUserId";
@@ -1323,6 +1324,9 @@ router.patch("/containers/:id/status", requireAuth, async (req: AuthRequest, res
       const closeError = closeJobError(existing);
       if (closeError) return res.status(409).json(closeError);
     }
+    // Hold button (RT-22): a held container cannot move on until the hold is lifted.
+    const holdError = await holdMoveError(db, id, nextStatus);
+    if (holdError) return res.status(409).json(holdError);
 
     if (!isAdmin) {
       // Non-admin dept users: arbitrary stage navigation is not permitted.
@@ -1942,6 +1946,10 @@ router.put("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
       if (status === "closed" && existing.status !== "closed") {
         const closeError = closeJobError(existing);
         if (closeError) return res.status(409).json(closeError);
+      }
+      if (status !== existing.status) {
+        const holdError = await holdMoveError(db, existing.id, status);
+        if (holdError) return res.status(409).json(holdError);
       }
       if (!isAdmin) {
         const currentIdx = PIPELINE_STAGE_ORDER.indexOf(existing.status);
@@ -2579,6 +2587,8 @@ router.post("/containers/:id/sections/:section/approve", requireBranchAdminOrAbo
     if (section === "container_review" && container && container.status !== "closed") {
       const readinessError = finalWorkflowReadinessError(container);
       if (readinessError) return res.status(409).json(readinessError);
+      const holdError = await holdMoveError(db, id, "closed");
+      if (holdError) return res.status(409).json(holdError);
       const closeError = closeJobError(container);
       if (closeError) return res.status(409).json(closeError);
     }

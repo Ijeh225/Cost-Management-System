@@ -71,6 +71,7 @@ import { useListClients, useLinkContainerToClient, CLIENTS_QUERY_KEY, useListInv
 import { CreateInvoiceDialog } from "@/components/invoices/CreateInvoiceDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { HoldPanel } from "@/components/workspace/container-hold";
 
 function StageOwnerSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const { data: users } = useListUsers();
@@ -2127,6 +2128,8 @@ export default function ContainerDetail() {
           }}
         />
       )}
+
+      <HoldPanel containerId={container.id} containerNumber={container.containerNumber} stage={container.status} />
 
       {container.status === "pending_verification" && (
         <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 flex items-center gap-4">

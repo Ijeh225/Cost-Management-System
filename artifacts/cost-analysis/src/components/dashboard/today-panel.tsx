@@ -35,6 +35,7 @@ const ALERT_LABEL: Record<string, { label: string; tone: Item["tone"] }> = {
   stale_approval: { label: "Approval waiting long", tone: "warning" },
   overdue_task: { label: "Task overdue", tone: "warning" },
   action_overdue: { label: "Action overdue", tone: "warning" },
+  on_hold: { label: "On hold too long", tone: "danger" },
   delayed: { label: "Possible delay", tone: "info" },
 };
 const SEVERITY: Record<Item["tone"], number> = { danger: 0, warning: 1, info: 2 };

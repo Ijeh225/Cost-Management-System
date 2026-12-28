@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { AlertTriangle, ArrowRight, Clock, RefreshCw, User } from "lucide-react";
+import { HoldChip, useOpenHolds, type ContainerHold } from "@/components/workspace/container-hold";
 
 const BOARD_STAGES = WORKFLOW_STAGES.filter((s) => s.value !== "pending_verification");
 
@@ -58,7 +59,9 @@ function ContainerCard({
   canAdvance,
   onAdvance,
   advancing,
+  hold,
 }: {
+  hold?: ContainerHold;
   c: PipelineContainer;
   canAdvance: boolean;
   onAdvance: () => void;
@@ -76,6 +79,7 @@ function ContainerCard({
         <AgingBadge days={c.daysInStage} />
       </div>
       <div className="text-xs text-muted-foreground truncate">{c.customerName}</div>
+      <HoldChip hold={hold} />
       <div className="flex items-center gap-1 text-[11px]">
         <User className="w-2.5 h-2.5 shrink-0 text-muted-foreground/40" />
         {(c.stageOwnerName ?? c.assignedStaffName) ? (
@@ -112,6 +116,7 @@ export default function PipelinePage() {
   const { isAdmin } = useAuth();
   const { data, isLoading, refetch } = useGetPipeline({ query: { refetchInterval: 60_000 } });
   const advanceMutation = useAdvanceContainerStatus();
+  const holds = useOpenHolds();
   const { toast } = useToast();
   const [advancing, setAdvancing] = useState<number | null>(null);
   const [ownerFilter, setOwnerFilter] = useState("__all__");
@@ -247,6 +252,7 @@ export default function PipelinePage() {
                     <ContainerCard
                       key={c.id}
                       c={c}
+                      hold={holds.get(c.id)}
                       canAdvance={isAdmin && stage.value !== "closed"}
                       onAdvance={() => handleAdvance(c)}
                       advancing={advancing === c.id}

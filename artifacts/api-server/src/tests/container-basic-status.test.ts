@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks=vi.hoisted(()=>({select:vi.fn(),update:vi.fn(),insert:vi.fn()}));
 vi.mock("@workspace/db",async()=>({...await import("../../../../lib/db/src/schema/index.js"),
-  db:{select:mocks.select,update:mocks.update,insert:mocks.insert}}));
+  db:{select:mocks.select,update:mocks.update,insert:mocks.insert,execute:async()=>({rows:[]})}}));
 vi.mock("../lib/auth.js",async()=>({...await vi.importActual<typeof import("../lib/auth.js")>("../lib/auth.js"),
   requireAuth:(req:import("../lib/auth.js").AuthRequest,_res:unknown,next:()=>void)=>{
     req.user={id:1,branchId:2,role:"super_admin",roles:["super_admin"],email:"fixture@example.test",name:"QA owner",
