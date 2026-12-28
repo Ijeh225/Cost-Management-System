@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { CompletedJobsView } from "@/components/workspace/completed-jobs-view";
+import { HoldButtons, HoldChip, useOpenHolds } from "@/components/workspace/container-hold";
 
 const DEPT_STAGES = ["gate_in", "examination", "final_release"];
 
@@ -286,6 +287,7 @@ export default function TerminalWorkspace() {
   const searchRef = useRef<HTMLInputElement>(null);
   const { data, isLoading } = useGetPipeline({ query: { refetchInterval: 30_000 } });
   const advance = useAdvanceContainerStatus();
+  const holds = useOpenHolds();
 
   useEffect(() => { searchRef.current?.focus(); }, []);
 
@@ -408,8 +410,14 @@ export default function TerminalWorkspace() {
                                 <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
                                 <DaysChip days={c.daysInStage} />
                                 <DutyUnpaidChip c={c} />
+                                <HoldChip hold={holds.get(c.id)} />
                               </div>
                               <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
+                              {holds.get(c.id) && (
+                                <p className="text-xs text-red-700 dark:text-red-400 mt-0.5">
+                                  {holds.get(c.id)!.reasonLabel}: {holds.get(c.id)!.note}
+                                </p>
+                              )}
                             </div>
                             <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                               <Link href={`/operations/${c.id}`}>
@@ -417,11 +425,15 @@ export default function TerminalWorkspace() {
                                   View Job <ChevronRight className="w-3 h-3" />
                                 </Button>
                               </Link>
+                              {stage === "examination" && !needsMoveToGateIn(c) && (
+                                <HoldButtons containerId={c.id} containerNumber={c.containerNumber} stage={c.status} compact />
+                              )}
                               <Button
                                 size="sm"
                                 className="gap-1 text-xs bg-cyan-600 hover:bg-cyan-700"
                                 onClick={() => handleSubmit(c)}
-                                disabled={advance.isPending}
+                                disabled={advance.isPending || (stage === "examination" && holds.has(c.id))}
+                                title={stage === "examination" && holds.has(c.id) ? "On hold. Lift the hold first." : undefined}
                               >
                                 <SendHorizonal className="w-3 h-3" />
                                 {needsMoveToGateIn(c) ? "Move to Gate-In" : STAGE_SUBMIT_LABEL[stage]}

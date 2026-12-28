@@ -18,5 +18,7 @@ const { ensurePaymentClassificationSchema } = await import("../lib/payment-class
 await ensurePaymentClassificationSchema(pool);
 const { ensureEmptyReturnSchema } = await import("../lib/empty-return-schema.js");
 await ensureEmptyReturnSchema(pool);
+const { ensureContainerHoldSchema } = await import("../lib/container-holds.js");
+await ensureContainerHoldSchema(pool);
 const { ensureShipmentSchema } = await import("../lib/shipment-schema.js");
 await ensureShipmentSchema(pool);

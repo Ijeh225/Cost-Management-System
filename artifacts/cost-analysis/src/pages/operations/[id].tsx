@@ -56,6 +56,7 @@ import {
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { ContainerCardUpload } from "@/components/containers/ContainerCardUpload";
+import { HoldPanel, useContainerHolds } from "@/components/workspace/container-hold";
 
 const PIPELINE_STAGES = WORKFLOW_STAGES.filter(
   (s) => s.value !== "pending_verification"
@@ -518,6 +519,7 @@ function TerminalStageTracker({
   const updateMutation  = useUpdateStageFollowUp(); // fix 43: PATCH saves the note
   const stageActionMut  = useStageAction();
   const isFinalRelease  = container.status === "final_release";
+  const holdInfo        = useContainerHolds(container.id);
 
   const [stageOwner, setStageOwner]     = useState(container.stageOwner ?? "");
   const [stageDate, setStageDate]       = useState(container.nextActionDueDate ? container.nextActionDueDate.slice(0, 10) : "");
@@ -607,10 +609,12 @@ function TerminalStageTracker({
 
   const isReleased = !!(container.releaseConfirmedAt as string | null);
   const isBusy     = stageActionMut.isPending || advanceMutation.isPending;
+  const onHold     = !!holdInfo.data?.open;
 
   if (!isFinalRelease) {
     return (
       <div className="space-y-4">
+        <HoldPanel containerId={container.id} containerNumber={container.containerNumber} stage={container.status} />
         <Card className="border-border/50 bg-card/40 backdrop-blur-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
@@ -652,9 +656,9 @@ function TerminalStageTracker({
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold text-foreground">{submitLabel}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">This job is ready. Confirm to send it to the next stage.</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{onHold ? "On hold. Lift the hold first." : "This job is ready. Confirm to send it to the next stage."}</p>
                 </div>
-                <Button onClick={handleAdvance} disabled={advanceMutation.isPending} className="gap-2 shrink-0 bg-amber-600 hover:bg-amber-700">
+                <Button onClick={handleAdvance} disabled={advanceMutation.isPending || onHold} className="gap-2 shrink-0 bg-amber-600 hover:bg-amber-700">
                   {advanceMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ChevronRight className="w-4 h-4" />}
                   {submitLabel}
                 </Button>

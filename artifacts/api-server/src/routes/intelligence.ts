@@ -5,6 +5,8 @@ import { requireAuth, requireBranchMemberOrAbove, AuthRequest, getBranchScope } 
 import { calcTotalCost, sumTerminal, sumDelivery, sumCustoms } from "../lib/calculations.js";
 import { sendWhatsAppText, assertBranchWhatsAppSenderSupported, toE164Nigerian } from "../lib/whatsapp.js";
 import { canSeeContainerPrices } from "../lib/price-visibility.js";
+import { sql } from "drizzle-orm";
+import { HOLD_REASONS, HOLD_WARN_DAYS, holdDays } from "../lib/container-holds.js";
 
 export const intelligenceRouter = Router();
 
@@ -115,6 +117,21 @@ intelligenceRouter.get("/intelligence/alerts", requireAuth, requireBranchMemberO
     const stalePending = allApprovals.filter(a => a.status === "submitted" && a.submittedAt && new Date(a.submittedAt) < threeDaysAgo);
     if (stalePending.length > 0) {
       alerts.push({ type: "stale_approval", severity: "info", message: `${stalePending.length} section approval(s) waiting more than 3 days` });
+    }
+
+    // Hold button (RT-22): containers held more than 3 days, or past their expected release date.
+    const openHolds = (await db.execute(sql`SELECT container_id AS "containerId", reason, placed_at AS "placedAt", expected_release::text AS "expectedRelease"
+      FROM container_holds WHERE lifted_at IS NULL`)).rows as { containerId: number; reason: string; placedAt: string; expectedRelease: string | null }[];
+    const numberOf = new Map(allContainers.map(c => [c.id, c.containerNumber]));
+    const today = new Date().toISOString().slice(0, 10);
+    for (const hold of openHolds) {
+      if (!numberOf.has(hold.containerId)) continue;
+      const days = holdDays(hold.placedAt);
+      const late = hold.expectedRelease !== null && hold.expectedRelease < today;
+      if (days <= HOLD_WARN_DAYS && !late) continue;
+      const why = HOLD_REASONS[hold.reason as keyof typeof HOLD_REASONS] ?? hold.reason;
+      alerts.push({ type: "on_hold", severity: "warning", containerId: hold.containerId, containerNumber: numberOf.get(hold.containerId),
+        message: `On hold ${days} day${days === 1 ? "" : "s"} at Examination: ${why}${late ? `. Expected release ${hold.expectedRelease} has passed` : ""}.` });
     }
 
     // Insights

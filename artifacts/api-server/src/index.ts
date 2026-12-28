@@ -10,6 +10,7 @@ import { DEBT_RECOVERY_SQL } from "./lib/invoice-debt-recovery";
 import { ensurePaymentClassificationSchema } from "./lib/payment-classification-schema";
 import { ensureShipmentSchema } from "./lib/shipment-schema";
 import { ensureEmptyReturnSchema } from "./lib/empty-return-schema";
+import { ensureContainerHoldSchema } from "./lib/container-holds";
 import { ensureAccountingFoundationSchema } from "./lib/accounting-schema";
 
 async function ensureMigrationsTable() {
@@ -48,6 +49,7 @@ async function runStartupMigrations() {
     await ensureMigrationsTable();
     // Add the empty-return columns before any query selects container rows.
     await ensureEmptyReturnSchema(pool);
+    await ensureContainerHoldSchema(pool);
     // Legacy migration kept for environments that ran it before consolidation.
     // The 'consolidate_to_shipping_terminal_payment' migration that follows
     // supersedes the direction of this one. Because migration names are recorded

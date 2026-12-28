@@ -4,6 +4,7 @@ import { authRouter } from "./auth.js";
 import { usersRouter } from "./users.js";
 import { clientsRouter } from "./clients.js";
 import { containersRouter } from "./containers.js";
+import { containerHoldsRouter } from "./container-holds.js";
 import { approvalsRouter } from "./approvals.js";
 import { myTasksRouter } from "./my-tasks.js";
 import { jobOverviewRouter } from "./job-overview.js";
@@ -47,6 +48,7 @@ router.use(usersRouter);
 router.use(clientsRouter);
 // Fix 14: blank container prices for users without price access (containers, my-tasks, dashboard stats).
 router.use(containerPriceGuard);
+router.use(containerHoldsRouter);
 router.use(containersRouter);
 router.use(approvalsRouter);
 router.use(myTasksRouter);

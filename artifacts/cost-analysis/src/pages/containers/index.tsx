@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { exportContainersToExcel, exportContainersToPdf } from "@/lib/exportContainers";
 import { BranchChip } from "@/components/layout/branch-chip";
+import { HoldChip, useOpenHolds } from "@/components/workspace/container-hold";
 
 type SortField = "containerNumber" | "customerName" | "declaration" | "status" | "clearingCharges" | "totalCost" | "grossProfit";
 type SortDir = "asc" | "desc";
@@ -56,6 +57,7 @@ export default function Containers() {
   // Retest batch 3 (RT-12): the Branch Admin may register a container by hand (the server allows it).
   const canAddContainer = isAdmin || isBranchAdmin;
   const qc = useQueryClient();
+  const holds = useOpenHolds();
   const { toast } = useToast();
 
   const [search, setSearch] = useState("");
@@ -593,6 +595,7 @@ export default function Containers() {
                           <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium border uppercase tracking-wider ${getStatusColor(container.status)}`}>
                             {getStatusLabel(container.status)}
                           </span>
+                          <HoldChip hold={holds.get(container.id)} />
                           <AgingBadge createdAt={container.createdAt} status={container.status} />
                           {container.paarReleasedAt ? (
                             <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">

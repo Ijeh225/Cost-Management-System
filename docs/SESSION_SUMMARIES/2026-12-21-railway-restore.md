@@ -1,5 +1,17 @@
 # Railway Outage and Restore
 
+## 2026-12-28 20:49 WAT - Hold button (RT-22) drafted (proposal, nothing changed)
+- Owner asked for the draft. Checked code: at Examination the Terminal Manager desk has only 'Submit to Final Release'; holds are not stored, only a typed delay reason. Draft `docs/HOLD_BUTTON_DRAFT_2026-12-28.md`: Put on Hold (reason list, required note, optional expected date), red ON HOLD with days on desk, container page, list and Pipeline; Final Release blocked while held; Lift Hold with note; full history; app alerts to Owner/Admin; Home warning after 3 days. New table, no old data changed. 4 owner questions.
+- Next action: Owner answers the 4 questions and says yes or no to the Hold button.
+
+## 2026-12-28 17:54 WAT - Owner decided: leave the other 6 test banks unlinked
+- Owner said: 'Leave them, they are test banks.' Nothing changed. Banks 3, 4, 5, 6, 7 and 8 stay unlinked in the TEST book, so their items cannot be posted (expected). The real book will link every bank before the first posting.
+- Next action: Remaining launch items: real opening balances, close checked months, post waiting items, add the chris Bank branch to a book; then Hold button or launch data.
+
+## 2026-12-27 21:51 WAT - Bank lines fix LIVE (PR 35, `f5a7708`): one ledger line per bank
+- Owner said yes with the 3 recommended answers. The Owner links each bank to its own line on Accounting Access (reason, audited, no sharing, no VAT/duty lines, locked once used); bank payments fill that line by themselves and any other line is refused; a bank with no line cannot be prepared; reversals of older entries keep their original lines; a books-against-banks table shows each bank's app money, books money, gap and items not posted. New table accounting_bank_links (start-up, no old data changed). Code `1588a14`, PR 35 merged `f5a7708`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 211 database tests (3 new). Live on the TEST book: banks 9/10/11 linked to 1012/1013/1014; shared line, VAT line, empty reason and wrong line refused; a N1 Zenith deposit (deposit 13) posted by two test accountants (review 56, journal 124) landed on 1012. Old test money stays on 1010, so gaps show; accountants 35/36 switched back off.
+- Next action: Owner looks at the new box; link the other test banks only if wanted. Remaining launch items: real opening balances, close checked months, post waiting items, add the chris Bank branch to a book; then Hold button or launch data.
+
 ## 2026-12-27 21:29 WAT - Bank lines fix drafted (proposal, nothing changed)
 - Owner asked for a draft. Cause found in code: the app never remembers which ledger line belongs to which bank; the accountant picks it by hand each time from all asset lines (box says only 'Bank #9 ledger head'), so 1010 was picked for bank 9. Draft `docs/BANK_LINES_FIX_DRAFT_2026-12-27.md`: Owner links each bank to one line once (audited, no sharing, locked after posting); the line fills itself and the server refuses a different one; no link means no posting; a books-against-banks table. Posted history unchanged. 3 owner questions.
 - Next action: Owner answers the 3 questions and says yes or no to the bank lines fix.
