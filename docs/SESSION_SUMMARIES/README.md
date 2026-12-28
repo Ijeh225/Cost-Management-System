@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-27 21:51 WAT: [Bank lines fix LIVE (PR 35, `f5a7708`): one ledger line per bank](2026-12-21-railway-restore.md). Next: owner looks; remaining launch items
+- Latest 2026-12-28 17:54 WAT: [Owner decided: leave the other 6 test banks unlinked](2026-12-21-railway-restore.md). Next: remaining launch items
+- 2026-12-27 21:51 WAT: [Bank lines fix LIVE (PR 35, `f5a7708`): one ledger line per bank](2026-12-21-railway-restore.md). Next: owner looks; remaining launch items
 - 2026-12-27 21:29 WAT: [Bank lines fix drafted (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides
 - 2026-12-27 21:22 WAT: [Owner asked to check every accounting book page (read-only, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides on accounting proposals
 - 2026-12-27 21:16 WAT: [Owner asked: are the accounting books in step and working like real accounting? (read-only check, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides on accounting proposals
