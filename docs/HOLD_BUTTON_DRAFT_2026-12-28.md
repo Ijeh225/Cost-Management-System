@@ -1,6 +1,6 @@
 # Draft: The Hold Button at Examination (RT-22, 2026-12-28)
 
-**Status: DRAFT. Nothing changed. Owner's "yes" needed before any edit.**
+**Status: DONE and LIVE** (`96eac9c`, PR 36, 2026-12-28 22:07 WAT). Owner said yes with the recommended answers.
 
 ## The problem, in simple words
 

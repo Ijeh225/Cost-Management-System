@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-28 20:49 WAT: [Hold button (RT-22) drafted (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides
+- Latest 2026-12-28 22:07 WAT: [Hold button LIVE (PR 36, `96eac9c`): Put on Hold / Lift Hold at Examination](2026-12-21-railway-restore.md). Next: owner tries it; launch data
+- 2026-12-28 20:49 WAT: [Hold button (RT-22) drafted (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides
 - 2026-12-28 17:54 WAT: [Owner decided: leave the other 6 test banks unlinked](2026-12-21-railway-restore.md). Next: remaining launch items
 - 2026-12-27 21:51 WAT: [Bank lines fix LIVE (PR 35, `f5a7708`): one ledger line per bank](2026-12-21-railway-restore.md). Next: owner looks; remaining launch items
 - 2026-12-27 21:29 WAT: [Bank lines fix drafted (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides

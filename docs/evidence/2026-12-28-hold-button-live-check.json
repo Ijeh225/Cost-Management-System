@@ -1,0 +1,75 @@
+{
+ "change": "Hold button at Examination (RT-22)",
+ "recorded": "2026-12-28 22:07 WAT",
+ "running_version": "96eac9c",
+ "code_commit": "b5b7aba",
+ "pr": 36,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "219 passed (8 new hold tests)"
+ },
+ "live_test_container": "31 E2ER260907 (Lagos TEST job); moved Gate-In -> Examination by test Terminal Manager 32 so a hold could be tried; left at Examination",
+ "api": {
+  "move_to_examination": [
+   200,
+   "examination"
+  ],
+  "no_note_refused": 400,
+  "hold_put_on": 201,
+  "second_hold_refused": {
+   "error": "This container is already on hold.",
+   "code": "ALREADY_ON_HOLD"
+  },
+  "final_release_refused_terminal_manager": [
+   409,
+   {
+    "error": "This container is on hold: Demand notice / extra duty to pay. Lift the hold first.",
+    "code": "CONTAINER_ON_HOLD"
+   }
+  ],
+  "final_release_refused_owner": [
+   409,
+   {
+    "error": "This container is on hold: Demand notice / extra duty to pay. Lift the hold first.",
+    "code": "CONTAINER_ON_HOLD"
+   }
+  ],
+  "app_alerts_to_owner": [
+   "E2ER260907 hold lifted: LIVE TEST: hold lifted by Owner, test only",
+   "E2ER260907 put on hold at Examination: Demand notice / extra duty to pay"
+  ],
+  "open_holds_after_lift": [],
+  "history_after_lift": [
+   {
+    "id": 1,
+    "containerId": 31,
+    "containerNumber": "E2ER260907",
+    "branchId": 2,
+    "stage": "examination",
+    "reason": "demand_notice",
+    "note": "LIVE TEST: DN raised N1, test only",
+    "expectedRelease": "2027-01-05",
+    "placedAt": "2026-12-28 21:05:50.480331+00",
+    "placedByName": "RT1225 Terminal Manager",
+    "liftedAt": "2026-12-28 21:06:59.078753+00",
+    "liftedByName": "Owner",
+    "liftNote": "LIVE TEST: hold lifted by Owner, test only",
+    "reasonLabel": "Demand notice / extra duty to pay",
+    "days": 0
+   }
+  ]
+ },
+ "screens": {
+  "owner_phone": "ON HOLD label on desk, job page, container page, container list, Pipeline; Submit to Final Release greyed out on desk and job page; 0 page errors",
+  "lift_by_button": "Lift Hold button: save greyed until a note is written; after lifting the label went away, Put on Hold came back, history shows both notes; Final Release button usable again; 0 page errors",
+  "files": [
+   "docs/evidence/HOLD_live_desk.png",
+   "docs/evidence/HOLD_live_job.png",
+   "docs/evidence/HOLD_live_lifted.png"
+  ]
+ },
+ "not_tried_live": "Home warning after 3 days (needs a 4-day-old hold; covered by a database test)",
+ "users": "test Terminal Manager 32 switched on, then off (200)"
+}
