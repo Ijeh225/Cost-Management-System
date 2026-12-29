@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-28 22:07 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:06 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Hold button LIVE (PR 36, `96eac9c`): Put on Hold / Lift Hold at Examination. Next: Owner tries the Hold button. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tasks check: giving a job to a named person (read only, draft). Next: Owner answers the 3 questions and says yes or no to the tasks proposal.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 14:06 WAT - Tasks check: giving a job to a named person (read only, draft)
+- Owner asked how tasks work and wants Owner/Admin/Branch Admin to give a job to a named person that shows only on that person's My Tasks. Checked code: this exists on the container page Tasks tab (Assigned To list for admins; alert; shows only in that person's My Tasks). Found: staff menus have no My Tasks link; the server lets any staff member create, reassign or delete any task (only the screen hides it); tasks only on the container page, no quick titles. Draft `docs/TASKS_ASSIGN_DRAFT_2026-12-29.md` with 5 proposals and 3 questions. Nothing changed.
+- Next action: Owner answers the 3 questions and says yes or no to the tasks proposal.
 
 ## 2026-12-28 22:07 WAT - Hold button LIVE (PR 36, `96eac9c`): Put on Hold / Lift Hold at Examination
 - Owner said yes with the recommended answers (Examination only; block Final Release; warn after 3 days; reason list as drafted). Put on Hold (reason, note, optional expected date) and Lift Hold (note) for the Terminal Manager desk, Admins and the Owner; Final Release, Delivery and Close refused while held; red ON HOLD label with days on the desk, job pages, container list and Pipeline; hold history; app alerts to the Owner and branch Admins; Home warns after 3 days or a passed expected date. New table container_holds (start-up, no old data changed). Code `b5b7aba`, PR 36 merged `96eac9c`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 219 database tests (8 new). Live on TEST job 31 E2ER260907 (moved Gate-In to Examination by the test Terminal Manager): hold put on, second hold and empty note refused, Final Release refused for the Terminal Manager and the Owner, label on all 5 screens with 0 errors, lifted with the on-screen button, history and both app alerts seen; job left at Examination; user 32 switched back off. Home 3-day warning covered by a database test only. Evidence: `docs/evidence/2026-12-28-hold-button-live-check.json`, `docs/evidence/HOLD_live_*.png`.
