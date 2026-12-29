@@ -1,0 +1,16 @@
+{
+  "check": "Page tidy Part 3: Payment Schedule, Invoices, Banks, Overhead Expenses",
+  "liveVersion": "ad3d4d2 (PR 50), code 0835b68",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366": {
+    "paymentScheduleCardPx": { "before": 247, "after": 149 },
+    "invoiceRowPx": { "before": 63, "after": 55, "moneyBoxes": "one row of 5 (was stacked 2 wide)" },
+    "banks": { "pageWidthPx": { "before": 768, "after": 1046 }, "banksOnScreen": { "before": 4, "after": 6 }, "layout": "two banks per row" },
+    "overheadExpenses": { "pageWidthPx": { "before": 1024, "after": 1046 }, "note": "was already nearly full width; mainly less empty space at the top" }
+  },
+  "notChanged": "The small 3-row review table lower on the Payment Schedule page (rows about 237 px) was not part of this change.",
+  "phone390": { "pageSideScroll": false },
+  "pageErrors": 0,
+  "note": "Pages only viewed; nothing saved.",
+  "pictures": ["TIDY3_live_payment-schedules.png", "TIDY3_live_invoices.png", "TIDY3_live_banks.png", "TIDY3_live_overhead-expenses.png"]
+}

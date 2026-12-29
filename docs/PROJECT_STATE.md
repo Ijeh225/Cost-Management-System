@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 20:06 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 20:15 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `6fef264` (page tidy Part 2, 2026-12-29).
+- Running version: `ad3d4d2` (page tidy Part 3, all 11 pages, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49). Next: Build Part 3 (Payment Schedule, Invoices, Banks, Overhead Expenses).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done. Next: Owner picks what to do next (for example: the Payment Schedule review table, or fixing the old smoke scripts cap01, cap02, notification-branch, branch-dashboard).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 20:15 WAT - Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done
+- Code 0835b68. Live check as Owner (laptop 1366): Payment Schedule cards 247 to 149 px; Invoices money boxes in one row, rows 63 to 55 px; Banks page 768 to 1046 px wide, two banks per row, 6 on screen (was 4); Overhead Expenses 1024 to 1046 px (was already nearly full width; mainly less top space). 0 page errors, no page side scroll. Not changed: small 3-row review table lower on Payment Schedule (rows about 237 px). All 11 survey pages now tidied (PRs 48, 49, 50). Evidence `docs/evidence/2026-12-29-page-tidy-part3-live-check.json`.
+- Next action: Owner picks what to do next (for example: the Payment Schedule review table, or fixing the old smoke scripts cap01, cap02, notification-branch, branch-dashboard).
 
 ## 2026-12-29 20:06 WAT - Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49)
 - Code 7fd696d: Branches (code beside name, created date under it), User Management (access summary under authority label, created date under status), Reports (columns folded like Containers). Live check as Owner (laptop 1366): all three tables exactly fit the 1044 px box (Branches was 1166, Users 1238); rows Branches 134 to 60 px, Users 71 to 57, Reports 92 to 49; User buttons now visible without sideways scroll; 0 page errors. Phones: tables still scroll inside their box as before. Evidence `docs/evidence/2026-12-29-page-tidy-part2-live-check.json`.

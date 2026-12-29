@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 20:15 WAT - Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done
+- Code 0835b68. Live check as Owner (laptop 1366): Payment Schedule cards 247 to 149 px; Invoices money boxes in one row, rows 63 to 55 px; Banks page 768 to 1046 px wide, two banks per row, 6 on screen (was 4); Overhead Expenses 1024 to 1046 px (was already nearly full width; mainly less top space). 0 page errors, no page side scroll. Not changed: small 3-row review table lower on Payment Schedule (rows about 237 px). All 11 survey pages now tidied (PRs 48, 49, 50). Evidence `docs/evidence/2026-12-29-page-tidy-part3-live-check.json`.
+- Next action: Owner picks what to do next (for example: the Payment Schedule review table, or fixing the old smoke scripts cap01, cap02, notification-branch, branch-dashboard).
+
 ## 2026-12-29 20:06 WAT - Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49)
 - Code 7fd696d: Branches (code beside name, created date under it), User Management (access summary under authority label, created date under status), Reports (columns folded like Containers). Live check as Owner (laptop 1366): all three tables exactly fit the 1044 px box (Branches was 1166, Users 1238); rows Branches 134 to 60 px, Users 71 to 57, Reports 92 to 49; User buttons now visible without sideways scroll; 0 page errors. Phones: tables still scroll inside their box as before. Evidence `docs/evidence/2026-12-29-page-tidy-part2-live-check.json`.
 - Next action: Build Part 3 (Payment Schedule, Invoices, Banks, Overhead Expenses).

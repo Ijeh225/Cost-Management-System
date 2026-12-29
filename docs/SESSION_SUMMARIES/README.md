@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 20:06 WAT: [Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49)](2026-12-21-railway-restore.md)
+- Latest 2026-12-29 20:15 WAT: [Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done](2026-12-21-railway-restore.md)
+- 2026-12-29 20:06 WAT: [Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49)](2026-12-21-railway-restore.md)
 - 2026-12-29 19:54 WAT: [Page tidy Part 1 (Gate, Duty Payments, AR, Notifications), LIVE (854b7f9, PR 48)](2026-12-21-railway-restore.md)
 - 2026-12-29 19:42 WAT: [Whole-app page tidy survey: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:47 WAT: [Approval Queue smaller rows, LIVE (38d514a, PR 47)](2026-12-21-railway-restore.md)
