@@ -1,0 +1,19 @@
+{
+  "check": "Other desks: one line per job (same look as the Documentation desk)",
+  "liveVersion": "3f2804e (PR 46), code c596407",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366x768_rowHeightPx": {
+    "transire": { "before": 98, "after": 43, "onScreenBefore": 3, "onScreenAfter": 6 },
+    "shipping": { "before": 98, "after": 43, "onScreenBefore": 3, "onScreenAfter": 6 },
+    "terminalOps": { "before": 98, "after": 43, "onScreenBefore": 3, "onScreenAfter": 7 },
+    "pullOut": { "before": 98, "after": 43 },
+    "terminal": { "before": 73, "after": 50 },
+    "delivery": { "before": 73, "after": 54 },
+    "accounts": "no jobs on the desk today, so not measured; same change applied"
+  },
+  "phone390": { "sideScroll": false, "note": "rows still wrap on phones, slightly smaller than before" },
+  "pageErrors": 0,
+  "otherChecks": "typecheck and build pass; cap01/cap02 smoke scripts stop at the same older non-desk steps before and after this change",
+  "note": "Pages were only viewed; nothing opened, saved or moved.",
+  "pictures": ["DESKS_live_transire_laptop.png", "DESKS_live_terminal_laptop.png"]
+}

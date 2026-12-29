@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 17:21 WAT: [Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45)](2026-12-21-railway-restore.md)
+- Latest 2026-12-29 17:39 WAT: [Other desks: one line per job, LIVE (3f2804e, PR 46)](2026-12-21-railway-restore.md)
+- 2026-12-29 17:21 WAT: [Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:14 WAT: [Documentation desk (My Jobs): owner asked for smaller cards (checked; plan proposed, nothing changed)](2026-12-21-railway-restore.md). Next: owner's yes
 - 2026-12-29 16:55 WAT: [Pipeline Board: smaller cards and empty stages hidden, LIVE (b6467ec, PR 44)](2026-12-21-railway-restore.md)
 - 2026-12-29 16:46 WAT: [Pipeline Board: owner asked for smaller cards (checked; plan proposed, nothing changed)](2026-12-21-railway-restore.md). Next: owner's yes

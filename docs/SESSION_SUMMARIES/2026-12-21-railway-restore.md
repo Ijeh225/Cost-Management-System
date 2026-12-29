@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 17:39 WAT - Other desks: one line per job, LIVE (3f2804e, PR 46)
+- Owner: "Yes do other desks". Code c596407: shared desk layout (Transire, Shipping, Terminal Ops, Pull-Out), completed-jobs list, Terminal, Delivery and Accounts pages now show each job on one line on bigger screens and use the free page width. Forms, buttons, hold notes and duty figures unchanged. Live check as Owner (laptop 1366): Transire/Shipping/Terminal Ops/Pull-Out rows 98 to 43 px (3 to 6-7 jobs on screen); Terminal 73 to 50; Delivery 73 to 54; Accounts had no jobs to measure. Phone no side scroll; 0 page errors. Typecheck and build pass. Note: cap01 (task button 'Complete task 7') and cap02 ('Document readiness' label) smoke scripts already stop at older non-desk steps before this change; not fixed here. Evidence `docs/evidence/2026-12-29-desks-one-line-live-check.json`.
+- Next action: Owner picks the next page to tidy, or asks to fix the two old smoke scripts (cap01, cap02).
+
 ## 2026-12-29 17:21 WAT - Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45)
 - Owner: "Yes build it". `pages/workspace/documentation.tsx` (code 9510410): job rows about 68 to 41 px on tablets and laptops (number, B/L, days and PAAR chips, customer, stage on one line; phones wrap the customer below); page widened from a narrow middle strip to the free width; Submitted rows tighter; form, Save/Submit, search, stage filter and Download unchanged. Checks: typecheck, build, review-ui-smoke Documentation PASS (local browser). Live check as Owner: 41 px rows, 9 of 10 jobs on a laptop screen (was about 5), form opens, Submitted tab 27 rows, phone no side scroll, 0 page errors. Evidence `docs/evidence/2026-12-29-documentation-desk-live-check.json`. Other desks (Transire, Shipping, Terminal and so on) still use the older bigger cards.
 - Next action: Owner says whether the other desks should get the same one-line rows.
