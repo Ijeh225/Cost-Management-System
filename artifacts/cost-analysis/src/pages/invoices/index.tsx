@@ -89,7 +89,7 @@ function InvoiceRow({ invoice, isAdmin }: { invoice: Invoice; isAdmin: boolean }
       <motion.div
         initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-4 px-4 py-3 rounded-lg border border-border/50 bg-card hover:bg-accent/30 hover:border-primary/30 cursor-pointer transition-all group"
+        className="flex items-center gap-3 px-3 py-2 rounded-lg border border-border/50 bg-card hover:bg-accent/30 hover:border-primary/30 cursor-pointer transition-all group"
       >
         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
           <FileText className="w-4 h-4 text-primary" />
@@ -219,7 +219,8 @@ export default function InvoicesPage() {
   const showCancelledSection = (statusFilter === "all" || statusFilter === "cancelled") && filteredCancelled.length > 0;
 
   return (
-    <div className="space-y-6 p-3 sm:p-6">
+    // Money boxes in one row on laptops and smaller invoice rows (owner approved 2026-12-29).
+    <div className="space-y-5">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
@@ -238,7 +239,7 @@ export default function InvoicesPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { label: "Issued Outstanding", value: formatCurrency(issuedOutstanding), color: "text-amber-400" },
           { label: "Draft Value", value: formatCurrency(draftValue), color: "text-muted-foreground" },
@@ -247,9 +248,9 @@ export default function InvoicesPage() {
           { label: "Overdue", value: String(overdueCount), color: overdueCount > 0 ? "text-red-400" : "text-muted-foreground" },
         ].map(stat => (
           <Card key={stat.label} className="border-border/50">
-            <CardContent className="p-4">
-              <p className="text-xs text-muted-foreground mb-1">{stat.label}</p>
-              <p className={`break-words text-xl font-bold sm:text-2xl ${stat.color}`}>{stat.value}</p>
+            <CardContent className="px-3 py-2.5">
+              <p className="text-xs text-muted-foreground mb-0.5">{stat.label}</p>
+              <p className={`whitespace-nowrap text-lg font-bold ${stat.color}`}>{stat.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -325,7 +326,7 @@ export default function InvoicesPage() {
       ) : (
         <>
           {filtered.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {filtered.map(inv => (
                 <InvoiceRow key={inv.id} invoice={inv} isAdmin={!!isAdmin} />
               ))}
