@@ -435,13 +435,13 @@ export default function Containers() {
           </AnimatePresence>
         </div>
 
-        {/* Table */}
-        <div className="overflow-x-auto">
+        {/* Table (tablets and laptops). Phones get the small cards below (owner approved 2026-12-29). */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="text-xs text-muted-foreground bg-secondary/30 uppercase tracking-wider border-b border-border/50">
               <tr>
                 {isAdmin && (
-                  <th className="px-4 py-3 w-10">
+                  <th className="px-3 py-2.5 w-10">
                     <Checkbox
                       checked={allSelected}
                       data-state={someSelected ? "indeterminate" : allSelected ? "checked" : "unchecked"}
@@ -454,11 +454,11 @@ export default function Containers() {
                 <Th field="containerNumber" label="Container / BL" />
                 <Th field="customerName"    label="Customer" />
                 <Th field="declaration"     label="Declaration" />
-                <th className="px-4 py-3 font-medium text-left">Vessel / Size</th>
-                <th className="px-4 py-3 font-medium text-left">ETA / Berthing</th>
-                <th className="px-4 py-3 font-medium text-left">Shipping Line</th>
+                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Vessel / Size</th>
+                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">ETA / Berthing</th>
+                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Shipping Line</th>
                 <Th field="status"          label="Status" />
-                <th className="px-4 py-3 font-medium text-left">Control</th>
+                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Control</th>
                 <Th field="clearingCharges" label="Clearing Charges" right />
                 <Th field="totalCost"       label="Total Cost" right />
                 <Th field="grossProfit"     label="Gross Profit" right />
@@ -469,7 +469,7 @@ export default function Containers() {
                 [...Array(6)].map((_, i) => (
                   <tr key={i} className="animate-pulse bg-card/20">
                     {[...Array(colSpan)].map((__, j) => (
-                      <td key={j} className="px-4 py-4"><div className="h-4 bg-muted/50 rounded w-20" /></td>
+                      <td key={j} className="px-3 py-2"><div className="h-4 bg-muted/50 rounded w-20" /></td>
                     ))}
                   </tr>
                 ))
@@ -516,7 +516,7 @@ export default function Containers() {
                       className={`hover:bg-accent/50 cursor-pointer transition-colors group ${isChecked ? "bg-primary/5" : ""}`}
                     >
                       {isAdmin && (
-                        <td className="px-4 py-4 w-10" onClick={(e) => toggleOne(container.id, e)}>
+                        <td className="px-3 py-2 w-10" onClick={(e) => toggleOne(container.id, e)}>
                           <Checkbox
                             checked={isChecked}
                             onCheckedChange={() => {}}
@@ -524,25 +524,28 @@ export default function Containers() {
                           />
                         </td>
                       )}
-                      <td className="px-4 py-4">
-                        <div className="font-mono font-medium text-foreground group-hover:text-primary transition-colors">
+                      {/* Smaller rows (owner approved 2026-12-29): one line per cell, full text on hover. */}
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        <div className="font-mono font-medium text-foreground group-hover:text-primary transition-colors flex items-center">
                           {container.containerNumber}
                           <BranchChip branchId={(container as { branchId?: number }).branchId} />
                         </div>
-                        <div className="text-xs text-muted-foreground mt-0.5">BL: {container.blNumber}</div>
+                        <div className="text-[11px] text-muted-foreground max-w-[190px] truncate" title={container.blNumber}>BL: {container.blNumber}</div>
                       </td>
-                      <td className="px-4 py-4 font-medium max-w-[140px] truncate">{container.customerName}</td>
-                      <td className="px-4 py-4 text-muted-foreground font-mono text-xs max-w-[180px]">
-                        {/* Fix 13 (2026-12-24): at most 2 lines; full text on hover. */}
+                      <td className="px-3 py-2 font-medium max-w-[150px] truncate" title={container.customerName}>{container.customerName}</td>
+                      <td className="px-3 py-2 text-muted-foreground font-mono text-xs max-w-[150px]">
+                        {/* Fix 13 (2026-12-24): full text on hover; one line since 2026-12-29. */}
                         {container.declaration
-                          ? <span className="line-clamp-2 break-words" title={container.declaration} data-testid="container-declaration">{container.declaration}</span>
+                          ? <span className="block truncate" title={container.declaration} data-testid="container-declaration">{container.declaration}</span>
                           : <span className="italic text-muted-foreground/50">—</span>}
                       </td>
-                      <td className="px-4 py-4">
-                        <div className="text-foreground">{container.vessel || "—"}</div>
-                        <div className="text-xs text-muted-foreground mt-0.5">{container.size || "—"}</div>
+                      <td className="px-3 py-2 max-w-[170px]">
+                        <div className="truncate" title={`${container.vessel || "—"} · ${container.size || "—"}`}>
+                          <span className="text-foreground">{container.vessel || "—"}</span>
+                          <span className="text-xs text-muted-foreground"> · {container.size || "—"}</span>
+                        </div>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-2">
                         {(() => {
                           const eta = container.eta;
                           const berthed = container.berthed;
@@ -560,22 +563,19 @@ export default function Containers() {
                           const isOverdue = etaDate < new Date();
                           const formatted = etaDate.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
                           return (
-                            <div className="space-y-0.5">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                            <div title={isOverdue ? "Overdue" : undefined}>
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${
                                 isOverdue
                                   ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
                                   : "bg-secondary text-muted-foreground border-border/50"
                               }`}>
-                                <Clock className="w-2.5 h-2.5" /> {formatted}
+                                <Clock className="w-2.5 h-2.5" /> {formatted}{isOverdue ? " · overdue" : ""}
                               </span>
-                              {isOverdue && (
-                                <div className="text-[10px] text-amber-400/80 font-medium pl-0.5">Overdue</div>
-                              )}
                             </div>
                           );
                         })()}
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-2">
                         {(() => {
                           const line = getShippingLine(container.containerNumber);
                           if (!line) return <span className="text-muted-foreground/50 text-xs italic">Unknown</span>;
@@ -590,9 +590,9 @@ export default function Containers() {
                           );
                         })()}
                       </td>
-                      <td className="px-4 py-4">
-                        <div className="flex items-center flex-wrap gap-1">
-                          <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium border uppercase tracking-wider ${getStatusColor(container.status)}`}>
+                      <td className="px-3 py-2">
+                        <div className="flex items-center gap-1 whitespace-nowrap">
+                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusColor(container.status)}`}>
                             {getStatusLabel(container.status)}
                           </span>
                           <HoldChip hold={holds.get(container.id)} />
@@ -627,14 +627,14 @@ export default function Containers() {
                           })()}
                         </div>
                       </td>
-                      <td className="px-4 py-4">
+                      <td className="px-3 py-2">
                         {(() => {
                           const dueDate = container.nextActionDueDate ? new Date(container.nextActionDueDate) : null;
                           const isOverdue = dueDate !== null && dueDate < new Date() && container.status !== "closed";
                           return (
-                            <div className="space-y-1">
+                            <div className="flex items-center gap-1.5 whitespace-nowrap">
                               {container.stageOwner ? (
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 max-w-[120px] truncate block">
+                                <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 max-w-[130px] truncate" title={container.stageOwner}>
                                   {container.stageOwner}
                                 </span>
                               ) : (
@@ -649,15 +649,15 @@ export default function Containers() {
                           );
                         })()}
                       </td>
-                      <td className="px-4 py-4 text-right">
+                      <td className="px-3 py-2 text-right whitespace-nowrap">
                         {canSeeContainerPrices
                           ? <span className="font-mono text-sm text-foreground">{formatCurrency(container.clearingCharges)}</span>
                           : <span className="text-xs text-muted-foreground" title="You do not have container price access">Hidden</span>}
                       </td>
-                      <td className="px-4 py-4 text-right">
+                      <td className="px-3 py-2 text-right whitespace-nowrap">
                         <span className="font-mono text-sm text-muted-foreground">{formatCurrency(container.totalCost)}</span>
                       </td>
-                      <td className="px-4 py-4 text-right">
+                      <td className="px-3 py-2 text-right whitespace-nowrap">
                         {canSeeContainerPrices ? (
                         <span className={`font-mono font-semibold ${container.grossProfit < 0 ? "text-destructive" : container.grossProfit > 0 ? "text-emerald-400" : "text-muted-foreground"}`}>
                           {formatCurrency(container.grossProfit)}
@@ -670,6 +670,55 @@ export default function Containers() {
               )}
             </tbody>
           </table>
+        </div>
+
+        <div className="md:hidden divide-y divide-border/50" data-testid="container-cards">
+          {isLoading ? (
+            <div className="p-6 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
+          ) : isError ? (
+            <p className="p-6 text-center text-destructive text-sm">Failed to load containers.</p>
+          ) : sorted.length === 0 ? (
+            <div className="p-6 text-center text-sm text-muted-foreground">
+              {search || hasActiveFilters ? "No containers found matching your criteria." : "No containers yet."}
+              {!search && !hasActiveFilters && canAddContainer && (
+                <div className="mt-3">
+                  <Button onClick={() => setShowNewContainer(true)} size="sm" className="gap-2"><Plus className="w-4 h-4" />Add your first container</Button>
+                </div>
+              )}
+            </div>
+          ) : sorted.map(container => {
+            const isChecked = selected.has(container.id);
+            return (
+              <div
+                key={container.id}
+                role="link"
+                tabIndex={0}
+                onClick={() => setLocation(`/containers/${container.id}`)}
+                onKeyDown={e => { if (e.key === "Enter") setLocation(`/containers/${container.id}`); }}
+                className={`flex items-start gap-3 px-3 py-2.5 active:bg-accent/50 cursor-pointer ${isChecked ? "bg-primary/5" : ""}`}
+              >
+                {isAdmin && (
+                  <div className="pt-0.5" onClick={e => toggleOne(container.id, e)}>
+                    <Checkbox checked={isChecked} onCheckedChange={() => {}} aria-label={`Select ${container.containerNumber}`} className="border-border/60" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-semibold text-sm truncate flex items-center">
+                      {container.containerNumber}<BranchChip branchId={(container as { branchId?: number }).branchId} />
+                    </span>
+                    <AgingBadge createdAt={container.createdAt} status={container.status} />
+                  </div>
+                  <p className="text-xs text-muted-foreground truncate">{container.customerName} · BL {container.blNumber}</p>
+                  <div className="mt-1 flex items-center gap-1 flex-wrap">
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusColor(container.status)}`}>{getStatusLabel(container.status)}</span>
+                    <HoldChip hold={holds.get(container.id)} />
+                    {container.stageOwner && <span className="text-[11px] text-muted-foreground truncate max-w-[10rem]">{container.stageOwner}</span>}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Pagination */}
