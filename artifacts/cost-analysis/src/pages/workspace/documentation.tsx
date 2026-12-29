@@ -167,7 +167,7 @@ function DocCard({ c, onSubmitSuccess }: { c: DocContainer; onSubmitSuccess: () 
         type="button"
         aria-expanded={expanded}
         aria-controls={`${fieldId}-details`}
-        className="w-full rounded-lg p-4 flex items-center gap-3 text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-full rounded-lg px-3 py-2.5 flex items-center gap-3 text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => setExpanded(v => !v)}
       >
         <span className="shrink-0 text-muted-foreground" aria-hidden="true">
@@ -176,10 +176,11 @@ function DocCard({ c, onSubmitSuccess }: { c: DocContainer; onSubmitSuccess: () 
             : <ChevronRight className="w-4 h-4" />}
         </span>
 
-        <span className="flex-1 min-w-0">
-          <span className="flex items-center gap-2 flex-wrap">
+        {/* One line per job on tablets and laptops (owner approved 2026-12-29); phones wrap the customer below. */}
+        <span className="flex-1 min-w-0 flex flex-col md:flex-row md:items-center md:gap-3">
+          <span className="flex items-center gap-2 flex-wrap md:flex-nowrap md:shrink-0">
             <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
-            <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
+            <span className="text-muted-foreground text-xs font-mono md:max-w-[12rem] md:truncate" title={c.blNumber}>BL: {c.blNumber}</span>
             <DaysChip days={c.daysInStage} />
             {isPaarOverdue && (
               <span className="inline-flex items-center gap-1 text-[10px] text-red-400 bg-red-500/10 border border-red-500/30 rounded-full px-2 py-0.5">
@@ -187,7 +188,7 @@ function DocCard({ c, onSubmitSuccess }: { c: DocContainer; onSubmitSuccess: () 
               </span>
             )}
           </span>
-          <span className="block text-xs text-muted-foreground mt-0.5">{c.customerName}</span>
+          <span className="block text-xs text-muted-foreground mt-0.5 md:mt-0 truncate min-w-0" title={c.customerName}>{c.customerName}</span>
         </span>
 
         <span className={badgeVariants({ variant: "outline", className: `shrink-0 text-[10px] ${getStatusColor(c.stage)}` })}>
@@ -401,11 +402,11 @@ function SubmittedDocumentationView({ containers }: { containers: DocContainer[]
               <span>{filtered.length} submitted documentation record{filtered.length === 1 ? "" : "s"}</span>
               <span>Read-only</span>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {filtered.map(c => (
-                <Card key={c.id} className="p-4 flex items-center gap-4 border-border/50 bg-card/60">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
+                <Card key={c.id} className="px-3 py-2 flex items-center gap-3 border-border/50 bg-card/60">
+                  <div className="flex-1 min-w-0 md:flex md:items-center md:gap-3">
+                    <div className="flex items-center gap-2 flex-wrap md:flex-nowrap md:shrink-0">
                       <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
                       {c.blNumber && <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>}
                       <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
@@ -415,12 +416,12 @@ function SubmittedDocumentationView({ containers }: { containers: DocContainer[]
                         {getStatusLabel(c.stage)}
                       </Badge>
                     </div>
-                    <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground truncate">
+                    <div className="flex items-center gap-3 mt-1 md:mt-0 min-w-0 text-xs text-muted-foreground truncate">
                       <span className="truncate">{c.customerName}</span>
                       {c.paarNumber && <span className="font-mono shrink-0">PAAR: {c.paarNumber}</span>}
                     </div>
                   </div>
-                  <Button size="sm" variant="outline" className="gap-1 text-xs h-8 shrink-0" onClick={() => setSelected(c)}>
+                  <Button size="sm" variant="outline" className="gap-1 text-xs h-7 !min-h-0 shrink-0" onClick={() => setSelected(c)}>
                     <Eye className="w-3 h-3" />
                     View Details
                   </Button>
@@ -538,7 +539,7 @@ export default function DocumentationWorkspace() {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
+    <div className="sm:px-2 space-y-5 max-w-6xl mx-auto">
       {/* Page header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-4">
@@ -634,7 +635,7 @@ export default function DocumentationWorkspace() {
               </p>
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               {filtered.map(c => (
                 <DocCard key={c.id} c={c} onSubmitSuccess={() => refetch()} />
               ))}

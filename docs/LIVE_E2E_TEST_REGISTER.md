@@ -3478,3 +3478,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 16:30 WAT - Containers 7-column live check (d6736ca)
 - PASS: table equals screen width at 1366, 1280 and 1920; full money amounts visible; no side scroll on tablet or phone; 0 page errors. Evidence: `docs/evidence/2026-12-29-containers-7-columns-live-check.json`.
+
+## 2026-12-29 16:55 WAT - Pipeline Board live check (b6467ec)
+- PASS: cards 138 to 76 px; 10 columns, none empty; Advance on hover; phone no side scroll; 0 page errors. Evidence: `docs/evidence/2026-12-29-pipeline-board-live-check.json`.
