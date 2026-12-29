@@ -1,0 +1,25 @@
+{
+ "change": "Menu folder can close on its own page; theme box closes after a pick",
+ "recorded": "2026-12-29 14:59 WAT",
+ "running_version": "9d53119",
+ "code_commit": "dc41c25",
+ "pr": 38,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "preview": "pass (laptop size, 0 page errors)"
+ },
+ "live_owner_laptop_1366x768": {
+  "start": "true",
+  "afterClose": "false",
+  "dashboardLinkHidden": true,
+  "afterReopen": "true",
+  "homeAfterLeaving": "false",
+  "homeOpensAgainOnReturn": "true",
+  "boxOpen": 1,
+  "boxClosedAfterPick": true,
+  "backToGlassAndClosed": true,
+  "page_errors": 0
+ },
+ "note": "Theme was switched to Clean light during the check and set back to Glass (theme is saved only in that browser)."
+}

@@ -1,5 +1,13 @@
 # Railway Outage and Restore
 
+## 2026-12-29 15:09 WAT - Operations page: containers have too little room (measured; 2 designs drafted, nothing changed)
+- Owner photo: container area too narrow. Measured live on a 1366x768 laptop: board area 322 px tall, cards 173 px (Assigned/Owner/Next action each a line), 12 columns of 224 px including empty stages; about 1.5 cards visible per column. Drafted `docs/OPERATIONS_PAGE_DESIGN_DRAFT_2026-12-29.md` with sample pictures: Option A tidy board (one stage bar with counts, smaller cards, empty stages hidden, full height); Option B list (one row per container, longest stuck first). Recommended both with a Board/List switch. Nothing changed.
+- Next action: Owner picks A, B or both for the Operations page.
+
+## 2026-12-29 14:59 WAT - Menu folder and theme box fix LIVE (PR 38, `9d53119`)
+- Owner said 'Yes, fix both' after the video. The side-menu folder that holds the open page can now be closed (it shows again when you go to another page), and the theme box closes by itself once a theme is chosen. Code `dc41c25`, PR 38 merged `9d53119`, Railway SUCCESS, health ok. Checks: type check, build, preview and live check as Owner on a laptop-size screen: Home folder closed on Dashboard and reopened; after leaving and coming back it shows open again; theme box closed right after choosing Clean light; set back to Glass; 0 page errors.
+- Next action: Owner tries the menu and theme box. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
+
 ## 2026-12-29 14:46 WAT - Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed)
 - Owner sent a 47-second video (laptop, dashboard). Heard it after the owner approved adding Hugging Face download hosts (huggingface.co, cdn-lfs.huggingface.co, cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co) to the Default environment for a speech-to-text model; ElevenLabs is not a connector in this session. Two asks: (1) the side-menu folder holding the open page cannot be closed; cause: app-sidebar.tsx renderFolder forces isOpen when the folder has the active page. (2) Theme box stays open after choosing a theme until X; cause: theme-picker.tsx only sets the theme on click. Proposed: (1) let a click close that folder too; it opens again by itself when you go to another page; (2) close the theme box straight after a theme is chosen. Nothing changed; waiting for the owner's yes.
 - Next action: Owner says yes or no to the two small menu/theme fixes.

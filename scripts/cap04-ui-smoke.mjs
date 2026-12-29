@@ -157,12 +157,13 @@ try {
   assert.equal(await board.getByRole("link").count(), 1);
   await page.getByRole("button", { name: "Clear operations search" }).click();
   assert.equal(await board.getByRole("link").count(), 4);
-  await page.getByRole("button", { name: "Shipping", exact: true }).click();
+  await page.getByRole("button", { name: /^Shipping \d/ }).click();
   assert.equal(await board.locator("[data-stage]").count(), 1);
-  await page.getByRole("button", { name: /Documentation 3/ }).click();
+  await page.getByRole("button", { name: /^Shipping \d/ }).click(); // second click shows all again
+  await page.getByRole("button", { name: /^Docs 3/ }).click();
   await board.locator('[data-stage="documentation"]').waitFor();
   assert.equal(await board.getByRole("link").count(), 3);
-  await page.getByRole("button", { name: "All Stages", exact: true }).click();
+  await page.getByRole("button", { name: /^All Stages/ }).click();
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
   assert.equal(await board.getByRole("link").count(), 4);
   assert.equal(writes.length, writesBeforeOperations, "Layout/filter tests must not advance live or fixture stages");
