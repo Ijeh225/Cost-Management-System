@@ -1,0 +1,13 @@
+{
+  "check": "Tighter top and bottom space on every page (shared app frame)",
+  "liveVersion": "65967e9 (PR 41), code 085fbbf",
+  "pagesChecked": ["/", "/my-tasks", "/operations", "/containers", "/pipeline", "/approvals", "/customers", "/banks", "/invoices", "/expenses", "/accounting", "/reports", "/users", "/settings", "/workspace/terminal"],
+  "screens": ["1366x768 laptop", "820x1180 tablet", "390x844 phone"],
+  "laptopTopGapPx": { "before": 32, "after": 16, "pagesAt16": 15 },
+  "tabletTopGapPx": "16 before and after (unchanged)",
+  "phone": "unchanged; last button stays above the bottom tab bar (checked on Settings)",
+  "operationsBoardHeightPx": { "before": 406, "after": 470 },
+  "sideScroll": "none on any page",
+  "pageErrors": 0,
+  "note": "Signed in as Owner. Nothing saved."
+}

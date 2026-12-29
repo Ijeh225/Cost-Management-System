@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 15:53 WAT - Tighter top and bottom space on every page, LIVE (65967e9, PR 41)
+- Owner: "Tighten all pages". Shared frame `components/layout/app-layout.tsx` (code 085fbbf): laptops 16 px top and bottom (was 32), extra bottom space 16 px on tablets and laptops (was 48); phones unchanged so the bottom tab bar never covers content; the Operations page's own pull-up removed. Live check on 15 main pages at 1366/820/390 wide: laptop top gap 16 px on all 15, no side scroll, 0 page errors; Operations board 406 to 470 px tall. Evidence `docs/evidence/2026-12-29-page-spacing-live-check.json`.
+- Next action: Owner looks at the pages and says what to tune next.
+
 ## 2026-12-29 15:42 WAT - Operations page: empty space above the title removed, LIVE (a12ab3d, PR 40)
 - Owner: "Yes, fix the empty space above the title". The gap came from the shared frame (32 px on laptops) plus the page's own 20 px. Fixed on the Operations page only (code c0dab99), so other pages are untouched. Live check on a 1366x768 laptop: gap 52 to 16 px, board starts 36 px higher; phone unchanged; 0 page errors. Evidence `docs/evidence/2026-12-29-operations-top-space-live-check.json`. Seen but not changed: the shared frame also leaves empty space at the bottom of pages (about 80 px on laptops).
 - Next action: Owner says whether to tighten the shared frame's top and bottom space on all pages.

@@ -3469,3 +3469,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 15:42 WAT - Operations top space live check (a12ab3d)
 - PASS: gap above title 52 to 16 px on a 1366x768 laptop; phone unchanged; 0 page errors. Evidence: `docs/evidence/2026-12-29-operations-top-space-live-check.json`.
+
+## 2026-12-29 15:53 WAT - Page spacing live check (65967e9)
+- PASS: 15 main pages at laptop, tablet and phone sizes; laptop top gap 32 to 16 px on all; no side scroll; 0 page errors; phone tab bar clear. Evidence: `docs/evidence/2026-12-29-page-spacing-live-check.json`.
