@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:09 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:35 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Operations page: containers have too little room (measured; 2 designs drafted, nothing changed). Next: Owner picks A, B or both for the Operations page.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts. Next: Owner looks at the new Operations page and says what to tune.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 15:35 WAT - Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts
+- Owner: "Yes, build both with the switch" and asked to confirm a stage filter exists (it did; kept and now shows counts and stuck warnings). Built in commit 3791084, frontend only (`pages/operations/index.tsx`, smoke script button names in `scripts/cap04-ui-smoke.mjs`). Cards 173 to 91 px with one 'person · next action' line; empty stages hidden; Active bar and note bar merged; List view one row per container, longest stuck first, desk stage plus '+N'; choice remembered per computer; phones keep stacked cards. Checks: typecheck, build, Operations smoke PASS (the earlier container-page part of cap04 already fails before this change on old wording, and it needs Chrome; not caused by this work). Live check on 1366x768 and phone: 0 page errors, filter works, list remembered; evidence `docs/evidence/2026-12-29-operations-page-live-check.json`, OPS_live_*.png. Note: the app shell leaves a blank band above the page title (not part of this page).
+- Next action: Owner looks at the new Operations page and says what to tune.
 
 ## 2026-12-29 15:09 WAT - Operations page: containers have too little room (measured; 2 designs drafted, nothing changed)
 - Owner photo: container area too narrow. Measured live on a 1366x768 laptop: board area 322 px tall, cards 173 px (Assigned/Owner/Next action each a line), 12 columns of 224 px including empty stages; about 1.5 cards visible per column. Drafted `docs/OPERATIONS_PAGE_DESIGN_DRAFT_2026-12-29.md` with sample pictures: Option A tidy board (one stage bar with counts, smaller cards, empty stages hidden, full height); Option B list (one row per container, longest stuck first). Recommended both with a Board/List switch. Nothing changed.

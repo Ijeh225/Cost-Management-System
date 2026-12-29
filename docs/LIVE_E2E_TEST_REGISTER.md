@@ -3463,3 +3463,6 @@ was sufficient; no code fix or financial change was required.
 Next: DEL-001 on existing closed Abuja E2EA260901 (ID 25), whose delivery date
 is still Not yet recorded. Verify native date save, reload persistence,
 Dashboard Completed and Delivery Tracking against the same date and job.
+
+## 2026-12-29 15:35 WAT - Operations page redesign live check (e82283e)
+- PASS on the live site: board cards 91 px, empty stages hidden, stage filter (Transire 12), List view 27 rows and remembered, phone stacked with no side scroll, 0 page errors. Nothing saved. Evidence: `docs/evidence/2026-12-29-operations-page-live-check.json`.
