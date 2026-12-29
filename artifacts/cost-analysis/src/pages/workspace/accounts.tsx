@@ -60,7 +60,7 @@ export default function AccountsWorkspace() {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto">
+    <div className="sm:px-2 space-y-5 max-w-6xl mx-auto">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center shrink-0">
@@ -153,10 +153,11 @@ export default function AccountsWorkspace() {
                       );
 
                       return (
-                      <Card key={c.id} className="p-4 hover:bg-accent/30 transition-colors space-y-3">
-                        <div className="flex items-center gap-4">
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
+                      <Card key={c.id} className="px-3 py-2.5 hover:bg-accent/30 transition-colors space-y-2">
+                        {/* Job line on one line on laptops (owner approved 2026-12-29); duty figures stay below. */}
+                        <div className="flex items-center gap-3">
+                          <div className="flex-1 min-w-0 lg:flex lg:items-center lg:gap-3">
+                            <div className="flex items-center gap-2 flex-wrap lg:flex-nowrap lg:shrink-0">
                               <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
                               <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
                               <DaysChip days={c.daysInStage} />
@@ -167,7 +168,7 @@ export default function AccountsWorkspace() {
                                 <Banknote className="w-2.5 h-2.5" />{dutyPaymentLabel(dutyStatus)}
                               </span>
                             </div>
-                            <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
+                            <p className="text-xs text-muted-foreground mt-0.5 lg:mt-0 truncate min-w-0" title={c.customerName}>{c.customerName}</p>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             <Link href={`/duty-payments?focus=${c.id}`}>
@@ -190,7 +191,7 @@ export default function AccountsWorkspace() {
                             ) : submitBtn}
                           </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-3 text-xs border-t border-border/40 pt-3">
+                        <div className="grid grid-cols-3 gap-3 text-xs border-t border-border/40 pt-2">
                           <div>
                             <p className="text-muted-foreground">Duty Assessed</p>
                             <p className="font-mono font-semibold">{formatCurrency(duty)}</p>

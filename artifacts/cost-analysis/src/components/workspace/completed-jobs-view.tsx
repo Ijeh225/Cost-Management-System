@@ -111,9 +111,9 @@ export function CompletedJobsView({
 
           <div className="space-y-2">
             {containers.map((c: any) => (
-              <Card key={c.id} className="p-4 flex items-center gap-4 hover:bg-accent/30 transition-colors border-border/50">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
+              <Card key={c.id} className="px-3 py-2 flex items-center gap-3 hover:bg-accent/30 transition-colors border-border/50">
+                <div className="flex-1 min-w-0 md:flex md:items-center md:gap-3">
+                  <div className="flex items-center gap-2 flex-wrap md:flex-nowrap md:shrink-0">
                     <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
                     {c.blNumber && (
                       <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
@@ -122,7 +122,7 @@ export function CompletedJobsView({
                       {getStatusLabel(c.status)}
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground truncate">
+                  <div className="flex items-center gap-3 mt-1 md:mt-0 min-w-0 text-xs text-muted-foreground truncate">
                     {c.customerName && <span className="truncate">{c.customerName}</span>}
                     {typeof c.totalCost === "number" && c.totalCost > 0 && (
                       <span className="font-mono shrink-0">Total: {formatCurrency(c.totalCost)}</span>

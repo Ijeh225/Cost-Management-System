@@ -107,10 +107,11 @@ function JobSummary({ c, config }: { c: DepartmentContainer; config: StageConfig
   const isOverdue = expectedDate && !releasedAt && new Date(expectedDate) < new Date();
 
   return (
-    <div className="flex-1 min-w-0">
-      <div className="flex items-center gap-2 flex-wrap">
+    // One line per job on tablets and laptops (owner approved 2026-12-29); phones wrap.
+    <div className="flex-1 min-w-0 md:flex md:items-center md:gap-3">
+      <div className="flex items-center gap-2 flex-wrap md:flex-nowrap md:shrink-0">
         <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
-        {c.blNumber && <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>}
+        {c.blNumber && <span className="text-muted-foreground text-xs font-mono md:max-w-[11rem] md:truncate" title={c.blNumber}>BL: {c.blNumber}</span>}
         <DaysChip days={c.daysInStage} />
         <DutyUnpaidChip c={c} />
         {releasedAt && (
@@ -126,8 +127,8 @@ function JobSummary({ c, config }: { c: DepartmentContainer; config: StageConfig
           </span>
         )}
       </div>
-      <p className="text-xs text-muted-foreground mt-0.5 truncate">{c.customerName || "No customer recorded"}</p>
-      <div className="flex flex-wrap gap-2 mt-2 text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground mt-0.5 md:mt-0 truncate min-w-0" title={c.customerName || undefined}>{c.customerName || "No customer recorded"}</p>
+      <div className="flex flex-wrap gap-2 mt-1 md:mt-0 md:ml-auto md:flex-nowrap md:shrink-0 text-[11px] text-muted-foreground">
         <span>{config.expectedLabel}: {fmtDisplay(expectedDate)}</span>
         <span>Owner: {c.stageOwnerName || "Unassigned"}</span>
       </div>
@@ -177,15 +178,15 @@ function StageJobCard({
   const actualDateDisplay = releasedAt ? fmtDisplay(releasedAt) : "Not recorded yet";
 
   return (
-    <Card className="p-4 space-y-4 border-border/50 hover:bg-accent/10 transition-colors">
+    <Card className="px-3 py-2.5 space-y-3 border-border/50 hover:bg-accent/10 transition-colors">
       <button
         type="button"
-        className="w-full text-left flex items-start gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="w-full text-left flex items-start md:items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         onClick={() => setExpanded(v => !v)}
         aria-expanded={expanded}
       >
         <JobSummary c={c} config={config} />
-        <span className="text-xs text-muted-foreground shrink-0 mt-1">
+        <span className="text-xs text-muted-foreground shrink-0 mt-1 md:mt-0">
           {expanded ? "Hide details" : "Click to open"}
         </span>
       </button>
@@ -298,7 +299,7 @@ export function DepartmentStageWorkspace({ config }: { config: StageConfig }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div className="max-w-6xl mx-auto sm:px-2 space-y-5">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${config.accentClass}`}>
             <Icon className="w-5 h-5" />
@@ -364,7 +365,7 @@ export function DepartmentStageWorkspace({ config }: { config: StageConfig }) {
               </div>
             ) : (
               filteredSubmitted.map(c => (
-                <Card key={c.id} className="p-4 flex items-center gap-4 border-border/50">
+                <Card key={c.id} className="px-3 py-2 flex items-center gap-3 border-border/50">
                   <JobSummary c={c} config={config} />
                   <Button size="sm" variant="outline" onClick={() => setSelectedSubmitted(c)}>View Details</Button>
                 </Card>

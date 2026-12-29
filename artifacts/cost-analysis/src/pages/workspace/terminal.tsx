@@ -126,10 +126,11 @@ function FinalReleaseCard({ c, onAdvance, advancePending }: FinalReleaseCardProp
   const isOverdue = expectedDate && !isReleased && new Date(expectedDate) < new Date();
 
   return (
-    <Card className={`p-4 space-y-4 transition-colors ${isReleased ? "border-emerald-500/30 bg-emerald-500/5" : isOverdue ? "border-amber-500/30 bg-amber-500/5" : "hover:bg-accent/20"}`}>
-      <div className="flex items-start gap-4">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
+    <Card className={`px-3 py-2.5 space-y-3 transition-colors ${isReleased ? "border-emerald-500/30 bg-emerald-500/5" : isOverdue ? "border-amber-500/30 bg-amber-500/5" : "hover:bg-accent/20"}`}>
+      {/* Job line on one line on tablets and laptops (owner approved 2026-12-29); the work boxes below stay open. */}
+      <div className="flex items-start md:items-center gap-3">
+        <div className="flex-1 min-w-0 md:flex md:items-center md:gap-3">
+          <div className="flex items-center gap-2 flex-wrap md:flex-nowrap md:shrink-0">
             <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
             <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
             <DaysChip days={c.daysInStage} />
@@ -145,7 +146,7 @@ function FinalReleaseCard({ c, onAdvance, advancePending }: FinalReleaseCardProp
               </span>
             )}
           </div>
-          <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 md:mt-0 truncate min-w-0" title={c.customerName}>{c.customerName}</p>
         </div>
         <Link href={`/operations/${c.id}`}>
           <Button size="sm" variant="ghost" className="gap-1 text-xs shrink-0">
@@ -319,7 +320,7 @@ export default function TerminalWorkspace() {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto">
+    <div className="sm:px-2 space-y-5 max-w-6xl mx-auto">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0">
@@ -403,18 +404,19 @@ export default function TerminalWorkspace() {
                     ) : (
                       <div className="space-y-2">
                         {containers.map(c => (
-                          <Card key={c.id} className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 hover:bg-accent/30 transition-colors">
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
+                          <Card key={c.id} className="px-3 py-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 hover:bg-accent/30 transition-colors">
+                            {/* One line per job on laptops (owner approved 2026-12-29); a hold note drops below. */}
+                            <div className="flex-1 min-w-0 lg:flex lg:items-center lg:gap-3 lg:flex-wrap">
+                              <div className="flex items-center gap-2 flex-wrap lg:flex-nowrap lg:shrink-0">
                                 <span className="font-semibold text-sm font-mono">{c.containerNumber}</span>
                                 <span className="text-muted-foreground text-xs font-mono">BL: {c.blNumber}</span>
                                 <DaysChip days={c.daysInStage} />
                                 <DutyUnpaidChip c={c} />
                                 <HoldChip hold={holds.get(c.id)} />
                               </div>
-                              <p className="text-xs text-muted-foreground mt-0.5">{c.customerName}</p>
+                              <p className="text-xs text-muted-foreground mt-0.5 lg:mt-0 truncate min-w-0 lg:flex-1" title={c.customerName}>{c.customerName}</p>
                               {holds.get(c.id) && (
-                                <p className="text-xs text-red-700 dark:text-red-400 mt-0.5">
+                                <p className="text-xs text-red-700 dark:text-red-400 mt-0.5 lg:mt-0 lg:basis-full">
                                   {holds.get(c.id)!.reasonLabel}: {holds.get(c.id)!.note}
                                 </p>
                               )}

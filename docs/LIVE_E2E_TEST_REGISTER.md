@@ -3481,3 +3481,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 16:55 WAT - Pipeline Board live check (b6467ec)
 - PASS: cards 138 to 76 px; 10 columns, none empty; Advance on hover; phone no side scroll; 0 page errors. Evidence: `docs/evidence/2026-12-29-pipeline-board-live-check.json`.
+
+## 2026-12-29 17:21 WAT - Documentation desk live check (ef8fa49)
+- PASS: 41 px one-line rows, 9 of 10 jobs on a laptop screen, form opens, Submitted tab 27 rows, phone no side scroll, 0 page errors. Evidence: `docs/evidence/2026-12-29-documentation-desk-live-check.json`.

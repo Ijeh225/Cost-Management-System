@@ -1,0 +1,13 @@
+{
+  "check": "Documentation desk (My Jobs): one line per job, wider page, tighter Submitted rows",
+  "liveVersion": "ef8fa49 (PR 45), code 9510410",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366x768": { "rowHeightPx": { "before": "about 68", "after": 41 }, "activeJobs": 10, "jobsOnScreen": "9 (before about 5)", "sideScroll": false },
+  "openFormStillWorks": true,
+  "submittedTabRows": 27,
+  "phone390": { "sideScroll": false, "note": "customer wraps below on phones" },
+  "automaticCheck": "review-ui-smoke Documentation (Enter/Space, Tab, seven linked labels, unique card IDs) PASS, run with the local browser",
+  "pageErrors": 0,
+  "note": "A job card was opened and closed; nothing saved.",
+  "pictures": ["DOCUMENTATION_live_laptop.png", "DOCUMENTATION_live_submitted.png", "DOCUMENTATION_live_phone.png"]
+}
