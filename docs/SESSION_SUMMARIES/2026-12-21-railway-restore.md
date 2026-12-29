@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 19:42 WAT - Whole-app page tidy survey: checked and PROPOSED (not built)
+- Owner: "look at the pages that we have and tidy them". Read-only check of 31 not-yet-tidied pages on live as Owner, laptop and phone: 0 page errors, no sideways scroll. 11 pages untidy (Gate, Duty Payments, Accounts Receivable, Branches, User Management, Reports, Notifications, Payment Schedule, Invoices, Banks, Overhead Expenses): tall rows (71 to 237 px), text wrapping to 3-4 lines, cut-off columns, narrow page strips. 20 pages fine. Plan in 3 parts in `docs/PAGE_TIDY_SURVEY_2026-12-29.md`; pictures `docs/evidence/PAGE_SURVEY_sheet1-3.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the 3-part page tidy plan.
+
 ## 2026-12-29 17:47 WAT - Approval Queue smaller rows, LIVE (38d514a, PR 47)
 - Owner: "Yes build it". `pages/approvals/index.tsx` (code 995de59): smaller section headers; empty Pending message now one line (was about 200 px box); pending rows on one line on laptops (about 49 px), buttons below on phones; reviewed rows 45 to 36 px, long rejection notes cut to one line with hover text. Approve, Reject, View and the reject box unchanged. Live check as Owner (laptop 1366): 9 of 9 reviewed rows on screen (was 5), first row 471 to 315 px from top, phone no side scroll, 0 page errors. No live pending items today, so pending rows were checked in preview with 3 sample rows added only inside the test browser. Evidence `docs/evidence/2026-12-29-approval-queue-live-check.json`.
 - Next action: Owner picks the next page to tidy, or asks to fix the two old smoke scripts (cap01, cap02).
