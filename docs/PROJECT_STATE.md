@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:53 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 16:03 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tighter top and bottom space on every page, LIVE (65967e9, PR 41). Next: Owner looks at the pages and says what to tune next.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed). Next: Owner says yes (or changes) to the Containers page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 16:03 WAT - Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed)
+- Owner: "Make the container cards on the Containers page smaller too". Read-only check on the live site (1366x768): the page is a table, each row about 111 px tall, only 3 rows fit; long text wraps onto 3 lines (vessel, B/L), status chips stack, and the last column (Control) is cut off at the right. On a phone the same table scrolls sideways. Plan proposed: rows about 60 px (B/L under the container number on one line, vessel and size on one line, status chips in one row, less padding, no wrapping), keep every column and filter; on phones show one small card per container instead of the sideways table. Waiting for the owner's yes.
+- Next action: Owner says yes (or changes) to the Containers page plan.
 
 ## 2026-12-29 15:53 WAT - Tighter top and bottom space on every page, LIVE (65967e9, PR 41)
 - Owner: "Tighten all pages". Shared frame `components/layout/app-layout.tsx` (code 085fbbf): laptops 16 px top and bottom (was 32), extra bottom space 16 px on tablets and laptops (was 48); phones unchanged so the bottom tab bar never covers content; the Operations page's own pull-up removed. Live check on 15 main pages at 1366/820/390 wide: laptop top gap 16 px on all 15, no side scroll, 0 page errors; Operations board 406 to 470 px tall. Evidence `docs/evidence/2026-12-29-page-spacing-live-check.json`.
