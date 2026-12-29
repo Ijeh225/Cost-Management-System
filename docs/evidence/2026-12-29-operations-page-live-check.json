@@ -1,0 +1,23 @@
+{
+  "check": "Operations page redesign (board, list, Board/List switch, stage filter with counts)",
+  "liveVersion": "e82283e (PR 39)",
+  "screen": "1366x768 laptop and 390x844 phone, signed in as Owner, real test data",
+  "before": { "cardHeightPx": 173, "columns": 12, "cardsVisiblePerColumn": "about 1.5" },
+  "after": {
+    "cardHeightPx": 91,
+    "columnsShown": 9,
+    "emptyStagesHidden": true,
+    "cardsVisiblePerColumn": "about 3 to 4",
+    "listRows": 27,
+    "listRowsVisibleWithoutScrolling": 8,
+    "filterTransireShows": 12,
+    "emptyStageShowsMessage": true,
+    "listChoiceRememberedAfterReload": true,
+    "phoneKeepsStackedCards": true,
+    "phoneSwitchHidden": true,
+    "phoneSideScroll": false,
+    "pageErrors": 0
+  },
+  "noDataChanged": "Advance was not clicked. Nothing was saved.",
+  "pictures": ["OPS_live_board.png", "OPS_live_list.png", "OPS_live_phone.png"]
+}

@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 15:09 WAT: [Operations page: containers have too little room (measured; 2 designs drafted, nothing changed)](2026-12-21-railway-restore.md). Next: owner picks a design
+- Latest 2026-12-29 15:35 WAT: [Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts](2026-12-21-railway-restore.md)
+- 2026-12-29 15:09 WAT: [Operations page: containers have too little room (measured; 2 designs drafted, nothing changed)](2026-12-21-railway-restore.md). Next: owner picks a design
 - 2026-12-29 14:59 WAT: [Menu folder and theme box fix LIVE (PR 38, `9d53119`)](2026-12-21-railway-restore.md). Next: owner tries it; launch data
 - 2026-12-29 14:46 WAT: [Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides
 - 2026-12-29 14:21 WAT: [Tasks fix LIVE (PR 37, `55d1082`): only managers give tasks; My Tasks for everyone](2026-12-21-railway-restore.md). Next: owner tries it; launch data
