@@ -3472,3 +3472,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 15:53 WAT - Page spacing live check (65967e9)
 - PASS: 15 main pages at laptop, tablet and phone sizes; laptop top gap 32 to 16 px on all; no side scroll; 0 page errors; phone tab bar clear. Evidence: `docs/evidence/2026-12-29-page-spacing-live-check.json`.
+
+## 2026-12-29 16:12 WAT - Containers page live check (9d96db4)
+- PASS: rows 111 to 53 px on laptop and tablet; phone shows 15 cards, no side scroll, tap opens the job; 0 page errors. Evidence: `docs/evidence/2026-12-29-containers-page-live-check.json`.

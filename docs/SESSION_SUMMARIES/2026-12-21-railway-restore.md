@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 16:12 WAT - Containers page: smaller rows and phone cards, LIVE (9d96db4, PR 42)
+- Owner: "Yes build it". `pages/containers/index.tsx` (code dc49a1b): rows 111 to 53 px on tablets and laptops (one line per cell, full text on hover, status chips side by side, ETA overdue in the chip, tighter padding); phones show one small card per container (number, branch, days, customer, B/L, stage, hold, owner; tap opens the job; admin tick box kept) instead of the sideways table. All 12 columns, search, filters, download and Add Container kept. Live check as Owner: 53 px rows, about 11 rows seen on a laptop screen (was 3), tablet and phone no side scroll, 15 phone cards, tap opens the job, 0 page errors. Still true: on a laptop the right-hand money columns need a sideways scroll. Evidence `docs/evidence/2026-12-29-containers-page-live-check.json`.
+- Next action: Owner looks at the Containers page and says what to tune.
+
 ## 2026-12-29 16:03 WAT - Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed)
 - Owner: "Make the container cards on the Containers page smaller too". Read-only check on the live site (1366x768): the page is a table, each row about 111 px tall, only 3 rows fit; long text wraps onto 3 lines (vessel, B/L), status chips stack, and the last column (Control) is cut off at the right. On a phone the same table scrolls sideways. Plan proposed: rows about 60 px (B/L under the container number on one line, vessel and size on one line, status chips in one row, less padding, no wrapping), keep every column and filter; on phones show one small card per container instead of the sideways table. Waiting for the owner's yes.
 - Next action: Owner says yes (or changes) to the Containers page plan.

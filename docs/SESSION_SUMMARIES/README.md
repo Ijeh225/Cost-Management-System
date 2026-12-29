@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 16:03 WAT: [Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed)](2026-12-21-railway-restore.md). Next: owner's yes
+- Latest 2026-12-29 16:12 WAT: [Containers page: smaller rows and phone cards, LIVE (9d96db4, PR 42)](2026-12-21-railway-restore.md)
+- 2026-12-29 16:03 WAT: [Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed)](2026-12-21-railway-restore.md). Next: owner's yes
 - 2026-12-29 15:53 WAT: [Tighter top and bottom space on every page, LIVE (65967e9, PR 41)](2026-12-21-railway-restore.md)
 - 2026-12-29 15:42 WAT: [Operations page: empty space above the title removed, LIVE (a12ab3d, PR 40)](2026-12-21-railway-restore.md)
 - 2026-12-29 15:35 WAT: [Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts](2026-12-21-railway-restore.md)
