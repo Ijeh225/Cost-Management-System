@@ -66,58 +66,73 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
   if (rows.length === 0) return (
     <div className="py-12 text-center text-muted-foreground text-sm">No containers match the current filters.</div>
   );
+  // Columns fit the screen with smaller rows (owner approved 2026-12-29); long text is cut, full text on hover.
+  const th = "px-2 py-2 font-medium leading-tight";
+  const td = "px-2 py-1.5";
+  const money = "px-1.5 py-1.5 text-right text-[12px] tabular-nums whitespace-nowrap";
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm min-w-[960px]">
-        <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
+      <table className="w-full text-sm min-w-[56rem] table-fixed">
+        <colgroup>
+          <col style={{ width: "13%" }} />
+          {showBranch && <col style={{ width: "9%" }} />}
+          <col style={{ width: showBranch ? "14%" : "19%" }} />
+          <col style={{ width: showBranch ? "10%" : "14%" }} />
+          <col style={{ width: "11%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "6%" }} />
+          <col style={{ width: "7%" }} />
+        </colgroup>
+        <thead className="border-b border-border/50 bg-secondary/20 text-[11px] text-muted-foreground uppercase tracking-wider">
           <tr>
-            <th className="px-5 py-3 text-left font-medium">Container / BL</th>
-            {showBranch && <th className="px-5 py-3 text-left font-medium">Branch</th>}
-            <th className="px-5 py-3 text-left font-medium">Customer</th>
-            <th className="px-5 py-3 text-left font-medium">Vessel / Size</th>
-            <th className="px-5 py-3 text-left font-medium">Status</th>
-            <th className="px-5 py-3 text-right font-medium">Revenue (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Budgeted Cost (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Budgeted Gross Profit (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Unpaid Duty (₦)</th>
-            <th className="px-5 py-3 text-left font-medium">Date</th>
+            <th className={`${th} text-left`}>Container / BL</th>
+            {showBranch && <th className={`${th} text-left`}>Branch</th>}
+            <th className={`${th} text-left`}>Customer</th>
+            <th className={`${th} text-left`}>Vessel / Size</th>
+            <th className={`${th} text-left`}>Status</th>
+            <th className={`${th} text-right`}>Revenue (₦)</th>
+            <th className={`${th} text-right`}>Budgeted Cost (₦)</th>
+            <th className={`${th} text-right`}>Budgeted Gross Profit (₦)</th>
+            <th className={`${th} text-right`}>Unpaid Duty (₦)</th>
+            <th className={`${th} text-left`}>Date</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/40">
           {rows.map(c => (
             <tr key={c.id} className={`hover:bg-accent/30 transition-colors ${c.grossProfit < 0 ? "bg-destructive/5" : ""}`}>
-              <td className="px-5 py-3">
-                <div className="font-mono font-medium text-primary">{c.containerNumber}</div>
-                <div className="text-xs text-muted-foreground">{c.blNumber}</div>
+              <td className={td}>
+                <div className="font-mono font-medium text-primary truncate">{c.containerNumber}</div>
+                <div className="text-[11px] text-muted-foreground truncate" title={c.blNumber ?? undefined}>{c.blNumber}</div>
               </td>
               {showBranch && (
-                <td className="px-5 py-3 text-xs">
-                  <span className="px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                <td className={`${td} text-xs overflow-hidden`}>
+                  <span className="inline-block max-w-full truncate align-middle px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20" title={(c as ReportRow & WithBranchName).branchName ?? undefined}>
                     {(c as ReportRow & WithBranchName).branchName ?? "—"}
                   </span>
                 </td>
               )}
-              <td className="px-5 py-3 font-medium min-w-[10rem]">{c.customerName}</td>
-              <td className="px-5 py-3 text-muted-foreground">
-                <div>{c.vessel || "—"}</div>
-                <div className="text-xs">{c.size || ""}</div>
+              <td className={`${td} font-medium`}><div className="truncate" title={c.customerName ?? undefined}>{c.customerName}</div></td>
+              <td className={`${td} text-muted-foreground text-xs`}>
+                <div className="truncate" title={[c.vessel, c.size].filter(Boolean).join(" · ") || undefined}>{c.vessel || "—"}{c.size ? ` · ${c.size}` : ""}</div>
               </td>
-              <td className="px-5 py-3">
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getStatusColor(c.status)}`}>
+              <td className={td}>
+                <span className={`inline-block leading-tight px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getStatusColor(c.status)}`}>
                   {getStatusLabel(c.status)}
                 </span>
               </td>
-              <td className="px-5 py-3 text-right font-mono">{formatCurrency(c.clearingCharges)}</td>
-              <td className="px-5 py-3 text-right font-mono text-orange-400">{formatCurrency(c.totalCost)}</td>
-              <td className="px-5 py-3 text-right font-mono font-semibold">
+              <td className={money}>{formatCurrency(c.clearingCharges)}</td>
+              <td className={`${money} text-orange-400`}>{formatCurrency(c.totalCost)}</td>
+              <td className={`${money} font-semibold`}>
                 <span className={c.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}>
                   {formatCurrency(c.grossProfit)}
                 </span>
               </td>
-              <td className="px-5 py-3 text-right font-mono text-xs">
+              <td className={`${money} text-[11px]`}>
                 {c.dutyNotPaid > 0 ? <span className="text-amber-400">{formatCurrency(c.dutyNotPaid)}</span> : <span className="text-muted-foreground">—</span>}
               </td>
-              <td className="px-5 py-3 text-xs text-muted-foreground font-mono">{c.createdAt}</td>
+              <td className={`${td} text-[11px] text-muted-foreground whitespace-nowrap overflow-hidden`}>{c.createdAt}</td>
             </tr>
           ))}
         </tbody>
