@@ -474,16 +474,15 @@ export default function DutyPaymentsPage() {
           <table className="w-full text-sm text-left">
             <thead className="text-xs text-muted-foreground bg-secondary/30 uppercase tracking-wider border-b border-border/50">
               <tr>
-                <th className="px-4 py-3 font-medium">Container #</th>
-                <th className="px-4 py-3 font-medium">BL #</th>
-                <th className="px-4 py-3 font-medium">Customer</th>
-                <th className="px-4 py-3 font-medium">Stage</th>
-                <th className="px-4 py-3 font-medium text-right">Duty Assessed</th>
-                <th className="px-4 py-3 font-medium text-right">Paid</th>
-                <th className="px-4 py-3 font-medium text-right">Outstanding</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium">Last Updated</th>
-                <th className="px-4 py-3 font-medium text-right">Actions</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Container # / BL</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Customer</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Stage</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Duty Assessed</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Paid</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Outstanding</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Status</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Last Updated</th>
+                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
@@ -496,13 +495,13 @@ export default function DutyPaymentsPage() {
                   </tr>
                 ))
               ) : isError ? (
-                <tr><td colSpan={10} className="px-6 py-12 text-center text-destructive">
+                <tr><td colSpan={9} className="px-6 py-12 text-center text-destructive">
                   <div className="flex flex-col items-center justify-center">
                     <AlertCircle className="w-8 h-8 mb-2" /> Failed to load duty payments.
                   </div>
                 </td></tr>
               ) : rows.length === 0 ? (
-                <tr><td colSpan={10} className="px-6 py-16 text-center text-muted-foreground">
+                <tr><td colSpan={9} className="px-6 py-16 text-center text-muted-foreground">
                   <div className="flex flex-col items-center justify-center gap-2">
                     <Banknote className="w-12 h-12 text-muted-foreground/30" />
                     <p className="text-base">No duty payments to display.</p>
@@ -514,33 +513,34 @@ export default function DutyPaymentsPage() {
                   const status = r.dutyStatus as DutyPaymentStatus;
                   return (
                     <tr key={r.containerId} className="hover:bg-accent/40 transition-colors" data-testid={`row-${r.containerNumber}`}>
-                      <td className="px-4 py-3">
-                        <div className="font-mono font-semibold text-sm cursor-pointer hover:text-primary flex items-center" onClick={() => setLocation(`/containers/${r.containerId}`)}>
+                      {/* B/L sits under the container number and long names are cut to one line (owner approved 2026-12-29). */}
+                      <td className="px-3 py-2">
+                        <div className="font-mono font-semibold text-sm cursor-pointer hover:text-primary flex items-center whitespace-nowrap" onClick={() => setLocation(`/containers/${r.containerId}`)}>
                           {r.containerNumber}<BranchChip branchId={(r as { branchId?: number }).branchId} />
                         </div>
+                        <div className="font-mono text-[11px] text-muted-foreground truncate max-w-[13rem]" title={r.blNumber ?? undefined}>BL: {r.blNumber}</div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{r.blNumber}</td>
-                      <td className="px-4 py-3 text-xs">{r.customerName}</td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2 text-xs"><div className="truncate max-w-[14rem]" title={r.customerName ?? undefined}>{r.customerName}</div></td>
+                      <td className="px-3 py-2">
                         <Badge variant="outline" className={`text-[10px] ${getStatusColor(r.status)}`}>
                           {getStatusLabel(r.status)}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-mono text-right text-xs">{formatCurrency(r.duty)}</td>
-                      <td className="px-4 py-3 font-mono text-right text-xs text-emerald-400">{formatCurrency(r.dutyPaid)}</td>
-                      <td className={`px-4 py-3 font-mono text-right text-xs font-semibold ${r.dutyNotPaid > 0 ? "text-red-400" : "text-emerald-400"}`}>
+                      <td className="px-3 py-2 font-mono text-right text-xs whitespace-nowrap">{formatCurrency(r.duty)}</td>
+                      <td className="px-3 py-2 font-mono text-right text-xs text-emerald-400 whitespace-nowrap">{formatCurrency(r.dutyPaid)}</td>
+                      <td className={`px-3 py-2 whitespace-nowrap font-mono text-right text-xs font-semibold ${r.dutyNotPaid > 0 ? "text-red-400" : "text-emerald-400"}`}>
                         {formatCurrency(r.dutyNotPaid)}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-medium border rounded-full px-2 py-0.5 ${dutyPaymentChipClass(status)}`}
+                          className={`inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-medium border rounded-full px-2 py-0.5 ${dutyPaymentChipClass(status)}`}
                           data-testid={`chip-status-${r.containerNumber}`}
                         >
                           <Banknote className="w-2.5 h-2.5" />{dutyPaymentLabel(status)}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-muted-foreground">{fmtDate(r.updatedAt ?? null)}</td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-2 text-xs text-muted-foreground whitespace-nowrap">{fmtDate(r.updatedAt ?? null)}</td>
+                      <td className="px-3 py-2 text-right">
                         <div className="flex justify-end gap-1">
                           <Button
                             size="sm"

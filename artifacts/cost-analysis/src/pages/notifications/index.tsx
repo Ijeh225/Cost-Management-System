@@ -323,11 +323,11 @@ function NotificationRow({ notif }: { notif: Notification }) {
         role="button"
         tabIndex={0}
         onKeyDown={e => e.key === "Enter" && handleClick()}
-        className={`group flex items-start gap-4 px-5 py-4 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
+        className={`group relative flex items-start gap-3 px-4 py-2.5 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
           notif.isRead ? "opacity-60 hover:opacity-80" : "bg-primary/[0.025] hover:bg-primary/[0.04]"
         }`}
       >
-        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
+        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
           <Icon className={`w-4 h-4 ${cfg.color}`} />
         </div>
         <div className="flex-1 min-w-0">
@@ -344,9 +344,9 @@ function NotificationRow({ notif }: { notif: Notification }) {
               {markRead.isPending && <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />}
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{notif.message}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed md:truncate" title={notif.message}>{notif.message}</p>
           {notif.containerNumber && !isSecurityUser && (
-            <div className="mt-2 flex items-center gap-1 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="hidden md:flex absolute right-3 bottom-1.5 items-center gap-1 rounded bg-background/90 px-1.5 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
               <ArrowRight className="w-3 h-3" />
               {getAlertActionLabel(notif.type, notif.containerId)}
             </div>
@@ -357,6 +357,7 @@ function NotificationRow({ notif }: { notif: Notification }) {
   );
 }
 
+// Rows are one line on laptops; full message shows on hover (owner approved 2026-12-29).
 // ─── Workflow Event Row ────────────────────────────────────────────────────────
 
 function WorkflowEventRow({ notif }: { notif: WorkflowNotification }) {
@@ -394,11 +395,11 @@ function WorkflowEventRow({ notif }: { notif: WorkflowNotification }) {
         role="button"
         tabIndex={0}
         onKeyDown={e => e.key === "Enter" && handleClick()}
-        className={`group flex items-start gap-4 px-5 py-4 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
+        className={`group relative flex items-start gap-3 px-4 py-2.5 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
           notif.isRead ? "opacity-60 hover:opacity-80" : "bg-primary/[0.025] hover:bg-primary/[0.04]"
         }`}
       >
-        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
+        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
           <Icon className={`w-4 h-4 ${cfg.color}`} />
         </div>
         <div className="flex-1 min-w-0">
@@ -417,9 +418,9 @@ function WorkflowEventRow({ notif }: { notif: WorkflowNotification }) {
               {markRead.isPending && <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />}
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{notif.message}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed md:truncate" title={notif.message}>{notif.message}</p>
           {!isSecurityUser && (
-            <div className="mt-2 flex items-center gap-1 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="hidden md:flex absolute right-3 bottom-1.5 items-center gap-1 rounded bg-background/90 px-1.5 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
               <ArrowRight className="w-3 h-3" />
               {notif.type === "new_job" || notif.type === "container_awaiting_verification" ? "View Container" : "Open in Operations"} · {notif.containerNumber}
             </div>
@@ -467,11 +468,11 @@ function AlertHistoryRow({ item }: { item: AlertHistoryItem }) {
         role="button"
         tabIndex={0}
         onKeyDown={e => e.key === "Enter" && handleClick()}
-        className={`group flex items-start gap-4 px-5 py-4 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
+        className={`group relative flex items-start gap-3 px-4 py-2.5 border-b border-border/40 last:border-0 transition-colors cursor-pointer select-none ${
           item.isResolved ? "opacity-50 hover:opacity-70" : "hover:bg-primary/[0.025]"
         }`}
       >
-        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
+        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${cfg.bg} ${cfg.border} border`}>
           <Icon className={`w-4 h-4 ${cfg.color}`} />
         </div>
         <div className="flex-1 min-w-0">
@@ -494,9 +495,9 @@ function AlertHistoryRow({ item }: { item: AlertHistoryItem }) {
               <p className="text-[11px] text-muted-foreground">Last seen: {formatTime(item.lastSeenAt)}</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{item.message}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed md:truncate" title={item.message}>{item.message}</p>
           {!isSecurityUser && (
-            <div className="mt-2 flex items-center gap-1 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="hidden md:flex absolute right-3 bottom-1.5 items-center gap-1 rounded bg-background/90 px-1.5 text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
               <ArrowRight className="w-3 h-3" />
               {getAlertActionLabel(item.type, item.containerId ?? undefined)}
             </div>
@@ -583,7 +584,7 @@ export default function NotificationsPage() {
   const allTypes        = Array.from(new Set((tab === "system" ? notifications.map(n => n.type) : wfNotifications.map(n => n.type)).sort()));
 
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 max-w-4xl mx-auto">
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 max-w-6xl mx-auto">
 
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">

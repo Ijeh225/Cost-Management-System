@@ -265,51 +265,52 @@ function ClientTableRow({ client, expanded, onToggle, isAdmin, onRecordPayment }
         className={`border-b border-border/40 cursor-pointer hover:bg-accent/30 transition-colors ${highlight}`}
         onClick={onToggle}
       >
-        <td className="py-3 pl-4 pr-2 w-8">
+        <td className="py-2 pl-4 pr-2 w-8">
           <button className="text-muted-foreground hover:text-foreground transition-colors">
             {expanded
               ? <ChevronDown className="w-4 h-4" />
               : <ChevronRight className="w-4 h-4" />}
           </button>
         </td>
-        <td className="py-3 px-3">
-          <div className="font-medium text-sm text-foreground">{client.clientName}</div>
+        {/* Client name on one line, full name on hover (owner approved 2026-12-29). */}
+        <td className="py-2 px-3 min-w-[12rem]">
+          <div className="font-medium text-sm text-foreground truncate max-w-[18rem]" title={client.clientName}>{client.clientName}</div>
           <div className="text-[11px] text-muted-foreground">{client.invoiceCount} invoice{client.invoiceCount !== 1 ? "s" : ""}</div>
         </td>
-        <td className="py-3 px-3 text-right text-sm font-mono">{formatCurrency(client.totalInvoiced)}</td>
-        <td className="py-3 px-3 text-right text-sm font-mono text-emerald-400">{formatCurrency(client.totalCollected)}</td>
-        <td className="py-3 px-3 text-right text-sm font-mono font-semibold text-foreground">
+        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono">{formatCurrency(client.totalInvoiced)}</td>
+        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono text-emerald-400">{formatCurrency(client.totalCollected)}</td>
+        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono font-semibold text-foreground">
           <div>{formatCurrency(client.effectiveOutstanding)}</div>
           {client.effectiveOutstanding < client.outstanding && (
             <div className="text-[10px] text-muted-foreground/60">gross {formatCurrency(client.outstanding)}</div>
           )}
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           <AgingBadge amount={client.aging.current}    label="Current" color="text-foreground" />
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           <AgingBadge amount={client.aging.days1to30}  label="1–30d"   color="text-amber-400" />
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           <AgingBadge amount={client.aging.days31to60} label="31–60d"  color="text-orange-400" />
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           <AgingBadge amount={client.aging.days61to90} label="61–90d"  color="text-red-400" />
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           <AgingBadge amount={client.aging.days90plus} label="90+d"    color="text-red-600 font-semibold" />
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           {client.unallocatedDeposits > 0
             ? <span className="text-xs font-mono text-sky-400">{formatCurrency(client.unallocatedDeposits)}</span>
             : <span className="text-muted-foreground/40 text-xs">—</span>}
         </td>
-        <td className="py-3 px-3 text-right">
+        <td className="py-2 px-3 whitespace-nowrap text-right">
           {client.creditBalance > 0
             ? <span className="text-xs font-mono text-violet-400">{formatCurrency(client.creditBalance)}</span>
             : <span className="text-muted-foreground/40 text-xs">—</span>}
         </td>
-        <td className="py-3 px-3 text-right" onClick={e => e.stopPropagation()}>
+        <td className="py-2 px-3 whitespace-nowrap text-right" onClick={e => e.stopPropagation()}>
           {isAdmin && client.clientId != null && (
             <Button
               size="sm"
@@ -459,14 +460,15 @@ export default function AccountsReceivablePage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Money boxes: 3 across on laptops so a number never breaks in two (owner approved 2026-12-29). */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium text-muted-foreground">Net Outstanding</CardTitle>
             <CreditCard className="w-4 h-4 text-amber-400" />
           </CardHeader>
           <CardContent>
-            <div className="break-words text-xl font-bold text-amber-400 sm:text-2xl">
+            <div className="whitespace-nowrap text-xl font-bold text-amber-400">
               {formatCurrency(clients.reduce((s, c) => s + (c.effectiveOutstanding ?? c.outstanding), 0))}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
@@ -480,7 +482,7 @@ export default function AccountsReceivablePage() {
             <AlertTriangle className="w-4 h-4 text-red-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold text-red-400">
+            <div className="whitespace-nowrap text-xl font-bold text-red-400">
               {formatCurrency(summary?.totalOverdue ?? 0)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Past due date</p>
@@ -492,7 +494,7 @@ export default function AccountsReceivablePage() {
             <Wallet className="w-4 h-4 text-emerald-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold text-emerald-400">
+            <div className="whitespace-nowrap text-xl font-bold text-emerald-400">
               {formatCurrency(summary?.collectedThisMonth ?? 0)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
@@ -506,7 +508,7 @@ export default function AccountsReceivablePage() {
             <ReceiptText className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold text-foreground">
+            <div className="whitespace-nowrap text-xl font-bold text-foreground">
               {formatCurrency(summary?.totalInvoiced ?? 0)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
@@ -520,7 +522,7 @@ export default function AccountsReceivablePage() {
             <Banknote className="w-4 h-4 text-sky-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold text-sky-400">
+            <div className="whitespace-nowrap text-xl font-bold text-sky-400">
               {formatCurrency(summary?.totalUnallocatedDeposits ?? 0)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Not yet on invoice</p>
@@ -532,7 +534,7 @@ export default function AccountsReceivablePage() {
             <CreditCard className="w-4 h-4 text-violet-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-bold text-violet-400">
+            <div className="whitespace-nowrap text-xl font-bold text-violet-400">
               {formatCurrency(summary?.totalCreditBalance ?? 0)}
             </div>
             <p className="text-xs text-muted-foreground mt-1">From overpayments</p>
@@ -606,17 +608,17 @@ export default function AccountsReceivablePage() {
               <tr className="border-b border-border/50 bg-muted/30">
                 <th className="py-3 pl-4 pr-2 w-8" />
                 <th className="py-3 px-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Client</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Invoiced</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Collected</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Outstanding</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Current</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">1–30d</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">31–60d</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">61–90d</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">90+d</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-sky-400/80 uppercase tracking-wider">Unalloc.</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-violet-400/80 uppercase tracking-wider">Credit Bal.</th>
-                <th className="py-3 px-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Actions</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Invoiced</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Collected</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Outstanding</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Current</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">1–30d</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">31–60d</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">61–90d</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">90+d</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-sky-400/80 uppercase tracking-wider">Unalloc.</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-violet-400/80 uppercase tracking-wider">Credit Bal.</th>
+                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody>
