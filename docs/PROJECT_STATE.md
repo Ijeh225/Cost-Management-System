@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 16:03 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 16:13 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `65967e9` (tighter page spacing on all pages, 2026-12-29).
+- Running version: `9d96db4` (Containers page smaller rows and phone cards, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed). Next: Owner says yes (or changes) to the Containers page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Containers page: owner asked for the money columns to fit without sideways scroll (measured; plan proposed, nothing changed). Next: Owner says yes (or changes) to the 7-column Containers table.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 16:13 WAT - Containers page: owner asked for the money columns to fit without sideways scroll (measured; plan proposed, nothing changed)
+- Owner: "Make the money columns fit without scrolling sideways". Measured live: the table is 1909 px wide, but a 1366 laptop has 1044 px (a 1920 screen 1438 px), so it is about 865 px too wide; shrinking the money columns alone cannot fix it. Widest: Status 320, Container/BL 255 (the long branch label), ETA 177, Vessel 170. Plan proposed: 12 columns into 7 by pairing related facts in one cell on two short lines (Customer + Declaration; Vessel/size + Shipping line + ETA as 'Arrival'; Status stage then small chips; Control; Container with a shorter branch label), money as Charges, Cost and Profit kept as 3 narrow columns; rows stay about 55 px; every fact kept, full text on hover; sorting kept on Container, Customer, Status and the money columns (Declaration sort dropped). Waiting for the owner's yes.
+- Next action: Owner says yes (or changes) to the 7-column Containers table.
+
+## 2026-12-29 16:12 WAT - Containers page: smaller rows and phone cards, LIVE (9d96db4, PR 42)
+- Owner: "Yes build it". `pages/containers/index.tsx` (code dc49a1b): rows 111 to 53 px on tablets and laptops (one line per cell, full text on hover, status chips side by side, ETA overdue in the chip, tighter padding); phones show one small card per container (number, branch, days, customer, B/L, stage, hold, owner; tap opens the job; admin tick box kept) instead of the sideways table. All 12 columns, search, filters, download and Add Container kept. Live check as Owner: 53 px rows, about 11 rows seen on a laptop screen (was 3), tablet and phone no side scroll, 15 phone cards, tap opens the job, 0 page errors. Still true: on a laptop the right-hand money columns need a sideways scroll. Evidence `docs/evidence/2026-12-29-containers-page-live-check.json`.
+- Next action: Owner looks at the Containers page and says what to tune.
 
 ## 2026-12-29 16:03 WAT - Containers page: owner asked for smaller container rows (checked; plan proposed, nothing changed)
 - Owner: "Make the container cards on the Containers page smaller too". Read-only check on the live site (1366x768): the page is a table, each row about 111 px tall, only 3 rows fit; long text wraps onto 3 lines (vessel, B/L), status chips stack, and the last column (Control) is cut off at the right. On a phone the same table scrolls sideways. Plan proposed: rows about 60 px (B/L under the container number on one line, vessel and size on one line, status chips in one row, less padding, no wrapping), keep every column and filter; on phones show one small card per container instead of the sideways table. Waiting for the owner's yes.

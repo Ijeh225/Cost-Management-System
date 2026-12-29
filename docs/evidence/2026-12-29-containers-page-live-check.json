@@ -1,0 +1,11 @@
+{
+  "check": "Containers page: smaller rows (tablets and laptops) and small cards (phones)",
+  "liveVersion": "9d96db4 (PR 42), code dc49a1b",
+  "signedInAs": "Owner",
+  "laptop1366x768": { "rowHeightPx": { "before": 111, "after": 53 }, "rowsOnPage": 15, "rowsSeenOnScreenInPicture": "about 11 (before: 3)" },
+  "tablet820": { "rowHeightPx": 53, "sideScroll": false },
+  "phone390": { "tableHidden": true, "cards": 15, "cardHeightPx": 85, "sideScroll": false, "tapOpensJob": true },
+  "pageErrors": 0,
+  "note": "Laptop still scrolls sideways for the right-hand money columns (12 columns kept). Nothing saved.",
+  "pictures": ["CONTAINERS_live_laptop.png", "CONTAINERS_live_phone.png"]
+}
