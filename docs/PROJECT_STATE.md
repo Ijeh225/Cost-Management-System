@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:59 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:09 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Menu folder and theme box fix LIVE (PR 38, `9d53119`). Next: Owner tries the menu and theme box. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Operations page: containers have too little room (measured; 2 designs drafted, nothing changed). Next: Owner picks A, B or both for the Operations page.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 15:09 WAT - Operations page: containers have too little room (measured; 2 designs drafted, nothing changed)
+- Owner photo: container area too narrow. Measured live on a 1366x768 laptop: board area 322 px tall, cards 173 px (Assigned/Owner/Next action each a line), 12 columns of 224 px including empty stages; about 1.5 cards visible per column. Drafted `docs/OPERATIONS_PAGE_DESIGN_DRAFT_2026-12-29.md` with sample pictures: Option A tidy board (one stage bar with counts, smaller cards, empty stages hidden, full height); Option B list (one row per container, longest stuck first). Recommended both with a Board/List switch. Nothing changed.
+- Next action: Owner picks A, B or both for the Operations page.
 
 ## 2026-12-29 14:59 WAT - Menu folder and theme box fix LIVE (PR 38, `9d53119`)
 - Owner said 'Yes, fix both' after the video. The side-menu folder that holds the open page can now be closed (it shows again when you go to another page), and the theme box closes by itself once a theme is chosen. Code `dc41c25`, PR 38 merged `9d53119`, Railway SUCCESS, health ok. Checks: type check, build, preview and live check as Owner on a laptop-size screen: Home folder closed on Dashboard and reopened; after leaving and coming back it shows open again; theme box closed right after choosing Clean light; set back to Glass; 0 page errors. Evidence: `docs/evidence/2026-12-29-menu-theme-live-check.json`.
