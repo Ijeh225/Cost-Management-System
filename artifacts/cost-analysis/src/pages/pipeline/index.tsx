@@ -67,20 +67,24 @@ function ContainerCard({
   onAdvance: () => void;
   advancing: boolean;
 }) {
+  // Smaller cards (owner approved 2026-12-29): number and days, customer, person.
+  // B/L shows on hover; Advance appears on hover without keeping an empty strip.
   return (
-    <div className="group relative bg-background/60 border border-border/40 rounded-lg p-3 hover:border-primary/30 hover:bg-background/80 transition-all space-y-2">
-      <div className="flex items-start justify-between gap-2">
+    <div
+      className="group relative bg-background/60 border border-border/40 rounded-lg px-2.5 py-2 hover:border-primary/30 hover:bg-background/80 transition-all"
+      title={`B/L ${c.blNumber}`}
+    >
+      <div className="flex items-center justify-between gap-2">
         <Link href={`/containers/${c.id}`} className="block flex-1 min-w-0">
           <div className="font-mono text-xs font-semibold text-foreground hover:text-primary transition-colors truncate">
             {c.containerNumber}
           </div>
-          <div className="text-[11px] text-muted-foreground/70 truncate">{c.blNumber}</div>
         </Link>
         <AgingBadge days={c.daysInStage} />
       </div>
-      <div className="text-xs text-muted-foreground truncate">{c.customerName}</div>
-      <HoldChip hold={hold} />
-      <div className="flex items-center gap-1 text-[11px]">
+      <div className="text-xs text-muted-foreground truncate mt-0.5">{c.customerName}</div>
+      {hold && <div className="mt-1"><HoldChip hold={hold} /></div>}
+      <div className="flex items-center gap-1 text-[11px] mt-0.5">
         <User className="w-2.5 h-2.5 shrink-0 text-muted-foreground/40" />
         {(c.stageOwnerName ?? c.assignedStaffName) ? (
           <span className="truncate text-muted-foreground/70">{c.stageOwnerName ?? c.assignedStaffName}</span>
@@ -92,7 +96,7 @@ function ContainerCard({
         <Button
           size="sm"
           variant="outline"
-          className="w-full h-6 text-[11px] gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+          className="!absolute right-1.5 bottom-1.5 h-6 !min-h-0 px-2 text-[11px] gap-1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity bg-background"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -220,7 +224,11 @@ export default function PipelinePage() {
         className="flex gap-3 overflow-x-auto pb-6"
         style={{ minHeight: "420px" }}
       >
-        {BOARD_STAGES.map((stage) => {
+        {BOARD_STAGES.every((stage) => (stages[stage.value] ?? []).length === 0) && (
+          <p className="text-sm text-muted-foreground py-8">No containers to show.</p>
+        )}
+        {/* Empty stages are hidden (owner approved 2026-12-29). */}
+        {BOARD_STAGES.filter((stage) => (stages[stage.value] ?? []).length > 0).map((stage) => {
           const containers = stages[stage.value] ?? [];
           const headerCls =
             STAGE_HEADER[stage.value] ??

@@ -1,0 +1,12 @@
+{
+  "check": "Containers page: 12 columns folded into 7 so the whole table, money included, fits without sideways scroll",
+  "liveVersion": "d6736ca (PR 43), code f368acd",
+  "signedInAs": "Owner, All branches view",
+  "tableWidthVsScreen": { "1366 laptop": "1044 / 1044", "1280 laptop": "958 / 958", "1920 screen": "1438 / 1438" },
+  "before": { "tableWidthPx": 1909, "columns": 12 },
+  "after": { "columns": "Container, Customer, Arrival, Status, Control, Charges, Cost, Profit", "rowHeightPx": 69, "fullMoneyAmountsVisible": true },
+  "tabletAndPhone": { "sideScroll": false, "phoneCards": 15, "tapOpensJob": true },
+  "pageErrors": 0,
+  "note": "Rows are 69 px in All branches view because the branch label has its own line. Declaration sort removed. Nothing saved.",
+  "picture": "CONTAINERS_7col_live_laptop.png"
+}
