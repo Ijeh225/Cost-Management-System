@@ -5,6 +5,7 @@ import { THEMES, useTheme } from "./theme-provider";
 import { ThemePickerDialog } from "./theme-picker";
 import { useBranchScope } from "./branch-provider";
 import { useNavGroups, isNavItemActive, type NavGroup } from "./use-nav";
+import { useGetMyTasks } from "@workspace/api-client-react";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
@@ -48,6 +49,14 @@ export function AppSidebar() {
   const { activeBranchId, setActiveBranch, branches } = useBranchScope();
   const { state, isMobile, setOpenMobile } = useSidebar();
   const { groups } = useNavGroups();
+  // Tasks fix: a small number next to My Tasks shows how many tasks are still open.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const myTasks = useGetMyTasks({ query: { refetchInterval: 60_000 } } as any);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const openTaskCount = ((myTasks.data as any)?.dailyQueue ?? []).filter((t: { status?: string }) => !["completed", "cancelled"].includes(t.status ?? "")).length;
+  const countFor = (url: string) => url === "/my-tasks" && openTaskCount > 0
+    ? <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center" aria-label={`${openTaskCount} open tasks`} data-testid="my-tasks-count">{openTaskCount}</span>
+    : null;
   const [openFolders, setOpenFolders] = useState<string[]>(readOpenFolders);
   const [pickerOpen, setPickerOpen] = useState(false);
   const userBranchName = user?.branchName
@@ -103,6 +112,7 @@ export function AppSidebar() {
                   >
                     <item.icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-sidebar-primary" : ""}`} />
                     <span className="truncate">{item.title}</span>
+                    {countFor(item.url)}
                   </Link>
                 </li>
               );

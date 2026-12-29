@@ -2213,6 +2213,7 @@ export interface ContainerTask {
   status: string;
   notes: string;
   createdById?: number | null;
+  createdByName?: string | null;
   createdAt: string;
   updatedAt: string;
 }
