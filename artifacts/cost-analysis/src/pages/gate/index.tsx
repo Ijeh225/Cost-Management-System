@@ -30,9 +30,18 @@ function fmt(iso: string | null | undefined): string {
   });
 }
 
+// Short date for the Gate Log table, so it fits on one line (owner approved 2026-12-29).
+// The full date and time show when you hover.
+function fmtShort(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleString("en-NG", {
+    day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+  });
+}
+
 function StatusBadge({ status }: { status: string }) {
   return (
-    <span className={`text-[10px] font-bold uppercase tracking-wider ${getStatusColor(status)}`}>
+    <span className={`inline-block min-w-[8.5rem] leading-tight text-[10px] font-bold uppercase tracking-wider ${getStatusColor(status)}`}>
       {getStatusLabel(status)}
     </span>
   );
@@ -232,7 +241,7 @@ export default function GatePage() {
   const entries = allEntries.filter(e => !e.earlyStartAuthorized || !!e.gateInDate);
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -493,74 +502,74 @@ export default function GatePage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border/40 bg-muted/20">
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Container</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Customer</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Size</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Status</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Gate-In</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Gate-Out</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Empty Gate-In</th>
-                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2.5">Empty Gate-Out</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Container</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Customer</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Size</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Status</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Gate-In</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Gate-Out</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Empty Gate-In</th>
+                    <th className="text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 whitespace-nowrap">Empty Gate-Out</th>
                     <th className="px-4 py-2.5" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/20">
                   {entries.map(e => (
                     <tr key={e.id} className="hover:bg-accent/10 transition-colors group">
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         <span className="font-mono font-semibold text-foreground text-sm">{e.containerNumber}</span>
                         <div className="text-[10px] text-muted-foreground font-mono">{e.blNumber}</div>
                       </td>
-                      <td className="px-4 py-3 text-xs text-muted-foreground max-w-[160px] truncate">{e.customerName}</td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2 text-xs text-muted-foreground max-w-[160px] truncate">{e.customerName}</td>
+                      <td className="px-3 py-2">
                         {e.size ? <Badge variant="outline" className="text-[10px] font-medium">{e.size}</Badge> : <span className="text-muted-foreground/40">—</span>}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         <StatusBadge status={e.status} />
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         {e.gateInDate ? (
                           <div className="flex items-center gap-1.5">
                             <LogIn className="w-3 h-3 text-emerald-400 shrink-0" />
-                            <span className="text-xs text-emerald-400 font-mono">{fmt(e.gateInDate)}</span>
+                            <span className="text-xs text-emerald-400 font-mono whitespace-nowrap" title={fmt(e.gateInDate)}>{fmtShort(e.gateInDate)}</span>
                           </div>
                         ) : (
                           <span className="text-xs text-muted-foreground/40 italic">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         {e.gateOutDate ? (
                           <div className="flex items-center gap-1.5">
                             <LogOut className="w-3 h-3 text-amber-400 shrink-0" />
-                            <span className="text-xs text-amber-400 font-mono">{fmt(e.gateOutDate)}</span>
+                            <span className="text-xs text-amber-400 font-mono whitespace-nowrap" title={fmt(e.gateOutDate)}>{fmtShort(e.gateOutDate)}</span>
                           </div>
                         ) : (
                           <span className="text-xs text-muted-foreground/40 italic">
-                            {e.gateInDate ? <span className="text-emerald-400/60 text-[11px] font-medium">In terminal</span> : "—"}
+                            {e.gateInDate ? <span className="text-emerald-400/60 text-[11px] font-medium whitespace-nowrap">In terminal</span> : "—"}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         {e.emptyGateInDate ? (
                           <div className="flex items-center gap-1.5">
                             <PackageOpen className="w-3 h-3 text-violet-400 shrink-0" />
-                            <span className="text-xs text-violet-300 font-mono">{fmt(e.emptyGateInDate)}</span>
+                            <span className="text-xs text-violet-300 font-mono whitespace-nowrap" title={fmt(e.emptyGateInDate)}>{fmtShort(e.emptyGateInDate)}</span>
                           </div>
                         ) : (
                           <span className="text-xs text-muted-foreground/30 italic">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         {e.emptyGateOutDate ? (
                           <div className="flex items-center gap-1.5">
                             <PackageCheck className="w-3 h-3 text-green-400 shrink-0" />
-                            <span className="text-xs text-green-400 font-mono">{fmt(e.emptyGateOutDate)}</span>
+                            <span className="text-xs text-green-400 font-mono whitespace-nowrap" title={fmt(e.emptyGateOutDate)}>{fmtShort(e.emptyGateOutDate)}</span>
                           </div>
                         ) : (
                           <span className="text-xs text-muted-foreground/30 italic">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2">
                         {isAdmin && (
                           <Link href={`/containers/${e.id}`}>
                             <button className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-accent/50">
