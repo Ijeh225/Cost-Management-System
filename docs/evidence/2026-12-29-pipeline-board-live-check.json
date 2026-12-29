@@ -1,0 +1,13 @@
+{
+  "check": "Pipeline Board: smaller cards, Advance on hover without an empty strip, empty stages hidden",
+  "liveVersion": "b6467ec (PR 44), code 02222aa",
+  "signedInAs": "Owner, All branches view, 1366x768 laptop",
+  "cardHeightPx": { "before": 138, "after": 76 },
+  "columnsShown": 10,
+  "emptyColumnsShown": 0,
+  "advanceShowsOnHover": true,
+  "phoneSideScroll": false,
+  "pageErrors": 0,
+  "note": "Older scripts cap04-ui-smoke and review-ui-smoke only mock the pipeline data and do not open this page. Advance not clicked; nothing saved.",
+  "picture": "PIPELINE_live_laptop.png"
+}

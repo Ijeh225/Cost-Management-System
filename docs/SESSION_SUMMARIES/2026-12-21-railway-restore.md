@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 16:55 WAT - Pipeline Board: smaller cards and empty stages hidden, LIVE (b6467ec, PR 44)
+- Owner: "Yes and hide empty". `pages/pipeline/index.tsx` (code 02222aa): cards 138 to 76 px (number and days, customer, person; B/L on hover); Advance floats over the card on hover (the shared button style forced it to keep its space, so it is set to float for this button only); stages with no containers hidden, with 'No containers to show.' when nothing matches; owner filter, Refresh, colours and stage order unchanged. Live check as Owner on 1366x768: 76 px cards, 10 columns none empty, Advance shows on hover, phone no side scroll, 0 page errors. Evidence `docs/evidence/2026-12-29-pipeline-board-live-check.json`.
+- Next action: Owner looks at the Pipeline Board and says what to tune.
+
 ## 2026-12-29 16:46 WAT - Pipeline Board: owner asked for smaller cards (checked; plan proposed, nothing changed)
 - Owner: "Make the Pipeline Board cards smaller too". Read-only check on the live site (1366x768): each card is about 138 px tall with an empty band at the bottom, because the Advance button is invisible until hover but still takes its space; B/L, customer and person each use a line; about 3½ cards fit in a column; empty stages (Assessment 0, Duty Pmt 0) still take full columns. Plan proposed (`pages/pipeline/index.tsx` only): cards about 70 px (number and days, then customer, then a small person line; B/L on hover); Advance shows on hover over the card without reserving space; same columns and order; optional: hide empty stages like the Operations page. Waiting for the owner's yes.
 - Next action: Owner says yes (and whether to hide empty stages) for the Pipeline Board.
