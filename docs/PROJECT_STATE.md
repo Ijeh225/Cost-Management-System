@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:39 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:41 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Other desks: one line per job, LIVE (3f2804e, PR 46). Next: Owner picks the next page to tidy, or asks to fix the two old smoke scripts (cap01, cap02).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Approval Queue smaller rows: checked and PROPOSED (not built). Next: Owner says yes or no to the Approval Queue plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 17:41 WAT - Approval Queue smaller rows: checked and PROPOSED (not built)
+- Owner: "Make the Approval Queue cards smaller too". Read-only check of live `/approvals` (`pages/approvals/index.tsx`) as Owner, laptop 1366: Pending Review empty today but its empty box is about 200 px tall; Recently Reviewed rows 45 px, rows with a long rejection note wrap to about 70 px; 9 reviewed rows, 5 on screen; first row starts 471 px down. Plan: (1) smaller section headers and a one-line empty message; (2) Pending rows on one line on laptops (container, customer, section chip, who/when, Approve/Reject/View), about 72 to about 44 px, phones wrap with buttons below; (3) Reviewed rows tighter (about 45 to 36 px) with a long rejection note cut to one line, full text on hover. Approve/Reject/View and the reject box unchanged. No pending items exist today, so the pending rows can only be checked with a sample in preview, not with live data. Picture `docs/evidence/APPROVALS_before_laptop.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the Approval Queue plan.
 
 ## 2026-12-29 17:39 WAT - Other desks: one line per job, LIVE (3f2804e, PR 46)
 - Owner: "Yes do other desks". Code c596407: shared desk layout (Transire, Shipping, Terminal Ops, Pull-Out), completed-jobs list, Terminal, Delivery and Accounts pages now show each job on one line on bigger screens and use the free page width. Forms, buttons, hold notes and duty figures unchanged. Live check as Owner (laptop 1366): Transire/Shipping/Terminal Ops/Pull-Out rows 98 to 43 px (3 to 6-7 jobs on screen); Terminal 73 to 50; Delivery 73 to 54; Accounts had no jobs to measure. Phone no side scroll; 0 page errors. Typecheck and build pass. Note: cap01 (task button 'Complete task 7') and cap02 ('Document readiness' label) smoke scripts already stop at older non-desk steps before this change; not fixed here. Evidence `docs/evidence/2026-12-29-desks-one-line-live-check.json`.
