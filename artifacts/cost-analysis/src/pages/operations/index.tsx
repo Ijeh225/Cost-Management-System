@@ -257,8 +257,8 @@ export default function OperationsPage() {
 
   return (
     // Owner asked 2026-12-29 to remove the empty band above the title: on laptops the page
-    // drops its own top padding and sits closer to the top bar (other pages unchanged).
-    <div className="flex min-w-0 flex-col lg:h-full lg:min-h-[36rem] lg:-mt-4">
+    // drops its own top padding; the shared frame gives the 16 px gap.
+    <div className="flex min-w-0 flex-col lg:h-full lg:min-h-[36rem]">
       <div className="flex flex-wrap items-center gap-3 px-3 sm:px-6 pt-4 sm:pt-5 lg:pt-0 pb-3 shrink-0">
         <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
           <Activity className="w-5 h-5 text-primary" />

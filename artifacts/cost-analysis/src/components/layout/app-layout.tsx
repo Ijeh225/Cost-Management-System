@@ -104,8 +104,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </div>
           </header>
 
-          <main className="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:p-8 scroll-smooth">
-            <div className="mx-auto h-full w-full max-w-[90rem] pb-24 md:pb-12">
+          {/* Owner asked 2026-12-29 to tighten the empty space at the top and bottom of every
+              page: laptops keep 32 px at the sides but 16 px top and bottom. Phones keep pb-24
+              so the bottom tab bar never covers the page. */}
+          <main className="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:px-8 lg:py-4 scroll-smooth">
+            <div className="mx-auto h-full w-full max-w-[90rem] pb-24 md:pb-4">
               {children}
             </div>
           </main>

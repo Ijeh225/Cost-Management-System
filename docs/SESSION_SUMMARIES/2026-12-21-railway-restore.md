@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 15:42 WAT - Operations page: empty space above the title removed, LIVE (a12ab3d, PR 40)
+- Owner: "Yes, fix the empty space above the title". The gap came from the shared frame (32 px on laptops) plus the page's own 20 px. Fixed on the Operations page only (code c0dab99), so other pages are untouched. Live check on a 1366x768 laptop: gap 52 to 16 px, board starts 36 px higher; phone unchanged; 0 page errors. Evidence `docs/evidence/2026-12-29-operations-top-space-live-check.json`. Seen but not changed: the shared frame also leaves empty space at the bottom of pages (about 80 px on laptops).
+- Next action: Owner says whether to tighten the shared frame's top and bottom space on all pages.
+
 ## 2026-12-29 15:35 WAT - Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts
 - Owner: "Yes, build both with the switch" and asked to confirm a stage filter exists (it did; kept and now shows counts and stuck warnings). Built in commit 3791084, frontend only (`pages/operations/index.tsx`, smoke script button names in `scripts/cap04-ui-smoke.mjs`). Cards 173 to 91 px with one 'person · next action' line; empty stages hidden; Active bar and note bar merged; List view one row per container, longest stuck first, desk stage plus '+N'; choice remembered per computer; phones keep stacked cards. Checks: typecheck, build, Operations smoke PASS (the earlier container-page part of cap04 already fails before this change on old wording, and it needs Chrome; not caused by this work). Live check on 1366x768 and phone: 0 page errors, filter works, list remembered; evidence `docs/evidence/2026-12-29-operations-page-live-check.json`, OPS_live_*.png. Note: the app shell leaves a blank band above the page title (not part of this page).
 - Next action: Owner looks at the new Operations page and says what to tune.
