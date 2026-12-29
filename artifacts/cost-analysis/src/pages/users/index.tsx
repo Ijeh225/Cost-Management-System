@@ -883,32 +883,31 @@ export default function Users() {
 
       <Card className="border-border/50 bg-card/40 backdrop-blur-sm shadow-lg overflow-hidden">
         <div className="overflow-x-auto">
+          {/* Smaller rows; long text cut to one line with full text on hover (owner approved 2026-12-29). */}
           <table className="w-full text-sm text-left">
             <thead className="text-xs text-muted-foreground bg-secondary/30 uppercase font-mono tracking-wider border-b border-border/50">
               <tr>
-                <th className="px-6 py-4 font-medium">User</th>
-                <th className="px-6 py-4 font-medium">Authority</th>
-                {isSuperAdmin && <th className="px-6 py-4 font-medium">Branch</th>}
-                <th className="px-6 py-4 font-medium">Access Profile</th>
-                <th className="px-6 py-4 font-medium">Status</th>
-                <th className="px-6 py-4 font-medium">Created</th>
-                <th className="px-6 py-4 font-medium text-right">Actions</th>
+                <th className="px-3 py-2.5 whitespace-nowrap font-medium">User</th>
+                <th className="px-3 py-2.5 whitespace-nowrap font-medium">Authority / Access</th>
+                {isSuperAdmin && <th className="px-3 py-2.5 whitespace-nowrap font-medium">Branch</th>}
+                <th className="px-3 py-2.5 whitespace-nowrap font-medium">Status</th>
+                <th className="px-3 py-2.5 whitespace-nowrap font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
               {isLoading ? (
-                <tr><td colSpan={isSuperAdmin ? 7 : 6} className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-primary" /></td></tr>
+                <tr><td colSpan={isSuperAdmin ? 5 : 4} className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-primary" /></td></tr>
               ) : users?.length === 0 ? (
-                <tr><td colSpan={isSuperAdmin ? 7 : 6} className="px-6 py-12 text-center text-muted-foreground text-sm">No users found.</td></tr>
+                <tr><td colSpan={isSuperAdmin ? 5 : 4} className="px-6 py-12 text-center text-muted-foreground text-sm">No users found.</td></tr>
               ) : (
                 users?.map((u) => (
                   <tr key={u.id} className={`transition-colors ${u.isActive ? "hover:bg-accent/50" : "opacity-60 hover:bg-accent/30"}`}>
-                    <td className="px-6 py-4">
-                      <div className="font-medium text-foreground">{u.name}</div>
-                      <div className="text-xs text-muted-foreground mt-0.5">{u.email}</div>
+                    <td className="px-3 py-2">
+                      <div className="font-medium text-foreground truncate max-w-[11rem]" title={u.name}>{u.name}</div>
+                      <div className="text-xs text-muted-foreground truncate max-w-[11rem]" title={u.email}>{u.email}</div>
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex flex-wrap gap-1">
+                    <td className="px-3 py-2">
+                      <div className="flex flex-wrap gap-1 whitespace-nowrap">
                         {[(u as UserRow).accessProfile?.authorityLevel].filter((value): value is string => Boolean(value)).map(r => {
                           return (
                             <Badge key={r} variant="outline" className={
@@ -926,24 +925,22 @@ export default function Users() {
                           );
                         })}
                       </div>
+                      <span className="block mt-0.5 max-w-[11rem] text-[11px] text-foreground/70 truncate" title={formatPermissionsSummary(u as UserRow)}>{formatPermissionsSummary(u as UserRow)}</span>
                     </td>
                     {isSuperAdmin && (
-                      <td className="px-6 py-4">
+                      <td className="px-3 py-2">
                         {(() => {
                           const bid = (u as UserRow).branchId;
                           const name = bid != null ? branchNameById.get(bid) : null;
                           return name ? (
-                            <Badge variant="outline" className="border-border text-foreground/80">{name}</Badge>
+                            <Badge variant="outline" className="border-border text-foreground/80 max-w-[8rem]" title={name}><span className="truncate">{name}</span></Badge>
                           ) : (
                             <span className="text-xs text-muted-foreground">—</span>
                           );
                         })()}
                       </td>
                     )}
-                    <td className="px-6 py-4 max-w-xs">
-                      <span className="text-xs text-foreground/70 line-clamp-2">{formatPermissionsSummary(u as UserRow)}</span>
-                    </td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 py-2">
                       {u.isActive ? (
                         <span className="flex items-center gap-2 text-xs font-medium text-emerald-500">
                           <span className="w-2 h-2 rounded-full bg-emerald-500" /> Active
@@ -953,17 +950,15 @@ export default function Users() {
                           <span className="w-2 h-2 rounded-full bg-muted-foreground" /> Disabled
                         </span>
                       )}
+                      <div className="text-[11px] font-mono text-muted-foreground whitespace-nowrap mt-0.5">{new Date(u.createdAt).toLocaleDateString()}</div>
                     </td>
-                    <td className="px-6 py-4 text-xs font-mono text-muted-foreground">
-                      {new Date(u.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-3 py-2 text-right">
                       <div className="flex items-center justify-end gap-2">
                         {isSuperAdmin && (
                           <Dialog open={configuringAccessUser?.id === u.id} onOpenChange={(open) => { if (!open) setConfiguringAccessUser(null); }}>
                             <DialogTrigger asChild>
                               <Button variant="ghost" size="sm" onClick={() => setConfiguringAccessUser(u as UserRow)}
-                                className="h-8 px-3 text-xs hover:bg-primary/10 hover:text-primary">
+                                className="h-7 !min-h-0 px-2 text-xs hover:bg-primary/10 hover:text-primary">
                                 <ShieldCheck className="w-3.5 h-3.5 mr-1" /> Access
                               </Button>
                             </DialogTrigger>
@@ -976,7 +971,7 @@ export default function Users() {
                           <Dialog open={editingUser?.id === u.id} onOpenChange={(open) => { if (!open) setEditingUser(null); }}>
                             <DialogTrigger asChild>
                               <Button variant="ghost" size="sm" onClick={() => setEditingUser(u as UserRow)}
-                                className="h-8 px-3 text-xs hover:bg-primary/10 hover:text-primary">
+                                className="h-7 !min-h-0 px-2 text-xs hover:bg-primary/10 hover:text-primary">
                                 <Pencil className="w-3.5 h-3.5 mr-1" /> Edit
                               </Button>
                             </DialogTrigger>
@@ -989,7 +984,7 @@ export default function Users() {
                           <Dialog open={assigningUser?.id === u.id} onOpenChange={(open) => { if (!open) setAssigningUser(null); }}>
                             <DialogTrigger asChild>
                               <Button variant="ghost" size="sm" onClick={() => setAssigningUser(u as UserRow)}
-                                className="h-8 px-3 text-xs hover:bg-primary/10 hover:text-primary">
+                                className="h-7 !min-h-0 px-2 text-xs hover:bg-primary/10 hover:text-primary">
                                 <Users2 className="w-3.5 h-3.5 mr-1" /> Clients
                               </Button>
                             </DialogTrigger>

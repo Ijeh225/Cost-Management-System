@@ -1,6 +1,6 @@
 # Page tidy survey (2026-12-29)
 
-Status: PROPOSED, waiting for the owner's yes. Nothing built yet.
+Status: APPROVED (owner: "Yes tidy all 11"). Part 1 LIVE (854b7f9, PR 48). Parts 2 and 3 in progress.
 
 The owner asked: "look at the pages that we have and tidy them; tidy the ones that are not."
 This was checked read-only on the live app as Owner (All branches) on a laptop

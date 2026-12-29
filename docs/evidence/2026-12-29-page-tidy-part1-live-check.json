@@ -1,0 +1,16 @@
+{
+  "check": "Page tidy Part 1: Gate, Duty Payments, Accounts Receivable, Notifications",
+  "liveVersion": "854b7f9 (PR 48), code 0152a34",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366_rowHeightPx": {
+    "gate": { "before": 89, "after": 53 },
+    "dutyPayments": { "before": 79, "after": 53 },
+    "accountsReceivable": { "before": 128, "after": 53, "moneyBoxes": "3 across, numbers no longer break" },
+    "notifications": { "before": 98, "after": 60 }
+  },
+  "phone390": { "sideScroll": false },
+  "pageErrors": 0,
+  "otherChecks": "typecheck and build pass; notification-branch and branch-dashboard smoke scripts stop at the same older steps before and after this change",
+  "note": "Pages only viewed; nothing saved.",
+  "pictures": ["TIDY1_live_gate.png", "TIDY1_live_duty-payments.png", "TIDY1_live_accounts-receivable.png", "TIDY1_live_notifications.png"]
+}

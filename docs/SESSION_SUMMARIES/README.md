@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 19:42 WAT: [Whole-app page tidy survey: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
+- Latest 2026-12-29 19:54 WAT: [Page tidy Part 1 (Gate, Duty Payments, AR, Notifications), LIVE (854b7f9, PR 48)](2026-12-21-railway-restore.md)
+- 2026-12-29 19:42 WAT: [Whole-app page tidy survey: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:47 WAT: [Approval Queue smaller rows, LIVE (38d514a, PR 47)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:41 WAT: [Approval Queue smaller rows: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:39 WAT: [Other desks: one line per job, LIVE (3f2804e, PR 46)](2026-12-21-railway-restore.md)

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 19:42 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 19:54 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `38d514a` (Approval Queue smaller rows, 2026-12-29).
+- Running version: `854b7f9` (page tidy Part 1, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Whole-app page tidy survey: checked and PROPOSED (not built). Next: Owner says yes or no to the 3-part page tidy plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Page tidy Part 1 (Gate, Duty Payments, AR, Notifications), LIVE (854b7f9, PR 48). Next: Build Part 2 (Branches, User Management, Reports), then Part 3.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 19:54 WAT - Page tidy Part 1 (Gate, Duty Payments, AR, Notifications), LIVE (854b7f9, PR 48)
+- Owner: "Yes tidy all 11". Code 0152a34: Gate short one-line dates (full on hover); Duty Payments B/L under container, customer one line; Accounts Receivable client one line, money boxes 3 across so numbers never break; Notifications one-line alerts, wider page. Live check as Owner (laptop 1366): rows Gate 89 to 53 px, Duty 79 to 53, AR 128 to 53, Notifications 98 to 60; phone no side scroll; 0 page errors. Smoke scripts notification-branch (looks for menu link 'Notifications 3') and branch-dashboard (assertion) already fail the same way before this change; not fixed here. Evidence `docs/evidence/2026-12-29-page-tidy-part1-live-check.json`.
+- Next action: Build Part 2 (Branches, User Management, Reports), then Part 3.
 
 ## 2026-12-29 19:42 WAT - Whole-app page tidy survey: checked and PROPOSED (not built)
 - Owner: "look at the pages that we have and tidy them". Read-only check of 31 not-yet-tidied pages on live as Owner, laptop and phone: 0 page errors, no sideways scroll. 11 pages untidy (Gate, Duty Payments, Accounts Receivable, Branches, User Management, Reports, Notifications, Payment Schedule, Invoices, Banks, Overhead Expenses): tall rows (71 to 237 px), text wrapping to 3-4 lines, cut-off columns, narrow page strips. 20 pages fine. Plan in 3 parts in `docs/PAGE_TIDY_SURVEY_2026-12-29.md`; pictures `docs/evidence/PAGE_SURVEY_sheet1-3.png`. Waiting for owner yes.
