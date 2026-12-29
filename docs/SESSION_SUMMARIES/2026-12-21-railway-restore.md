@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 16:46 WAT - Pipeline Board: owner asked for smaller cards (checked; plan proposed, nothing changed)
+- Owner: "Make the Pipeline Board cards smaller too". Read-only check on the live site (1366x768): each card is about 138 px tall with an empty band at the bottom, because the Advance button is invisible until hover but still takes its space; B/L, customer and person each use a line; about 3½ cards fit in a column; empty stages (Assessment 0, Duty Pmt 0) still take full columns. Plan proposed (`pages/pipeline/index.tsx` only): cards about 70 px (number and days, then customer, then a small person line; B/L on hover); Advance shows on hover over the card without reserving space; same columns and order; optional: hide empty stages like the Operations page. Waiting for the owner's yes.
+- Next action: Owner says yes (and whether to hide empty stages) for the Pipeline Board.
+
 ## 2026-12-29 16:30 WAT - Containers page: 7 columns that fit the screen, money included, LIVE (d6736ca, PR 43)
 - Owner: "Yes fold into 7". `pages/containers/index.tsx` (code f368acd): Container (number, B/L, branch line), Customer (name, declaration), Arrival (vessel/size, shipping line, ETA day+month with full date on hover; 'Unknown' line hidden), Status (stage + days, then PAAR/duty/hold), Control (person, due date), Charges, Cost, Profit; fixed column widths so the table always equals the screen width; long text ends in '…' with full text on hover; Declaration sort removed. Live check as Owner: width 1044/1044 at 1366, 958/958 at 1280, 1438/1438 at 1920; full money amounts visible; rows 69 px in All branches view (55-60 px without the branch line); tablet and phone no side scroll; 0 page errors. Evidence `docs/evidence/2026-12-29-containers-7-columns-live-check.json`.
 - Next action: Owner looks at the Containers page and says what to tune.
