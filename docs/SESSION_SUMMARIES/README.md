@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 14:06 WAT: [Tasks check: giving a job to a named person (read only, draft)](2026-12-21-railway-restore.md). Next: owner decides
+- Latest 2026-12-29 14:21 WAT: [Tasks fix LIVE (PR 37, `55d1082`): only managers give tasks; My Tasks for everyone](2026-12-21-railway-restore.md). Next: owner tries it; launch data
+- 2026-12-29 14:06 WAT: [Tasks check: giving a job to a named person (read only, draft)](2026-12-21-railway-restore.md). Next: owner decides
 - 2026-12-28 22:07 WAT: [Hold button LIVE (PR 36, `96eac9c`): Put on Hold / Lift Hold at Examination](2026-12-21-railway-restore.md). Next: owner tries it; launch data
 - 2026-12-28 20:49 WAT: [Hold button (RT-22) drafted (proposal, nothing changed)](2026-12-21-railway-restore.md). Next: owner decides
 - 2026-12-28 17:54 WAT: [Owner decided: leave the other 6 test banks unlinked](2026-12-21-railway-restore.md). Next: remaining launch items
