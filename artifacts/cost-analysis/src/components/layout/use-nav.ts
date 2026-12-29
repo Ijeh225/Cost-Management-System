@@ -62,6 +62,8 @@ export function useNavGroups(): { groups: NavGroup[]; extraPages: NavItem[] } {
   if (isDepartmentUser) {
     // Staff menus: exactly today's job-based list, in one "My desk" folder.
     const desk: NavItem[] = [
+      // Tasks fix (owner approved 2026-12-29): everyone sees the tasks given to them.
+      { title: "My Tasks", url: "/my-tasks", icon: ListTodo },
       ...(isDocumentationUser ? [{ title: "My Jobs",            url: "/documentation",           icon: FileCheck2  }] : []),
       ...(isAccountsUser      ? [{ title: "Duty Payments",      url: "/duty-payments",           icon: Banknote    },
                                   { title: "Payment Schedule",  url: "/payment-schedules",       icon: CalendarClock },

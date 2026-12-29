@@ -57,6 +57,8 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { ContainerCardUpload } from "@/components/containers/ContainerCardUpload";
 import { HoldPanel, useContainerHolds } from "@/components/workspace/container-hold";
+import { TasksTab } from "@/components/containers/TasksTab";
+import { ListTodo } from "lucide-react";
 
 const PIPELINE_STAGES = WORKFLOW_STAGES.filter(
   (s) => s.value !== "pending_verification"
@@ -2063,6 +2065,15 @@ export default function OperationDetailPage({ params }: { params: { id: string }
               isAdmin={isAdmin ?? false}
             />
           )}
+          {/* Tasks fix (owner approved 2026-12-29): give this job to a named person from here too. */}
+          <Card className="border-border/50 bg-card/40 backdrop-blur-sm" data-testid="job-tasks">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-semibold flex items-center gap-2"><ListTodo className="w-4 h-4 text-primary" /> Tasks on this job</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <TasksTab containerId={container.id} branchId={container.branchId ?? undefined} />
+            </CardContent>
+          </Card>
         </div>
 
         <div className="space-y-4">

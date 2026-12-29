@@ -28,6 +28,10 @@ const STATUSES = [
   { value: "cancelled", label: "Cancelled", color: "text-muted-foreground border-border/50 bg-muted/20 line-through" },
 ];
 
+// Tasks fix (owner approved 2026-12-29): quick titles for common jobs.
+const QUICK_TITLES = ["Verify this job", "Check the documents", "Follow up with Customs", "Call the customer"];
+const STAFF_STATUS_VALUES = ["pending", "in_progress", "completed"];
+
 function priorityColor(p: string) { return PRIORITIES.find(x => x.value === p)?.color ?? ""; }
 function statusColor(s: string) { return STATUSES.find(x => x.value === s)?.color ?? ""; }
 function statusLabel(s: string) { return STATUSES.find(x => x.value === s)?.label ?? s; }
@@ -38,6 +42,8 @@ function isOverdue(task: any) {
 
 export function TasksTab({ containerId, branchId }: { containerId: number; branchId?: number }) {
   const { user, isAdminOrAbove } = useAuth();
+  // Owner, Admin and Branch Admin give, move and delete tasks. Staff add reminders for themselves.
+  const canManage = isAdminOrAbove;
   const { toast } = useToast();
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(false);
@@ -64,6 +70,16 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
     invalidateShipmentSummaries(qc);
   };
 
+  const errorText = (e: unknown, fallback: string) => {
+    const data = (e as { data?: { error?: string } })?.data;
+    return data?.error ?? (e instanceof Error && e.message ? e.message : fallback);
+  };
+  const isOwnReminder = (task: any) => task.createdById === user?.id && task.assignedStaffId === user?.id;
+  const canChangeStatus = (task: any) => canManage || task.assignedStaffId === user?.id;
+  const canDelete = (task: any) => canManage || isOwnReminder(task);
+  const statusChoices = (task: any) => canManage ? STATUSES
+    : STATUSES.filter(s => STAFF_STATUS_VALUES.includes(s.value) || s.value === task.status || (s.value === "cancelled" && isOwnReminder(task)));
+
   const handleCreate = async () => {
     if (!form.title.trim()) return;
     try {
@@ -71,18 +87,18 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
         id: containerId,
         data: {
           title: form.title,
-          assignedStaffId: form.assignedStaffId ? parseInt(form.assignedStaffId) : undefined,
+          assignedStaffId: canManage ? (form.assignedStaffId ? parseInt(form.assignedStaffId) : undefined) : user?.id,
           dueDate: form.dueDate || undefined,
           priority: form.priority,
           notes: form.notes,
         }
       });
       invalidate();
-      toast({ title: "Task created" });
+      toast({ title: canManage ? "Task given" : "Reminder added" });
       setForm({ title: "", assignedStaffId: "", dueDate: "", priority: "medium", notes: "" });
       setShowForm(false);
-    } catch {
-      toast({ variant: "destructive", title: "Failed to create task" });
+    } catch (e) {
+      toast({ variant: "destructive", title: "Task not saved", description: errorText(e, "Please try again.") });
     }
   };
 
@@ -90,8 +106,8 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
     try {
       await updateMutation.mutateAsync({ id: containerId, taskId, data: { status } });
       invalidate();
-    } catch {
-      toast({ variant: "destructive", title: "Failed to update task" });
+    } catch (e) {
+      toast({ variant: "destructive", title: "Task not changed", description: errorText(e, "Please try again.") });
     }
   };
 
@@ -99,8 +115,8 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
     try {
       await deleteMutation.mutateAsync({ id: containerId, taskId });
       invalidate();
-    } catch {
-      toast({ variant: "destructive", title: "Failed to delete task" });
+    } catch (e) {
+      toast({ variant: "destructive", title: "Task not deleted", description: errorText(e, "Please try again.") });
     }
   };
 
@@ -116,8 +132,8 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
           {overdueTasks.length > 0 && <span className="text-destructive font-semibold">{overdueTasks.length} overdue</span>}
           <span>{doneTasks.length} done</span>
         </div>
-        <Button size="sm" variant="outline" onClick={() => setShowForm(v => !v)} className="gap-2">
-          <Plus className="w-3.5 h-3.5" /> New Task
+        <Button size="sm" variant="outline" onClick={() => setShowForm(v => !v)} className="gap-2" data-testid="task-new">
+          <Plus className="w-3.5 h-3.5" /> {canManage ? "Give to a person" : "Add a reminder"}
         </Button>
       </div>
 
@@ -125,19 +141,31 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
         <Card className="border-primary/30 bg-primary/5">
           <CardContent className="p-4 space-y-3">
             <div className="space-y-1">
-              <Label className="text-xs">Task Title *</Label>
-              <Input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="e.g. Follow up on terminal charges" className="h-8 text-sm" />
+              <Label className="text-xs">What should be done? *</Label>
+              <div className="flex flex-wrap gap-1.5" data-testid="task-quick-titles">
+                {QUICK_TITLES.map(t => (
+                  <button key={t} type="button" onClick={() => setForm(p => ({ ...p, title: t }))}
+                    className={`rounded-full border px-2.5 py-1 text-xs ${form.title === t ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:bg-accent"}`}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+              <Input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="Or write your own words" className="h-8 text-sm" data-testid="task-title" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs">Assigned To</Label>
-                <Select value={form.assignedStaffId || "unassigned"} onValueChange={v => setForm(p => ({ ...p, assignedStaffId: v === "unassigned" ? "" : v }))}>
-                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Unassigned" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="unassigned">Unassigned</SelectItem>
-                    {staffUsers.map((u: any) => <SelectItem key={u.id} value={String(u.id)}>{u.name}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                <Label className="text-xs">Give to</Label>
+                {canManage ? (
+                  <Select value={form.assignedStaffId || "unassigned"} onValueChange={v => setForm(p => ({ ...p, assignedStaffId: v === "unassigned" ? "" : v }))}>
+                    <SelectTrigger className="h-8 text-xs" data-testid="task-assignee"><SelectValue placeholder="Choose a person" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="unassigned">Nobody yet</SelectItem>
+                      {staffUsers.map((u: any) => <SelectItem key={u.id} value={String(u.id)}>{u.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <p className="h-8 flex items-center text-xs text-muted-foreground">Me (a reminder only I see)</p>
+                )}
               </div>
               <div className="space-y-1">
                 <Label className="text-xs">Due Date</Label>
@@ -160,7 +188,7 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
             <div className="flex gap-2 justify-end">
               <Button size="sm" variant="outline" onClick={() => setShowForm(false)}>Cancel</Button>
               <Button size="sm" onClick={handleCreate} disabled={!form.title.trim() || createMutation.isPending}>
-                {createMutation.isPending && <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />} Create
+                {createMutation.isPending && <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />} {canManage ? "Give Task" : "Add Reminder"}
               </Button>
             </div>
           </CardContent>
@@ -172,7 +200,7 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
       ) : (tasks as any[]).length === 0 ? (
         <div className="text-center py-12 text-muted-foreground text-sm">
           <CheckSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
-          <p>No tasks yet. Create the first task above.</p>
+          <p>No tasks on this job yet.</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -182,6 +210,7 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
             }`}>
               <button
                 aria-label={`${task.status === "completed" ? "Reopen" : "Complete"} task ${task.id}`}
+                disabled={!canChangeStatus(task)}
                 onClick={() => handleStatusChange(task.id, task.status === "completed" ? "pending" : "completed")}
                 className={`flex-shrink-0 w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center transition-colors ${task.status === "completed" ? "bg-emerald-500 border-emerald-500" : "border-muted-foreground hover:border-primary"}`}
               >
@@ -192,18 +221,20 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
                   <p className={`font-medium text-sm ${task.status === "completed" ? "line-through text-muted-foreground" : ""}`}>{task.title}</p>
                   <div className="flex items-center gap-1.5 flex-shrink-0">
                     <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${priorityColor(task.priority)}`}>{task.priority.toUpperCase()}</span>
-                    <Select value={task.status} onValueChange={v => handleStatusChange(task.id, v)}>
+                    <Select value={task.status} onValueChange={v => handleStatusChange(task.id, v)} disabled={!canChangeStatus(task)}>
                       <SelectTrigger className={`h-5 text-[10px] px-1.5 border rounded gap-1 font-semibold ${statusColor(task.status)}`} style={{ width: "auto", minWidth: "70px" }}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {STATUSES.map(s => <SelectItem key={s.value} value={s.value} className="text-xs">{s.label}</SelectItem>)}
+                        {statusChoices(task).map(s => <SelectItem key={s.value} value={s.value} className="text-xs">{s.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                   {task.assignedStaffName && <span className="flex items-center gap-1"><User className="w-3 h-3" />{task.assignedStaffName}</span>}
+                  {task.createdByName && task.createdById !== task.assignedStaffId && <span>Given by {task.createdByName}</span>}
+                  {task.createdById && task.createdById === task.assignedStaffId && <span>Reminder</span>}
                   {task.dueDate && (
                     <span className={`flex items-center gap-1 ${isOverdue(task) ? "text-destructive font-semibold" : ""}`}>
                       <Calendar className="w-3 h-3" />
@@ -214,9 +245,9 @@ export function TasksTab({ containerId, branchId }: { containerId: number; branc
                 </div>
                 {task.notes && <p className="text-xs text-muted-foreground mt-1">{task.notes}</p>}
               </div>
-              <button aria-label={`Delete task ${task.id}`} onClick={() => handleDelete(task.id)} className="opacity-100 sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-1 text-muted-foreground hover:text-destructive">
+              {canDelete(task) && <button aria-label={`Delete task ${task.id}`} onClick={() => handleDelete(task.id)} className="opacity-100 sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-1 text-muted-foreground hover:text-destructive">
                 <Trash2 className="w-3.5 h-3.5" />
-              </button>
+              </button>}
             </div>
           ))}
         </div>
