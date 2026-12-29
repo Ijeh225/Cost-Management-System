@@ -1,0 +1,18 @@
+{
+  "check": "Approval Queue: smaller headers, one-line rows, short empty message",
+  "liveVersion": "38d514a (PR 47), code 995de59",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366x768": {
+    "pendingToday": 0,
+    "emptyMessage": "one short line (was a box of about 200 px)",
+    "reviewedRowHeightPx": { "before": "45 (about 70 when a long rejection note wrapped)", "after": "36-37" },
+    "reviewedRowsOnScreen": { "before": 5, "after": 9, "of": 9 },
+    "firstRowTopPx": { "before": 471, "after": 315 },
+    "sideScroll": false
+  },
+  "pendingRows": "No live pending items exist, so pending rows were checked in preview only, with 3 sample rows added inside the test browser (nothing sent to the server): about 49 px each on a laptop, buttons below the row on a phone. See APPROVALS_preview_sample_pending_laptop.png.",
+  "phone390": { "sideScroll": false },
+  "pageErrors": 0,
+  "note": "Page only viewed; nothing approved or rejected.",
+  "pictures": ["APPROVALS_before_laptop.png", "APPROVALS_live_laptop.png", "APPROVALS_preview_sample_pending_laptop.png"]
+}

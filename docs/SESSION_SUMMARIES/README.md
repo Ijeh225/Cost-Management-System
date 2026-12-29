@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-29 17:41 WAT: [Approval Queue smaller rows: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
+- Latest 2026-12-29 17:47 WAT: [Approval Queue smaller rows, LIVE (38d514a, PR 47)](2026-12-21-railway-restore.md)
+- 2026-12-29 17:41 WAT: [Approval Queue smaller rows: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:39 WAT: [Other desks: one line per job, LIVE (3f2804e, PR 46)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:21 WAT: [Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45)](2026-12-21-railway-restore.md)
 - 2026-12-29 17:14 WAT: [Documentation desk (My Jobs): owner asked for smaller cards (checked; plan proposed, nothing changed)](2026-12-21-railway-restore.md). Next: owner's yes

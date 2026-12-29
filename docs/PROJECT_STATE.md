@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:41 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:47 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `3f2804e` (all desks one line per job, 2026-12-29).
+- Running version: `38d514a` (Approval Queue smaller rows, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Approval Queue smaller rows: checked and PROPOSED (not built). Next: Owner says yes or no to the Approval Queue plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Approval Queue smaller rows, LIVE (38d514a, PR 47). Next: Owner picks the next page to tidy, or asks to fix the two old smoke scripts (cap01, cap02).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 17:47 WAT - Approval Queue smaller rows, LIVE (38d514a, PR 47)
+- Owner: "Yes build it". `pages/approvals/index.tsx` (code 995de59): smaller section headers; empty Pending message now one line (was about 200 px box); pending rows on one line on laptops (about 49 px), buttons below on phones; reviewed rows 45 to 36 px, long rejection notes cut to one line with hover text. Approve, Reject, View and the reject box unchanged. Live check as Owner (laptop 1366): 9 of 9 reviewed rows on screen (was 5), first row 471 to 315 px from top, phone no side scroll, 0 page errors. No live pending items today, so pending rows were checked in preview with 3 sample rows added only inside the test browser. Evidence `docs/evidence/2026-12-29-approval-queue-live-check.json`.
+- Next action: Owner picks the next page to tidy, or asks to fix the two old smoke scripts (cap01, cap02).
 
 ## 2026-12-29 17:41 WAT - Approval Queue smaller rows: checked and PROPOSED (not built)
 - Owner: "Make the Approval Queue cards smaller too". Read-only check of live `/approvals` (`pages/approvals/index.tsx`) as Owner, laptop 1366: Pending Review empty today but its empty box is about 200 px tall; Recently Reviewed rows 45 px, rows with a long rejection note wrap to about 70 px; 9 reviewed rows, 5 on screen; first row starts 471 px down. Plan: (1) smaller section headers and a one-line empty message; (2) Pending rows on one line on laptops (container, customer, section chip, who/when, Approve/Reject/View), about 72 to about 44 px, phones wrap with buttons below; (3) Reviewed rows tighter (about 45 to 36 px) with a long rejection note cut to one line, full text on hover. Approve/Reject/View and the reject box unchanged. No pending items exist today, so the pending rows can only be checked with a sample in preview, not with live data. Picture `docs/evidence/APPROVALS_before_laptop.png`. Waiting for owner yes.
