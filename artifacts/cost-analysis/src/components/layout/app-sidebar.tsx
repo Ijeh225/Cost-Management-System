@@ -67,8 +67,19 @@ export function AppSidebar() {
     try { localStorage.setItem(OPEN_KEY, JSON.stringify(openFolders)); } catch {}
   }, [openFolders]);
 
-  const toggleFolder = (id: string) =>
-    setOpenFolders(f => (f.includes(id) ? f.filter(x => x !== id) : [...f, id]));
+  // Owner video 2026-12-29: the folder holding the open page can be closed too.
+  // That choice lasts until you go to another page, then the page's folder shows again.
+  const [closedHere, setClosedHere] = useState<string[]>([]);
+  useEffect(() => { setClosedHere([]); }, [location]);
+  const toggleFolder = (id: string, isOpen: boolean) => {
+    if (isOpen) {
+      setOpenFolders(f => f.filter(x => x !== id));
+      setClosedHere(c => (c.includes(id) ? c : [...c, id]));
+    } else {
+      setClosedHere(c => c.filter(x => x !== id));
+      setOpenFolders(f => (f.includes(id) ? f : [...f, id]));
+    }
+  };
 
   const closeOnPhone = () => { if (isMobile) setOpenMobile(false); };
   const iconsOnly = state === "collapsed" && !isMobile;
@@ -79,13 +90,13 @@ export function AppSidebar() {
 
   const renderFolder = (group: NavGroup) => {
     const hasActive = group.items.some(item => isNavItemActive(location, item));
-    const isOpen = hasActive || openFolders.includes(group.id);
+    const isOpen = (hasActive && !closedHere.includes(group.id)) || openFolders.includes(group.id);
     const panelId = `menu-folder-${group.id}`;
     return (
       <SidebarMenuItem key={group.id}>
         <button
           type="button"
-          onClick={() => toggleFolder(group.id)}
+          onClick={() => toggleFolder(group.id, isOpen)}
           aria-expanded={isOpen}
           aria-controls={panelId}
           data-testid={`menu-folder-${group.id}`}

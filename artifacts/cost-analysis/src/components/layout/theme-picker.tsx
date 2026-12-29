@@ -25,7 +25,8 @@ export function ThemePickerDialog({ open, onOpenChange }: { open: boolean; onOpe
                 type="button"
                 aria-pressed={selected}
                 data-testid={`theme-option-${t.name}`}
-                onClick={() => setThemeName(t.name)}
+                // Owner video 2026-12-29: the box closes by itself once a theme is chosen.
+                onClick={() => { setThemeName(t.name); onOpenChange(false); }}
                 className={`text-left rounded-xl p-2.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   selected ? "border-primary ring-1 ring-primary bg-primary/10" : "border-border hover:bg-accent/50"
                 }`}

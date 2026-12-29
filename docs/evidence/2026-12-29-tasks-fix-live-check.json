@@ -1,0 +1,70 @@
+{
+ "change": "Tasks fix: only managers give tasks; My Tasks for everyone",
+ "recorded": "2026-12-29 14:21 WAT",
+ "running_version": "55d1082",
+ "code_commit": "f10cc74",
+ "pr": 37,
+ "checks": {
+  "typecheck": "pass",
+  "build": "pass",
+  "unit_tests": "519 passed, 3 skipped",
+  "database_tests": "225 passed (6 new task-rule tests)"
+ },
+ "live_test_job": "31 E2ER260907 (Lagos TEST job)",
+ "api": {
+  "users_on": [
+   200,
+   200
+  ],
+  "owner_gives": [
+   201,
+   {
+    "id": 10,
+    "assignedStaffId": 34,
+    "createdById": 1
+   }
+  ],
+  "staff_gives_refused": [
+   403,
+   "TASK_ASSIGN_NOT_ALLOWED"
+  ],
+  "staff_changes_other_refused": "TASK_NOT_YOURS",
+  "staff_deletes_other_refused": "TASK_DELETE_NOT_ALLOWED",
+  "staff_reminder": [
+   201,
+   true
+  ],
+  "staff_deletes_own_reminder": 200,
+  "in_delivery_my_tasks": true,
+  "not_in_accountant_my_tasks": true,
+  "assignee_title_refused": "TASK_DETAILS_LOCKED",
+  "assignee_cancel_refused": "TASK_STATUS_NOT_ALLOWED",
+  "list_row": {
+   "title": "Verify this job",
+   "assignedStaffName": "RT1225 Delivery Officer",
+   "createdById": 1,
+   "status": "pending"
+  },
+  "task_id": 10,
+  "owner_done_alert": [
+   "Task done: \"Verify this job\" \u2014 E2ER260907, by RT1225 Delivery Officer"
+  ],
+  "status_after": "completed",
+  "owner_deletes_test_task": 200,
+  "users_off": [
+   200,
+   200
+  ]
+ },
+ "screens": {
+  "delivery_staff_phone": "menu shows My Tasks with count 1; My Tasks lists 'Verify this job'; task row shows 'Given by', no delete button, button says 'Add a reminder'; Complete button marked it Completed; 0 page errors",
+  "owner_phone": "job page has 'Tasks on this job' box with 'Give to a person', 4 quick titles, a name picker; form opened but not saved; 0 page errors",
+  "files": [
+   "docs/evidence/TASKS_live_staff_menu.png",
+   "docs/evidence/TASKS_live_staff_mytasks.png",
+   "docs/evidence/TASKS_live_staff_done.png",
+   "docs/evidence/TASKS_live_owner_job.png"
+  ]
+ },
+ "clean_up": "test task 10 and the test reminder deleted; test users 34 and 35 switched on, then off (200)"
+}

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:06 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:46 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `96eac9c` (Hold button, 2026-12-28).
+- Running version: `55d1082` (Tasks fix, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tasks check: giving a job to a named person (read only, draft). Next: Owner answers the 3 questions and says yes or no to the tasks proposal.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed). Next: Owner says yes or no to the two small menu/theme fixes.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 14:46 WAT - Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed)
+- Owner sent a 47-second video (laptop, dashboard). Heard it after the owner approved adding Hugging Face download hosts (huggingface.co, cdn-lfs.huggingface.co, cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co) to the Default environment for a speech-to-text model; ElevenLabs is not a connector in this session. Two asks: (1) the side-menu folder holding the open page cannot be closed; cause: app-sidebar.tsx renderFolder forces isOpen when the folder has the active page. (2) Theme box stays open after choosing a theme until X; cause: theme-picker.tsx only sets the theme on click. Proposed: (1) let a click close that folder too; it opens again by itself when you go to another page; (2) close the theme box straight after a theme is chosen. Nothing changed; waiting for the owner's yes.
+- Next action: Owner says yes or no to the two small menu/theme fixes.
+
+## 2026-12-29 14:21 WAT - Tasks fix LIVE (PR 37, `55d1082`): only managers give tasks; My Tasks for everyone
+- Owner said yes with the recommended answers. Only the Owner, Admin or Branch Admin gives, moves or deletes tasks (server refuses others); staff add reminders for themselves only; the person given a task changes only its status (Pending, In Progress, Completed) and note; the giver gets a 'Task done' alert; task created/moved/done/deleted go on the job history; My Tasks in every staff menu with an open count; Tasks box has quick titles, 'Give to a person', 'Given by', and is also on the job page. Code `f10cc74`, PR 37 merged `55d1082`, Railway SUCCESS, health ok. Checks: type check, build, 519 unit, 225 database tests (6 new). Live on TEST job 31: Owner gave 'Verify this job' to the test delivery officer; test accountant could not give, change or delete it but could add and delete her own reminder; task showed only in the delivery officer's My Tasks (menu count 1); title change and cancel refused for her; she marked it Done on screen; Owner got 'Task done' alert; Owner job page box checked; test task deleted; users 34/35 switched back off. Evidence: `docs/evidence/2026-12-29-tasks-fix-live-check.json`, `docs/evidence/TASKS_live_*.png`.
+- Next action: Owner tries giving a task. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
 
 ## 2026-12-29 14:06 WAT - Tasks check: giving a job to a named person (read only, draft)
 - Owner asked how tasks work and wants Owner/Admin/Branch Admin to give a job to a named person that shows only on that person's My Tasks. Checked code: this exists on the container page Tasks tab (Assigned To list for admins; alert; shows only in that person's My Tasks). Found: staff menus have no My Tasks link; the server lets any staff member create, reassign or delete any task (only the screen hides it); tasks only on the container page, no quick titles. Draft `docs/TASKS_ASSIGN_DRAFT_2026-12-29.md` with 5 proposals and 3 questions. Nothing changed.

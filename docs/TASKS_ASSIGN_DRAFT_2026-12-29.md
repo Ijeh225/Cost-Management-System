@@ -1,6 +1,6 @@
 # Draft: Giving a job to a named person (Tasks) (2026-12-29)
 
-**Status: DRAFT. Nothing changed. Owner's "yes" needed before any edit.**
+**Status: DONE and LIVE** (`55d1082`, PR 37, 2026-12-29 14:21 WAT). Owner said yes with the recommended answers.
 
 ## What the owner asked
 
