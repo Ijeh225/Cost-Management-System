@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 19:54 WAT - Page tidy Part 1 (Gate, Duty Payments, AR, Notifications), LIVE (854b7f9, PR 48)
+- Owner: "Yes tidy all 11". Code 0152a34: Gate short one-line dates (full on hover); Duty Payments B/L under container, customer one line; Accounts Receivable client one line, money boxes 3 across so numbers never break; Notifications one-line alerts, wider page. Live check as Owner (laptop 1366): rows Gate 89 to 53 px, Duty 79 to 53, AR 128 to 53, Notifications 98 to 60; phone no side scroll; 0 page errors. Smoke scripts notification-branch (looks for menu link 'Notifications 3') and branch-dashboard (assertion) already fail the same way before this change; not fixed here. Evidence `docs/evidence/2026-12-29-page-tidy-part1-live-check.json`.
+- Next action: Build Part 2 (Branches, User Management, Reports), then Part 3.
+
 ## 2026-12-29 19:42 WAT - Whole-app page tidy survey: checked and PROPOSED (not built)
 - Owner: "look at the pages that we have and tidy them". Read-only check of 31 not-yet-tidied pages on live as Owner, laptop and phone: 0 page errors, no sideways scroll. 11 pages untidy (Gate, Duty Payments, Accounts Receivable, Branches, User Management, Reports, Notifications, Payment Schedule, Invoices, Banks, Overhead Expenses): tall rows (71 to 237 px), text wrapping to 3-4 lines, cut-off columns, narrow page strips. 20 pages fine. Plan in 3 parts in `docs/PAGE_TIDY_SURVEY_2026-12-29.md`; pictures `docs/evidence/PAGE_SURVEY_sheet1-3.png`. Waiting for owner yes.
 - Next action: Owner says yes or no to the 3-part page tidy plan.

@@ -3490,3 +3490,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 17:47 WAT - Approval Queue live check (38d514a)
 - PASS: reviewed rows 36-37 px, 9 of 9 on a laptop screen (was 5), one-line empty message, phone no side scroll, 0 page errors. Pending rows preview-only (no live pending items). Evidence: `docs/evidence/2026-12-29-approval-queue-live-check.json`.
+
+## 2026-12-29 19:54 WAT - Page tidy Part 1 live check (854b7f9)
+- PASS: rows Gate 53, Duty 53, AR 53, Notifications 60 px (were 89/79/128/98); phone no side scroll; 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part1-live-check.json`.
