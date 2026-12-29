@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-29 17:14 WAT - Documentation desk (My Jobs): owner asked for smaller cards (checked; plan proposed, nothing changed)
+- Owner: "Make the Documentation page cards smaller too". The menu item opens the Documentation desk (`pages/workspace/documentation.tsx`, 'My Jobs', Active/Submitted tabs), where staff open a card and fill the documentation form. Read-only check on the live site (1366x768): cards are about 68 px tall with 8 px gaps, two lines each (number, B/L, days and PAAR chips; customer under); the page is held to a narrow middle strip (max-w-4xl) with empty space on both sides; about 5 jobs fit on screen. Plan proposed: one line per job (number, B/L, customer, days and PAAR chips, stage on the right) about 44 px tall with smaller gaps; page widened to use the free space; the Submitted tab list gets the same look; the open-card form, buttons, search, stage filter and Download unchanged. Waiting for the owner's yes.
+- Next action: Owner says yes (or changes) to the Documentation desk plan.
+
 ## 2026-12-29 16:55 WAT - Pipeline Board: smaller cards and empty stages hidden, LIVE (b6467ec, PR 44)
 - Owner: "Yes and hide empty". `pages/pipeline/index.tsx` (code 02222aa): cards 138 to 76 px (number and days, customer, person; B/L on hover); Advance floats over the card on hover (the shared button style forced it to keep its space, so it is set to float for this button only); stages with no containers hidden, with 'No containers to show.' when nothing matches; owner filter, Refresh, colours and stage order unchanged. Live check as Owner on 1366x768: 76 px cards, 10 columns none empty, Advance shows on hover, phone no side scroll, 0 page errors. Evidence `docs/evidence/2026-12-29-pipeline-board-live-check.json`.
 - Next action: Owner looks at the Pipeline Board and says what to tune.
