@@ -136,8 +136,9 @@ export default function ApprovalsPage() {
       {!isLoading && !isError && (
         <>
           {/* Pending Review */}
+          {/* Smaller headers and one-line rows (owner approved 2026-12-29). */}
           <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-            <CardHeader>
+            <CardHeader className="px-4 py-3">
               <CardTitle className="text-base flex items-center gap-2">
                 Pending Review
                 {submitted.length > 0 && (
@@ -149,30 +150,30 @@ export default function ApprovalsPage() {
             </CardHeader>
             <CardContent className="p-0">
               {submitted.length === 0 ? (
-                <div className="px-6 py-10 text-center text-muted-foreground text-sm">
-                  <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-emerald-500/50" />
+                <div className="px-4 pb-3 flex items-center gap-2 text-muted-foreground text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500/60" />
                   No sections pending review.
                 </div>
               ) : (
                 <div className="divide-y divide-border/40">
                   {submitted.map((item) => (
-                    <div key={item.id} className="flex items-center justify-between px-6 py-4 hover:bg-accent/30 transition-colors">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-3 flex-wrap">
+                    <div key={item.id} data-testid="approval-pending-row" className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between px-4 py-2 hover:bg-accent/30 transition-colors">
+                      <div className="flex-1 min-w-0 lg:flex lg:items-center lg:gap-3">
+                        <div className="flex items-center gap-3 flex-wrap lg:flex-nowrap lg:min-w-0">
                           <Link href={`/containers/${item.containerId}`} className="font-mono font-medium text-primary hover:underline text-sm flex items-center">
                             {item.containerNumber}<BranchChip branchId={(item as { branchId?: number }).branchId} />
                           </Link>
-                          <span className="text-muted-foreground text-sm">{item.customerName}</span>
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getApprovalStatusColor(item.section)}`}>
+                          <span className="text-muted-foreground text-sm truncate min-w-0" title={item.customerName ?? undefined}>{item.customerName}</span>
+                          <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getApprovalStatusColor(item.section)}`}>
                             {SECTION_LABELS[item.section] ?? item.section}
                           </span>
                         </div>
-                        <div className="mt-1 text-xs text-muted-foreground">
+                        <div className="mt-1 lg:mt-0 lg:ml-auto lg:shrink-0 text-xs text-muted-foreground whitespace-nowrap">
                           Submitted by <span className="text-foreground">{item.submittedByName ?? "Unknown"}</span>
                           {item.submittedAt && <> · {new Date(item.submittedAt).toLocaleString()}</>}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 ml-4 shrink-0">
+                      <div className="flex items-center gap-2 sm:ml-3 shrink-0">
                         <Button
                           size="sm"
                           className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
@@ -206,27 +207,27 @@ export default function ApprovalsPage() {
           {/* Recently Reviewed */}
           {reviewed.length > 0 && (
             <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-              <CardHeader>
+              <CardHeader className="px-4 py-3">
                 <CardTitle className="text-base text-muted-foreground">Recently Reviewed</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <div className="divide-y divide-border/40">
                   {reviewed.slice(0, 20).map((item) => (
-                    <div key={item.id} className="flex items-center justify-between px-6 py-3 text-sm">
-                      <div className="flex items-center gap-3 flex-wrap">
+                    <div key={item.id} data-testid="approval-reviewed-row" className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
+                      <div className="flex items-center gap-3 flex-wrap md:flex-nowrap min-w-0">
                         <Link href={`/containers/${item.containerId}`} className="font-mono text-primary hover:underline text-xs">
                           {item.containerNumber}
                         </Link>
-                        <span className="text-muted-foreground text-xs">{item.customerName}</span>
-                        <span className="text-xs text-foreground/70 capitalize">{SECTION_LABELS[item.section] ?? item.section}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getApprovalStatusColor(item.status)}`}>
+                        <span className="text-muted-foreground text-xs md:truncate md:max-w-[16rem]" title={item.customerName ?? undefined}>{item.customerName}</span>
+                        <span className="text-xs text-foreground/70 capitalize md:shrink-0">{SECTION_LABELS[item.section] ?? item.section}</span>
+                        <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getApprovalStatusColor(item.status)}`}>
                           {getApprovalStatusLabel(item.status)}
                         </span>
                         {item.rejectionReason && (
-                          <span className="text-xs text-destructive/80 italic">"{item.rejectionReason}"</span>
+                          <span className="text-xs text-destructive/80 italic md:truncate min-w-0" title={item.rejectionReason}>"{item.rejectionReason}"</span>
                         )}
                       </div>
-                      <div className="text-xs text-muted-foreground font-mono ml-4 shrink-0">
+                      <div className="text-xs text-muted-foreground font-mono shrink-0">
                         {new Date(item.updatedAt).toLocaleDateString()}
                       </div>
                     </div>

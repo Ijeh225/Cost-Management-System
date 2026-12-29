@@ -3484,3 +3484,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 17:21 WAT - Documentation desk live check (ef8fa49)
 - PASS: 41 px one-line rows, 9 of 10 jobs on a laptop screen, form opens, Submitted tab 27 rows, phone no side scroll, 0 page errors. Evidence: `docs/evidence/2026-12-29-documentation-desk-live-check.json`.
+
+## 2026-12-29 17:39 WAT - Desks one-line rows live check (3f2804e)
+- PASS: rows 98 to 43 px on Transire/Shipping/Terminal Ops/Pull-Out, Terminal 73 to 50, Delivery 73 to 54; Accounts empty (not measured); phone no side scroll; 0 page errors. Evidence: `docs/evidence/2026-12-29-desks-one-line-live-check.json`.
