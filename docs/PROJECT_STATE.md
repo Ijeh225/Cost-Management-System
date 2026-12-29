@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:14 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 17:21 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `b6467ec` (Pipeline Board smaller cards, empty stages hidden, 2026-12-29).
+- Running version: `ef8fa49` (Documentation desk one line per job, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Documentation desk (My Jobs): owner asked for smaller cards (checked; plan proposed, nothing changed). Next: Owner says yes (or changes) to the Documentation desk plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45). Next: Owner says whether the other desks should get the same one-line rows.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 17:21 WAT - Documentation desk: one line per job and wider page, LIVE (ef8fa49, PR 45)
+- Owner: "Yes build it". `pages/workspace/documentation.tsx` (code 9510410): job rows about 68 to 41 px on tablets and laptops (number, B/L, days and PAAR chips, customer, stage on one line; phones wrap the customer below); page widened from a narrow middle strip to the free width; Submitted rows tighter; form, Save/Submit, search, stage filter and Download unchanged. Checks: typecheck, build, review-ui-smoke Documentation PASS (local browser). Live check as Owner: 41 px rows, 9 of 10 jobs on a laptop screen (was about 5), form opens, Submitted tab 27 rows, phone no side scroll, 0 page errors. Evidence `docs/evidence/2026-12-29-documentation-desk-live-check.json`. Other desks (Transire, Shipping, Terminal and so on) still use the older bigger cards.
+- Next action: Owner says whether the other desks should get the same one-line rows.
 
 ## 2026-12-29 17:14 WAT - Documentation desk (My Jobs): owner asked for smaller cards (checked; plan proposed, nothing changed)
 - Owner: "Make the Documentation page cards smaller too". The menu item opens the Documentation desk (`pages/workspace/documentation.tsx`, 'My Jobs', Active/Submitted tabs), where staff open a card and fill the documentation form. Read-only check on the live site (1366x768): cards are about 68 px tall with 8 px gaps, two lines each (number, B/L, days and PAAR chips; customer under); the page is held to a narrow middle strip (max-w-4xl) with empty space on both sides; about 5 jobs fit on screen. Plan proposed: one line per job (number, B/L, customer, days and PAAR chips, stage on the right) about 44 px tall with smaller gaps; page widened to use the free space; the Submitted tab list gets the same look; the open-card form, buttons, search, stage filter and Download unchanged. Waiting for the owner's yes.
