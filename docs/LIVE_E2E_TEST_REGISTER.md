@@ -3493,3 +3493,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 19:54 WAT - Page tidy Part 1 live check (854b7f9)
 - PASS: rows Gate 53, Duty 53, AR 53, Notifications 60 px (were 89/79/128/98); phone no side scroll; 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part1-live-check.json`.
+
+## 2026-12-29 20:06 WAT - Page tidy Part 2 live check (6fef264)
+- PASS: Branches/Users/Reports tables fit 1044 px laptop box; rows 60/57/49 px (were 134/71/92); 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part2-live-check.json`.

@@ -1,0 +1,14 @@
+{
+  "check": "Page tidy Part 2: Branches, User Management, Reports",
+  "liveVersion": "6fef264 (PR 49), code 7fd696d",
+  "signedInAs": "Owner, All branches view",
+  "laptop1366": {
+    "branches": { "rowHeightPx": { "before": 134, "after": 60 }, "tableWidthPx": { "before": 1166, "after": 1044, "screenBox": 1044 } },
+    "users": { "rowHeightPx": { "before": 71, "after": 57 }, "tableWidthPx": { "before": 1238, "after": 1044, "screenBox": 1044 }, "note": "Access, Edit, Clients, Enable/Disable buttons now visible without sideways scroll" },
+    "reports": { "rowHeightPx": { "before": 92, "after": 49 }, "tableWidthPx": { "after": 1044, "screenBox": 1044 }, "rows": 199 }
+  },
+  "phone390": { "pageSideScroll": false, "note": "tables still scroll inside their box on phones, as before" },
+  "pageErrors": 0,
+  "note": "Pages only viewed; nothing saved.",
+  "pictures": ["TIDY2_live_branches.png", "TIDY2_live_users.png", "TIDY2_live_reports.png"]
+}
