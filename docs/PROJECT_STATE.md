@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:46 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 14:59 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `55d1082` (Tasks fix, 2026-12-29).
+- Running version: `9d53119` (menu and theme box fix, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed). Next: Owner says yes or no to the two small menu/theme fixes.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Menu folder and theme box fix LIVE (PR 38, `9d53119`). Next: Owner tries the menu and theme box. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 14:59 WAT - Menu folder and theme box fix LIVE (PR 38, `9d53119`)
+- Owner said 'Yes, fix both' after the video. The side-menu folder that holds the open page can now be closed (it shows again when you go to another page), and the theme box closes by itself once a theme is chosen. Code `dc41c25`, PR 38 merged `9d53119`, Railway SUCCESS, health ok. Checks: type check, build, preview and live check as Owner on a laptop-size screen: Home folder closed on Dashboard and reopened; after leaving and coming back it shows open again; theme box closed right after choosing Clean light; set back to Glass; 0 page errors. Evidence: `docs/evidence/2026-12-29-menu-theme-live-check.json`.
+- Next action: Owner tries the menu and theme box. Then: real launch data (opening balances, link real banks, chris Bank branch in a book, close checked months) and the final check.
 
 ## 2026-12-29 14:46 WAT - Owner video: side-menu folder will not close; theme box should close by itself (proposal, nothing changed)
 - Owner sent a 47-second video (laptop, dashboard). Heard it after the owner approved adding Hugging Face download hosts (huggingface.co, cdn-lfs.huggingface.co, cas-bridge.xethub.hf.co, cas-server.xethub.hf.co, us.aws.cdn.hf.co) to the Default environment for a speech-to-text model; ElevenLabs is not a connector in this session. Two asks: (1) the side-menu folder holding the open page cannot be closed; cause: app-sidebar.tsx renderFolder forces isOpen when the folder has the active page. (2) Theme box stays open after choosing a theme until X; cause: theme-picker.tsx only sets the theme on click. Proposed: (1) let a click close that folder too; it opens again by itself when you go to another page; (2) close the theme box straight after a theme is chosen. Nothing changed; waiting for the owner's yes.
