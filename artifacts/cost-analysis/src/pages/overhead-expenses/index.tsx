@@ -654,8 +654,9 @@ function OverheadExpensesPageContent() {
     { value: "paid", label: "Paid" },
   ];
 
+  // Uses the free width with smaller rows (owner approved 2026-12-29).
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="max-w-6xl mx-auto sm:px-2 space-y-5">
       {/* Header */}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
@@ -779,7 +780,7 @@ function OverheadExpensesPageContent() {
                     const payableSchedule = getPayableSchedule(e);
                     return (
                       <div key={e.id}>
-                        <div className="px-3 py-3 hover:bg-accent/10 transition-colors">
+                        <div className="px-3 py-2 hover:bg-accent/10 transition-colors">
                           <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                             <button onClick={() => setExpandedId(isExpanded ? null : e.id)} className="mt-1 text-muted-foreground hover:text-foreground transition-colors shrink-0">
                               {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}

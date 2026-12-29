@@ -343,12 +343,12 @@ function BankCard({
   return (
     <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
       <Card className={`border-border/40 bg-card/40 backdrop-blur-sm transition-all ${!bank.isActive ? "opacity-50" : ""}`}>
-        <CardContent className="p-4">
+        <CardContent className="px-3 py-2.5">
           {/* Phone: the buttons go on their own row under the bank, so the name and balance have room. */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                <Landmark className="w-5 h-5 text-primary" />
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                <Landmark className="w-4 h-4 text-primary" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -518,7 +518,7 @@ export default function BanksPage() {
   const inactive = banks.filter(b => !b.isActive);
 
   return (
-    <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div>
@@ -595,11 +595,14 @@ export default function BanksPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
                   Active Banks ({active.length})
                 </p>
+                {/* Two banks side by side on laptops (owner approved 2026-12-29). */}
+                <div className="grid gap-2 lg:grid-cols-2">
                 <AnimatePresence mode="popLayout">
                   {active.map(bank => (
                     <BankCard key={bank.id} bank={bank} onEdit={setEditBank} onToggle={handleToggle} onDelete={setDeleteTarget} onAddFunds={setAddFundsTarget} />
                   ))}
                 </AnimatePresence>
+                </div>
               </div>
             )}
             {inactive.length > 0 && (
@@ -607,11 +610,14 @@ export default function BanksPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
                   Inactive Banks ({inactive.length})
                 </p>
+                {/* Two banks side by side on laptops (owner approved 2026-12-29). */}
+                <div className="grid gap-2 lg:grid-cols-2">
                 <AnimatePresence mode="popLayout">
                   {inactive.map(bank => (
                     <BankCard key={bank.id} bank={bank} onEdit={setEditBank} onToggle={handleToggle} onDelete={setDeleteTarget} onAddFunds={setAddFundsTarget} />
                   ))}
                 </AnimatePresence>
+                </div>
               </div>
             )}
           </div>

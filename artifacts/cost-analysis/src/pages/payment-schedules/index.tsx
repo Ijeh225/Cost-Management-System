@@ -769,26 +769,25 @@ export default function PaymentSchedulesPage() {
             ) : (
               <div className="divide-y divide-border/30">
                 {schedules.map((schedule) => (
-                  <div key={schedule.id} className="p-6 hover:bg-accent/20 transition-colors">
-                    <div className="flex flex-col gap-5 xl:flex-row xl:items-start">
+                  // Smaller schedule cards: name and labels on one line, figures in one short row (owner approved 2026-12-29).
+                  <div key={schedule.id} className="px-4 py-3 hover:bg-accent/20 transition-colors">
+                    <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-3">
-                          <button onClick={() => setDetailId(schedule.id)} className="text-lg font-semibold hover:text-primary text-left">{schedule.vendorBeneficiary}</button>
-                        </div>
-                        <div className="mt-3 flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <button onClick={() => setDetailId(schedule.id)} className="text-base font-semibold hover:text-primary text-left mr-1">{schedule.vendorBeneficiary}</button>
                           {schedule.overheadExpenseId && <Badge variant="outline" className="text-[10px]">Source: Overhead Expense</Badge>}
                           <Badge variant="outline" className={STATUS_COLORS[schedule.status]}>{STATUS_LABELS[schedule.status]}</Badge>
                           <Badge variant="outline" className={PRIORITY_COLORS[schedule.priority]}>{schedule.priority}</Badge>
                           {schedule.overdueLevel && <Badge variant="outline" className={OVERDUE_COLORS[schedule.overdueLevel]}><AlertTriangle className="w-3 h-3 mr-1" /> {schedule.overdueDays} days overdue</Badge>}
                           <BranchChip branchId={schedule.branchId} />
                         </div>
-                        <p className="text-sm text-muted-foreground mt-3 leading-6">{schedule.description}</p>
-                        <div className="mt-5 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 xl:grid-cols-5">
-                          <div className="rounded-xl bg-muted/25 px-4 py-3"><span className="block text-xs text-muted-foreground">Schedule</span><b>{dateLabel(schedule.scheduleDate)}</b></div>
-                          <div className="rounded-xl bg-muted/25 px-4 py-3"><span className="block text-xs text-muted-foreground">Requested By</span><b>{schedule.requestedByName}</b></div>
-                          <div className="rounded-xl bg-muted/25 px-4 py-3"><span className="block text-xs text-muted-foreground">Requested</span><b>{formatCurrency(schedule.amountRequested)}</b></div>
-                          <div className="rounded-xl bg-muted/25 px-4 py-3"><span className="block text-xs text-muted-foreground">Paid</span><b>{formatCurrency(schedule.amountPaid)}</b></div>
-                          <div className="rounded-xl bg-muted/25 px-4 py-3"><span className="block text-xs text-muted-foreground">Balance</span><b>{formatCurrency(schedule.balance)}</b></div>
+                        <p className="text-sm text-muted-foreground mt-1 line-clamp-2" title={schedule.description ?? undefined}>{schedule.description}</p>
+                        <div className="mt-2 grid grid-cols-2 gap-2 text-[13px] sm:grid-cols-3 lg:grid-cols-5">
+                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Schedule</span><b>{dateLabel(schedule.scheduleDate)}</b></div>
+                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Requested By</span><b>{schedule.requestedByName}</b></div>
+                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Requested</span><b>{formatCurrency(schedule.amountRequested)}</b></div>
+                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Paid</span><b>{formatCurrency(schedule.amountPaid)}</b></div>
+                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Balance</span><b>{formatCurrency(schedule.balance)}</b></div>
                         </div>
                         {schedule.clientName && <p className="text-xs text-muted-foreground mt-1">Client: {schedule.clientName}</p>}
                       </div>
