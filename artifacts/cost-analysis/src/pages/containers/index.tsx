@@ -193,7 +193,7 @@ export default function Containers() {
 
   const Th = ({ field, label, right = false }: { field: SortField; label: string; right?: boolean }) => (
     <th
-      className={`px-4 py-3 font-medium cursor-pointer select-none hover:text-foreground transition-colors ${right ? "text-right" : "text-left"}`}
+      className={`px-2 py-2.5 font-medium cursor-pointer select-none whitespace-nowrap overflow-hidden hover:text-foreground transition-colors ${right ? "text-right" : "text-left"}`}
       onClick={() => handleSort(field)}
     >
       {label}
@@ -201,7 +201,7 @@ export default function Containers() {
     </th>
   );
 
-  const colSpan = isAdmin ? 12 : 11;
+  const colSpan = isAdmin ? 9 : 8;
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
@@ -437,7 +437,19 @@ export default function Containers() {
 
         {/* Table (tablets and laptops). Phones get the small cards below (owner approved 2026-12-29). */}
         <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-sm text-left">
+          <table className="w-full min-w-[56rem] table-fixed text-sm text-left">
+            {/* Fixed widths (owner approved 2026-12-29): the table always fits the screen; long text ends in "…" with full text on hover. */}
+            <colgroup>
+              {isAdmin && <col className="w-10" />}
+              <col className="w-[14%]" />
+              <col className="w-[13%]" />
+              <col className="w-[13%]" />
+              <col className="w-[17%]" />
+              <col className="w-[10%]" />
+              <col className="w-[11%]" />
+              <col className="w-[11%]" />
+              <col className="w-[11%]" />
+            </colgroup>
             <thead className="text-xs text-muted-foreground bg-secondary/30 uppercase tracking-wider border-b border-border/50">
               <tr>
                 {isAdmin && (
@@ -451,17 +463,15 @@ export default function Containers() {
                     />
                   </th>
                 )}
-                <Th field="containerNumber" label="Container / BL" />
+                {/* 7 columns (owner approved 2026-12-29) so the whole table, money included, fits a laptop screen. */}
+                <Th field="containerNumber" label="Container" />
                 <Th field="customerName"    label="Customer" />
-                <Th field="declaration"     label="Declaration" />
-                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Vessel / Size</th>
-                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">ETA / Berthing</th>
-                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Shipping Line</th>
+                <th className="px-2 py-2.5 font-medium text-left whitespace-nowrap overflow-hidden">Arrival</th>
                 <Th field="status"          label="Status" />
-                <th className="px-3 py-2.5 font-medium text-left whitespace-nowrap">Control</th>
-                <Th field="clearingCharges" label="Clearing Charges" right />
-                <Th field="totalCost"       label="Total Cost" right />
-                <Th field="grossProfit"     label="Gross Profit" right />
+                <th className="px-2 py-2.5 font-medium text-left whitespace-nowrap overflow-hidden">Control</th>
+                <Th field="clearingCharges" label="Charges" right />
+                <Th field="totalCost"       label="Cost" right />
+                <Th field="grossProfit"     label="Profit" right />
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
@@ -524,28 +534,41 @@ export default function Containers() {
                           />
                         </td>
                       )}
-                      {/* Smaller rows (owner approved 2026-12-29): one line per cell, full text on hover. */}
-                      <td className="px-3 py-2 whitespace-nowrap">
-                        <div className="font-mono font-medium text-foreground group-hover:text-primary transition-colors flex items-center">
-                          {container.containerNumber}
-                          <BranchChip branchId={(container as { branchId?: number }).branchId} />
+                      {/* 7 columns (owner approved 2026-12-29): related facts share a cell on two short lines; full text on hover. */}
+                      <td className="px-2 py-2 whitespace-nowrap overflow-hidden">
+                        <div className="font-mono font-medium text-foreground group-hover:text-primary transition-colors flex items-center min-w-0">
+                          <span className="truncate">{container.containerNumber}</span>
                         </div>
-                        <div className="text-[11px] text-muted-foreground max-w-[190px] truncate" title={container.blNumber}>BL: {container.blNumber}</div>
+                        <div className="text-[11px] text-muted-foreground truncate" title={container.blNumber}>BL: {container.blNumber}</div>
+                        {/* Branch label on its own line; it only shows when viewing All branches. */}
+                        <div className="truncate leading-none mt-0.5"><BranchChip branchId={(container as { branchId?: number }).branchId} className="!ml-0 max-w-full truncate inline-block" /></div>
                       </td>
-                      <td className="px-3 py-2 font-medium max-w-[150px] truncate" title={container.customerName}>{container.customerName}</td>
-                      <td className="px-3 py-2 text-muted-foreground font-mono text-xs max-w-[150px]">
-                        {/* Fix 13 (2026-12-24): full text on hover; one line since 2026-12-29. */}
+                      <td className="px-2 py-2 overflow-hidden">
+                        <div className="font-medium truncate" title={container.customerName}>{container.customerName}</div>
+                        {/* Fix 13 (2026-12-24): declaration full text on hover. */}
                         {container.declaration
-                          ? <span className="block truncate" title={container.declaration} data-testid="container-declaration">{container.declaration}</span>
-                          : <span className="italic text-muted-foreground/50">—</span>}
+                          ? <div className="text-[11px] font-mono text-muted-foreground truncate" title={container.declaration} data-testid="container-declaration">{container.declaration}</div>
+                          : <div className="text-[11px] italic text-muted-foreground/50">No declaration</div>}
                       </td>
-                      <td className="px-3 py-2 max-w-[170px]">
-                        <div className="truncate" title={`${container.vessel || "—"} · ${container.size || "—"}`}>
+                      <td className="px-2 py-2 overflow-hidden">
+                        <div className="truncate text-[13px]" title={`${container.vessel || "—"} · ${container.size || "—"}`}>
                           <span className="text-foreground">{container.vessel || "—"}</span>
                           <span className="text-xs text-muted-foreground"> · {container.size || "—"}</span>
                         </div>
-                      </td>
-                      <td className="px-3 py-2">
+                        <div className="flex items-center gap-1 mt-0.5 whitespace-nowrap overflow-hidden">
+                        {(() => {
+                          const line = getShippingLine(container.containerNumber);
+                          if (!line) return null;
+                          return (
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+                              line.isMaersk
+                                ? "bg-blue-500/10 text-blue-400 border-blue-500/25"
+                                : "bg-secondary text-muted-foreground border-border/50"
+                            }`}>
+                              {line.shortName}
+                            </span>
+                          );
+                        })()}
                         {(() => {
                           const eta = container.eta;
                           const berthed = container.berthed;
@@ -561,42 +584,31 @@ export default function Containers() {
                           }
                           const etaDate = new Date(eta);
                           const isOverdue = etaDate < new Date();
-                          const formatted = etaDate.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
+                          const formatted = etaDate.toLocaleDateString("en-NG", { day: "numeric", month: "short" });
+                          const fullDate = etaDate.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
                           return (
-                            <div title={isOverdue ? "Overdue" : undefined}>
+                            <div title={`ETA ${fullDate}${isOverdue ? " (overdue)" : ""}`}>
                               <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${
                                 isOverdue
                                   ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
                                   : "bg-secondary text-muted-foreground border-border/50"
                               }`}>
-                                <Clock className="w-2.5 h-2.5" /> {formatted}{isOverdue ? " · overdue" : ""}
+                                <Clock className="w-2.5 h-2.5" /> {formatted}
                               </span>
                             </div>
                           );
                         })()}
+                        </div>
                       </td>
-                      <td className="px-3 py-2">
-                        {(() => {
-                          const line = getShippingLine(container.containerNumber);
-                          if (!line) return <span className="text-muted-foreground/50 text-xs italic">Unknown</span>;
-                          return (
-                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
-                              line.isMaersk
-                                ? "bg-blue-500/10 text-blue-400 border-blue-500/25"
-                                : "bg-secondary text-muted-foreground border-border/50"
-                            }`}>
-                              {line.shortName}
-                            </span>
-                          );
-                        })()}
-                      </td>
-                      <td className="px-3 py-2">
-                        <div className="flex items-center gap-1 whitespace-nowrap">
+                      <td className="px-2 py-2 overflow-hidden">
+                        <div className="whitespace-nowrap flex items-center">
                           <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusColor(container.status)}`}>
                             {getStatusLabel(container.status)}
                           </span>
-                          <HoldChip hold={holds.get(container.id)} />
                           <AgingBadge createdAt={container.createdAt} status={container.status} />
+                        </div>
+                        <div className="flex items-center gap-1 mt-0.5 whitespace-nowrap overflow-hidden">
+                          <HoldChip hold={holds.get(container.id)} />
                           {container.paarReleasedAt ? (
                             <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">
                               <FileCheck2 className="w-2.5 h-2.5" /> PAAR
@@ -627,14 +639,14 @@ export default function Containers() {
                           })()}
                         </div>
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="px-2 py-2 overflow-hidden">
                         {(() => {
                           const dueDate = container.nextActionDueDate ? new Date(container.nextActionDueDate) : null;
                           const isOverdue = dueDate !== null && dueDate < new Date() && container.status !== "closed";
                           return (
-                            <div className="flex items-center gap-1.5 whitespace-nowrap">
+                            <div className="flex flex-col items-start gap-0.5 whitespace-nowrap min-w-0">
                               {container.stageOwner ? (
-                                <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 max-w-[130px] truncate" title={container.stageOwner}>
+                                <span className="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 max-w-full truncate" title={container.stageOwner}>
                                   {container.stageOwner}
                                 </span>
                               ) : (
@@ -649,17 +661,17 @@ export default function Containers() {
                           );
                         })()}
                       </td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">
+                      <td className="px-1.5 py-2 text-right whitespace-nowrap overflow-hidden text-ellipsis">
                         {canSeeContainerPrices
-                          ? <span className="font-mono text-sm text-foreground">{formatCurrency(container.clearingCharges)}</span>
+                          ? <span className="text-[12px] tabular-nums text-foreground">{formatCurrency(container.clearingCharges)}</span>
                           : <span className="text-xs text-muted-foreground" title="You do not have container price access">Hidden</span>}
                       </td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">
-                        <span className="font-mono text-sm text-muted-foreground">{formatCurrency(container.totalCost)}</span>
+                      <td className="px-1.5 py-2 text-right whitespace-nowrap overflow-hidden text-ellipsis">
+                        <span className="text-[12px] tabular-nums text-muted-foreground">{formatCurrency(container.totalCost)}</span>
                       </td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap">
+                      <td className="px-1.5 py-2 text-right whitespace-nowrap overflow-hidden text-ellipsis">
                         {canSeeContainerPrices ? (
-                        <span className={`font-mono font-semibold ${container.grossProfit < 0 ? "text-destructive" : container.grossProfit > 0 ? "text-emerald-400" : "text-muted-foreground"}`}>
+                        <span className={`text-[12px] tabular-nums font-semibold ${container.grossProfit < 0 ? "text-destructive" : container.grossProfit > 0 ? "text-emerald-400" : "text-muted-foreground"}`}>
                           {formatCurrency(container.grossProfit)}
                         </span>
                         ) : <span className="text-xs text-muted-foreground" title="You do not have container price access">Hidden</span>}
