@@ -1,6 +1,6 @@
 # Draft: More room for containers on the Operations page (2026-12-29)
 
-**Status: DRAFT. Nothing changed. Owner's "yes" needed before any edit.**
+**Status: BUILT (owner said "Yes, build both with the switch", 2026-12-29). Stage filter kept and now shows counts.**
 
 ## The problem (measured live on a 1366 x 768 laptop screen)
 
