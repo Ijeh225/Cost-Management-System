@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:35 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 15:42 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `e82283e` (Operations page board, list and stage filter, 2026-12-29).
+- Running version: `a12ab3d` (Operations page top space fix, 2026-12-29).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts. Next: Owner looks at the new Operations page and says what to tune.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Operations page: empty space above the title removed, LIVE (a12ab3d, PR 40). Next: Owner says whether to tighten the shared frame's top and bottom space on all pages.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-29 15:42 WAT - Operations page: empty space above the title removed, LIVE (a12ab3d, PR 40)
+- Owner: "Yes, fix the empty space above the title". The gap came from the shared frame (32 px on laptops) plus the page's own 20 px. Fixed on the Operations page only (code c0dab99), so other pages are untouched. Live check on a 1366x768 laptop: gap 52 to 16 px, board starts 36 px higher; phone unchanged; 0 page errors. Evidence `docs/evidence/2026-12-29-operations-top-space-live-check.json`. Seen but not changed: the shared frame also leaves empty space at the bottom of pages (about 80 px on laptops).
+- Next action: Owner says whether to tighten the shared frame's top and bottom space on all pages.
 
 ## 2026-12-29 15:35 WAT - Operations page redesign LIVE (e82283e, PR 39): smaller cards, List view, Board/List switch, stage filter with counts
 - Owner: "Yes, build both with the switch" and asked to confirm a stage filter exists (it did; kept and now shows counts and stuck warnings). Built in commit 3791084, frontend only (`pages/operations/index.tsx`, smoke script button names in `scripts/cap04-ui-smoke.mjs`). Cards 173 to 91 px with one 'person · next action' line; empty stages hidden; Active bar and note bar merged; List view one row per container, longest stuck first, desk stage plus '+N'; choice remembered per computer; phones keep stacked cards. Checks: typecheck, build, Operations smoke PASS (the earlier container-page part of cap04 already fails before this change on old wording, and it needs Chrome; not caused by this work). Live check on 1366x768 and phone: 0 page errors, filter works, list remembered; evidence `docs/evidence/2026-12-29-operations-page-live-check.json`, OPS_live_*.png. Note: the app shell leaves a blank band above the page title (not part of this page).

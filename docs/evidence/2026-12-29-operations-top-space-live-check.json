@@ -1,0 +1,9 @@
+{
+  "check": "Operations page: empty band above the title removed",
+  "liveVersion": "a12ab3d (PR 40), code c0dab99",
+  "screen": "1366x768 laptop and 390x844 phone, signed in as Owner",
+  "before": { "gapAboveTitlePx": 52, "boardTopPx": 303, "boardHeightPx": 386 },
+  "after": { "gapAboveTitlePx": 16, "boardTopPx": 267, "boardHeightPx": 406, "phoneUnchanged": true, "pageErrors": 0 },
+  "note": "Page-only change. The shared app frame keeps its padding on other pages. Nothing saved.",
+  "picture": "OPS_topgap_live_laptop.png"
+}

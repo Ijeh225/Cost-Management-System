@@ -3466,3 +3466,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 15:35 WAT - Operations page redesign live check (e82283e)
 - PASS on the live site: board cards 91 px, empty stages hidden, stage filter (Transire 12), List view 27 rows and remembered, phone stacked with no side scroll, 0 page errors. Nothing saved. Evidence: `docs/evidence/2026-12-29-operations-page-live-check.json`.
+
+## 2026-12-29 15:42 WAT - Operations top space live check (a12ab3d)
+- PASS: gap above title 52 to 16 px on a 1366x768 laptop; phone unchanged; 0 page errors. Evidence: `docs/evidence/2026-12-29-operations-top-space-live-check.json`.
