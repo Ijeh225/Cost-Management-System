@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:02 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:09 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tidy Part 4C live: Analytics, Branch Comparison, admin rows (PR 58); Tidy Part 4 done. Next: Owner looks at the tidied money, accounting, report and admin pages and says if anything should change.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner accepted Tidy Part 4 (PRs 56-58). Next: Wait for the owner's next request.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 15:09 WAT - Owner accepted Tidy Part 4 (PRs 56-58)
+- Owner reply after seeing the tidied money, accounting, report and admin pages: "Is okay". No changes asked. Running version stays `0795cc2`.
+- Next action: Wait for the owner's next request.
 
 ## 2026-12-30 15:02 WAT - Tidy Part 4C live: Analytics, Branch Comparison, admin rows (PR 58); Tidy Part 4 done
 - Built (code `6af41a0`, PR 58, merged `0795cc2`, Railway SUCCESS, healthz ok): Analytics number boxes 182 to 76 px, Branch Comparison boxes 99 to 63 px and rows 92 to 84, Users rows 57 to 53, Branches 60 to 52, Accounting Access bank rows 56 to 48. Live check as Owner (read-only) PASS, 0 page errors, no sideways scroll. Reports and Settings left as they were. Tidy Part 4 (A PR 56, B PR 57, C PR 58) is complete. Evidence `docs/evidence/2026-12-30-tidy4c-live-check.json`, TIDY4C_* pictures.

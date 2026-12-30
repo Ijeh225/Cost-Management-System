@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 15:09 WAT - Owner accepted Tidy Part 4 (PRs 56-58)
+- Owner reply after seeing the tidied money, accounting, report and admin pages: "Is okay". No changes asked. Running version stays `0795cc2`.
+- Next action: Wait for the owner's next request.
+
 ## 2026-12-30 15:02 WAT - Tidy Part 4C live: Analytics, Branch Comparison, admin rows (PR 58); Tidy Part 4 done
 - Built (code `6af41a0`, PR 58, merged `0795cc2`, Railway SUCCESS, healthz ok): Analytics number boxes 182 to 76 px, Branch Comparison boxes 99 to 63 px and rows 92 to 84, Users rows 57 to 53, Branches 60 to 52, Accounting Access bank rows 56 to 48. Live check as Owner (read-only) PASS, 0 page errors, no sideways scroll. Reports and Settings left as they were. Tidy Part 4 (A PR 56, B PR 57, C PR 58) is complete. Evidence `docs/evidence/2026-12-30-tidy4c-live-check.json`, TIDY4C_* pictures.
 - Next action: Owner looks at the tidied money, accounting, report and admin pages and says if anything should change.
