@@ -1,0 +1,112 @@
+{
+  "title": "Tidy Part 4B (accounting book pages) - live check",
+  "date": "2026-12-30 14:56 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 57,
+  "code_commit": "9f3972e",
+  "live_deploy": "6dbb960",
+  "before": {
+    "trial_balance_table_top_px": 905,
+    "balance_sheet_table_top_px": 1395,
+    "row_px": "57-66",
+    "book_chosen_each_visit": true
+  },
+  "after": {
+    "trial-balance": {
+      "book": "STEP12 TEST ONLY - 2",
+      "branch": "Whole selected book (all grants required)",
+      "from": "2026-10-14",
+      "badge": "Books add up",
+      "waiting": "47 items not in the books yet",
+      "notesHidden": true,
+      "tableTop": 552,
+      "rowH": 29,
+      "sample": [
+        "1000 TEST ONLY Cash asset 0.00 0.00 150,000.00 50,000.00 100,000.00 0.00",
+        "1010 TEST ONLY Bank accounts (one subaccount per bank) asset 0.00 0.00 13,599,632.78 8,301,230.78 5,298,402.00 0.00"
+      ],
+      "side": false,
+      "autoShown": true
+    },
+    "notesOpen": true,
+    "general-ledger": {
+      "book": "STEP12 TEST ONLY - 2",
+      "branch": "Whole selected book (all grants required)",
+      "from": "2026-10-14",
+      "badge": "Books add up",
+      "waiting": "47 items not in the books yet",
+      "notesHidden": true,
+      "tableTop": 552,
+      "rowH": 28,
+      "sample": [
+        "2026-12-25 Journal #75 Bank transfer #8 \u00b7 E2E-20260901-Lagos Reviewed bank transfer #8 150,000.00 0.00 150,000.00",
+        "2026-12-25 Journal #113 Expense payment #16 \u00b7 E2E-20260901-Lagos Reviewed expense payment #16 0.00 50,000.00 100,000.00"
+      ],
+      "side": false,
+      "autoShown": true
+    },
+    "balance-sheet": {
+      "book": "STEP12 TEST ONLY - 2",
+      "branch": "Whole selected book (all grants required)",
+      "from": "2026-10-14",
+      "badge": "Books add up",
+      "waiting": "47 items not in the books yet",
+      "notesHidden": true,
+      "tableTop": 630,
+      "rowH": 29,
+      "sample": [
+        "1000 TEST ONLY Cash View posted account asset 100,000.00",
+        "1010 TEST ONLY Bank accounts (one subaccount per bank) View posted account asset 5,298,402.00"
+      ],
+      "side": false,
+      "autoShown": true
+    },
+    "management-accounts": {
+      "book": "STEP12 TEST ONLY - 2",
+      "branch": "Whole selected book (all grants required)",
+      "from": "2026-10-14",
+      "badge": "Books add up",
+      "waiting": "47 items not in the books yet",
+      "notesHidden": true,
+      "tableTop": 630,
+      "rowH": 29,
+      "sample": [
+        "1000 TEST ONLY Cash View posted account asset 100,000.00",
+        "1010 TEST ONLY Bank accounts (one subaccount per bank) View posted account asset 5,298,402.00"
+      ],
+      "side": false,
+      "autoShown": true
+    },
+    "postingBookAuto": "1",
+    "auto_opening-balances": [
+      "STEP12 TEST ONLY - 202",
+      "E2E-20260901-Lagos"
+    ],
+    "auto_tax-configuration": [
+      "STEP12 TEST ONLY - 202",
+      "E2E-20260901-Lagos"
+    ],
+    "auto_manual-journals": [
+      "STEP12 TEST ONLY - 202",
+      "E2E-20260901-Lagos"
+    ],
+    "auto_statement-of-affairs": [
+      "STEP12 TEST ONLY - 202",
+      "E2E-20260901-Lagos"
+    ],
+    "auto_posting": [
+      "STEP12 TEST ONLY - 202",
+      "E2E-20260901-Lagos"
+    ],
+    "phoneSide": false
+  },
+  "page_errors": 0,
+  "notes": [
+    "Nothing was prepared, posted, approved or saved. A branch was chosen on Post to the Books only to test that it is remembered (stored in the browser).",
+    "Trial Balance still equal on the TEST book (44,580,603.84 each side, whole book from 2026-10-14).",
+    "47 items are not in the books yet across the whole TEST book (17 in Lagos earlier today).",
+    "General Ledger picture is from the preview against live data."
+  ],
+  "result": "PASS"
+}
