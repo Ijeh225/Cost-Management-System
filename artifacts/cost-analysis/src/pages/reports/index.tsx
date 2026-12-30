@@ -53,13 +53,22 @@ function buildQueryString(params: Record<string, string>) {
 
 function SumCard({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   return (
-    <div className="bg-card/40 border border-border/40 rounded-lg px-3 py-3 sm:px-4 min-w-0">
-      <div className="text-xs text-muted-foreground mb-1">{label}</div>
-      {/* Phone: a little smaller, and may break onto a 2nd line rather than spill out of the box. */}
-      <div className={`font-bold font-mono text-base sm:text-lg [overflow-wrap:anywhere] ${color ?? ""}`}>{value}</div>
-      {sub && <div className="text-[10px] text-muted-foreground mt-0.5">{sub}</div>}
+    // Slim number box (owner approved 2026-12-30): title, then the figure with its short note beside it.
+    <div className="bg-card/40 border border-border/40 rounded-lg px-3 py-1.5 min-w-0">
+      <div className="text-[11px] text-muted-foreground truncate" title={label}>{label}</div>
+      <div className="flex items-baseline gap-2 min-w-0">
+        {/* Phone: a little smaller, and may break onto a 2nd line rather than spill out of the box. */}
+        <div className={`font-bold tabular-nums text-sm sm:text-base [overflow-wrap:anywhere] ${color ?? ""}`}>{value}</div>
+        {sub && <div className="text-[10px] text-muted-foreground truncate">{sub}</div>}
+      </div>
     </div>
   );
+}
+
+function shortDate(d?: string | null) {
+  if (!d) return "—";
+  const t = new Date(d);
+  return isNaN(t.getTime()) ? d : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit" });
 }
 
 function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?: boolean }) {
@@ -67,12 +76,13 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
     <div className="py-12 text-center text-muted-foreground text-sm">No containers match the current filters.</div>
   );
   // Columns fit the screen with smaller rows (owner approved 2026-12-29); long text is cut, full text on hover.
-  const th = "px-2 py-2 font-medium leading-tight";
-  const td = "px-2 py-1.5";
-  const money = "px-1.5 py-1.5 text-right text-[12px] tabular-nums whitespace-nowrap";
+  // One line per container (owner approved 2026-12-30): BL, full titles and long text on hover.
+  const th = "px-2 py-1.5 font-medium whitespace-nowrap";
+  const td = "px-2 py-1";
+  const money = "px-1.5 py-1 text-right text-[12px] tabular-nums whitespace-nowrap";
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm min-w-[56rem] table-fixed">
+      <table className="w-full text-[13px] min-w-[56rem] table-fixed">
         <colgroup>
           <col style={{ width: "13%" }} />
           {showBranch && <col style={{ width: "9%" }} />}
@@ -87,28 +97,27 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
         </colgroup>
         <thead className="border-b border-border/50 bg-secondary/20 text-[11px] text-muted-foreground uppercase tracking-wider">
           <tr>
-            <th className={`${th} text-left`}>Container / BL</th>
+            <th className={`${th} text-left`} title="Container number (BL on hover)">Container</th>
             {showBranch && <th className={`${th} text-left`}>Branch</th>}
             <th className={`${th} text-left`}>Customer</th>
-            <th className={`${th} text-left`}>Vessel / Size</th>
+            <th className={`${th} text-left`} title="Vessel / Size">Vessel</th>
             <th className={`${th} text-left`}>Status</th>
-            <th className={`${th} text-right`}>Revenue (₦)</th>
-            <th className={`${th} text-right`}>Budgeted Cost (₦)</th>
-            <th className={`${th} text-right`}>Budgeted Gross Profit (₦)</th>
-            <th className={`${th} text-right`}>Unpaid Duty (₦)</th>
-            <th className={`${th} text-left`}>Date</th>
+            <th className={`${th} text-right`} title="Revenue (₦)">Revenue</th>
+            <th className={`${th} text-right`} title="Budgeted Cost (₦)">Cost</th>
+            <th className={`${th} text-right`} title="Budgeted Gross Profit (₦)">Gross profit</th>
+            <th className={`${th} text-right`} title="Unpaid Duty (₦)">Duty due</th>
+            <th className={`${th} text-left !pl-3`}>Date</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/40">
           {rows.map(c => (
             <tr key={c.id} className={`hover:bg-accent/30 transition-colors ${c.grossProfit < 0 ? "bg-destructive/5" : ""}`}>
               <td className={td}>
-                <div className="font-mono font-medium text-primary truncate">{c.containerNumber}</div>
-                <div className="text-[11px] text-muted-foreground truncate" title={c.blNumber ?? undefined}>{c.blNumber}</div>
+                <div className="font-mono font-medium text-primary truncate" title={c.blNumber ? `BL: ${c.blNumber}` : undefined}>{c.containerNumber}</div>
               </td>
               {showBranch && (
                 <td className={`${td} text-xs overflow-hidden`}>
-                  <span className="inline-block max-w-full truncate align-middle px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20" title={(c as ReportRow & WithBranchName).branchName ?? undefined}>
+                  <span className="inline-block max-w-full truncate align-middle px-1.5 py-0 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20" title={(c as ReportRow & WithBranchName).branchName ?? undefined}>
                     {(c as ReportRow & WithBranchName).branchName ?? "—"}
                   </span>
                 </td>
@@ -118,7 +127,7 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
                 <div className="truncate" title={[c.vessel, c.size].filter(Boolean).join(" · ") || undefined}>{c.vessel || "—"}{c.size ? ` · ${c.size}` : ""}</div>
               </td>
               <td className={td}>
-                <span className={`inline-block leading-tight px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getStatusColor(c.status)}`}>
+                <span className={`inline-block max-w-full truncate align-middle leading-tight px-1.5 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getStatusColor(c.status)}`} title={getStatusLabel(c.status)}>
                   {getStatusLabel(c.status)}
                 </span>
               </td>
@@ -132,7 +141,7 @@ function ContainersTable({ rows, showBranch }: { rows: ReportRow[]; showBranch?:
               <td className={`${money} text-[11px]`}>
                 {c.dutyNotPaid > 0 ? <span className="text-amber-400">{formatCurrency(c.dutyNotPaid)}</span> : <span className="text-muted-foreground">—</span>}
               </td>
-              <td className={`${td} text-[11px] text-muted-foreground whitespace-nowrap overflow-hidden`}>{c.createdAt}</td>
+              <td className={`${td} !pl-3 text-[11px] text-muted-foreground whitespace-nowrap overflow-hidden`} title={c.createdAt}>{shortDate(c.createdAt)}</td>
             </tr>
           ))}
         </tbody>
@@ -157,12 +166,12 @@ function ClientReportsTable({ rows }: { rows: ReportRow[] }) {
       <table className="w-full text-sm min-w-[700px]">
         <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
           <tr>
-            <th className="px-5 py-3 text-left font-medium">Client / Customer</th>
-            <th className="px-5 py-3 text-right font-medium">Containers</th>
-            <th className="px-5 py-3 text-right font-medium">Total Revenue (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Budgeted Cost (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Budgeted Gross Profit (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Avg Profit / Container</th>
+            <th className="px-3 py-1.5 text-left font-medium">Client / Customer</th>
+            <th className="px-3 py-1.5 text-right font-medium">Containers</th>
+            <th className="px-3 py-1.5 text-right font-medium">Total Revenue (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Budgeted Cost (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Budgeted Gross Profit (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Avg Profit / Container</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/40">
@@ -172,14 +181,14 @@ function ClientReportsTable({ rows }: { rows: ReportRow[] }) {
             const profit = rev - cost;
             return (
               <tr key={name} className={`hover:bg-accent/30 transition-colors ${profit < 0 ? "bg-destructive/5" : ""}`}>
-                <td className="px-5 py-3 font-semibold">{name}</td>
-                <td className="px-5 py-3 text-right font-mono">{rows.length}</td>
-                <td className="px-5 py-3 text-right font-mono text-primary">{formatCurrency(rev)}</td>
-                <td className="px-5 py-3 text-right font-mono text-orange-400">{formatCurrency(cost)}</td>
-                <td className="px-5 py-3 text-right font-mono font-semibold">
+                <td className="px-3 py-1.5 font-semibold">{name}</td>
+                <td className="px-3 py-1.5 text-right font-mono">{rows.length}</td>
+                <td className="px-3 py-1.5 text-right font-mono text-primary">{formatCurrency(rev)}</td>
+                <td className="px-3 py-1.5 text-right font-mono text-orange-400">{formatCurrency(cost)}</td>
+                <td className="px-3 py-1.5 text-right font-mono font-semibold">
                   <span className={profit >= 0 ? "text-emerald-400" : "text-destructive"}>{formatCurrency(profit)}</span>
                 </td>
-                <td className="px-5 py-3 text-right font-mono text-xs text-muted-foreground">
+                <td className="px-3 py-1.5 text-right font-mono text-xs text-muted-foreground">
                   {formatCurrency(rows.length > 0 ? profit / rows.length : 0)}
                 </td>
               </tr>
@@ -210,33 +219,33 @@ function OperationsReport({ rows }: { rows: ReportRow[] }) {
   const lockedCount = rows.filter(r => r.isLocked).length;
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         <SumCard label="Total Containers" value={String(totalContainers)} />
         <SumCard label="Completed" value={String(completedCount)} sub={`${((completedCount / totalContainers) * 100).toFixed(0)}% of total`} color="text-emerald-400" />
         <SumCard label="Locked / Closed" value={String(lockedCount)} />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card className="border-border/50 bg-card/40">
-          <CardHeader className="border-b border-border/40 pb-3">
+          <CardHeader className="border-b border-border/40 px-4 py-2.5">
             <CardTitle className="text-sm font-semibold">By Vessel</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead className="text-xs text-muted-foreground uppercase tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-medium">Vessel</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Containers</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Share</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Vessel</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Containers</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Share</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
                 {vessels.map(([name, count]) => (
                   <tr key={name} className="hover:bg-accent/10 transition-colors">
-                    <td className="px-4 py-2.5 font-medium">{name}</td>
-                    <td className="px-4 py-2.5 text-right font-mono">{count}</td>
-                    <td className="px-4 py-2.5 text-right text-xs text-muted-foreground">
+                    <td className="px-3 py-1.5 font-medium">{name}</td>
+                    <td className="px-3 py-1.5 text-right font-mono">{count}</td>
+                    <td className="px-3 py-1.5 text-right text-xs text-muted-foreground">
                       {((count / totalContainers) * 100).toFixed(1)}%
                     </td>
                   </tr>
@@ -247,24 +256,24 @@ function OperationsReport({ rows }: { rows: ReportRow[] }) {
         </Card>
 
         <Card className="border-border/50 bg-card/40">
-          <CardHeader className="border-b border-border/40 pb-3">
+          <CardHeader className="border-b border-border/40 px-4 py-2.5">
             <CardTitle className="text-sm font-semibold">By Container Size</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead className="text-xs text-muted-foreground uppercase tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-medium">Size</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Count</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Share</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Size</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Count</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Share</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
                 {sizes.map(([size, count]) => (
                   <tr key={size} className="hover:bg-accent/10 transition-colors">
-                    <td className="px-4 py-2.5 font-medium">{size}</td>
-                    <td className="px-4 py-2.5 text-right font-mono">{count}</td>
-                    <td className="px-4 py-2.5 text-right text-xs text-muted-foreground">
+                    <td className="px-3 py-1.5 font-medium">{size}</td>
+                    <td className="px-3 py-1.5 text-right font-mono">{count}</td>
+                    <td className="px-3 py-1.5 text-right text-xs text-muted-foreground">
                       {((count / totalContainers) * 100).toFixed(1)}%
                     </td>
                   </tr>
@@ -300,41 +309,41 @@ function FinancialReport({ rows }: { rows: ReportRow[] }) {
   if (rows.length === 0) return <div className="py-12 text-center text-muted-foreground text-sm">No data available.</div>;
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         <SumCard label="Total Clearing Revenue" value={formatCurrency(totalRev)} color="text-primary" />
         <SumCard label="Budgeted Operational Expenses" value={formatCurrency(totalCost)} color="text-orange-400" />
         <SumCard label="Budgeted Gross Profit" value={formatCurrency(totalProfit)} color={totalProfit >= 0 ? "text-emerald-400" : "text-destructive"} sub={`${rows.length} containers`} />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card className="border-border/50 bg-card/40">
-          <CardHeader className="border-b border-border/40 pb-3">
+          <CardHeader className="border-b border-border/40 px-4 py-2.5">
             <CardTitle className="text-sm font-semibold">Cost Breakdown by Category</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead className="text-xs text-muted-foreground uppercase tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-medium">Category</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Amount (₦)</th>
-                  <th className="px-4 py-2.5 text-right font-medium">% of Cost</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Category</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Amount (₦)</th>
+                  <th className="px-3 py-1.5 text-right font-medium">% of Cost</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/30">
                 {cats.map(c => (
                   <tr key={c.label} className="hover:bg-accent/10 transition-colors">
-                    <td className="px-4 py-2.5 font-medium">{c.label}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-orange-400">{formatCurrency(c.value)}</td>
-                    <td className="px-4 py-2.5 text-right text-xs text-muted-foreground">
+                    <td className="px-3 py-1.5 font-medium">{c.label}</td>
+                    <td className="px-3 py-1.5 text-right font-mono text-orange-400">{formatCurrency(c.value)}</td>
+                    <td className="px-3 py-1.5 text-right text-xs text-muted-foreground">
                       {totalCost > 0 ? ((c.value / totalCost) * 100).toFixed(1) : "0.0"}%
                     </td>
                   </tr>
                 ))}
                 <tr className="border-t-2 border-border/50 font-bold bg-secondary/10">
-                  <td className="px-4 py-2.5">Total</td>
-                  <td className="px-4 py-2.5 text-right font-mono text-orange-400">{formatCurrency(totalCost)}</td>
-                  <td className="px-4 py-2.5 text-right text-xs">100%</td>
+                  <td className="px-3 py-1.5">Total</td>
+                  <td className="px-3 py-1.5 text-right font-mono text-orange-400">{formatCurrency(totalCost)}</td>
+                  <td className="px-3 py-1.5 text-right text-xs">100%</td>
                 </tr>
               </tbody>
             </table>
@@ -342,7 +351,7 @@ function FinancialReport({ rows }: { rows: ReportRow[] }) {
         </Card>
 
         <Card className="border-border/50 bg-card/40">
-          <CardHeader className="border-b border-border/40 pb-3">
+          <CardHeader className="border-b border-border/40 px-4 py-2.5">
             <CardTitle className="text-sm font-semibold">Key Financial Metrics</CardTitle>
           </CardHeader>
           <CardContent className="p-4 space-y-3">
@@ -391,12 +400,12 @@ function MonthlySummary({ rows }: { rows: ReportRow[] }) {
       <table className="w-full text-sm min-w-[700px]">
         <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
           <tr>
-            <th className="px-5 py-3 text-left font-medium">Month</th>
-            <th className="px-5 py-3 text-right font-medium">Containers</th>
-            <th className="px-5 py-3 text-right font-medium">Total Revenue (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Total Expenses (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Net Profit (₦)</th>
-            <th className="px-5 py-3 text-right font-medium">Outstanding Duty (₦)</th>
+            <th className="px-3 py-1.5 text-left font-medium">Month</th>
+            <th className="px-3 py-1.5 text-right font-medium">Containers</th>
+            <th className="px-3 py-1.5 text-right font-medium">Total Revenue (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Total Expenses (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Net Profit (₦)</th>
+            <th className="px-3 py-1.5 text-right font-medium">Outstanding Duty (₦)</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/40">
@@ -408,14 +417,14 @@ function MonthlySummary({ rows }: { rows: ReportRow[] }) {
             const label = new Date(month + "-01").toLocaleDateString("en-NG", { month: "long", year: "numeric" });
             return (
               <tr key={month} className={`hover:bg-accent/30 transition-colors ${profit < 0 ? "bg-destructive/5" : ""}`}>
-                <td className="px-5 py-3 font-semibold">{label}</td>
-                <td className="px-5 py-3 text-right font-mono">{mRows.length}</td>
-                <td className="px-5 py-3 text-right font-mono text-primary">{formatCurrency(rev)}</td>
-                <td className="px-5 py-3 text-right font-mono text-orange-400">{formatCurrency(cost)}</td>
-                <td className="px-5 py-3 text-right font-mono font-semibold">
+                <td className="px-3 py-1.5 font-semibold">{label}</td>
+                <td className="px-3 py-1.5 text-right font-mono">{mRows.length}</td>
+                <td className="px-3 py-1.5 text-right font-mono text-primary">{formatCurrency(rev)}</td>
+                <td className="px-3 py-1.5 text-right font-mono text-orange-400">{formatCurrency(cost)}</td>
+                <td className="px-3 py-1.5 text-right font-mono font-semibold">
                   <span className={profit >= 0 ? "text-emerald-400" : "text-destructive"}>{formatCurrency(profit)}</span>
                 </td>
-                <td className="px-5 py-3 text-right font-mono text-xs">
+                <td className="px-3 py-1.5 text-right font-mono text-xs">
                   {duty > 0 ? <span className="text-amber-400">{formatCurrency(duty)}</span> : <span className="text-muted-foreground">—</span>}
                 </td>
               </tr>
@@ -513,45 +522,45 @@ function DeliveryReportSection() {
                   <table className="w-full text-sm min-w-[900px]">
                     <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
                       <tr>
-                        <th className="px-4 py-2.5 text-left font-medium">Container / BL</th>
-                        {showBranchColumn && <th className="px-4 py-2.5 text-left font-medium">Branch</th>}
-                        <th className="px-4 py-2.5 text-left font-medium">Customer</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Truck / Driver</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Dispatch</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Delivered</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Days</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Gate-In Date</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Empty Return</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Custody</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Revenue (₦)</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Status</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Container / BL</th>
+                        {showBranchColumn && <th className="px-3 py-1.5 text-left font-medium">Branch</th>}
+                        <th className="px-3 py-1.5 text-left font-medium">Customer</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Truck / Driver</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Dispatch</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Delivered</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Days</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Gate-In Date</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Empty Return</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Custody</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Revenue (₦)</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Status</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border/40">
                       {items.map(item => (
                         <tr key={item.id} className="hover:bg-accent/20 transition-colors">
-                          <td className="px-4 py-2.5">
+                          <td className="px-3 py-1.5">
                             <div className="font-mono font-medium text-primary text-xs">{item.containerNumber}</div>
                             <div className="text-[11px] text-muted-foreground">{item.blNumber}</div>
                           </td>
                           {showBranchColumn && (
-                            <td className="px-4 py-2.5 text-xs">
+                            <td className="px-3 py-1.5 text-xs">
                               <span className="px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-500/10 text-blue-300 border border-blue-500/20">
                                 {item.branchName ?? "—"}
                               </span>
                             </td>
                           )}
-                          <td className="px-4 py-2.5 font-medium">{item.clientName}</td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-3 py-1.5 font-medium">{item.clientName}</td>
+                          <td className="px-3 py-1.5">
                             {item.truckNumber
                               ? <div className="font-semibold text-xs">{item.truckNumber}</div>
                               : <span className="text-muted-foreground/40">—</span>}
                             {item.driverName && <div className="text-[11px] text-muted-foreground">{item.driverName}</div>}
                           </td>
-                          <td className="px-4 py-2.5 text-xs">
+                          <td className="px-3 py-1.5 text-xs">
                             {item.dispatchOfficer ?? <span className="text-muted-foreground/40">—</span>}
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-3 py-1.5">
                             <div className="text-xs font-semibold text-emerald-400">
                               {new Date(item.deliveredAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}
                             </div>
@@ -559,20 +568,20 @@ function DeliveryReportSection() {
                               <span className="text-[10px] text-amber-400 border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 rounded-full font-medium">estimated</span>
                             )}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-mono text-xs">
+                          <td className="px-3 py-1.5 text-right font-mono text-xs">
                             {item.daysToComplete !== null ? item.daysToComplete : "—"}
                           </td>
-                          <td className="px-4 py-2.5 text-xs font-mono text-muted-foreground">
+                          <td className="px-3 py-1.5 text-xs font-mono text-muted-foreground">
                             {(item as any).gateInDate
                               ? new Date((item as any).gateInDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })
                               : <span className="text-muted-foreground/30">—</span>}
                           </td>
-                          <td className="px-4 py-2.5 text-xs font-mono">
+                          <td className="px-3 py-1.5 text-xs font-mono">
                             {(item as any).emptyReturnDate
                               ? <span className="text-green-400">{new Date((item as any).emptyReturnDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span>
                               : <span className="text-amber-400/60 text-[10px]">Pending</span>}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-mono text-xs">
+                          <td className="px-3 py-1.5 text-right font-mono text-xs">
                             {(item as any).totalCustodyDays != null ? (
                               <span className={
                                 (item as any).custodyClosed ? "text-slate-400" :
@@ -584,8 +593,8 @@ function DeliveryReportSection() {
                               </span>
                             ) : "—"}
                           </td>
-                          <td className="px-4 py-2.5 text-right font-mono text-xs text-primary">{formatCurrency(item.clearingCharges)}</td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-3 py-1.5 text-right font-mono text-xs text-primary">{formatCurrency(item.clearingCharges)}</td>
+                          <td className="px-3 py-1.5">
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${getStatusColor(item.status)}`}>
                               {getStatusLabel(item.status)}
                             </span>
@@ -886,26 +895,26 @@ function InvoiceAgingSection() {
                   <table className="w-full text-xs min-w-[500px]">
                     <thead className="bg-secondary/20 border-b border-border/30 text-muted-foreground uppercase tracking-wider">
                       <tr>
-                        <th className="px-4 py-2.5 text-left font-medium">Invoice</th>
-                        <th className="px-4 py-2.5 text-left font-medium">Client</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Outstanding</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Due Date</th>
-                        <th className="px-4 py-2.5 text-right font-medium">Days Overdue</th>
-                        {showBranchColumn && <th className="px-4 py-2.5 text-left font-medium">Branch</th>}
+                        <th className="px-3 py-1.5 text-left font-medium">Invoice</th>
+                        <th className="px-3 py-1.5 text-left font-medium">Client</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Outstanding</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Due Date</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Days Overdue</th>
+                        {showBranchColumn && <th className="px-3 py-1.5 text-left font-medium">Branch</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border/20">
                       {rows.map(r => (
                         <tr key={r.id} className="hover:bg-muted/5">
-                          <td className="px-4 py-2.5 font-mono font-medium text-primary">{r.invoiceNumber}</td>
-                          <td className="px-4 py-2.5 text-foreground">{r.clientName}</td>
-                          <td className="px-4 py-2.5 text-right font-mono font-semibold text-amber-400">{formatCurrency(r.outstanding)}</td>
-                          <td className="px-4 py-2.5 text-right text-muted-foreground">{fmtDate(r.dueDate)}</td>
-                          <td className={`px-4 py-2.5 text-right font-semibold ${b.color}`}>
+                          <td className="px-3 py-1.5 font-mono font-medium text-primary">{r.invoiceNumber}</td>
+                          <td className="px-3 py-1.5 text-foreground">{r.clientName}</td>
+                          <td className="px-3 py-1.5 text-right font-mono font-semibold text-amber-400">{formatCurrency(r.outstanding)}</td>
+                          <td className="px-3 py-1.5 text-right text-muted-foreground">{fmtDate(r.dueDate)}</td>
+                          <td className={`px-3 py-1.5 text-right font-semibold ${b.color}`}>
                             {r.daysOverdue > 0 ? `${r.daysOverdue}d` : "—"}
                           </td>
                           {showBranchColumn && (
-                            <td className="px-4 py-2.5 text-muted-foreground">{r.branchName ?? "—"}</td>
+                            <td className="px-3 py-1.5 text-muted-foreground">{r.branchName ?? "—"}</td>
                           )}
                         </tr>
                       ))}
@@ -1550,37 +1559,33 @@ export default function ReportsPage() {
         </div>
 
         {/* Filters */}
-        <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
-              <Filter className="w-4 h-4" /> Filters
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-end">
-              <div className="space-y-1.5">
-                <Label className="text-xs">Status</Label>
+        {/* Filters on one line (owner approved 2026-12-30). */}
+        <Card className="border-border/40 bg-card/40 backdrop-blur-sm" data-testid="reports-filters">
+          <CardContent className="px-3 py-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end">
+              <div className="space-y-0.5">
+                <Label className="text-[11px] text-muted-foreground">Status</Label>
                 <Select value={status || "all"} onValueChange={v => setStatus(v === "all" ? "" : v)}>
-                  <SelectTrigger className="h-9 text-sm"><SelectValue placeholder="All statuses" /></SelectTrigger>
+                  <SelectTrigger className="h-8 text-sm"><SelectValue placeholder="All statuses" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All Statuses</SelectItem>
                     {WORKFLOW_STAGES.map(s => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-1.5">
-                <Label className="text-xs">From Date</Label>
-                <Input type="date" value={from} onChange={e => setFrom(e.target.value)} className="h-9 text-sm" />
+              <div className="space-y-0.5">
+                <Label className="text-[11px] text-muted-foreground">From Date</Label>
+                <Input type="date" value={from} onChange={e => setFrom(e.target.value)} className="h-8 text-sm" />
               </div>
-              <div className="space-y-1.5">
-                <Label className="text-xs">To Date</Label>
-                <Input type="date" value={to} onChange={e => setTo(e.target.value)} className="h-9 text-sm" />
+              <div className="space-y-0.5">
+                <Label className="text-[11px] text-muted-foreground">To Date</Label>
+                <Input type="date" value={to} onChange={e => setTo(e.target.value)} className="h-8 text-sm" />
               </div>
               {isSuperAdmin && branches.length > 0 && (
-                <div className="space-y-1.5">
-                  <Label className="text-xs">Branch</Label>
+                <div className="space-y-0.5">
+                  <Label className="text-[11px] text-muted-foreground">Branch</Label>
                   <Select value={String(activeBranchId)} onValueChange={v => setActiveBranch(v === "all" ? "all" : Number(v))}>
-                    <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Branches</SelectItem>
                       {branches.map(b => <SelectItem key={b.id} value={String(b.id)}>{b.name}</SelectItem>)}
@@ -1589,8 +1594,8 @@ export default function ReportsPage() {
                 </div>
               )}
               <div className="flex gap-2">
-                <Button onClick={handleApply} size="sm" className="flex-1 h-9">Apply</Button>
-                <Button onClick={handleReset} size="sm" variant="outline" className="h-9 px-3">
+                <Button onClick={handleApply} size="sm" className="flex-1 h-8">Apply</Button>
+                <Button onClick={handleReset} size="sm" variant="outline" className="h-8 px-3" title="Reset filters" aria-label="Reset filters">
                   <RefreshCw className="w-3.5 h-3.5" />
                 </Button>
               </div>
@@ -1600,7 +1605,7 @@ export default function ReportsPage() {
 
         {/* Summary Row */}
         {!isLoading && allRows.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-testid="reports-boxes">
             <SumCard label="Total Containers" value={String(allRows.length)} />
             <SumCard label="Total Revenue" value={formatCurrency(totalRevenue)} color="text-primary" />
             <SumCard label="Budgeted Expenses" value={formatCurrency(totalCost)} color="text-orange-400" />
@@ -1637,7 +1642,7 @@ export default function ReportsPage() {
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="containers" className="mt-4 space-y-4">
+              <TabsContent value="containers" className="mt-2.5 space-y-2.5">
                 <Tabs value={containerTab} onValueChange={setContainerTab}>
                   <TabsList className="bg-card/40 border border-border/50 flex-wrap h-auto">
                     <TabsTrigger value="all" className="gap-1.5 text-xs">
@@ -1664,9 +1669,9 @@ export default function ReportsPage() {
                 </Card>
               </TabsContent>
 
-              <TabsContent value="clients" className="mt-4">
+              <TabsContent value="clients" className="mt-2.5">
                 <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-                  <CardHeader className="border-b border-border/40 pb-3">
+                  <CardHeader className="border-b border-border/40 px-4 py-2.5">
                     <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <Users className="w-4 h-4 text-primary" /> Client Report
                     </CardTitle>
@@ -1678,9 +1683,9 @@ export default function ReportsPage() {
                 </Card>
               </TabsContent>
 
-              <TabsContent value="operations" className="mt-4">
+              <TabsContent value="operations" className="mt-2.5">
                 <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-                  <CardHeader className="border-b border-border/40 pb-3">
+                  <CardHeader className="border-b border-border/40 px-4 py-2.5">
                     <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <BarChart3 className="w-4 h-4 text-primary" /> Operations Report
                     </CardTitle>
@@ -1692,9 +1697,9 @@ export default function ReportsPage() {
                 </Card>
               </TabsContent>
 
-              <TabsContent value="financial" className="mt-4">
+              <TabsContent value="financial" className="mt-2.5">
                 <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-                  <CardHeader className="border-b border-border/40 pb-3">
+                  <CardHeader className="border-b border-border/40 px-4 py-2.5">
                     <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <PieChart className="w-4 h-4 text-primary" /> Financial Report
                     </CardTitle>
@@ -1706,9 +1711,9 @@ export default function ReportsPage() {
                 </Card>
               </TabsContent>
 
-              <TabsContent value="monthly" className="mt-4">
+              <TabsContent value="monthly" className="mt-2.5">
                 <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-                  <CardHeader className="border-b border-border/40 pb-3">
+                  <CardHeader className="border-b border-border/40 px-4 py-2.5">
                     <CardTitle className="text-sm font-semibold flex items-center gap-2">
                       <CalendarRange className="w-4 h-4 text-primary" /> Monthly Summary
                     </CardTitle>

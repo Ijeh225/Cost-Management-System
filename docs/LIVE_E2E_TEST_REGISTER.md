@@ -3534,3 +3534,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, nothing prepared or posted).
 - All 4 reports open by themselves with 'Books add up'; rows 29 px; notes fold; other book pages choose the book and remembered branch; phone no sideways scroll; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-tidy4b-live-check.json`.
+
+## 2026-12-30 15:02 WAT - Tidy Part 4C reports and admin (PR 58, live `0795cc2`)
+- Result: PASS (read-only UI check as Owner).
+- Analytics boxes 76 px, Branch Comparison boxes 63 px, admin rows 48-53 px; laptop and phone, no sideways scroll; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-tidy4c-live-check.json`.

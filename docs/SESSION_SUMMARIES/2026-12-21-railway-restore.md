@@ -1,5 +1,17 @@
 # Railway Outage and Restore
 
+## 2026-12-30 15:10 WAT - Reports page smaller: plan (proposed)
+- Owner asked to make the Reports page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, number boxes 91 px, container table starts at 498 px with 49 px rows (5 on screen); Client Report 55 px, Monthly 45 px, Operations/Financial 41 px rows. Plan in `docs/REPORTS_PAGE_SMALLER_PLAN_2026-12-30.md`: filters on one line, boxes about 58 px, smaller tabs, one-line container rows about 34 px (about 12 on screen), other tabs tighter. Looks only. Before pictures REPORTS_before_*. Nothing changed.
+- Next action: Owner says yes (or changes) to the Reports page plan.
+
+## 2026-12-30 15:09 WAT - Owner accepted Tidy Part 4 (PRs 56-58)
+- Owner reply after seeing the tidied money, accounting, report and admin pages: "Is okay". No changes asked. Running version stays `0795cc2`.
+- Next action: Wait for the owner's next request.
+
+## 2026-12-30 15:02 WAT - Tidy Part 4C live: Analytics, Branch Comparison, admin rows (PR 58); Tidy Part 4 done
+- Built (code `6af41a0`, PR 58, merged `0795cc2`, Railway SUCCESS, healthz ok): Analytics number boxes 182 to 76 px, Branch Comparison boxes 99 to 63 px and rows 92 to 84, Users rows 57 to 53, Branches 60 to 52, Accounting Access bank rows 56 to 48. Live check as Owner (read-only) PASS, 0 page errors, no sideways scroll. Reports and Settings left as they were. Tidy Part 4 (A PR 56, B PR 57, C PR 58) is complete. Evidence `docs/evidence/2026-12-30-tidy4c-live-check.json`, TIDY4C_* pictures.
+- Next action: Owner looks at the tidied money, accounting, report and admin pages and says if anything should change.
+
 ## 2026-12-30 14:56 WAT - Tidy Part 4B live: clearer accounting book pages (PR 57)
 - Built (code `9f3972e`, PR 57, merged `6dbb960`, Railway SUCCESS, healthz ok): only book chosen automatically and last branch remembered on all accounting pages; reports open by themselves from the book start date; short report top with 'Books add up' badge and 'N items not in the books yet' link; warnings, snapshot codes and source coverage folded into 'Notes for the accountant' (still printed and in CSV/PDF); plain page lines and Dr/Cr help; General Ledger plain source words; rows about 29 px (were 57-66), Trial Balance table at 552 px (was 905). Live check as Owner (read-only) PASS, 0 page errors. Evidence `docs/evidence/2026-12-30-tidy4b-live-check.json`, TIDY4B_* pictures. No figure, posting rule or right changed.
 - Next action: Build Tidy Part 4C (reports and admin pages), already approved in the plan.

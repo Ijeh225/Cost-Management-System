@@ -1,0 +1,169 @@
+{
+  "title": "Tidy Part 4C (Analytics, Branch Comparison, admin rows) - live check",
+  "date": "2026-12-30 15:02 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 58,
+  "code_commit": "6af41a0",
+  "live_deploy": "0795cc2",
+  "before": {
+    "analytics_box_px": 182,
+    "branch_comparison_box_px": 99,
+    "branch_comparison_row_px": 92,
+    "users_row_px": 57,
+    "branches_row_px": 60,
+    "access_row_px": 56
+  },
+  "after": {
+    "L /analytics": {
+      "t": "Analytics",
+      "mainW": 1110,
+      "maxWBox": 1046,
+      "rows": 8,
+      "rowH": 75,
+      "list": {
+        "n": 5,
+        "h": 76,
+        "w": 201
+      },
+      "h1Top": 80,
+      "pageH": 768,
+      "side": false,
+      "innerScroll": 1
+    },
+    "L /reports/branch-comparison": {
+      "t": "Branch Comparison",
+      "mainW": 1110,
+      "maxWBox": 1046,
+      "rows": 3,
+      "rowH": 84,
+      "list": {
+        "n": 5,
+        "h": 63,
+        "w": 201
+      },
+      "h1Top": 80,
+      "pageH": 768,
+      "side": false,
+      "innerScroll": 1
+    },
+    "L /users": {
+      "t": "User Management",
+      "mainW": 1110,
+      "maxWBox": 1046,
+      "rows": 37,
+      "rowH": 53,
+      "list": null,
+      "h1Top": 80,
+      "pageH": 768,
+      "side": false,
+      "innerScroll": 0
+    },
+    "L /settings/branches": {
+      "t": "Branches",
+      "mainW": 1110,
+      "maxWBox": 1046,
+      "rows": 7,
+      "rowH": 52,
+      "list": null,
+      "h1Top": 80,
+      "pageH": 768,
+      "side": false,
+      "innerScroll": 0
+    },
+    "L /accounting/access": {
+      "t": "Accounting Access",
+      "mainW": 1110,
+      "maxWBox": 1046,
+      "rows": 19,
+      "rowH": 48,
+      "list": {
+        "n": 7,
+        "h": 36,
+        "w": 467
+      },
+      "h1Top": 104,
+      "pageH": 768,
+      "side": false,
+      "innerScroll": 0
+    },
+    "P /analytics": {
+      "t": "Analytics",
+      "mainW": 390,
+      "maxWBox": 366,
+      "rows": 8,
+      "rowH": 75,
+      "list": {
+        "n": 5,
+        "h": 76,
+        "w": 178
+      },
+      "h1Top": 68,
+      "pageH": 844,
+      "side": false,
+      "innerScroll": 1
+    },
+    "P /reports/branch-comparison": {
+      "t": "Branch Comparison",
+      "mainW": 390,
+      "maxWBox": 366,
+      "rows": 3,
+      "rowH": 84,
+      "list": {
+        "n": 5,
+        "h": 63,
+        "w": 178
+      },
+      "h1Top": 68,
+      "pageH": 844,
+      "side": false,
+      "innerScroll": 1
+    },
+    "P /users": {
+      "t": "User Management",
+      "mainW": 390,
+      "maxWBox": 366,
+      "rows": 37,
+      "rowH": 53,
+      "list": null,
+      "h1Top": 68,
+      "pageH": 844,
+      "side": false,
+      "innerScroll": 1
+    },
+    "P /settings/branches": {
+      "t": "Branches",
+      "mainW": 390,
+      "maxWBox": 366,
+      "rows": 7,
+      "rowH": 52,
+      "list": null,
+      "h1Top": 68,
+      "pageH": 844,
+      "side": false,
+      "innerScroll": 1
+    },
+    "P /accounting/access": {
+      "t": "Accounting Access",
+      "mainW": 390,
+      "maxWBox": 366,
+      "rows": 19,
+      "rowH": 63,
+      "list": {
+        "n": 7,
+        "h": 36,
+        "w": 284
+      },
+      "h1Top": 92,
+      "pageH": 844,
+      "side": false,
+      "innerScroll": 2
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "Pages only opened and measured; nothing changed.",
+    "Reports and Settings left as they were (already tidied earlier / a form)."
+  ],
+  "result": "PASS"
+}

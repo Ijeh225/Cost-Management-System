@@ -1,6 +1,9 @@
 # Session Summaries
 
-- Latest 2026-12-30 14:56 WAT: [Tidy Part 4B live: clearer accounting book pages (PR 57)](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 15:10 WAT: [Reports page smaller: plan (proposed)](2026-12-21-railway-restore.md)
+- 2026-12-30 15:09 WAT: [Owner accepted Tidy Part 4 (PRs 56-58)](2026-12-21-railway-restore.md)
+- 2026-12-30 15:02 WAT: [Tidy Part 4C live: Analytics, Branch Comparison, admin rows (PR 58); Tidy Part 4 done](2026-12-21-railway-restore.md)
+- 2026-12-30 14:56 WAT: [Tidy Part 4B live: clearer accounting book pages (PR 57)](2026-12-21-railway-restore.md)
 - 2026-12-30 14:43 WAT: [Tidy Part 4A live: Overhead Expenses, banks, recent payments (PR 56)](2026-12-21-railway-restore.md)
 - 2026-12-30 14:19 WAT: [Tidy Part 4 plan and plain accounting guide (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-30 13:59 WAT: [Owner accepted the Payment Schedule page (PR 55)](2026-12-21-railway-restore.md)
