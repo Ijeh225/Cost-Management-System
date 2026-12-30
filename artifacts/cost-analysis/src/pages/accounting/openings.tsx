@@ -6,6 +6,7 @@ import { useAuth } from "@/components/layout/auth-provider";
 import { useBranchScope } from "@/components/layout/branch-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription } from "@/components/ui/dialog";
+import { useBookChoice } from "./use-book-choice";
 const field="w-full min-w-0 rounded-lg border bg-background px-3 py-2 text-sm";
 const fresh=():OpeningSetupRequest=>({requestId:crypto.randomUUID(),cutoverDate:"",policyVersion:"",ownerEvidence:"",accountantEvidence:"",sourceCoverageEvidence:"",balances:[]});
 const evidenceLabels=[['ownerEvidence','Owner approval reference'],['accountantEvidence','Head of Accounts schedule reference'],['sourceCoverageEvidence','Bank / subledger reconciliation reference']] as const;
@@ -82,6 +83,7 @@ function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|"all"
   const [bookId,setBookId]=useState<number|undefined>(),[branchId,setBranchId]=useState<number|"all">(activeBranchId);
   const scope={userId,activeBranchId,bookId,branchId},catalog=useAccountingCatalog(scope);
   const books=[...new Map((catalog.data?.books??[]).map(b=>[b.id,b])).values()];
+  useBookChoice({books:books,catalogBooks:catalog.data?.books??[],bookId,setBookId,branchId,setBranchId,activeBranchId});
   return <div className="min-w-0 space-y-6"><header><h1 className="text-2xl font-bold">Opening Balances</h1><p className="text-muted-foreground">Type the starting balance of every account. A second person checks them before the book starts.</p></header>
     {catalog.isLoading?<Notice>Checking accounting access...</Notice>:catalog.error?<Notice error>{failure(catalog.error)}</Notice>:catalog.data?.status==='inactive'?<Notice>Official accounting is inactive. Opening entry will be available only for authorised approved books after separately controlled setup. No live balances, posting or activation occur on this page.</Notice>:<>
       <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2"><label className="text-sm">Accounting book<select aria-label="Accounting book" className={field} value={bookId??""} onChange={e=>{setBookId(Number(e.target.value)||undefined);setBranchId(activeBranchId);}}><option value="">Select authorised approved book</option>{books.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>

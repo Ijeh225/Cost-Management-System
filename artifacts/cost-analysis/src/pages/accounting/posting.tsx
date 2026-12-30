@@ -5,6 +5,7 @@ import { useBranchScope } from "@/components/layout/branch-provider";
 import { Button } from "@/components/ui/button";
 import { Workspace, type TaxPreset } from "./tax";
 import type { SourcePreset } from "./source-review";
+import { useBookChoice } from "./use-book-choice";
 
 // Retest batch 7 (known fix 28, RT-46): one screen that lists everything in a book branch
 // that is not in the books yet, and opens it in the existing, tested review panels:
@@ -86,6 +87,7 @@ function Page({ userId, activeBranchId }: { userId: number; activeBranchId: numb
   const [bookId, setBookId] = useState<number | undefined>(), [branchId, setBranchId] = useState<number | "all">(activeBranchId);
   const scope = { userId, activeBranchId, bookId, branchId };
   const catalog = useAccountingCatalog(scope), books = [...new Map((catalog.data?.books ?? []).map(b => [b.id, b])).values()];
+  useBookChoice({books:books,catalogBooks:catalog.data?.books??[],bookId,setBookId,branchId,setBranchId,activeBranchId});
   const onlyBook = books.length === 1 ? books[0]!.id : undefined, chosenBook = bookId ?? onlyBook;
   const chosen = { ...scope, bookId: chosenBook };
   return <div className="space-y-6 min-w-0 p-1">

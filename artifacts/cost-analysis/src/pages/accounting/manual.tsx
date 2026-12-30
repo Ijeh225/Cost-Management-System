@@ -6,6 +6,7 @@ import { useAuth } from "@/components/layout/auth-provider";
 import { useBranchScope } from "@/components/layout/branch-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription } from "@/components/ui/dialog";
+import { useBookChoice } from "./use-book-choice";
 
 const field="w-full min-w-0 rounded-lg border bg-background px-3 py-2 text-sm";
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -118,6 +119,7 @@ function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|"all"
   const [bookId,setBookId]=useState<number|undefined>(),[branchId,setBranchId]=useState<number|"all">(activeBranchId);
   const scope={userId,activeBranchId,bookId,branchId},catalog=useAccountingCatalog(scope);
   const books=[...new Map((catalog.data?.books??[]).map(b=>[b.id,b])).values()];
+  useBookChoice({books:books,catalogBooks:catalog.data?.books??[],bookId,setBookId,branchId,setBranchId,activeBranchId});
   return <div className="space-y-6 min-w-0"><header><h1 className="text-2xl font-bold">Manual Journals and Adjustments</h1><p className="text-muted-foreground">Write a correction entry with its proof. A second person checks it before it goes into the book.</p></header>
     {catalog.isLoading ? <Notice>Checking approved accounting access...</Notice> : catalog.error ? <Notice error>{failure(catalog.error)}</Notice> : catalog.data?.status==="inactive" ? <Notice>Official native accounting is inactive pending approved rules, reviewed opening balances and cutover. Existing operational finance is unchanged. No manual posting is available.</Notice> : <>
       <div className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2"><label className="text-sm">Accounting book<select aria-label="Accounting book" className={field} value={bookId??""} onChange={e=>{setBookId(Number(e.target.value)||undefined);setBranchId(activeBranchId);}}><option value="">Select authorised approved book</option>{books.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
