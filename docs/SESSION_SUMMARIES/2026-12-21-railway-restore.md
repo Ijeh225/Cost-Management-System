@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 18:05 WAT - Branch Comparison -0.8 days turnaround: cause found, fix proposed
+- Owner: "Yes, look into it". Read-only check of code and live data. Cause: Branch Comparison (`api-server/src/routes/reports.ts` about line 2537) subtracts gate-in (saved with time, e.g. 22:48) from delivery (saved as day only = midnight); 11 same-day Lagos test containers therefore count as about -0.9 days, average -0.8. Data is fine; the sum is wrong. Analytics already counts whole calendar days (never below 0). Proposed fix in `docs/BRANCH_TURNAROUND_FINDING_2026-12-30.md`: use the same whole-day count. Server code, so waiting for owner permission. Nothing changed.
+- Next action: Owner says yes (or no) to the turnaround fix.
+
 ## 2026-12-30 17:19 WAT - Branch Comparison page smaller: LIVE (PR 62)
 - Owner: "Proceed". Built in `pages/reports/branch-comparison/index.tsx` (code `ee22088`, PR 62, merged `67e2281`, Railway SUCCESS, healthz ok): one-line period filter (154 to 78 px), shorter chart, branch table shows all 11 columns on a laptop (3 were hidden) with 30 px one-line rows and no cut figures. Page 1317 to 925 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Seen, not changed: Lagos test branch average turnaround shows -0.8 days (likely a test container with finish date before start date). Picture sent to owner (owner prefers pictures without a look-check question).
 - Next action: Wait for the owner's next request. Optional, only if asked: look into the -0.8 day turnaround on Branch Comparison.

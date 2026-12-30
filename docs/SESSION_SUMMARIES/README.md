@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-30 17:19 WAT: [Branch Comparison page smaller: LIVE (PR 62)](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 18:05 WAT: [Branch Comparison -0.8 days turnaround: cause found, fix proposed](2026-12-21-railway-restore.md)
+- 2026-12-30 17:19 WAT: [Branch Comparison page smaller: LIVE (PR 62)](2026-12-21-railway-restore.md)
 - 2026-12-30 17:06 WAT: [Branch Comparison page smaller: plan (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-30 17:04 WAT: [Owner decision: send pictures, no look-check question](2026-12-21-railway-restore.md)
 - 2026-12-30 16:43 WAT: [Analytics page smaller: LIVE (PR 61)](2026-12-21-railway-restore.md)
