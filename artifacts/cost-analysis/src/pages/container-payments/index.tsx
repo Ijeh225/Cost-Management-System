@@ -709,37 +709,29 @@ export default function ContainerPaymentsPage() {
                   <p className="text-xs text-muted-foreground text-center">No payments recorded yet</p>
                 </div>
               ) : (
-                <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+                <div className="space-y-1.5 max-h-[520px] overflow-y-auto pr-1">
                   {visibleRecentPayments.map((p: any) => {
                     const sec = p.section as PaymentSection | null;
                     const style = sec ? SECTION_STYLE[sec] : null;
                     return (
-                      <div key={p.id} className="flex items-start gap-2.5 p-2.5 rounded-lg bg-muted/10 border border-border/20 hover:bg-muted/20 transition-colors">
-                        <div className={`w-7 h-7 rounded-md ${style?.bg ?? "bg-muted/20"} border ${style?.border ?? "border-border/20"} flex items-center justify-center shrink-0 mt-0.5`}>
+                      // Two short lines per payment; the reference shows on hover (owner approved 2026-12-30).
+                      <div key={p.id} data-testid="recent-payment" title={p.reference ? `Ref: ${p.reference}` : undefined} className="flex items-center gap-2 px-2 py-1.5 rounded-md bg-muted/10 border border-border/20 hover:bg-muted/20 transition-colors">
+                        <div className={`w-6 h-6 rounded-md ${style?.bg ?? "bg-muted/20"} border ${style?.border ?? "border-border/20"} flex items-center justify-center shrink-0`}>
                           <span className={style?.text ?? "text-muted-foreground"}>
                             {sec && style ? style.icon : <CreditCard className="w-3.5 h-3.5" />}
                           </span>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between gap-1">
-                            <div className="min-w-0">
-                              <p className="text-[11px] font-semibold font-mono truncate">{p.containerNumber ?? "—"}</p>
-                              <p className="text-[10px] text-muted-foreground truncate">{p.customerName ?? "—"}</p>
-                              {sec && (
-                                <span className={`text-[9px] font-semibold uppercase tracking-wide ${style?.text ?? ""}`}>
-                                  {PAYMENT_SECTION_LABELS[sec]}
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-right shrink-0">
-                              <p className="text-[11px] font-mono font-bold text-red-400">-{formatCurrency(p.amount)}</p>
-                              <p className="text-[9px] text-muted-foreground">{formatDate(p.paidAt)}</p>
-                              <BranchChip branchId={p.branchId ?? null} className="mt-0.5" />
-                            </div>
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <p className="min-w-0 truncate text-[11px] font-semibold font-mono">{p.containerNumber ?? "—"}</p>
+                            <BranchChip branchId={p.branchId ?? null} />
+                            <p className="ml-auto shrink-0 text-[11px] tabular-nums font-bold text-red-400 whitespace-nowrap">-{formatCurrency(p.amount)}</p>
                           </div>
-                          {p.reference && (
-                            <p className="text-[9px] text-muted-foreground/60 font-mono mt-0.5 truncate">Ref: {p.reference}</p>
-                          )}
+                          <div className="flex items-center gap-1.5 min-w-0 text-[10px] text-muted-foreground">
+                            {sec && <span className={`shrink-0 font-semibold uppercase tracking-wide ${style?.text ?? ""}`}>{PAYMENT_SECTION_LABELS[sec]}</span>}
+                            <span className="min-w-0 truncate">{p.customerName ?? "—"}</span>
+                            <span className="ml-auto shrink-0 whitespace-nowrap">{formatDate(p.paidAt)}</span>
+                          </div>
                         </div>
                       </div>
                     );

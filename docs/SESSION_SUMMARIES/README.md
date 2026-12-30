@@ -1,6 +1,9 @@
 # Session Summaries
 
-- Latest 2026-12-30 12:33 WAT: [Payment Schedule page smaller: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 14:19 WAT: [Tidy Part 4 plan and plain accounting guide (proposed)](2026-12-21-railway-restore.md)
+- 2026-12-30 13:59 WAT: [Owner accepted the Payment Schedule page (PR 55)](2026-12-21-railway-restore.md)
+- 2026-12-30 12:42 WAT: [Payment Schedule page smaller: LIVE (PR 55)](2026-12-21-railway-restore.md)
+- 2026-12-30 12:33 WAT: [Payment Schedule page smaller: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-30 11:33 WAT: [Duty Payments page smaller: LIVE (PR 54)](2026-12-21-railway-restore.md)
 - 2026-12-30 10:15 WAT: [Duty Payments page smaller: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-30 10:05 WAT: [Accounts Receivable page smaller: LIVE (PR 53)](2026-12-21-railway-restore.md)

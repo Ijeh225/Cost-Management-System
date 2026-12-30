@@ -1,0 +1,75 @@
+{
+  "title": "Payment Schedule page smaller - live check",
+  "date": "2026-12-30 12:42 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 55,
+  "code_commit": "ebdd442",
+  "live_deploy": "8d2fd98",
+  "before": {
+    "laptop": {
+      "boxesH": 146,
+      "filtersH": 233,
+      "firstTop": 556,
+      "rowH": "129-149",
+      "onScreen": 1
+    },
+    "phone": {
+      "boxesH": 450,
+      "filtersH": 545,
+      "rowH": "310-359"
+    }
+  },
+  "after": {
+    "completed": {
+      "items": 19,
+      "rowH": 40,
+      "rowHmax": 40,
+      "boxesH": 59,
+      "filtersH": 113,
+      "tabRows": 1,
+      "firstTop": 369,
+      "onScreen": 9,
+      "cut": [],
+      "side": false
+    },
+    "overdue": {
+      "items": 3,
+      "rowH": 40,
+      "rowHmax": 40,
+      "boxesH": 59,
+      "filtersH": 113,
+      "tabRows": 1,
+      "firstTop": 369,
+      "onScreen": 3,
+      "cut": [],
+      "side": false
+    },
+    "morePanel": true,
+    "vendorFilterItems": 0,
+    "panelStaysOpenWhileUsed": true,
+    "afterClearPanelClosed": true,
+    "detailsOpens": true,
+    "phone": {
+      "items": 19,
+      "rowH": 80,
+      "rowHmax": 80,
+      "boxesH": 196,
+      "filtersH": 273,
+      "tabRows": 3,
+      "firstTop": 666,
+      "onScreen": 2,
+      "cut": [],
+      "side": false
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "26 test schedules (Completed tab 19, Overdue 3); nothing was created, approved, rejected, paid, commented or changed.",
+    "One Details window was opened and closed with Escape.",
+    "The Vendor filter was typed into (test text 'zzz', 0 results) and then cleared; filters are not saved.",
+    "Overdue tab shows the Pay and Comment buttons for the Owner, as before.",
+    "cut lists any amount, label or date cut off; empty means none."
+  ],
+  "result": "PASS"
+}
