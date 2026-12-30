@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 08:49 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 09:27 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `e40e9b5` (PR 51, Clients page cards and list with switch).
+- Running version: `f5ba661` (PR 52, Invoices page smaller rows).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Invoices page smaller rows: checked and PROPOSED (not built). Next: Owner says yes or no to the Invoices page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Invoices page smaller rows: LIVE (PR 52). Next: Owner looks at the new Invoices page and says if anything should change.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 09:27 WAT - Invoices page smaller rows: LIVE (PR 52)
+- Owner: "Yes build it". Built in `pages/invoices/index.tsx` (code `72de3e0`, PR 52, merged `f5ba661`, Railway SUCCESS, healthz ok). Laptop: one line per invoice under column titles Invoice, Client, Due, Total, Outstanding, Status; rows 55 to 40 px; 10 on a 1366x768 screen (was 7), 16 on 1920x1080; container numbers and amount paid on hover. Phone: 3 short lines; rows 201 to 72 px. Money boxes and search slightly slimmer. Live check as Owner (read-only) PASS: no cut amounts or status labels, search, opening an invoice, phone view, 0 page errors. Unchanged: search, filter, New Invoice, admin delete, Written Off/Cancelled sections. Evidence `docs/evidence/2026-12-30-invoices-page-live-check.json`, INVOICES_live_* pictures.
+- Next action: Owner looks at the new Invoices page and says if anything should change.
 
 ## 2026-12-30 08:49 WAT - Invoices page smaller rows: checked and PROPOSED (not built)
 - Owner: "Make the Invoices page cards smaller too". Read-only check of live /invoices (`pages/invoices/index.tsx`) as Owner: 22 invoices; laptop rows 55 px (2 lines each), only 7 on screen because the 5 money boxes, note, and search sit above them; phone rows 201 px, only 1 invoice on the first screen. No errors, no side scroll. Plan: (1) laptop: one line per invoice with a small header row (Invoice, Client, Due, Total, Outstanding, Status) instead of the words 'Total'/'Outstanding' under each number; container numbers on hover; about 38 px per row, about 11 on screen; (2) phone: number and status on line 1, client and due date on line 2, total and outstanding on line 3, about 90 px; (3) money boxes and search a little slimmer. Unchanged: search, status filter, New Invoice, admin delete, tapping an invoice, Written Off and Cancelled sections, all amounts. Pictures `docs/evidence/INVOICES_before_*.png`. Waiting for owner yes.
