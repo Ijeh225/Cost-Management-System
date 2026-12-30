@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-29 20:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 01:39 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done. Next: Owner picks what to do next (for example: the Payment Schedule review table, or fixing the old smoke scripts cap01, cap02, notification-branch, branch-dashboard).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Clients page smaller cards: checked and PROPOSED (not built). Next: Owner says yes or no to the Clients page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 01:39 WAT - Clients page smaller cards: checked and PROPOSED (not built)
+- Owner asked "Did u work on d client page": no, it was in the 'looks fine' group. Owner: "Yes" to checking it. Read-only check of live `/clients` (`pages/clients/index.tsx`) as Owner: 18 clients; cards about 235 px tall (correction: earlier estimate of 120 px was wrong), 3 per row, only 6 on a laptop screen (2 on a phone); 17 of 18 names cut short on a laptop, partly because the branch label sits on the same line as the name; a big empty icon row at the top and an empty arrow row at the bottom of each card. No errors, no side scroll. Plan: icon beside the name (not above it), branch label and money owed on the line under the name, contact person and phone on one line, email and place on one line, no empty arrow row (the whole card still opens the client), full name on hover, 4 per row on wide screens. Target about 110 px per card, about 12-15 clients on a laptop screen. Search, Add Client, bulk upload and delete unchanged. Picture `docs/evidence/CLIENTS_before_laptop.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the Clients page plan.
 
 ## 2026-12-29 20:15 WAT - Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done
 - Code 0835b68. Live check as Owner (laptop 1366): Payment Schedule cards 247 to 149 px; Invoices money boxes in one row, rows 63 to 55 px; Banks page 768 to 1046 px wide, two banks per row, 6 on screen (was 4); Overhead Expenses 1024 to 1046 px (was already nearly full width; mainly less top space). 0 page errors, no page side scroll. Not changed: small 3-row review table lower on Payment Schedule (rows about 237 px). All 11 survey pages now tidied (PRs 48, 49, 50). Evidence `docs/evidence/2026-12-29-page-tidy-part3-live-check.json`.
