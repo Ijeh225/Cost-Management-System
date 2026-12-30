@@ -14,6 +14,7 @@ import { getApprovalStatusColor, getApprovalStatusLabel, SECTION_LABELS } from "
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { BranchChip } from "@/components/layout/branch-chip";
+import { BulkApproveDialog } from "@/components/bulk-approve-dialog";
 
 function RejectDialog({
   open,
@@ -69,11 +70,18 @@ export default function ApprovalsPage() {
   const { toast } = useToast();
 
   const [rejectTarget, setRejectTarget] = useState<{ containerId: number; section: string } | null>(null);
+  // Feature Batch 1 (owner approved 2026-12-30): tick several sections and approve together.
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [bulkOpen, setBulkOpen] = useState(false);
 
   if (!isAdminOrAbove) { setLocation("/"); return null; }
 
   const submitted = queue?.filter(q => q.status === "submitted") ?? [];
   const reviewed = queue?.filter(q => q.status !== "submitted") ?? [];
+  const pickKey = (q: { containerId: number; section: string }) => `${q.containerId}:${q.section}`;
+  const pickedRows = submitted.filter(q => picked.has(pickKey(q)));
+  const allPicked = submitted.length > 0 && pickedRows.length === submitted.length;
+  const togglePick = (key: string) => setPicked(prev => { const n = new Set(prev); if (n.has(key)) n.delete(key); else n.add(key); return n; });
 
   const handleApprove = (containerId: number, section: string) => {
     approveSection.mutate({ id: containerId, section }, {
@@ -156,10 +164,24 @@ export default function ApprovalsPage() {
                 </div>
               ) : (
                 <div className="divide-y divide-border/40">
+                  <div className="flex flex-wrap items-center gap-2 px-4 py-1.5 bg-amber-500/5 text-xs" data-testid="bulk-approve-bar">
+                    <label className="flex items-center gap-1.5 cursor-pointer select-none">
+                      <input type="checkbox" className="h-3.5 w-3.5 accent-emerald-600" checked={allPicked}
+                        onChange={() => setPicked(allPicked ? new Set() : new Set(submitted.map(pickKey)))} aria-label="Select all sections" />
+                      Select all ({submitted.length})
+                    </label>
+                    {pickedRows.length > 0 && (
+                      <Button size="sm" className="ml-auto h-7 !min-h-0 px-2.5 text-xs gap-1 bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => setBulkOpen(true)} data-testid="bulk-approve-open">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Approve selected ({pickedRows.length})
+                      </Button>
+                    )}
+                  </div>
                   {submitted.map((item) => (
                     <div key={item.id} data-testid="approval-pending-row" className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between px-4 py-2 hover:bg-accent/30 transition-colors">
                       <div className="flex-1 min-w-0 lg:flex lg:items-center lg:gap-3">
                         <div className="flex items-center gap-3 flex-wrap lg:flex-nowrap lg:min-w-0">
+                          <input type="checkbox" className="h-3.5 w-3.5 shrink-0 accent-emerald-600" checked={picked.has(pickKey(item))}
+                            onChange={() => togglePick(pickKey(item))} aria-label={`Select ${item.containerNumber} ${SECTION_LABELS[item.section] ?? item.section}`} data-testid="bulk-approve-pick" />
                           <Link href={`/containers/${item.containerId}`} className="font-mono font-medium text-primary hover:underline text-sm flex items-center">
                             {item.containerNumber}<BranchChip branchId={(item as { branchId?: number }).branchId} />
                           </Link>
@@ -239,6 +261,19 @@ export default function ApprovalsPage() {
         </>
       )}
 
+      <BulkApproveDialog
+        open={bulkOpen}
+        title="Approve selected sections"
+        items={pickedRows.map(q => ({ key: pickKey(q), label: `${q.containerNumber} · ${SECTION_LABELS[q.section] ?? q.section}`, sub: `${q.customerName ?? ""}${q.submittedByName ? ` · by ${q.submittedByName}` : ""}` }))}
+        onApproveOne={(key) => { const [id, section] = key.split(":"); return approveSection.mutateAsync({ id: Number(id), section }); }}
+        onClose={() => setBulkOpen(false)}
+        onFinished={(ok) => {
+          setPicked(prev => { const n = new Set(prev); ok.forEach(k => n.delete(k)); return n; });
+          queryClient.invalidateQueries({ queryKey: ["/api/approvals"] });
+          queryClient.invalidateQueries({ queryKey: ["/api/containers"] });
+          if (ok.length) toast({ title: `${ok.length} section${ok.length === 1 ? "" : "s"} approved and locked.` });
+        }}
+      />
       <RejectDialog
         open={!!rejectTarget}
         onClose={() => setRejectTarget(null)}

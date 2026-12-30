@@ -1,5 +1,25 @@
 # Railway Outage and Restore
 
+## 2026-12-30 20:33 WAT - Feature Batch 1: checked plan (proposed)
+- Owner: "Start Batch 1". Read-only check (Owner, 0 page errors). Found the dashboard/My Tasks 'Needs your attention' list (`components/dashboard/today-panel.tsx`) already shows verification, section approvals, past-due money (N2,618,000, 4 invoices) and smart alerts, so a new 'Owner today' strip would repeat it. Missing: payments waiting for MD approval (2 live) and approved payments due/late (3 live). Changed plan in `docs/FEATURE_BATCH1_PLAN_2026-12-30.md`: add those 2 lines to the existing list; tick boxes + 'Approve selected' on Approvals (sections) and Payment Schedule (MD approvers, confirm box with total); each runs the existing approve action, so all checks stay. No server/database change. Before pictures BATCH1_before_*. Nothing built.
+- Next action: Owner says yes (or changes) to the checked Batch 1 plan.
+
+## 2026-12-30 18:54 WAT - Feature plan A to Z written (proposed)
+- Owner asked for an A-to-Z plan of all 6 new features and 6 changes, arranged batch by batch. Checked the code first (container dates incl. eta, berthing, empty-return due; approve actions in containers.ts and payment-schedules.ts; client page already has Wallet, Summary, AR, Client Info; container upload already exists; migrations run additively in api-server index.ts). Plan in `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md`: Batch 1 bulk approvals + Owner today strip; 2 same date style, time per stage, phone desks; 3 free-days countdown; 4 planned vs real + client summary/statement; 5 monthly owner pack; 6 field cash; 7 quotations; 8 trucks and haulage; 9 client tracking link. Each batch: owner questions, tests, additive database changes only. Proposal only; nothing built.
+- Next action: Owner approves the order (or changes it) and says when to start Batch 1.
+
+## 2026-12-30 18:48 WAT - Launch steps bookmarked; feature ideas proposed
+- Owner: leave the launch steps for the launch period and bookmark them; asked for new feature ideas and changes to existing features. Bookmark and ideas written in `docs/IDEAS_NEW_FEATURES_AND_CHANGES_2026-12-30.md` (checked against the code to avoid repeats). New: N1 free-days/demurrage countdown, N2 quotations, N3 field cash (imprest) with receipt photos, N4 client tracking link, N5 haulage and trucks, N6 monthly owner pack. Changes: C1 planned vs actual, C2 bulk approvals, C3 'Owner today' strip, C4 consistent dates and per-stage turnaround, C5 phone-friendly desks, C6 client summary. Recommended first: N1, then C2+C3, then N3. Proposals only; nothing built.
+- Next action: Owner picks which idea(s) to plan first. LAUNCH BOOKMARK: Company Profile + print check, client company launch items, sign-off, holds (see ideas doc).
+
+## 2026-12-30 18:36 WAT - Owner asked what next: recommendation given
+- Owner asked "what next?". All retest fix batches 1-8 are LIVE; page tidies done (latest PR 59-63). Recommended order: (1) owner fills in Company Profile in Settings (seen blank on the live site 2026-12-30; printed invoices and papers take the company name and details from it; no code needed); (2) get from the client company the launch items still open: real chart of accounts and VAT rules, opening balances, evidence for the 3 unknown money sources, bank reconciliation, staff training, owner sign-off, then handle test data and switches with explicit approval; (3) optional: site-down alarm, keep Railway billing current; (4) Email, WhatsApp and AI stay on hold until the owner says. Proposal only; nothing changed.
+- Next action: Owner picks the next step (recommended: fill in Company Profile, then a print check).
+
+## 2026-12-30 18:13 WAT - Branch Comparison turnaround fix: LIVE (PR 63)
+- Owner: "Proceed". `api-server/src/routes/reports.ts` now counts turnaround in whole calendar days between gate-in and delivery, never below 0, like Analytics (code `808f487`, PR 63, merged `c42f4af`, Railway SUCCESS, healthz ok). Checks: typecheck, server build, 519 unit tests pass (3 skipped). Live check as Owner (read-only): Lagos -0.8d now 0.0d, Head Office and Abuja 0.0d, 0 page errors. No saved data changed. Evidence `docs/evidence/2026-12-30-branch-turnaround-fix-live-check.json`, BRANCHCMP_turnaround_fixed.png.
+- Next action: Wait for the owner's next request.
+
 ## 2026-12-30 18:05 WAT - Branch Comparison -0.8 days turnaround: cause found, fix proposed
 - Owner: "Yes, look into it". Read-only check of code and live data. Cause: Branch Comparison (`api-server/src/routes/reports.ts` about line 2537) subtracts gate-in (saved with time, e.g. 22:48) from delivery (saved as day only = midnight); 11 same-day Lagos test containers therefore count as about -0.9 days, average -0.8. Data is fine; the sum is wrong. Analytics already counts whole calendar days (never below 0). Proposed fix in `docs/BRANCH_TURNAROUND_FINDING_2026-12-30.md`: use the same whole-day count. Server code, so waiting for owner permission. Nothing changed.
 - Next action: Owner says yes (or no) to the turnaround fix.

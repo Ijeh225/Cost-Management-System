@@ -1,0 +1,30 @@
+{
+  "title": "Branch Comparison turnaround fix - live check",
+  "date": "2026-12-30 18:13 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 63,
+  "code_commit": "808f487",
+  "live_deploy": "c42f4af",
+  "before": {
+    "lagos_avg_turnaround": "-0.8d",
+    "cause": "gate-in saved with time, delivery saved as day only (midnight); raw subtraction gave about -0.9 days for same-day jobs"
+  },
+  "after": {
+    "lagos_avg_turnaround": "0.0d",
+    "head_office": "0.0d",
+    "abuja": "0.0d"
+  },
+  "checks": [
+    "typecheck pass",
+    "server build pass",
+    "server unit tests 519 passed, 3 skipped",
+    "new sum on live dates: 11 same-day Lagos containers = 0 days"
+  ],
+  "page_errors": 0,
+  "notes": [
+    "Page only viewed; no data changed.",
+    "Now matches how Analytics counts days (whole calendar days, never below 0)."
+  ],
+  "result": "PASS"
+}
