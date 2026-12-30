@@ -18,7 +18,7 @@ import {
   Loader2, AlertCircle, ChevronLeft, ChevronRight, ShieldAlert, History, RotateCcw,
 } from "lucide-react";
 import { useAuth } from "@/components/layout/auth-provider";
-import { BranchChip } from "@/components/layout/branch-chip";
+import { useBranchScope } from "@/components/layout/branch-provider";
 import { useToast } from "@/hooks/use-toast";
 import {
   formatCurrency, getStatusColor, getStatusLabel,
@@ -59,6 +59,14 @@ function fmtDate(d: string | null | undefined) {
     if (isNaN(dt.getTime())) return "—";
     return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
   } catch { return "—"; }
+}
+
+// Short date for the one-line table rows; the full date shows on hover.
+function fmtShortDate(d: string | null | undefined) {
+  if (!d) return "—";
+  const dt = new Date(d);
+  if (isNaN(dt.getTime())) return "—";
+  return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "2-digit" });
 }
 
 function exportRowsToExcel(rows: DutyPaymentRow[]) {
@@ -129,6 +137,10 @@ export default function DutyPaymentsPage() {
   const { toast } = useToast();
   const qc = useQueryClient();
   const [, setLocation] = useLocation();
+  // Branch name for the container hover text, only when viewing all branches (as the old branch label did).
+  const { isSuperAdmin, activeBranchId, branches } = useBranchScope();
+  const branchName = (id?: number | null) =>
+    !isSuperAdmin || activeBranchId !== "all" || id == null ? null : `Branch: ${branches.find(b => b.id === id)?.name ?? `#${id}`}`;
 
   const [statusFilter, setStatusFilter] = useState<"all" | DutyPaymentStatus>("all");
   const [search,       setSearch]       = useState("");
@@ -325,44 +337,44 @@ export default function DutyPaymentsPage() {
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center shrink-0">
-            <Banknote className="w-6 h-6 text-orange-400" />
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center shrink-0">
+            <Banknote className="w-5 h-5 text-orange-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Duty Payments</h1>
+            <h1 className="text-xl font-bold">Duty Payments</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Customs duty for every container: assessed, paid and still owed.</p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <Card className="p-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Assessed</p>
-          <p className="font-mono text-2xl font-bold mt-1" data-testid="summary-assessed">{formatCurrency(summary.totalAssessed)}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <Card className="px-4 py-2.5">
+          <p className="text-[11px] text-muted-foreground uppercase tracking-wider">Total Assessed</p>
+          <p className="font-mono text-xl font-bold leading-snug mt-0.5" data-testid="summary-assessed">{formatCurrency(summary.totalAssessed)}</p>
         </Card>
-        <Card className="p-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Paid</p>
-          <p className="font-mono text-2xl font-bold text-emerald-400 mt-1" data-testid="summary-paid">{formatCurrency(summary.totalPaid)}</p>
+        <Card className="px-4 py-2.5">
+          <p className="text-[11px] text-muted-foreground uppercase tracking-wider">Total Paid</p>
+          <p className="font-mono text-xl font-bold leading-snug text-emerald-400 mt-0.5" data-testid="summary-paid">{formatCurrency(summary.totalPaid)}</p>
         </Card>
-        <Card className="p-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Outstanding</p>
-          <p className={`font-mono text-2xl font-bold mt-1 ${summary.totalOutstanding > 0 ? "text-red-400" : "text-emerald-400"}`} data-testid="summary-outstanding">
+        <Card className="px-4 py-2.5">
+          <p className="text-[11px] text-muted-foreground uppercase tracking-wider">Total Outstanding</p>
+          <p className={`font-mono text-xl font-bold leading-snug mt-0.5 ${summary.totalOutstanding > 0 ? "text-red-400" : "text-emerald-400"}`} data-testid="summary-outstanding">
             {formatCurrency(summary.totalOutstanding)}
           </p>
         </Card>
       </div>
 
       <Card className="border-border/50 bg-card/40 backdrop-blur-sm shadow-lg overflow-hidden">
-        <div className="p-4 border-b border-border/50 bg-background/50 space-y-3">
+        <div className="px-3 py-2.5 border-b border-border/50 bg-background/50 space-y-3">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 placeholder="Search by Container #, BL #, Customer…"
-                className="pl-9 bg-background border-border/60"
+                className="pl-9 h-9 bg-background border-border/60"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 data-testid="input-search"
@@ -375,7 +387,7 @@ export default function DutyPaymentsPage() {
             </div>
             <div className="flex items-center gap-2">
               <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v as "all" | DutyPaymentStatus); setPage(1); }}>
-                <SelectTrigger className="w-full sm:w-[180px] bg-background border-border/60" data-testid="select-status-filter">
+                <SelectTrigger className="w-full sm:w-[180px] h-9 bg-background border-border/60" data-testid="select-status-filter">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -471,18 +483,24 @@ export default function DutyPaymentsPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-xs text-muted-foreground bg-secondary/30 uppercase tracking-wider border-b border-border/50">
+          {/* One line per container; fits a laptop with no sideways scroll (owner approved 2026-12-30). Phones scroll inside the box. */}
+          <table className="w-full min-w-[62rem] table-fixed text-sm text-left">
+            <colgroup>
+              <col style={{ width: "13%" }} /><col style={{ width: "18%" }} /><col style={{ width: "11%" }} />
+              <col style={{ width: "11%" }} /><col style={{ width: "11%" }} /><col style={{ width: "11%" }} />
+              <col style={{ width: "12%" }} /><col style={{ width: "7%" }} /><col style={{ width: "4.5rem" }} />
+            </colgroup>
+            <thead className="text-[10px] text-muted-foreground bg-secondary/30 uppercase tracking-wider border-b border-border/50">
               <tr>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Container # / BL</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Customer</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Stage</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Duty Assessed</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Paid</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Outstanding</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Status</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap">Last Updated</th>
-                <th className="px-3 py-2.5 font-medium whitespace-nowrap text-right">Actions</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap" title="Hover a container number to see its BL and branch">Container #</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap">Customer</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap">Stage</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap text-right">Duty Assessed</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap text-right">Paid</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap text-right">Outstanding</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap">Status</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap">Updated</th>
+                <th className="px-2 py-2 font-medium whitespace-nowrap text-right"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/50">
@@ -513,25 +531,28 @@ export default function DutyPaymentsPage() {
                   const status = r.dutyStatus as DutyPaymentStatus;
                   return (
                     <tr key={r.containerId} className="hover:bg-accent/40 transition-colors" data-testid={`row-${r.containerNumber}`}>
-                      {/* B/L sits under the container number and long names are cut to one line (owner approved 2026-12-29). */}
-                      <td className="px-3 py-2">
-                        <div className="font-mono font-semibold text-sm cursor-pointer hover:text-primary flex items-center whitespace-nowrap" onClick={() => setLocation(`/containers/${r.containerId}`)}>
-                          {r.containerNumber}<BranchChip branchId={(r as { branchId?: number }).branchId} />
+                      {/* BL and branch show on hover so each container is one line (owner approved 2026-12-30). */}
+                      <td className="px-2 py-1.5">
+                        <div
+                          className="font-mono font-semibold text-[13px] cursor-pointer hover:text-primary truncate"
+                          title={[r.blNumber ? `BL: ${r.blNumber}` : null, branchName((r as { branchId?: number }).branchId)].filter(Boolean).join(" · ") || undefined}
+                          onClick={() => setLocation(`/containers/${r.containerId}`)}
+                        >
+                          {r.containerNumber}
                         </div>
-                        <div className="font-mono text-[11px] text-muted-foreground truncate max-w-[13rem]" title={r.blNumber ?? undefined}>BL: {r.blNumber}</div>
                       </td>
-                      <td className="px-3 py-2 text-xs"><div className="truncate max-w-[14rem]" title={r.customerName ?? undefined}>{r.customerName}</div></td>
-                      <td className="px-3 py-2">
-                        <Badge variant="outline" className={`text-[10px] ${getStatusColor(r.status)}`}>
+                      <td className="px-2 py-1.5 text-xs"><div className="truncate" title={r.customerName ?? undefined}>{r.customerName}</div></td>
+                      <td className="px-2 py-1.5 overflow-hidden">
+                        <Badge variant="outline" className={`text-[10px] max-w-full truncate ${getStatusColor(r.status)}`} title={getStatusLabel(r.status)}>
                           {getStatusLabel(r.status)}
                         </Badge>
                       </td>
-                      <td className="px-3 py-2 font-mono text-right text-xs whitespace-nowrap">{formatCurrency(r.duty)}</td>
-                      <td className="px-3 py-2 font-mono text-right text-xs text-emerald-400 whitespace-nowrap">{formatCurrency(r.dutyPaid)}</td>
-                      <td className={`px-3 py-2 whitespace-nowrap font-mono text-right text-xs font-semibold ${r.dutyNotPaid > 0 ? "text-red-400" : "text-emerald-400"}`}>
+                      <td className="px-2 py-1.5 tabular-nums text-right text-xs whitespace-nowrap">{formatCurrency(r.duty)}</td>
+                      <td className="px-2 py-1.5 tabular-nums text-right text-xs text-emerald-400 whitespace-nowrap">{formatCurrency(r.dutyPaid)}</td>
+                      <td className={`px-2 py-1.5 whitespace-nowrap tabular-nums text-right text-xs font-semibold ${r.dutyNotPaid > 0 ? "text-red-400" : "text-emerald-400"}`}>
                         {formatCurrency(r.dutyNotPaid)}
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="px-2 py-1.5 overflow-hidden">
                         <span
                           className={`inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-medium border rounded-full px-2 py-0.5 ${dutyPaymentChipClass(status)}`}
                           data-testid={`chip-status-${r.containerNumber}`}
@@ -539,28 +560,32 @@ export default function DutyPaymentsPage() {
                           <Banknote className="w-2.5 h-2.5" />{dutyPaymentLabel(status)}
                         </span>
                       </td>
-                      <td className="px-3 py-2 text-xs text-muted-foreground whitespace-nowrap">{fmtDate(r.updatedAt ?? null)}</td>
-                      <td className="px-3 py-2 text-right">
+                      <td className="px-2 py-1.5 text-[11px] text-muted-foreground whitespace-nowrap" title={fmtDate(r.updatedAt ?? null)}>{fmtShortDate(r.updatedAt ?? null)}</td>
+                      <td className="px-2 py-1 text-right">
                         <div className="flex justify-end gap-1">
                           <Button
-                            size="sm"
+                            size="icon"
                             variant="ghost"
-                            className="text-xs gap-1"
+                            className="h-7 w-7 !min-h-0"
                             disabled={r.dutyPaid <= 0}
                             onClick={() => setHistoryFor(r)}
+                            title="History"
+                            aria-label={`Payment history for ${r.containerNumber}`}
                             data-testid={`button-history-${r.containerNumber}`}
                           >
-                            <History className="w-3 h-3" /> History
+                            <History className="w-3.5 h-3.5" />
                           </Button>
                           <Button
-                            size="sm"
+                            size="icon"
                             variant="outline"
-                            className="text-xs gap-1"
+                            className="h-7 w-7 !min-h-0"
                             disabled={status === "paid" || status === "not_assessed"}
                             onClick={() => setRecordFor(r)}
+                            title="Record payment"
+                            aria-label={`Record duty payment for ${r.containerNumber}`}
                             data-testid={`button-record-${r.containerNumber}`}
                           >
-                            <Banknote className="w-3 h-3" /> Record
+                            <Banknote className="w-3.5 h-3.5" />
                           </Button>
                         </div>
                       </td>

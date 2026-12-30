@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 09:36 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 10:15 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `f5ba661` (PR 52, Invoices page smaller rows).
+- Running version: `cdc7dd1` (PR 53, Accounts Receivable page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Accounts Receivable page smaller: checked and PROPOSED (not built). Next: Owner says yes or no to the Accounts Receivable page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Duty Payments page smaller: checked and PROPOSED (not built). Next: Owner says yes or no to the Duty Payments page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 10:15 WAT - Duty Payments page smaller: checked and PROPOSED (not built)
+- Owner: "Make the Duty Payments page cards smaller too". Read-only check of live /duty-payments (`pages/duty-payments/index.tsx`) as Owner: 39 containers (25 per page, 2 pages). Laptop: 3 total boxes 86 px; rows 53 px (container number and BL on 2 lines); 7 rows on screen; the table is 1480 px wide in a 1044 px box, so Status, Last Updated and the History/Record buttons are hidden off to the right until you scroll sideways. Phone: boxes 282 px, table scrolls inside its box. No errors. Plan: (1) slimmer total boxes (about 56 px); (2) one line per container: BL and branch name shown when you hover the container number (not on their own line/badge), History and Record as small icon buttons with names on hover, shorter date; table fits the laptop box with no sideways scroll; rows about 38 px; about 10-11 rows on a laptop screen; (3) slightly smaller page title. Unchanged: all amounts and totals, search (still finds BL), status filter, More dates, Download Excel/PDF, pages, History, Record, Reverse, clicking a container to open it. Pictures `docs/evidence/DUTY_before_*.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the Duty Payments page plan.
+
+## 2026-12-30 10:05 WAT - Accounts Receivable page smaller: LIVE (PR 53)
+- Owner: "Yes build it". Built in `pages/ar/index.tsx` (code `29aae28`, PR 53, merged `cdc7dd1`, Railway SUCCESS, healthz ok). Laptop: money boxes 264 to 173 px, Aging Analysis as one thin strip 149 to 57 px, client table fits with no sideways scroll (1569 to 1042 px), rows 53 to 37 px, 6 clients on screen (was 1). Invoice count is a small number beside the name (hover text), Statement is a printer icon, unallocated deposits and credit balances are small lines under Outstanding when not zero (Unalloc., Credit Bal., Actions columns folded in). Phone: money boxes 2 across (816 to 256 px), aging 463 to 190 px; table still scrolls inside its box. Live check as Owner (read-only) PASS: no cut amounts, client expand shows invoices with Pay buttons (not clicked), search, Statement opens in a new tab, 0 page errors. All amounts and totals unchanged. Evidence `docs/evidence/2026-12-30-accounts-receivable-live-check.json`, AR_live_* pictures.
+- Next action: Owner looks at the new Accounts Receivable page and says if anything should change.
 
 ## 2026-12-30 09:36 WAT - Accounts Receivable page smaller: checked and PROPOSED (not built)
 - Owner: "Make the Accounts Receivable page cards smaller too". Read-only check of live /ar (`pages/ar/index.tsx`) as Owner: 9 clients. Laptop: 6 money boxes take 264 px (2 rows of 3), Aging Analysis box 149 px, so the client table starts at 670 px and only 1 client shows on screen; the table is 1569 px wide in a 1044 px box, so it scrolls sideways (13 columns). Phone: money boxes 816 px and aging 463 px before the table. Wide 1920 screen: all 9 fit. No errors. Plan: (1) slimmer money boxes (title and icon on one line, number, small note), about 72 px each, 3 across on laptop, 2 across on phone; (2) Aging Analysis as one thin strip without its own title box, about 60 px; (3) client table fits the laptop box with no sideways scroll: '2 invoices' beside the name, smaller money text, Unalloc. and Credit Bal. shown as a small line under Outstanding only when not zero, Statement button as an icon with its name on hover; rows about 40 px. Expect about 6 clients on a laptop screen instead of 1. Unchanged: every amount and total, search, date filters, Export CSV, opening a client's invoices, Record Payment, Statement, Written Off section, amber/red row colours. Pictures `docs/evidence/AR_before_*.png`. Waiting for owner yes.

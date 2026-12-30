@@ -1,0 +1,82 @@
+{
+  "title": "Accounts Receivable page smaller - live check",
+  "date": "2026-12-30 10:05 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 53,
+  "code_commit": "29aae28",
+  "live_deploy": "cdc7dd1",
+  "before": {
+    "laptop": {
+      "moneyBoxesH": 264,
+      "agingH": 149,
+      "tableTop": 670,
+      "tableW": 1569,
+      "boxW": 1044,
+      "rowH": 53,
+      "onScreen": 1
+    },
+    "phone": {
+      "moneyBoxesH": 816,
+      "agingH": 463
+    }
+  },
+  "after": {
+    "laptop": {
+      "moneyBoxesH": 173,
+      "agingH": 57,
+      "tableTop": 470,
+      "tableW": 1042,
+      "boxW": 1044,
+      "rowH": 37,
+      "clients": 9,
+      "onScreen": 6,
+      "cutText": [],
+      "printers": 9,
+      "side": false
+    },
+    "expanded": {
+      "subRows": 2,
+      "payButtons": 2,
+      "subH": 38,
+      "cut": 0
+    },
+    "search": 1,
+    "statementOpens": "/reports/client-statement/print",
+    "stillOnAR": "/accounts-receivable",
+    "wide": {
+      "moneyBoxesH": 81,
+      "agingH": 57,
+      "tableTop": 379,
+      "tableW": 1436,
+      "boxW": 1438,
+      "rowH": 37,
+      "clients": 9,
+      "onScreen": 9,
+      "cutText": [],
+      "printers": 9,
+      "side": false
+    },
+    "phone": {
+      "moneyBoxesH": 256,
+      "agingH": 190,
+      "tableTop": 759,
+      "tableW": 958,
+      "boxW": 364,
+      "rowH": 37,
+      "clients": 9,
+      "onScreen": 1,
+      "cutText": [],
+      "printers": 9,
+      "side": false
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "9 test clients; nothing was created, paid, changed or deleted. Pay buttons were seen, not clicked.",
+    "The Statement printer was clicked once: it opened the statement print page in a new tab, which was closed; no data changes.",
+    "cutText lists any amount cut off; empty means none.",
+    "Phones still scroll the client table inside its box, as before."
+  ],
+  "result": "PASS"
+}
