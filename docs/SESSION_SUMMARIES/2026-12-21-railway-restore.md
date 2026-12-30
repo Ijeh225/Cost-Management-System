@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 13:59 WAT - Owner accepted the Payment Schedule page (PR 55)
+- Owner reply after seeing the live Payment Schedule page: "Is okay". No changes asked. Pages made smaller today: Clients (PR 51), Invoices (PR 52), Accounts Receivable (PR 53), Duty Payments (PR 54), Payment Schedule (PR 55), all live and checked. Running version stays `8d2fd98`.
+- Next action: Wait for the owner's next request.
+
 ## 2026-12-30 12:42 WAT - Payment Schedule page smaller: LIVE (PR 55)
 - Owner: "Yes build it". Built in `pages/payment-schedules/index.tsx` (code `ebdd442`, PR 55, merged `8d2fd98`, Railway SUCCESS, healthz ok). Count boxes 146 to 59 px; tabs on one line; vendor, client, amount and date filters behind a More filters button that stays open while used and closes on Clear; branch counts beside the schedule count (filter area 233 to 113 px); one line per schedule under column titles (rows 129-149 to 40 px), priority shown only when not normal, overdue days as a small red label by the date, branch/client/overhead source on hover; phones 3 short lines (80 px, was 310-359). 9 schedules on a laptop screen (was 1). Live check as Owner (read-only) PASS: Completed and Overdue tabs, nothing cut off, More filters behaviour, Details opens, 0 page errors. Amounts and all buttons unchanged. Evidence `docs/evidence/2026-12-30-payment-schedule-live-check.json`, PAYSCHED_live_* pictures.
 - Next action: Owner looks at the new Payment Schedule page and says if anything should change.
