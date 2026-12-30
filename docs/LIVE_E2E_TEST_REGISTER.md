@@ -3560,3 +3560,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - All 11 table columns fit a laptop; rows 30 px; no cut figures; page 1317 to 925 px; phone no sideways scroll; 0 page errors.
 - Observed (not changed): Lagos test branch average turnaround -0.8 days.
 - Evidence: `docs/evidence/2026-12-30-branch-comparison-live-check.json`.
+
+## 2026-12-30 18:13 WAT - Branch Comparison turnaround fix (PR 63, live `c42f4af`)
+- Result: PASS (read-only check as Owner, no data changed).
+- Lagos average turnaround -0.8d now 0.0d; Head Office and Abuja 0.0d; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-branch-turnaround-fix-live-check.json`.

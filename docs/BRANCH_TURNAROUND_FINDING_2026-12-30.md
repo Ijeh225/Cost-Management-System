@@ -1,4 +1,4 @@
-# Branch Comparison: "-0.8 days" Turnaround (Finding and Proposed Fix)
+# Branch Comparison: "-0.8 days" Turnaround (Finding and Fix: LIVE, PR 63)
 
 Owner asked 2026-12-30: "Yes, look into it". Read-only check of code and live data as
 Owner. Nothing changed.
@@ -19,7 +19,7 @@ Days from a container's gate-in date to its delivery date, averaged per branch
 - The Analytics page does not have this problem: it counts whole calendar days and never
   goes below 0, so the same containers show 0 days there.
 
-## Proposed fix (needs owner permission: server code)
+## Fix (owner approved "Proceed"; LIVE in PR 63, Lagos now 0.0d)
 Make Branch Comparison count turnaround the same way as Analytics: whole calendar days
 between the gate-in day and the delivery day, never below 0. Same-day jobs then show
 0 days, a next-day delivery shows 1 day, and so on. No saved data changes. Test: build,

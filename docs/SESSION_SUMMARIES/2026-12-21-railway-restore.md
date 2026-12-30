@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 18:13 WAT - Branch Comparison turnaround fix: LIVE (PR 63)
+- Owner: "Proceed". `api-server/src/routes/reports.ts` now counts turnaround in whole calendar days between gate-in and delivery, never below 0, like Analytics (code `808f487`, PR 63, merged `c42f4af`, Railway SUCCESS, healthz ok). Checks: typecheck, server build, 519 unit tests pass (3 skipped). Live check as Owner (read-only): Lagos -0.8d now 0.0d, Head Office and Abuja 0.0d, 0 page errors. No saved data changed. Evidence `docs/evidence/2026-12-30-branch-turnaround-fix-live-check.json`, BRANCHCMP_turnaround_fixed.png.
+- Next action: Wait for the owner's next request.
+
 ## 2026-12-30 18:05 WAT - Branch Comparison -0.8 days turnaround: cause found, fix proposed
 - Owner: "Yes, look into it". Read-only check of code and live data. Cause: Branch Comparison (`api-server/src/routes/reports.ts` about line 2537) subtracts gate-in (saved with time, e.g. 22:48) from delivery (saved as day only = midnight); 11 same-day Lagos test containers therefore count as about -0.9 days, average -0.8. Data is fine; the sum is wrong. Analytics already counts whole calendar days (never below 0). Proposed fix in `docs/BRANCH_TURNAROUND_FINDING_2026-12-30.md`: use the same whole-day count. Server code, so waiting for owner permission. Nothing changed.
 - Next action: Owner says yes (or no) to the turnaround fix.
