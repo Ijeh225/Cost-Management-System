@@ -6,6 +6,7 @@ import { BranchChip } from "@/components/layout/branch-chip";
 import { useToast } from "@/hooks/use-toast";
 import { formatCurrency } from "@/lib/format";
 import { AccountingReview, ClassificationFields } from "./accounting-review";
+import { BulkApproveDialog } from "@/components/bulk-approve-dialog";
 import type { PaymentClassificationBody } from "@workspace/api-client-react";
 import {
   useAddPaymentScheduleComment,
@@ -510,6 +511,9 @@ export default function PaymentSchedulesPage() {
     const params = new URLSearchParams(query);
     const scheduleId = Number(params.get("scheduleId") ?? params.get("focus"));
     if (Number.isFinite(scheduleId) && scheduleId > 0) setDetailId(scheduleId);
+    // Feature Batch 1: the dashboard links here with ?status=... to open the right list.
+    const statusParam = params.get("status");
+    if (statusParam && ["pending_approval", "approved", "partially_approved"].includes(statusParam)) setStatus(statusParam);
   }, [location]);
 
   const filters = useMemo(() => ({
@@ -541,6 +545,15 @@ export default function PaymentSchedulesPage() {
   const canAccountsPay = canPay(userRole, accessProfile?.jobFunction ?? null);
 
   const schedules = data?.schedules ?? [];
+  // Feature Batch 1 (owner approved 2026-12-30): tick several payments waiting for approval
+  // and approve them together. Each runs the normal approve action, so all checks stay.
+  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const waitingOnScreen = canMdApprove ? schedules.filter(s => s.status === "pending_approval") : [];
+  const pickedRows = waitingOnScreen.filter(s => picked.has(s.id));
+  const pickedTotal = pickedRows.reduce((t, s) => t + s.amountRequested, 0);
+  const togglePick = (id: number) => setPicked(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const allPicked = waitingOnScreen.length > 0 && pickedRows.length === waitingOnScreen.length;
   const summary = data?.summary;
   const bucketCounts: Partial<Record<PaymentScheduleBucket, number>> =
     (summary as (typeof summary & { bucketCounts?: Partial<Record<PaymentScheduleBucket, number>> }) | undefined)?.bucketCounts ?? {};
@@ -794,6 +807,25 @@ export default function PaymentSchedulesPage() {
               </div>
             ) : (
               <div className="divide-y divide-border/30">
+                {waitingOnScreen.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 px-4 py-1.5 bg-amber-500/5 text-xs" data-testid="bulk-approve-bar">
+                    <label className="flex items-center gap-1.5 cursor-pointer select-none">
+                      <input type="checkbox" className="h-3.5 w-3.5 accent-emerald-600" checked={allPicked}
+                        onChange={() => setPicked(allPicked ? new Set() : new Set(waitingOnScreen.map(s => s.id)))} aria-label="Select all waiting for approval" />
+                      Select all waiting for approval on this tab ({waitingOnScreen.length})
+                    </label>
+                    {(summary?.totalPendingApproval ?? 0) > waitingOnScreen.length && (
+                      <span className="text-muted-foreground" data-testid="bulk-approve-more">
+                        {(summary?.totalPendingApproval ?? 0) - waitingOnScreen.length} more waiting on other date tabs
+                      </span>
+                    )}
+                    {pickedRows.length > 0 && (
+                      <Button size="sm" className="ml-auto h-7 !min-h-0 px-2.5 text-xs gap-1 bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => setBulkOpen(true)} data-testid="bulk-approve-open">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Approve selected ({pickedRows.length}) · {formatCurrency(pickedTotal)}
+                      </Button>
+                    )}
+                  </div>
+                )}
                 <div className={`hidden lg:grid ${SCHEDULE_GRID} gap-2.5 px-4 py-1.5 bg-muted/20`} data-testid="schedule-list-header">
                   {["Vendor / description", "Status", "Schedule", "Requested by"].map(h => <span key={h} className={SCHEDULE_TH}>{h}</span>)}
                   {["Requested", "Paid", "Balance"].map(h => <span key={h} className={`${SCHEDULE_TH} text-right`}>{h}</span>)}
@@ -833,6 +865,10 @@ export default function PaymentSchedulesPage() {
                       <Button size="icon" variant="outline" className="w-7 h-7 !min-h-0" title="Comment" aria-label="Comment" onClick={() => setAction({ type: "comment", schedule })}><MessageSquare className="w-3.5 h-3.5" /></Button>
                     </div>
                   );
+                  const pick = canMdApprove && schedule.status === "pending_approval" ? (
+                    <input type="checkbox" className="h-3.5 w-3.5 shrink-0 self-center accent-emerald-600" checked={picked.has(schedule.id)}
+                      onChange={() => togglePick(schedule.id)} aria-label={`Select ${schedule.vendorBeneficiary}`} data-testid="bulk-approve-pick" />
+                  ) : null;
                   const vendorButton = (
                     <button onClick={() => setDetailId(schedule.id)} className="min-w-0 truncate text-[13px] font-semibold hover:text-primary text-left" title={schedule.vendorBeneficiary}>{schedule.vendorBeneficiary}</button>
                   );
@@ -840,6 +876,7 @@ export default function PaymentSchedulesPage() {
                     <div key={schedule.id} className="hover:bg-accent/20 transition-colors" data-testid="schedule-row">
                       <div className={`hidden lg:grid ${SCHEDULE_GRID} items-center gap-2.5 px-4 py-1.5`}>
                         <div className="flex items-baseline gap-1.5 min-w-0" title={hover || undefined}>
+                          {pick}
                           {vendorButton}
                           {schedule.overheadExpenseId && <FileText className="w-3 h-3 shrink-0 text-muted-foreground self-center" aria-label="From overhead expense" />}
                           <span className="min-w-[3rem] flex-[1_1_0] text-xs text-muted-foreground truncate">{schedule.description}</span>
@@ -854,6 +891,7 @@ export default function PaymentSchedulesPage() {
                       </div>
                       <div className="lg:hidden px-3 py-2 space-y-0.5">
                         <div className="flex items-center gap-1.5 min-w-0">
+                          {pick}
                           {vendorButton}
                           <div className="flex items-center gap-1 shrink-0">{badges}{overdue}</div>
                           <div className="ml-auto">{buttons}</div>
@@ -879,6 +917,14 @@ export default function PaymentSchedulesPage() {
         onAction={(type, schedule) => setAction({ type, schedule })}
         canMdApprove={canMdApprove}
         canAccountsPay={canAccountsPay}
+      />
+      <BulkApproveDialog
+        open={bulkOpen}
+        title="Approve selected payments"
+        items={pickedRows.map(s => ({ key: String(s.id), label: s.vendorBeneficiary, sub: `${dateLabel(s.scheduleDate)} · ${s.requestedByName} · ${s.description}`, amount: s.amountRequested }))}
+        onApproveOne={(key) => approve.mutateAsync({ id: Number(key), data: { comment: "Approved (several at once)." } })}
+        onClose={() => setBulkOpen(false)}
+        onFinished={(ok) => { setPicked(prev => { const n = new Set(prev); ok.forEach(k => n.delete(Number(k))); return n; }); if (ok.length) toast({ title: `${ok.length} payment${ok.length === 1 ? "" : "s"} approved.` }); }}
       />
       <ActionDialogView key={action ? `${action.schedule.id}:${action.type}` : "closed"} action={action} onClose={() => setAction(null)} isPending={pendingAction} onSubmit={handleActionSubmit} />
     </div>

@@ -2,8 +2,9 @@ import { Link } from "wouter";
 import {
   useGetIntelligenceAlerts, useListContainers, useGetApprovalQueue, useGetArLedger, useGetPipeline,
   getBranchQueryOptions, getGetIntelligenceAlertsQueryKey, getListContainersQueryKey,
+  useGetPaymentSchedules,
 } from "@workspace/api-client-react";
-import { AlertTriangle, ShieldCheck, ClipboardCheck, Wallet, Sparkles, ChevronRight, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, ShieldCheck, ClipboardCheck, Wallet, Sparkles, ChevronRight, CheckCircle2, Banknote, CalendarClock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/components/layout/auth-provider";
@@ -49,8 +50,17 @@ export function greeting(name?: string | null) {
 
 // attentionOnly: just the "Needs your attention" card (used on My Tasks, wording review 2026-12-27).
 export function TodayPanel({ attentionOnly = false }: { attentionOnly?: boolean } = {}) {
-  const { isAdminOrAbove, isBranchMember, canAccessFinance } = useAuth();
-  const { activeBranchId } = useBranchScope();
+  const { isAdminOrAbove, isBranchMember, canAccessFinance, userRole, accessProfile } = useAuth();
+  const { activeBranchId, isSuperAdmin } = useBranchScope();
+  // Feature Batch 1 (owner approved 2026-12-30): payments waiting for MD approval, and approved
+  // payments due today or late. Same rules as the Payment Schedule page: MD approval = admin or
+  // super admin; paying = those plus the accounts job.
+  const canMdApprove = userRole === "admin" || userRole === "super_admin";
+  const canPayOut = canMdApprove || accessProfile?.jobFunction === "accounts";
+  const schedules = useGetPaymentSchedules({
+    branchId: isSuperAdmin && activeBranchId !== "all" ? Number(activeBranchId) : null,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any);
 
   const alerts = useGetIntelligenceAlerts(getBranchQueryOptions(activeBranchId, getGetIntelligenceAlertsQueryKey()));
   const pendingParams = { page: 1, limit: 1, status: "pending_verification" };
@@ -79,6 +89,30 @@ export function TodayPanel({ attentionOnly = false }: { attentionOnly?: boolean 
     detail: "Staff sent these for a manager to approve.",
     href: "/approvals", action: "Review",
   });
+  const allSchedules = (canPayOut ? schedules.data?.schedules ?? [] : []) as Array<{ status: string; bucket: string; amountRequested: number; balance: number }>;
+  const waitingPay = canMdApprove ? allSchedules.filter(s => s.status === "pending_approval") : [];
+  if (waitingPay.length > 0) {
+    const total = waitingPay.reduce((t, s) => t + (s.amountRequested || 0), 0);
+    items.push({
+      key: "payments-waiting", tone: "warning", icon: Banknote,
+      title: `${waitingPay.length} payment${waitingPay.length === 1 ? "" : "s"} waiting for your approval (${formatCurrency(total)} total)`,
+      detail: "Staff asked to pay these. They cannot be paid until you approve.",
+      href: "/payment-schedules?status=pending_approval", action: "Review",
+    });
+  }
+  const duePay = allSchedules.filter(s =>
+    (s.status === "approved" || s.status === "partially_approved") &&
+    (s.bucket === "today" || s.bucket === "overdue") && (s.balance || 0) > 0);
+  if (duePay.length > 0) {
+    const total = duePay.reduce((t, s) => t + (s.balance || 0), 0);
+    const late = duePay.some(s => s.bucket === "overdue");
+    items.push({
+      key: "payments-due", tone: late ? "danger" : "warning", icon: CalendarClock,
+      title: `${duePay.length} approved payment${duePay.length === 1 ? "" : "s"} due today or late (${formatCurrency(total)} total)`,
+      detail: "Approved, the pay date has come, but not paid yet.",
+      href: "/payment-schedules?status=approved", action: "Open",
+    });
+  }
   // Everything past its due date (the same ageing the Accounts Receivable page shows).
   const aging = ar.data?.aging;
   const pastDue = canAccessFinance && aging ? aging.days1to30 + aging.days31to60 + aging.days61to90 + aging.days90plus : 0;
