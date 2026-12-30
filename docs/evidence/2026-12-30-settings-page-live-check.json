@@ -1,0 +1,35 @@
+{
+  "title": "Settings page smaller - live check",
+  "date": "2026-12-30 15:48 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 60,
+  "code_commit": "36b0e4d",
+  "live_deploy": "f637c1a",
+  "before": {
+    "company_profile_px": 1010,
+    "email_alerts_px": 2282,
+    "email_alert_layout": "12 big cards, 2 per row",
+    "ai_governance_px": 3074
+  },
+  "after": {
+    "company_profile_px": 737,
+    "email_alerts_px": 1243,
+    "email_alert_row_px": [
+      45,
+      45
+    ],
+    "ai_governance_px": 3074,
+    "phone_side_scroll": [
+      false,
+      false
+    ]
+  },
+  "page_errors": 0,
+  "notes": [
+    "Each tab was opened; nothing was saved or sent.",
+    "Company Profile helper notes are cut to one line with the full text on hover.",
+    "AI Governance left unchanged (AI on hold)."
+  ],
+  "result": "PASS"
+}

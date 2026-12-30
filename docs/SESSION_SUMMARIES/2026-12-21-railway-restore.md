@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 15:48 WAT - Settings page smaller: LIVE (PR 60)
+- Owner: "Proceed". Built in `pages/settings/index.tsx` and `components/company/CompanyProfileSettings.tsx` (code `36b0e4d`, PR 60, merged `f637c1a`, Railway SUCCESS, healthz ok): Email Alerts one line per alert type (2282 to 1243 px), Company Profile 3 fields per row and fits one laptop screen (1010 to 737 px), less padding on Aging/Documentation/Workflow, AI Governance unchanged. Live check as Owner (read-only, nothing saved) PASS on all 6 tabs and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-settings-page-live-check.json`, SETTINGS_live_* pictures.
+- Next action: Owner looks at the new Settings page and says if anything should change.
+
 ## 2026-12-30 15:35 WAT - Settings page smaller: plan (proposed)
 - Owner asked to make the Settings page smaller. Read-only live check (Owner, 0 page errors): Company Profile 1010 px, Email Alerts 2282 px (12 big alert cards), Container Aging/Documentation/Workflow already fit, AI Governance 3074 px (left alone, AI on hold). Plan in `docs/SETTINGS_PAGE_SMALLER_PLAN_2026-12-30.md`: Email Alerts one line per alert type (about 800 px), Company Profile 3 fields per row (about 550 px), small padding on the others. Looks only. Before pictures SETTINGS_before_*. Nothing changed.
 - Next action: Owner says yes (or changes) to the Settings page plan.
