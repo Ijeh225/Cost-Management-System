@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 18:48 WAT - Launch steps bookmarked; feature ideas proposed
+- Owner: leave the launch steps for the launch period and bookmark them; asked for new feature ideas and changes to existing features. Bookmark and ideas written in `docs/IDEAS_NEW_FEATURES_AND_CHANGES_2026-12-30.md` (checked against the code to avoid repeats). New: N1 free-days/demurrage countdown, N2 quotations, N3 field cash (imprest) with receipt photos, N4 client tracking link, N5 haulage and trucks, N6 monthly owner pack. Changes: C1 planned vs actual, C2 bulk approvals, C3 'Owner today' strip, C4 consistent dates and per-stage turnaround, C5 phone-friendly desks, C6 client summary. Recommended first: N1, then C2+C3, then N3. Proposals only; nothing built.
+- Next action: Owner picks which idea(s) to plan first. LAUNCH BOOKMARK: Company Profile + print check, client company launch items, sign-off, holds (see ideas doc).
+
 ## 2026-12-30 18:36 WAT - Owner asked what next: recommendation given
 - Owner asked "what next?". All retest fix batches 1-8 are LIVE; page tidies done (latest PR 59-63). Recommended order: (1) owner fills in Company Profile in Settings (seen blank on the live site 2026-12-30; printed invoices and papers take the company name and details from it; no code needed); (2) get from the client company the launch items still open: real chart of accounts and VAT rules, opening balances, evidence for the 3 unknown money sources, bank reconciliation, staff training, owner sign-off, then handle test data and switches with explicit approval; (3) optional: site-down alarm, keep Railway billing current; (4) Email, WhatsApp and AI stay on hold until the owner says. Proposal only; nothing changed.
 - Next action: Owner picks the next step (recommended: fill in Company Profile, then a print check).
