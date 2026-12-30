@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 15:10 WAT - Reports page smaller: plan (proposed)
+- Owner asked to make the Reports page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, number boxes 91 px, container table starts at 498 px with 49 px rows (5 on screen); Client Report 55 px, Monthly 45 px, Operations/Financial 41 px rows. Plan in `docs/REPORTS_PAGE_SMALLER_PLAN_2026-12-30.md`: filters on one line, boxes about 58 px, smaller tabs, one-line container rows about 34 px (about 12 on screen), other tabs tighter. Looks only. Before pictures REPORTS_before_*. Nothing changed.
+- Next action: Owner says yes (or changes) to the Reports page plan.
+
 ## 2026-12-30 15:09 WAT - Owner accepted Tidy Part 4 (PRs 56-58)
 - Owner reply after seeing the tidied money, accounting, report and admin pages: "Is okay". No changes asked. Running version stays `0795cc2`.
 - Next action: Wait for the owner's next request.
