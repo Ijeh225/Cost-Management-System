@@ -33,15 +33,16 @@ function KpiCard({ title, value, sub, icon: Icon, colorClass = "" }: {
   return (
     <Card className="border-border/40 bg-card/40 backdrop-blur-sm overflow-hidden relative group">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center border border-border/50">
-          <Icon className={`h-4 w-4 ${colorClass || "text-muted-foreground group-hover:text-primary"} transition-colors`} />
+      {/* Slim number box (owner approved 2026-12-30). */}
+      <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+        <CardTitle className="text-xs font-medium text-muted-foreground truncate" title={title}>{title}</CardTitle>
+        <div className="w-6 h-6 shrink-0 rounded-full bg-background flex items-center justify-center border border-border/50">
+          <Icon className={`h-3.5 w-3.5 ${colorClass || "text-muted-foreground group-hover:text-primary"} transition-colors`} />
         </div>
       </CardHeader>
-      <CardContent>
-        <div className={`break-words text-xl font-bold tracking-tight sm:text-2xl ${colorClass || "text-foreground"}`}>{value}</div>
-        {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
+      <CardContent className="px-3 pb-2.5 pt-0.5">
+        <div className={`truncate tabular-nums text-lg font-bold tracking-tight ${colorClass || "text-foreground"}`} title={value}>{value}</div>
+        {sub && <p className="text-[11px] text-muted-foreground truncate" title={sub}>{sub}</p>}
       </CardContent>
     </Card>
   );
@@ -87,7 +88,7 @@ export default function AnalyticsPage() {
     : "—";
 
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -144,7 +145,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Financial KPIs (all-time, same as before) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-5">
         <KpiCard title="Containers" value={String(summary.containerCount ?? 0)} icon={Box} />
         <KpiCard title="Budgeted Revenue" value={formatCurrency(summary.totalRevenue ?? 0)} icon={DollarSign} colorClass="text-primary" />
         <KpiCard title="Budgeted Cost" value={formatCurrency(summary.totalCost ?? 0)} icon={DollarSign} colorClass="text-orange-400" />
@@ -163,7 +164,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Operational KPIs (period-filtered) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <KpiCard
           title="Avg Clearance Days"
           value={avgDaysDisplay}
