@@ -3509,3 +3509,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, no data changed).
 - Laptop rows 55 to 40 px, 10 on screen (was 7); phone rows 201 to 72 px; no cut amounts or status labels; search and opening an invoice work; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-invoices-page-live-check.json`.
+
+## 2026-12-30 10:05 WAT - Accounts Receivable page smaller (PR 53, live `cdc7dd1`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Laptop: table fits (1042 of 1044 px, was 1569), rows 37 px, 6 clients on screen (was 1); no cut amounts; client expand, search and Statement work; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-accounts-receivable-live-check.json`.
