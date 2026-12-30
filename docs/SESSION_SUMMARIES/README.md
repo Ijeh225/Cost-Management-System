@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-30 09:27 WAT: [Invoices page smaller rows: LIVE (PR 52)](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 09:36 WAT: [Accounts Receivable page smaller: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
+- 2026-12-30 09:27 WAT: [Invoices page smaller rows: LIVE (PR 52)](2026-12-21-railway-restore.md)
 - 2026-12-30 08:49 WAT: [Invoices page smaller rows: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-30 08:20 WAT: [Clients page cards and list with switch: LIVE (PR 51)](2026-12-21-railway-restore.md)
 - 2026-12-30 08:10 WAT: [Clients page: two style drafts made (A smaller cards, B one-line list), not built](2026-12-21-railway-restore.md)

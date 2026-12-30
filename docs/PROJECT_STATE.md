@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 09:27 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 09:36 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Invoices page smaller rows: LIVE (PR 52). Next: Owner looks at the new Invoices page and says if anything should change.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Accounts Receivable page smaller: checked and PROPOSED (not built). Next: Owner says yes or no to the Accounts Receivable page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 09:36 WAT - Accounts Receivable page smaller: checked and PROPOSED (not built)
+- Owner: "Make the Accounts Receivable page cards smaller too". Read-only check of live /ar (`pages/ar/index.tsx`) as Owner: 9 clients. Laptop: 6 money boxes take 264 px (2 rows of 3), Aging Analysis box 149 px, so the client table starts at 670 px and only 1 client shows on screen; the table is 1569 px wide in a 1044 px box, so it scrolls sideways (13 columns). Phone: money boxes 816 px and aging 463 px before the table. Wide 1920 screen: all 9 fit. No errors. Plan: (1) slimmer money boxes (title and icon on one line, number, small note), about 72 px each, 3 across on laptop, 2 across on phone; (2) Aging Analysis as one thin strip without its own title box, about 60 px; (3) client table fits the laptop box with no sideways scroll: '2 invoices' beside the name, smaller money text, Unalloc. and Credit Bal. shown as a small line under Outstanding only when not zero, Statement button as an icon with its name on hover; rows about 40 px. Expect about 6 clients on a laptop screen instead of 1. Unchanged: every amount and total, search, date filters, Export CSV, opening a client's invoices, Record Payment, Statement, Written Off section, amber/red row colours. Pictures `docs/evidence/AR_before_*.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the Accounts Receivable page plan.
 
 ## 2026-12-30 09:27 WAT - Invoices page smaller rows: LIVE (PR 52)
 - Owner: "Yes build it". Built in `pages/invoices/index.tsx` (code `72de3e0`, PR 52, merged `f5ba661`, Railway SUCCESS, healthz ok). Laptop: one line per invoice under column titles Invoice, Client, Due, Total, Outstanding, Status; rows 55 to 40 px; 10 on a 1366x768 screen (was 7), 16 on 1920x1080; container numbers and amount paid on hover. Phone: 3 short lines; rows 201 to 72 px. Money boxes and search slightly slimmer. Live check as Owner (read-only) PASS: no cut amounts or status labels, search, opening an invoice, phone view, 0 page errors. Unchanged: search, filter, New Invoice, admin delete, Written Off/Cancelled sections. Evidence `docs/evidence/2026-12-30-invoices-page-live-check.json`, INVOICES_live_* pictures.
