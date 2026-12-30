@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { PaymentClassificationNote } from "@/components/payment-classification-note";
 import { motion } from "framer-motion";
-import { Building2, Download, Loader2, AlertTriangle, TrendingUp, TrendingDown, ChevronUp, ChevronDown, Printer } from "lucide-react";
+import { Building2, Download, Loader2, AlertTriangle, ChevronUp, ChevronDown, Printer } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -133,23 +133,21 @@ export default function BranchComparisonPage() {
         </div>
       </div>
 
-      <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-sm font-medium text-muted-foreground">Period filter</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-            <div className="space-y-1.5">
-              <Label className="text-xs">From</Label>
-              <Input type="date" value={from} onChange={e => setFrom(e.target.value)} className="h-9 text-sm" />
+      {/* Period filter on one line (owner approved 2026-12-30). */}
+      <Card className="border-border/40 bg-card/40 backdrop-blur-sm" data-testid="branch-filter">
+        <CardContent className="px-3 py-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+            <div className="space-y-0.5">
+              <Label className="text-[11px] text-muted-foreground">From</Label>
+              <Input type="date" value={from} onChange={e => setFrom(e.target.value)} className="h-8 text-sm" />
             </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">To</Label>
-              <Input type="date" value={to} onChange={e => setTo(e.target.value)} className="h-9 text-sm" />
+            <div className="space-y-0.5">
+              <Label className="text-[11px] text-muted-foreground">To</Label>
+              <Input type="date" value={to} onChange={e => setTo(e.target.value)} className="h-8 text-sm" />
             </div>
             <div className="flex gap-2">
-              <Button onClick={() => setApplied({ from, to })} size="sm" className="flex-1 h-9">Apply</Button>
-              <Button onClick={() => { setFrom(""); setTo(""); setApplied({ from: "", to: "" }); }} size="sm" variant="outline" className="h-9">Reset</Button>
+              <Button onClick={() => setApplied({ from, to })} size="sm" className="flex-1 h-8">Apply</Button>
+              <Button onClick={() => { setFrom(""); setTo(""); setApplied({ from: "", to: "" }); }} size="sm" variant="outline" className="h-8">Reset</Button>
             </div>
           </div>
         </CardContent>
@@ -183,9 +181,9 @@ export default function BranchComparisonPage() {
           )}
 
           <Card className="border-border/40 bg-card/40">
-            <CardHeader><CardTitle className="text-sm font-semibold">Accrual Revenue vs Actual Paid Costs by Branch</CardTitle></CardHeader>
-            <CardContent>
-              <div className="h-72">
+            <CardHeader className="px-4 pt-3 pb-1"><CardTitle className="text-sm font-semibold">Accrual Revenue vs Actual Paid Costs by Branch</CardTitle></CardHeader>
+            <CardContent className="px-4 pb-3 pt-0">
+              <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -205,68 +203,72 @@ export default function BranchComparisonPage() {
           <Card className="border-border/40 bg-card/40">
             <CardContent className="p-0">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="bg-secondary/40 text-xs uppercase tracking-wider text-muted-foreground">
+                {/* All 11 columns fit a laptop, one line per branch (owner approved 2026-12-30). Full titles on hover. */}
+                <table className="w-full text-[11.5px] table-fixed min-w-[62rem]" data-testid="branch-table">
+                  <colgroup>
+                    <col style={{ width: "10.5%" }} /><col style={{ width: "4.5%" }} />
+                    <col style={{ width: "11%" }} /><col style={{ width: "10.5%" }} /><col style={{ width: "10.5%" }} />
+                    <col style={{ width: "10.5%" }} /><col style={{ width: "9%" }} /><col style={{ width: "11.5%" }} />
+                    <col style={{ width: "5.5%" }} /><col style={{ width: "5%" }} /><col style={{ width: "11.5%" }} />
+                  </colgroup>
+                  <thead className="bg-secondary/40 text-[10px] uppercase tracking-wider text-muted-foreground">
                     <tr>
-                      <th className="px-3 py-2 text-left font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("branchName")}>Branch<SortIcon col="branchName" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("containers")}>Containers<SortIcon col="containers" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("revenue")}>Accrual Revenue<SortIcon col="revenue" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("costs")}>Actual Paid Costs<SortIcon col="costs" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("grossProfit")}>Gross Before OH<SortIcon col="grossProfit" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("overheads")}>Actual Paid OH<SortIcon col="overheads" /></th>
-                      <th className="px-3 py-2 text-right font-semibold">Non-cash Bad Debt</th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("netProfit")}>Net Profit<SortIcon col="netProfit" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("marginPct")}>Margin %<SortIcon col="marginPct" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("avgTurnaroundDays")}>Avg Turnaround<SortIcon col="avgTurnaroundDays" /></th>
-                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("outstandingReceivables")}>Outstanding AR<SortIcon col="outstandingReceivables" /></th>
+                      <th className="px-1.5 py-1.5 text-left font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Branch" onClick={() => handleSort("branchName")}>Branch<SortIcon col="branchName" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Containers" onClick={() => handleSort("containers")}>Cont.<SortIcon col="containers" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Accrual Revenue" onClick={() => handleSort("revenue")}>Revenue<SortIcon col="revenue" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Actual Paid Costs" onClick={() => handleSort("costs")}>Paid costs<SortIcon col="costs" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Gross Before OH" onClick={() => handleSort("grossProfit")}>Gross<SortIcon col="grossProfit" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Actual Paid OH" onClick={() => handleSort("overheads")}>Paid OH<SortIcon col="overheads" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap" title="Non-cash Bad Debt">Bad debt</th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Net Profit" onClick={() => handleSort("netProfit")}>Net profit<SortIcon col="netProfit" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Margin %" onClick={() => handleSort("marginPct")}>Margin<SortIcon col="marginPct" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Avg Turnaround" onClick={() => handleSort("avgTurnaroundDays")}>Days<SortIcon col="avgTurnaroundDays" /></th>
+                      <th className="px-1.5 py-1.5 text-right font-semibold whitespace-nowrap cursor-pointer select-none hover:text-foreground" title="Outstanding AR" onClick={() => handleSort("outstandingReceivables")}>AR due<SortIcon col="outstandingReceivables" /></th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map(r => (
                       <tr key={r.branchId} className="border-t border-border/40 hover:bg-muted/20">
-                        <td className="px-3 py-2 font-medium flex items-center gap-2">
-                          {r.branchName}
-                          {!r.isActive && <Badge variant="outline" className="text-[10px]">inactive</Badge>}
+                        <td className="px-2 py-1.5 font-medium">
+                          <span className="flex items-center gap-1.5 min-w-0"><span className="truncate" title={r.branchName}>{r.branchName}</span>
+                          {!r.isActive && <Badge variant="outline" className="text-[10px] shrink-0">inactive</Badge>}</span>
                         </td>
-                        <td className="px-3 py-2 text-right font-mono">{r.containers}</td>
-                        <td className="px-3 py-2 text-right font-mono">{formatCurrency(r.revenue)}</td>
-                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(r.costs)}</td>
-                        <td className={`px-3 py-2 text-right font-mono font-semibold ${r.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
-                          <span className="inline-flex items-center gap-1 justify-end">
-                            {r.grossProfit >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                            {formatCurrency(r.grossProfit)}
-                          </span>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden">{r.containers}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden">{formatCurrency(r.revenue)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-orange-400">{formatCurrency(r.costs)}</td>
+                        <td className={`px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden font-semibold ${r.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                          {formatCurrency(r.grossProfit)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(r.overheads)}</td>
-                        <td className="px-3 py-2 text-right font-mono text-destructive">{formatCurrency(r.badDebts ?? 0)}</td>
-                        <td className={`px-3 py-2 text-right font-mono font-semibold ${r.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(r.netProfit)}{r.otherIncome!==undefined&&r.otherIncome!==0&&<p className="text-xs font-normal">Includes recovery income {formatCurrency(r.otherIncome)}</p>}</td>
-                        <td className={`px-3 py-2 text-right font-mono ${r.marginPct >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-orange-400">{formatCurrency(r.overheads)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-destructive">{formatCurrency(r.badDebts ?? 0)}</td>
+                        <td className={`px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden font-semibold ${r.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(r.netProfit)}{r.otherIncome!==undefined&&r.otherIncome!==0&&<p className="text-[10px] font-normal truncate" title={`Includes recovery income ${formatCurrency(r.otherIncome)}`}>Incl. recovery {formatCurrency(r.otherIncome)}</p>}</td>
+                        <td className={`px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden ${r.marginPct >= 0 ? "text-emerald-400" : "text-destructive"}`}>
                           {r.marginPct.toFixed(1)}%
                         </td>
-                        <td className="px-3 py-2 text-right font-mono">{r.avgTurnaroundDays.toFixed(1)}d</td>
-                        <td className="px-3 py-2 text-right font-mono text-amber-400">{formatCurrency(r.outstandingReceivables)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden">{r.avgTurnaroundDays.toFixed(1)}d</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-amber-400">{formatCurrency(r.outstandingReceivables)}</td>
                       </tr>
                     ))}
                     {rows.length === 0 && (
-                      <tr><td colSpan={10} className="px-4 py-8 text-center text-muted-foreground text-sm">No branches found.</td></tr>
+                      <tr><td colSpan={11} className="px-4 py-8 text-center text-muted-foreground text-sm">No branches found.</td></tr>
                     )}
                   </tbody>
                   {totals && rows.length > 0 && (
                     <tfoot className="bg-secondary/40 font-semibold">
                       <tr>
-                        <td className="px-3 py-2">Total</td>
-                        <td className="px-3 py-2 text-right font-mono">{totals.containers}</td>
-                        <td className="px-3 py-2 text-right font-mono">{formatCurrency(totals.revenue)}</td>
-                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(totals.costs)}</td>
-                        <td className={`px-3 py-2 text-right font-mono ${totals.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                        <td className="px-2 py-1.5">Total</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden">{totals.containers}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden">{formatCurrency(totals.revenue)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-orange-400">{formatCurrency(totals.costs)}</td>
+                        <td className={`px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden ${totals.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
                           {formatCurrency(totals.grossProfit)}
                         </td>
-                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(totals.overheads)}</td>
-                        <td className="px-3 py-2 text-right font-mono text-destructive">{formatCurrency(totals.badDebts ?? 0)}</td>
-                        <td className={`px-3 py-2 text-right font-mono ${totals.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(totals.netProfit)}</td>
-                        <td className="px-3 py-2" />
-                        <td className="px-3 py-2" />
-                        <td className="px-3 py-2 text-right font-mono text-amber-400">{formatCurrency(totals.outstandingReceivables)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-orange-400">{formatCurrency(totals.overheads)}</td>
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-destructive">{formatCurrency(totals.badDebts ?? 0)}</td>
+                        <td className={`px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden ${totals.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(totals.netProfit)}</td>
+                        <td className="px-1.5 py-1.5" />
+                        <td className="px-1.5 py-1.5" />
+                        <td className="px-1.5 py-1.5 text-right tabular-nums whitespace-nowrap overflow-hidden text-amber-400">{formatCurrency(totals.outstandingReceivables)}</td>
                       </tr>
                     </tfoot>
                   )}

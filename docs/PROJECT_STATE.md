@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 16:16 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 17:06 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `f637c1a` (PR 60, Settings page smaller).
+- Running version: `6d1bb7e` (PR 61, Analytics page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,21 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Analytics page smaller: plan (proposed). Next: Owner says yes (or changes) to the Analytics page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Branch Comparison page smaller: plan (proposed). Next: Owner says yes (or changes) to the Branch Comparison plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 17:06 WAT - Branch Comparison page smaller: plan (proposed)
+- Owner asked to make the Branch Comparison page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, chart 382 px, branch table 11 columns too wide for a laptop (last 3 columns hidden), rows 77-97 px from wrapped names and figures. Plan in `docs/BRANCH_COMPARISON_SMALLER_PLAN_2026-12-30.md`: one-line filter, shorter chart, table that fits with all columns and one-line rows. Looks only. Before picture BRANCHCMP_before_sheet.png. Nothing changed.
+- Next action: Owner says yes (or changes) to the Branch Comparison plan.
+
+## 2026-12-30 17:04 WAT - Owner decision: send pictures, no look-check question
+- Owner asked what "does it look right" meant; told them it is only about the look (size, spacing, cut-off text), never the figures, which do not change in these UI tidies. Owner decided: "Just send the picture". From now on, after a look-only change goes live, send the picture and do not ask whether it looks right; the owner speaks up only if something looks wrong. No reply counts as no change asked, not as a formal acceptance. Plans for new changes still need the owner's yes before building (AGENTS.md rules 1-2 unchanged). Analytics page (PR 61) is live with no change asked.
+- Next action: Wait for the owner's next request.
+
+## 2026-12-30 16:43 WAT - Analytics page smaller: LIVE (PR 61)
+- Owner: "Proceed". Built in `pages/analytics/index.tsx` (code `a098cb3`, PR 61, merged `6d1bb7e`, Railway SUCCESS, healthz ok): all number boxes 76 px (second row was 93), shorter charts with less padding, vessel chart key moved above, Loss-Making Containers one line (32 px), Staff Productivity one line per person with all columns fitting. Page 2751 to 2125 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-analytics-page-live-check.json`, ANALYTICS_live_* pictures.
+- Next action: Owner looks at the new Analytics page and says if anything should change.
 
 ## 2026-12-30 16:16 WAT - Analytics page smaller: plan (proposed)
 - Owner asked to make the Analytics page cards smaller. Read-only live check (Owner, 0 page errors): page about 2750 px, second-row boxes 93 px (first row 76 px from PR 58), charts 358-418 px, Loss-Making list and Staff Productivity 710 px each (names wrap, last column cut). Plan in `docs/ANALYTICS_PAGE_SMALLER_PLAN_2026-12-30.md`: matching boxes, shorter charts, one-line lists. Looks only. Before picture ANALYTICS_before_sheet.png. Nothing changed.
