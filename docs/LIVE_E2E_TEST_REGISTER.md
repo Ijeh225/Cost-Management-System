@@ -3499,3 +3499,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 20:15 WAT - Page tidy Part 3 live check (ad3d4d2)
 - PASS: schedule cards 149 px (was 247), invoice rows 55 (was 63), Banks full width with 6 on screen (was 4), Overhead full width; 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part3-live-check.json`.
+
+## 2026-12-30 08:20 WAT - Clients page cards and list (PR 51, live `e40e9b5`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Cards 235 to 111 px, 12 on laptop screen; list rows 41 px, fits; switch remembered; phones show cards; search and opening a client work; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-clients-page-live-check.json`.

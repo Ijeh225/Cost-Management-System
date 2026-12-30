@@ -1,6 +1,6 @@
 # Clients page design draft (2026-12-30)
 
-Status: DRAFT, waiting for the owner to choose. Nothing built.
+Status: BUILT and LIVE as "Option A + B with a switch" (owner choice), PR 51, live `e40e9b5`.
 
 The owner asked for another style after the first plan (smaller cards). Both drafts were
 drawn on the live `/clients` page in a test browser only, with the real client list

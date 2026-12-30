@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 08:20 WAT - Clients page cards and list with switch: LIVE (PR 51)
+- Owner: "Build both with the switch". Built in `pages/clients/index.tsx` (code `51b91ad`, PR 51, merged `e40e9b5`, Railway SUCCESS, healthz ok). Cards: 235 to 111 px, 12 clients on a laptop screen (was 6), 4 across on extra-wide screens; icon beside name, branch and owed below, contact+phone and email+place on single lines. List: Client, Branch (all-branches view only), Contact, Phone, Email, Place, Owed, rows 41 px, fits the box. Cards/List switch remembered; phones always cards. Live check as Owner (read-only) PASS: both styles, switch, remembered choice, search, card and row open the client, phone view, 0 page errors. Names cut on a laptop: 17 to 6 (full name on hover). Unchanged: search, Add Client, bulk upload, admin delete. Evidence `docs/evidence/2026-12-30-clients-page-live-check.json` and CLIENTS_live_* pictures.
+- Next action: Owner looks at the new Clients page and says if anything should change.
+
 ## 2026-12-30 08:10 WAT - Clients page: two style drafts made (A smaller cards, B one-line list), not built
 - Owner: "draft another style for me". Drew two drafts on the live /clients page in a test browser only with the real 18 test clients (nothing saved): Option A smaller cards about 115 px, 12 on a laptop screen; Option B list with columns Client, Branch, Contact, Phone, Email, Place, Owed, about 35 px rows, 14 on screen, most names in full (phones would use A cards). Also offered A+B with a switch like Operations. Container counts are not in the client list today, so not shown. Draft `docs/CLIENTS_PAGE_DESIGN_DRAFT_2026-12-30.md`; pictures `docs/evidence/CLIENTS_draft_option_A_cards.png`, `..._B_list.png`.
 - Next action: Owner picks Option A, Option B, or both with a switch.
