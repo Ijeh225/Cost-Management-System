@@ -41,8 +41,11 @@ function KpiCard({ title, value, sub, icon: Icon, colorClass = "" }: {
         </div>
       </CardHeader>
       <CardContent className="px-3 pb-2.5 pt-0.5">
-        <div className={`truncate tabular-nums text-lg font-bold tracking-tight ${colorClass || "text-foreground"}`} title={value}>{value}</div>
-        {sub && <p className="text-[11px] text-muted-foreground truncate" title={sub}>{sub}</p>}
+        {/* The small note sits beside the figure so every box is the same height (owner approved 2026-12-30). */}
+        <div className="flex items-baseline gap-2 min-w-0">
+          <div className={`shrink-0 whitespace-nowrap tabular-nums text-lg font-bold tracking-tight ${colorClass || "text-foreground"}`} title={value}>{value}</div>
+          {sub && <p className="min-w-0 text-[11px] text-muted-foreground truncate" title={sub}>{sub}</p>}
+        </div>
       </CardContent>
     </Card>
   );
@@ -200,22 +203,22 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Operational charts row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Stage Turnaround — Horizontal Bar */}
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Clock className="w-4 h-4 text-sky-400" />
               Stage Turnaround (avg days)
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-4 pb-3 pt-0">
             {!turnaround?.stageTurnaround?.length ? (
-              <div className="h-[260px] flex items-center justify-center text-muted-foreground text-sm">
+              <div className="h-[220px] flex items-center justify-center text-muted-foreground text-sm">
                 Not enough milestone data yet.
               </div>
             ) : (
-              <div className="h-[260px]">
+              <div className="h-[220px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={turnaround.stageTurnaround}
@@ -242,19 +245,19 @@ export default function AnalyticsPage() {
 
         {/* Clearance Time Distribution — Histogram */}
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <BarChart2 className="w-4 h-4 text-muted-foreground" />
               Clearance Time Distribution
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-4 pb-3 pt-0">
             {!turnaround?.completedCount ? (
-              <div className="h-[260px] flex items-center justify-center text-muted-foreground text-sm">
+              <div className="h-[220px] flex items-center justify-center text-muted-foreground text-sm">
                 No completed containers yet.
               </div>
             ) : (
-              <div className="h-[260px]">
+              <div className="h-[220px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={turnaround.clearanceDistribution} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
@@ -279,13 +282,13 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Row 1: Cost by Section + Monthly Trend */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold">Cost by Section</CardTitle>
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold">Cost by Section</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-[280px]">
+          <CardContent className="px-4 pb-3 pt-0">
+            <div className="h-[230px]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -304,7 +307,7 @@ export default function AnalyticsPage() {
                     ))}
                   </Pie>
                   <Tooltip contentStyle={customTooltipStyle} formatter={(v: number) => [formatCurrency(v), "Cost"]} />
-                  <Legend verticalAlign="bottom" height={40} iconType="circle" wrapperStyle={{ fontSize: "11px" }} />
+                  <Legend verticalAlign="bottom" height={32} iconType="circle" wrapperStyle={{ fontSize: "11px" }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -312,14 +315,14 @@ export default function AnalyticsPage() {
         </Card>
 
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold">Monthly Revenue vs Cost</CardTitle>
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold">Monthly Revenue vs Cost</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-4 pb-3 pt-0">
             {monthlyTrend?.length === 0 ? (
-              <div className="h-[280px] flex items-center justify-center text-muted-foreground text-sm">No monthly data yet.</div>
+              <div className="h-[230px] flex items-center justify-center text-muted-foreground text-sm">No monthly data yet.</div>
             ) : (
-              <div className="h-[280px]">
+              <div className="h-[230px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={monthlyTrend} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
@@ -341,10 +344,10 @@ export default function AnalyticsPage() {
 
       {/* Profit by Customer */}
       <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-base font-semibold">Profit / Loss by Customer</CardTitle>
+        <CardHeader className="px-4 pt-3 pb-2">
+          <CardTitle className="text-sm font-semibold">Profit / Loss by Customer</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-4 pb-3 pt-0">
           {profitByCustomer?.length === 0 ? (
             <p className="text-sm text-muted-foreground py-6 text-center">No data yet.</p>
           ) : (
@@ -370,10 +373,10 @@ export default function AnalyticsPage() {
       </Card>
 
       {/* Negative Profit + Staff Productivity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-destructive" />
               Loss-Making Containers
             </CardTitle>
@@ -388,15 +391,12 @@ export default function AnalyticsPage() {
               <div className="divide-y divide-border/40">
                 {negativeProfitContainers.map((c: any) => (
                   <Link key={c.id} href={`/containers/${c.id}`}>
-                    <div className="flex items-center justify-between px-5 py-3 hover:bg-accent/30 transition-colors cursor-pointer group">
-                      <div>
-                        <div className="font-mono text-sm font-medium group-hover:text-primary transition-colors">{c.containerNumber}</div>
-                        <div className="text-xs text-muted-foreground">{c.customerName}</div>
-                      </div>
-                      <div className="text-right">
-                        <div className="font-mono text-sm font-bold text-destructive">{formatCurrency(c.grossProfit)}</div>
-                        <div className="text-[10px] text-muted-foreground">Rev: {formatCurrency(c.clearingCharges)}</div>
-                      </div>
+                    {/* One line per container (owner approved 2026-12-30). */}
+                    <div data-testid="loss-row" className="grid grid-cols-[7.5rem_minmax(0,1fr)_auto_auto] items-baseline gap-3 px-4 py-1.5 hover:bg-accent/30 transition-colors cursor-pointer group">
+                      <span className="font-mono text-[13px] font-medium truncate group-hover:text-primary transition-colors">{c.containerNumber}</span>
+                      <span className="text-xs text-muted-foreground truncate" title={c.customerName}>{c.customerName}</span>
+                      <span className="text-[11px] text-muted-foreground tabular-nums whitespace-nowrap" title="Revenue">Rev {formatCurrency(c.clearingCharges)}</span>
+                      <span className="text-[13px] font-bold text-destructive tabular-nums whitespace-nowrap">{formatCurrency(c.grossProfit)}</span>
                     </div>
                   </Link>
                 ))}
@@ -406,8 +406,8 @@ export default function AnalyticsPage() {
         </Card>
 
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Users className="w-4 h-4 text-primary" />
               Staff Productivity
             </CardTitle>
@@ -417,24 +417,25 @@ export default function AnalyticsPage() {
               <div className="px-6 py-10 text-center text-sm text-muted-foreground">No staff data yet.</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
+                <table className="w-full text-[13px] table-fixed" data-testid="staff-table">
+                  <colgroup><col /><col style={{ width: "5.5rem" }} /><col style={{ width: "5.5rem" }} /><col style={{ width: "5.5rem" }} /><col style={{ width: "5.5rem" }} /></colgroup>
+                  <thead className="border-b border-border/50 bg-secondary/20 text-[11px] text-muted-foreground uppercase tracking-wider">
                     <tr>
-                      <th className="px-5 py-2.5 text-left font-medium">Staff</th>
-                      <th className="px-4 py-2.5 text-center font-medium">Containers</th>
-                      <th className="px-4 py-2.5 text-center font-medium">Submitted</th>
-                      <th className="px-4 py-2.5 text-center font-medium">Approved</th>
-                      <th className="px-4 py-2.5 text-center font-medium">Rejected</th>
+                      <th className="px-4 py-1.5 text-left font-medium">Staff</th>
+                      <th className="px-1 py-1.5 text-center font-medium">Containers</th>
+                      <th className="px-1 py-1.5 text-center font-medium">Submitted</th>
+                      <th className="px-1 py-1.5 text-center font-medium">Approved</th>
+                      <th className="px-1 py-1.5 text-center font-medium">Rejected</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/40">
                     {staffProductivity.map((s: any) => (
                       <tr key={s.userId} className="hover:bg-accent/30 transition-colors">
-                        <td className="px-5 py-3 font-medium">{s.name}</td>
-                        <td className="px-4 py-3 text-center font-mono">{s.containersAssigned}</td>
-                        <td className="px-4 py-3 text-center font-mono text-amber-400">{s.sectionsSubmitted}</td>
-                        <td className="px-4 py-3 text-center font-mono text-emerald-400">{s.sectionsApproved}</td>
-                        <td className="px-4 py-3 text-center font-mono text-destructive">{s.sectionsRejected}</td>
+                        <td className="px-4 py-1.5 font-medium truncate" title={s.name}>{s.name}</td>
+                        <td className="px-1 py-1.5 text-center tabular-nums">{s.containersAssigned}</td>
+                        <td className="px-1 py-1.5 text-center tabular-nums text-amber-400">{s.sectionsSubmitted}</td>
+                        <td className="px-1 py-1.5 text-center tabular-nums text-emerald-400">{s.sectionsApproved}</td>
+                        <td className="px-1 py-1.5 text-center tabular-nums text-destructive">{s.sectionsRejected}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -448,18 +449,18 @@ export default function AnalyticsPage() {
       {/* Revenue by Vessel */}
       {profitByVessel?.length > 0 && (
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-base font-semibold">Revenue by Vessel</CardTitle>
+          <CardHeader className="px-4 pt-3 pb-2">
+            <CardTitle className="text-sm font-semibold">Revenue by Vessel</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-[260px]">
+          <CardContent className="px-4 pb-3 pt-0">
+            <div className="h-[270px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={profitByVessel} margin={{ top: 5, right: 20, left: 10, bottom: 40 }}>
+                <BarChart data={profitByVessel} margin={{ top: 5, right: 20, left: 10, bottom: 70 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
                   <XAxis dataKey="vessel" stroke="hsl(var(--muted-foreground))" fontSize={11} angle={-30} textAnchor="end" />
                   <YAxis tickFormatter={(v) => `₦${(v / 1000000).toFixed(1)}M`} stroke="hsl(var(--muted-foreground))" fontSize={11} />
                   <Tooltip contentStyle={customTooltipStyle} formatter={(v: number) => formatCurrency(v)} />
-                  <Legend wrapperStyle={{ fontSize: "12px" }} />
+                  <Legend verticalAlign="top" height={24} wrapperStyle={{ fontSize: "12px" }} />
                   <Bar dataKey="revenue" fill={REVENUE_COLOR} name="Revenue" radius={[3, 3, 0, 0]} />
                   <Bar dataKey="grossProfit" fill={PROFIT_COLOR} name="Gross Profit" radius={[3, 3, 0, 0]} />
                 </BarChart>

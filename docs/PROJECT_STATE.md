@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:35 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 16:16 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `e3149f7` (PR 59, Reports page smaller).
+- Running version: `f637c1a` (PR 60, Settings page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,21 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Settings page smaller: plan (proposed). Next: Owner says yes (or changes) to the Settings page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Analytics page smaller: plan (proposed). Next: Owner says yes (or changes) to the Analytics page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 16:16 WAT - Analytics page smaller: plan (proposed)
+- Owner asked to make the Analytics page cards smaller. Read-only live check (Owner, 0 page errors): page about 2750 px, second-row boxes 93 px (first row 76 px from PR 58), charts 358-418 px, Loss-Making list and Staff Productivity 710 px each (names wrap, last column cut). Plan in `docs/ANALYTICS_PAGE_SMALLER_PLAN_2026-12-30.md`: matching boxes, shorter charts, one-line lists. Looks only. Before picture ANALYTICS_before_sheet.png. Nothing changed.
+- Next action: Owner says yes (or changes) to the Analytics page plan.
+
+## 2026-12-30 16:15 WAT - Owner accepted the Settings page (PR 60)
+- Owner reply after seeing the live Settings page: "Is okay". No changes asked. Running version stays `f637c1a`.
+- Next action: Wait for the owner's next request.
+
+## 2026-12-30 15:48 WAT - Settings page smaller: LIVE (PR 60)
+- Owner: "Proceed". Built in `pages/settings/index.tsx` and `components/company/CompanyProfileSettings.tsx` (code `36b0e4d`, PR 60, merged `f637c1a`, Railway SUCCESS, healthz ok): Email Alerts one line per alert type (2282 to 1243 px), Company Profile 3 fields per row and fits one laptop screen (1010 to 737 px), less padding on Aging/Documentation/Workflow, AI Governance unchanged. Live check as Owner (read-only, nothing saved) PASS on all 6 tabs and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-settings-page-live-check.json`, SETTINGS_live_* pictures.
+- Next action: Owner looks at the new Settings page and says if anything should change.
 
 ## 2026-12-30 15:35 WAT - Settings page smaller: plan (proposed)
 - Owner asked to make the Settings page smaller. Read-only live check (Owner, 0 page errors): Company Profile 1010 px, Email Alerts 2282 px (12 big alert cards), Container Aging/Documentation/Workflow already fit, AI Governance 3074 px (left alone, AI on hold). Plan in `docs/SETTINGS_PAGE_SMALLER_PLAN_2026-12-30.md`: Email Alerts one line per alert type (about 800 px), Company Profile 3 fields per row (about 550 px), small padding on the others. Looks only. Before pictures SETTINGS_before_*. Nothing changed.
