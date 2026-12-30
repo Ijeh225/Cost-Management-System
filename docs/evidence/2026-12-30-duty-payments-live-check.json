@@ -1,0 +1,74 @@
+{
+  "title": "Duty Payments page smaller - live check",
+  "date": "2026-12-30 11:33 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 54,
+  "code_commit": "2663a2f",
+  "live_deploy": "c508e1e",
+  "before": {
+    "laptop": {
+      "rowH": 53,
+      "summaryH": 86,
+      "tableTop": 338,
+      "tableW": 1480,
+      "boxW": 1044,
+      "onScreen": 7
+    },
+    "phone": {
+      "summaryH": 282
+    }
+  },
+  "after": {
+    "laptop": {
+      "rows": 25,
+      "rowH": 37,
+      "rowHmax": 37,
+      "summaryH": 68,
+      "tableTop": 296,
+      "tableW": 1044,
+      "boxW": 1044,
+      "onScreen": 11,
+      "cut": [],
+      "buttonsInView": true,
+      "hoverSample": "BL: E2E-ACCEPTANCE-260907 \u00b7 Branch: E2E-20260901-Lagos"
+    },
+    "searchBL": 2,
+    "historyOpens": true,
+    "wide": {
+      "rows": 25,
+      "rowH": 37,
+      "rowHmax": 37,
+      "summaryH": 68,
+      "tableTop": 296,
+      "tableW": 1438,
+      "boxW": 1438,
+      "onScreen": 20,
+      "cut": [],
+      "buttonsInView": true,
+      "hoverSample": "BL: E2E-ACCEPTANCE-260907 \u00b7 Branch: E2E-20260901-Lagos"
+    },
+    "phone": {
+      "rows": 25,
+      "rowH": 37,
+      "rowHmax": 37,
+      "summaryH": 224,
+      "tableTop": 508,
+      "tableW": 992,
+      "boxW": 364,
+      "onScreen": 8,
+      "cut": [],
+      "buttonsInView": false,
+      "hoverSample": "BL: E2E-ACCEPTANCE-260907 \u00b7 Branch: E2E-20260901-Lagos"
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "39 test containers (25 per page); nothing was recorded, reversed, changed or deleted.",
+    "One History window was opened and closed with Escape; no payment was recorded.",
+    "cut lists any amount, status or date cut off; empty means none.",
+    "buttonsInView false on phone is expected: the table scrolls inside its box on phones, as before.",
+    "searchBL: searching the BL number RTBL1225D still finds containers (2)."
+  ],
+  "result": "PASS"
+}

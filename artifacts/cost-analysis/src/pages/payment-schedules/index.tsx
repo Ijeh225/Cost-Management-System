@@ -47,6 +47,7 @@ import {
   Search,
   WalletCards,
   XCircle,
+  Filter,
 } from "lucide-react";
 
 const STATUS_LABELS: Record<PaymentScheduleStatus, string> = {
@@ -104,6 +105,11 @@ type ActionDialog = {
   schedule: PaymentSchedule;
 } | null;
 
+// Shared column sizes for the one-line schedule rows and their titles.
+const SCHEDULE_GRID = "grid-cols-[minmax(0,1.9fr)_minmax(0,1.1fr)_8rem_minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_10rem]";
+const SCHEDULE_TH = "text-[10px] font-medium uppercase tracking-wider text-muted-foreground whitespace-nowrap";
+const SCHEDULE_MONEY = "text-right text-[12px] tabular-nums whitespace-nowrap";
+
 function todayInputValue() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -136,14 +142,15 @@ function SummaryCard({
   className?: string;
 }) {
   return (
+    // Slim count box: title and icon on one line, then the number and a short note (owner approved 2026-12-30).
     <Card className={`border-border/40 bg-card/40 backdrop-blur-sm ${className ?? ""}`}>
-      <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-        <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
+      <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2 pb-0 space-y-0">
+        <CardTitle className="text-xs font-medium text-muted-foreground truncate" title={label}>{label}</CardTitle>
         {icon}
       </CardHeader>
-      <CardContent>
-        <div className={`text-xl font-bold ${tone ?? "text-foreground"}`}>{value}</div>
-        <p className="text-xs text-muted-foreground mt-1">{helper}</p>
+      <CardContent className="px-3 pb-2 pt-0 flex items-baseline gap-2 min-w-0">
+        <div className={`text-lg font-bold leading-snug ${tone ?? "text-foreground"}`}>{value}</div>
+        <p className="text-[11px] text-muted-foreground truncate" title={helper}>{helper}</p>
       </CardContent>
     </Card>
   );
@@ -550,6 +557,12 @@ export default function PaymentSchedulesPage() {
   const pendingAction = approve.isPending || partialApprove.isPending || reject.isPending || pay.isPending || complete.isPending || reschedule.isPending || cancel.isPending || comment.isPending;
   const hasActiveFilters = requestedById != null || status !== "all" || search.trim() !== "" || vendor.trim() !== "" || client.trim() !== "" || amountMin !== "" || amountMax !== "" || dateFrom !== "" || dateTo !== "";
 
+  const [showMore, setShowMore] = useState(false);
+  const moreInUse = vendor.trim() !== "" || client.trim() !== "" || amountMin !== "" || amountMax !== "" || dateFrom !== "" || dateTo !== "";
+  const moreOpen = showMore || moreInUse;
+  const { isSuperAdmin: scopeSuper, activeBranchId: scopeBranch, branches: scopeBranches } = useBranchScope();
+  const branchLabel = (id?: number | null) =>
+    !scopeSuper || scopeBranch !== "all" || id == null ? null : `Branch: ${scopeBranches.find(b => b.id === id)?.name ?? `#${id}`}`;
   const clearFilters = () => {
     setRequestedById(null);
     setStatus("all");
@@ -631,7 +644,7 @@ export default function PaymentSchedulesPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex items-center gap-3">
         <CalendarClock className="w-5 h-5 text-primary" />
         <div>
@@ -647,20 +660,20 @@ export default function PaymentSchedulesPage() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5" data-testid="schedule-count-boxes">
         <SummaryCard
           label="Total Scheduled Today"
           value={summary?.totalScheduledToday ?? 0}
           tone="text-primary"
           helper="Visible for today"
-          icon={<CalendarClock className="w-4 h-4 text-primary" />}
+          icon={<CalendarClock className="w-3.5 h-3.5 shrink-0 text-primary" />}
         />
         <SummaryCard
           label="Pending Approval"
           value={summary?.totalPendingApproval ?? 0}
           tone="text-amber-500"
           helper="Awaiting MD review"
-          icon={<Clock className="w-4 h-4 text-amber-400" />}
+          icon={<Clock className="w-3.5 h-3.5 shrink-0 text-amber-400" />}
           className="bg-amber-500/5"
         />
         <SummaryCard
@@ -668,7 +681,7 @@ export default function PaymentSchedulesPage() {
           value={summary?.totalApproved ?? 0}
           tone="text-emerald-500"
           helper="Ready for payment"
-          icon={<CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+          icon={<CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-400" />}
           className="bg-emerald-500/5"
         />
         <SummaryCard
@@ -676,7 +689,7 @@ export default function PaymentSchedulesPage() {
           value={summary?.totalPaidToday ?? 0}
           tone="text-green-500"
           helper="Recorded today"
-          icon={<WalletCards className="w-4 h-4 text-green-400" />}
+          icon={<WalletCards className="w-3.5 h-3.5 shrink-0 text-green-400" />}
           className="bg-green-500/5"
         />
         <SummaryCard
@@ -684,27 +697,27 @@ export default function PaymentSchedulesPage() {
           value={summary?.overdueSchedules ?? 0}
           tone="text-red-500"
           helper="Needs attention"
-          icon={<AlertTriangle className="w-4 h-4 text-red-400" />}
+          icon={<AlertTriangle className="w-3.5 h-3.5 shrink-0 text-red-400" />}
           className="bg-red-500/5"
         />
       </div>
 
       <Card className="overflow-hidden border-border/40 bg-card/40 backdrop-blur-sm">
-        <CardHeader className="border-b border-border/40 space-y-4 p-4">
-          <div className="flex flex-wrap items-center gap-2">
+        <CardHeader className="border-b border-border/40 space-y-2 px-3 py-2.5" data-testid="schedule-filters">
+          <div className="flex flex-wrap items-center gap-1">
               {BUCKETS.map((item) => (
-                <button key={item.value} onClick={() => { autoBucketDone.current = true; setBucket(item.value); }} className={`h-8 whitespace-nowrap rounded-md border px-3 text-xs font-medium transition-colors ${bucket === item.value ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:border-border hover:bg-accent/40 hover:text-foreground"}`}>
+                <button key={item.value} onClick={() => { autoBucketDone.current = true; setBucket(item.value); }} className={`h-7 whitespace-nowrap rounded-md border px-2 text-xs font-medium transition-colors ${bucket === item.value ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:border-border hover:bg-accent/40 hover:text-foreground"}`}>
                   {item.label} ({bucketCounts[item.value] ?? 0})
                 </button>
               ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[240px] max-w-xl">
+            <div className="relative flex-1 min-w-[220px] max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               <Input className="h-8 pl-8 text-sm bg-background border-border/60" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search description, staff, vendor, branch..." />
             </div>
             <Select value={requestedById == null ? "all" : String(requestedById)} onValueChange={(value) => setRequestedById(value === "all" ? null : Number(value))}>
-              <SelectTrigger className="h-8 w-[180px] bg-background border-border/60 text-sm"><SelectValue placeholder="Staff" /></SelectTrigger>
+              <SelectTrigger className="h-8 w-[170px] bg-background border-border/60 text-sm"><SelectValue placeholder="Staff" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All staff ({data?.byStaff?.reduce((sum, staff) => sum + staff.count, 0) ?? 0})</SelectItem>
                 {(data?.byStaff ?? []).filter((staff) => staff.userId != null).map((staff) => (
@@ -713,35 +726,48 @@ export default function PaymentSchedulesPage() {
               </SelectContent>
             </Select>
             <Select value={status} onValueChange={setStatus}>
-              <SelectTrigger className="h-8 w-[170px] bg-background border-border/60 text-sm"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="h-8 w-[160px] bg-background border-border/60 text-sm"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Statuses</SelectItem>
                 {Object.entries(STATUS_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
-            <Input className="h-8 w-36 text-sm bg-background border-border/60" value={vendor} onChange={(e) => setVendor(e.target.value)} placeholder="Vendor" />
-            <Input className="h-8 w-36 text-sm bg-background border-border/60" value={client} onChange={(e) => setClient(e.target.value)} placeholder="Client" />
-            <Input className="h-8 w-32 text-sm bg-background border-border/60" type="number" value={amountMin} onChange={(e) => setAmountMin(e.target.value)} placeholder="Min amount" />
-            <Input className="h-8 w-32 text-sm bg-background border-border/60" type="number" value={amountMax} onChange={(e) => setAmountMax(e.target.value)} placeholder="Max amount" />
-            <Input className="h-8 w-36 text-sm bg-background border-border/60" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
-            <Input className="h-8 w-36 text-sm bg-background border-border/60" type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+            {/* Less-used filters live behind "More filters"; it stays open while any of them is in use. */}
+            <Button
+              type="button"
+              size="sm"
+              variant={moreOpen ? "default" : "outline"}
+              className="h-8 gap-1.5"
+              onClick={() => setShowMore(v => !v)}
+              aria-expanded={moreOpen}
+              data-testid="schedule-more-filters"
+            >
+              <Filter className="w-3.5 h-3.5" /> More filters{moreInUse ? " (on)" : ""}
+            </Button>
             {hasActiveFilters && (
               <Button type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={clearFilters}>
                 Clear
               </Button>
             )}
-            <span className="ml-auto text-xs text-muted-foreground">
+            <span className="ml-auto text-xs text-muted-foreground text-right">
               {schedules.length} schedule{schedules.length !== 1 ? "s" : ""}
+              {(data?.byBranch ?? []).length > 0 && (
+                <span className="ml-2" title="Schedules per branch">
+                  {(data?.byBranch ?? []).map((branch) => `${branch.name} ${branch.count}`).join(" · ")}
+                </span>
+              )}
             </span>
           </div>
-          {(data?.byBranch ?? []).length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">Branches:</span>
-              {(data?.byBranch ?? []).map((branch) => (
-                <span key={branch.branchId} className="rounded-full bg-muted/40 px-2 py-1">
-                  {branch.name} - {branch.count}
-                </span>
-              ))}
+          {moreOpen && (
+            <div className="flex flex-wrap items-center gap-2" data-testid="schedule-more-filters-panel">
+              <Input className="h-8 w-36 text-sm bg-background border-border/60" value={vendor} onChange={(e) => setVendor(e.target.value)} placeholder="Vendor" />
+              <Input className="h-8 w-36 text-sm bg-background border-border/60" value={client} onChange={(e) => setClient(e.target.value)} placeholder="Client" />
+              <Input className="h-8 w-32 text-sm bg-background border-border/60" type="number" value={amountMin} onChange={(e) => setAmountMin(e.target.value)} placeholder="Min amount" />
+              <Input className="h-8 w-32 text-sm bg-background border-border/60" type="number" value={amountMax} onChange={(e) => setAmountMax(e.target.value)} placeholder="Max amount" />
+              <span className="text-xs text-muted-foreground">From</span>
+              <Input className="h-8 w-36 text-sm bg-background border-border/60" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+              <span className="text-xs text-muted-foreground">To</span>
+              <Input className="h-8 w-36 text-sm bg-background border-border/60" type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
             </div>
           )}
         </CardHeader>
@@ -768,47 +794,78 @@ export default function PaymentSchedulesPage() {
               </div>
             ) : (
               <div className="divide-y divide-border/30">
-                {schedules.map((schedule) => (
-                  // Smaller schedule cards: name and labels on one line, figures in one short row (owner approved 2026-12-29).
-                  <div key={schedule.id} className="px-4 py-3 hover:bg-accent/20 transition-colors">
-                    <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <button onClick={() => setDetailId(schedule.id)} className="text-base font-semibold hover:text-primary text-left mr-1">{schedule.vendorBeneficiary}</button>
-                          {schedule.overheadExpenseId && <Badge variant="outline" className="text-[10px]">Source: Overhead Expense</Badge>}
-                          <Badge variant="outline" className={STATUS_COLORS[schedule.status]}>{STATUS_LABELS[schedule.status]}</Badge>
-                          <Badge variant="outline" className={PRIORITY_COLORS[schedule.priority]}>{schedule.priority}</Badge>
-                          {schedule.overdueLevel && <Badge variant="outline" className={OVERDUE_COLORS[schedule.overdueLevel]}><AlertTriangle className="w-3 h-3 mr-1" /> {schedule.overdueDays} days overdue</Badge>}
-                          <BranchChip branchId={schedule.branchId} />
+                <div className={`hidden lg:grid ${SCHEDULE_GRID} gap-2.5 px-4 py-1.5 bg-muted/20`} data-testid="schedule-list-header">
+                  {["Vendor / description", "Status", "Schedule", "Requested by"].map(h => <span key={h} className={SCHEDULE_TH}>{h}</span>)}
+                  {["Requested", "Paid", "Balance"].map(h => <span key={h} className={`${SCHEDULE_TH} text-right`}>{h}</span>)}
+                  <span />
+                </div>
+                {schedules.map((schedule) => {
+                  // One line per schedule on a laptop, three short lines on a phone (owner approved 2026-12-30).
+                  const hover = [
+                    schedule.description,
+                    schedule.clientName ? `Client: ${schedule.clientName}` : null,
+                    branchLabel(schedule.branchId),
+                    schedule.overheadExpenseId ? "Source: Overhead Expense" : null,
+                  ].filter(Boolean).join("\n");
+                  const badges = (
+                    <>
+                      <Badge variant="outline" className={`text-[10px] px-1.5 py-0 whitespace-nowrap ${STATUS_COLORS[schedule.status]}`}>{STATUS_LABELS[schedule.status]}</Badge>
+                      {schedule.priority !== "normal" && <Badge variant="outline" className={`text-[10px] px-1.5 py-0 whitespace-nowrap ${PRIORITY_COLORS[schedule.priority]}`}>{schedule.priority}</Badge>}
+                    </>
+                  );
+                  const overdue = schedule.overdueLevel ? (
+                    <span className={`ml-1 inline-flex items-center gap-0.5 rounded-full border px-1.5 text-[10px] whitespace-nowrap ${OVERDUE_COLORS[schedule.overdueLevel]}`} title={`${schedule.overdueDays} days overdue`}>
+                      <AlertTriangle className="w-2.5 h-2.5" />{schedule.overdueDays}d
+                    </span>
+                  ) : null;
+                  const buttons = (
+                    <div className="flex items-center justify-end gap-1 shrink-0">
+                      <Button size="sm" variant="outline" className="h-7 !min-h-0 px-2 text-xs" onClick={() => setDetailId(schedule.id)}>Details</Button>
+                      {canMdApprove && schedule.status === "pending_approval" && (
+                        <>
+                          <Button size="icon" className="w-7 h-7 !min-h-0" title="Approve" aria-label="Approve" onClick={() => setAction({ type: "approve", schedule })}><CheckCircle2 className="w-3.5 h-3.5" /></Button>
+                          <Button size="icon" variant="destructive" className="w-7 h-7 !min-h-0" title="Reject" aria-label="Reject" onClick={() => setAction({ type: "reject", schedule })}><XCircle className="w-3.5 h-3.5" /></Button>
+                        </>
+                      )}
+                      {canAccountsPay && (schedule.status === "approved" || schedule.status === "partially_approved") && (
+                        <Button size="icon" variant="outline" className="w-7 h-7 !min-h-0" title="Pay" aria-label="Pay" onClick={() => setAction({ type: "pay", schedule })}><WalletCards className="w-3.5 h-3.5" /></Button>
+                      )}
+                      <Button size="icon" variant="outline" className="w-7 h-7 !min-h-0" title="Comment" aria-label="Comment" onClick={() => setAction({ type: "comment", schedule })}><MessageSquare className="w-3.5 h-3.5" /></Button>
+                    </div>
+                  );
+                  const vendorButton = (
+                    <button onClick={() => setDetailId(schedule.id)} className="min-w-0 truncate text-[13px] font-semibold hover:text-primary text-left" title={schedule.vendorBeneficiary}>{schedule.vendorBeneficiary}</button>
+                  );
+                  return (
+                    <div key={schedule.id} className="hover:bg-accent/20 transition-colors" data-testid="schedule-row">
+                      <div className={`hidden lg:grid ${SCHEDULE_GRID} items-center gap-2.5 px-4 py-1.5`}>
+                        <div className="flex items-baseline gap-1.5 min-w-0" title={hover || undefined}>
+                          {vendorButton}
+                          {schedule.overheadExpenseId && <FileText className="w-3 h-3 shrink-0 text-muted-foreground self-center" aria-label="From overhead expense" />}
+                          <span className="min-w-[3rem] flex-[1_1_0] text-xs text-muted-foreground truncate">{schedule.description}</span>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1 line-clamp-2" title={schedule.description ?? undefined}>{schedule.description}</p>
-                        <div className="mt-2 grid grid-cols-2 gap-2 text-[13px] sm:grid-cols-3 lg:grid-cols-5">
-                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Schedule</span><b>{dateLabel(schedule.scheduleDate)}</b></div>
-                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Requested By</span><b>{schedule.requestedByName}</b></div>
-                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Requested</span><b>{formatCurrency(schedule.amountRequested)}</b></div>
-                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Paid</span><b>{formatCurrency(schedule.amountPaid)}</b></div>
-                          <div className="rounded-lg bg-muted/25 px-3 py-1.5 min-w-0 truncate"><span className="block text-[11px] text-muted-foreground">Balance</span><b>{formatCurrency(schedule.balance)}</b></div>
-                        </div>
-                        {schedule.clientName && <p className="text-xs text-muted-foreground mt-1">Client: {schedule.clientName}</p>}
+                        <div className="flex items-center gap-1 min-w-0 overflow-hidden">{badges}</div>
+                        <div className="flex items-center text-xs whitespace-nowrap">{dateLabel(schedule.scheduleDate)}{overdue}</div>
+                        <div className="text-xs truncate" title={schedule.requestedByName ?? undefined}>{schedule.requestedByName}</div>
+                        <div className={SCHEDULE_MONEY}>{formatCurrency(schedule.amountRequested)}</div>
+                        <div className={`${SCHEDULE_MONEY} text-emerald-400`}>{formatCurrency(schedule.amountPaid)}</div>
+                        <div className={`${SCHEDULE_MONEY} font-semibold ${schedule.balance > 0 ? "text-amber-400" : "text-muted-foreground"}`}>{formatCurrency(schedule.balance)}</div>
+                        {buttons}
                       </div>
-                      <div className="flex shrink-0 flex-row gap-2 xl:flex-col">
-                        <Button size="sm" variant="outline" onClick={() => setDetailId(schedule.id)}>Details</Button>
-                        <div className="flex gap-1">
-                          {canMdApprove && schedule.status === "pending_approval" && (
-                            <>
-                              <Button size="icon" className="w-8 h-8" title="Approve" onClick={() => setAction({ type: "approve", schedule })}><CheckCircle2 className="w-4 h-4" /></Button>
-                              <Button size="icon" variant="destructive" className="w-8 h-8" title="Reject" onClick={() => setAction({ type: "reject", schedule })}><XCircle className="w-4 h-4" /></Button>
-                            </>
-                          )}
-                          {canAccountsPay && (schedule.status === "approved" || schedule.status === "partially_approved") && (
-                            <Button size="icon" variant="outline" className="w-8 h-8" title="Pay" onClick={() => setAction({ type: "pay", schedule })}><WalletCards className="w-4 h-4" /></Button>
-                          )}
-                          <Button size="icon" variant="outline" className="w-8 h-8" title="Comment" onClick={() => setAction({ type: "comment", schedule })}><MessageSquare className="w-4 h-4" /></Button>
+                      <div className="lg:hidden px-3 py-2 space-y-0.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          {vendorButton}
+                          <div className="flex items-center gap-1 shrink-0">{badges}{overdue}</div>
+                          <div className="ml-auto">{buttons}</div>
                         </div>
+                        <p className="text-xs text-muted-foreground truncate" title={hover || undefined}>{schedule.requestedByName} · {schedule.description}</p>
+                        <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis">
+                          {dateLabel(schedule.scheduleDate)} · Req <b className="text-foreground">{formatCurrency(schedule.amountRequested)}</b> · Bal <b className={schedule.balance > 0 ? "text-amber-400" : "text-foreground"}>{formatCurrency(schedule.balance)}</b>
+                        </p>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </CardContent>
