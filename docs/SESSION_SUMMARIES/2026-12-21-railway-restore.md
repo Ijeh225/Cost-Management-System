@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 16:16 WAT - Analytics page smaller: plan (proposed)
+- Owner asked to make the Analytics page cards smaller. Read-only live check (Owner, 0 page errors): page about 2750 px, second-row boxes 93 px (first row 76 px from PR 58), charts 358-418 px, Loss-Making list and Staff Productivity 710 px each (names wrap, last column cut). Plan in `docs/ANALYTICS_PAGE_SMALLER_PLAN_2026-12-30.md`: matching boxes, shorter charts, one-line lists. Looks only. Before picture ANALYTICS_before_sheet.png. Nothing changed.
+- Next action: Owner says yes (or changes) to the Analytics page plan.
+
 ## 2026-12-30 16:15 WAT - Owner accepted the Settings page (PR 60)
 - Owner reply after seeing the live Settings page: "Is okay". No changes asked. Running version stays `f637c1a`.
 - Next action: Wait for the owner's next request.

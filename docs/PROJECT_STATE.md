@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 16:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 16:16 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner accepted the Settings page (PR 60). Next: Wait for the owner's next request.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Analytics page smaller: plan (proposed). Next: Owner says yes (or changes) to the Analytics page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 16:16 WAT - Analytics page smaller: plan (proposed)
+- Owner asked to make the Analytics page cards smaller. Read-only live check (Owner, 0 page errors): page about 2750 px, second-row boxes 93 px (first row 76 px from PR 58), charts 358-418 px, Loss-Making list and Staff Productivity 710 px each (names wrap, last column cut). Plan in `docs/ANALYTICS_PAGE_SMALLER_PLAN_2026-12-30.md`: matching boxes, shorter charts, one-line lists. Looks only. Before picture ANALYTICS_before_sheet.png. Nothing changed.
+- Next action: Owner says yes (or changes) to the Analytics page plan.
 
 ## 2026-12-30 16:15 WAT - Owner accepted the Settings page (PR 60)
 - Owner reply after seeing the live Settings page: "Is okay". No changes asked. Running version stays `f637c1a`.
