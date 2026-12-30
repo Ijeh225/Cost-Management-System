@@ -3565,3 +3565,9 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only check as Owner, no data changed).
 - Lagos average turnaround -0.8d now 0.0d; Head Office and Abuja 0.0d; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-branch-turnaround-fix-live-check.json`.
+
+## 2026-12-30 21:55 WAT - Feature Batch 1 (PR 64, live `c8c207b`)
+- Result: PASS (read-only check as Owner; confirm box cancelled; 0 approve calls sent).
+- Attention lines: 2 payments waiting (N80,000), 3 approved due/late (N105,001); filtered link, tick boxes, total, phone OK; 0 page errors.
+- Not tested live: a real bulk approval, Approvals bar (0 waiting), Branch Admin view.
+- Evidence: `docs/evidence/2026-12-30-feature-batch1-live-check.json`.
