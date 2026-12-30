@@ -3529,3 +3529,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, no data changed).
 - Overhead rows 40 px, 8 on screen; bank cards two lines; recent payments 46 px; expand works; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-tidy4a-live-check.json`.
+
+## 2026-12-30 14:56 WAT - Tidy Part 4B accounting pages (PR 57, live `6dbb960`)
+- Result: PASS (read-only UI check as Owner, nothing prepared or posted).
+- All 4 reports open by themselves with 'Books add up'; rows 29 px; notes fold; other book pages choose the book and remembered branch; phone no sideways scroll; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-tidy4b-live-check.json`.

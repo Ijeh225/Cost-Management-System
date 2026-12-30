@@ -1,4 +1,4 @@
-# Tidy Part 4 Plan: money pages, accounting books, reports and admin (APPROVED 2026-12-30; Part A LIVE PR 56)
+# Tidy Part 4 Plan: money pages, accounting books, reports and admin (APPROVED 2026-12-30; Part A LIVE PR 56; Part B LIVE PR 57)
 
 Written 2026-12-30. Owner asked: "tidy everything up: overhead expenses, bank management,
 everything under account books, reports, admin, and check the account books".

@@ -152,7 +152,7 @@ export default function AccountingAccessPage() {
           <div className="overflow-x-auto"><table className="w-full min-w-[44rem] text-sm">
             <thead><tr className="text-left text-xs text-muted-foreground border-b"><th className="py-2 pr-2">Bank</th><th className="pr-2">Ledger line</th><th className="pr-2 text-right">Money in the app</th><th className="pr-2 text-right">Money in the books</th><th className="pr-2 text-right">Gap</th><th className="text-right">Not posted yet</th></tr></thead>
             <tbody>{bankLines.map(l => <tr key={l.bankId} className="border-b border-border/40 align-top" data-testid={`bank-line-${l.bankId}`}>
-              <td className="py-2 pr-2"><div className="font-medium">{l.bankName}</div><div className="text-xs text-muted-foreground">{l.branchName}</div></td>
+              <td className="py-1 pr-2"><div className="font-medium">{l.bankName}</div><div className="text-xs text-muted-foreground">{l.branchName}</div></td>
               <td className="pr-2">{l.accountId == null ? <span className="text-destructive">Not linked yet</span> : `${l.accountCode} ${l.accountName}`}</td>
               <td className="pr-2 text-right whitespace-nowrap">{naira(l.appBalance)}</td>
               <td className="pr-2 text-right whitespace-nowrap">{naira(l.booksBalance)}</td>

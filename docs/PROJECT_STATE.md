@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 14:43 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 14:56 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `0466446` (PR 56, Tidy Part 4A money pages).
+- Running version: `6dbb960` (PR 57, Tidy Part 4B accounting pages).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tidy Part 4A live: Overhead Expenses, banks, recent payments (PR 56). Next: Build Tidy Part 4B (accounting books pages), already approved in the plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tidy Part 4B live: clearer accounting book pages (PR 57). Next: Build Tidy Part 4C (reports and admin pages), already approved in the plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 14:56 WAT - Tidy Part 4B live: clearer accounting book pages (PR 57)
+- Built (code `9f3972e`, PR 57, merged `6dbb960`, Railway SUCCESS, healthz ok): only book chosen automatically and last branch remembered on all accounting pages; reports open by themselves from the book start date; short report top with 'Books add up' badge and 'N items not in the books yet' link; warnings, snapshot codes and source coverage folded into 'Notes for the accountant' (still printed and in CSV/PDF); plain page lines and Dr/Cr help; General Ledger plain source words; rows about 29 px (were 57-66), Trial Balance table at 552 px (was 905). Live check as Owner (read-only) PASS, 0 page errors. Evidence `docs/evidence/2026-12-30-tidy4b-live-check.json`, TIDY4B_* pictures. No figure, posting rule or right changed.
+- Next action: Build Tidy Part 4C (reports and admin pages), already approved in the plan.
 
 ## 2026-12-30 14:43 WAT - Tidy Part 4A live: Overhead Expenses, banks, recent payments (PR 56)
 - Owner said "Proceed" to the Tidy Part 4 plan. Part A built (code `c148ffe`, PR 56, merged `0466446`, Railway SUCCESS, healthz ok): Overhead Expenses one line per expense (about 60 to 40 px, 8 on screen), icon buttons named on hover, details on hover, phones 3 lines, slimmer summary boxes; bank cards two lines (name + balance, then branch, account and buttons); recent container payments two lines (93 to 46 px). Live check as Owner (read-only) PASS, 0 page errors. Evidence `docs/evidence/2026-12-30-tidy4a-live-check.json`, TIDY4A_live_* pictures. No money, permission or data change.

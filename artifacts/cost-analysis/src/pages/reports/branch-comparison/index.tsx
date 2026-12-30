@@ -173,7 +173,7 @@ export default function BranchComparisonPage() {
           <PaymentClassificationNote data={data?.paymentClassification} />
           {!!data?.legacyBadDebtPayments?.length && <p className="text-sm text-destructive">Review {data.legacyBadDebtPayments.length} historical Bad Debt cash postings. Cash history is retained; these are excluded from paid overhead to avoid counting the loss twice.</p>}
           {totals && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-5">
               <SumCard label="Total Containers" value={String(totals.containers)} />
               <SumCard label="Accrual Revenue" value={formatCurrency(totals.revenue)} color="text-primary" />
               <SumCard label="Actual Paid Costs" value={formatCurrency(totals.costs)} color="text-orange-400" />
@@ -208,43 +208,43 @@ export default function BranchComparisonPage() {
                 <table className="w-full text-sm">
                   <thead className="bg-secondary/40 text-xs uppercase tracking-wider text-muted-foreground">
                     <tr>
-                      <th className="px-4 py-3 text-left font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("branchName")}>Branch<SortIcon col="branchName" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("containers")}>Containers<SortIcon col="containers" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("revenue")}>Accrual Revenue<SortIcon col="revenue" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("costs")}>Actual Paid Costs<SortIcon col="costs" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("grossProfit")}>Gross Before OH<SortIcon col="grossProfit" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("overheads")}>Actual Paid OH<SortIcon col="overheads" /></th>
-                      <th className="px-4 py-3 text-right font-semibold">Non-cash Bad Debt</th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("netProfit")}>Net Profit<SortIcon col="netProfit" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("marginPct")}>Margin %<SortIcon col="marginPct" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("avgTurnaroundDays")}>Avg Turnaround<SortIcon col="avgTurnaroundDays" /></th>
-                      <th className="px-4 py-3 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("outstandingReceivables")}>Outstanding AR<SortIcon col="outstandingReceivables" /></th>
+                      <th className="px-3 py-2 text-left font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("branchName")}>Branch<SortIcon col="branchName" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("containers")}>Containers<SortIcon col="containers" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("revenue")}>Accrual Revenue<SortIcon col="revenue" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("costs")}>Actual Paid Costs<SortIcon col="costs" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("grossProfit")}>Gross Before OH<SortIcon col="grossProfit" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("overheads")}>Actual Paid OH<SortIcon col="overheads" /></th>
+                      <th className="px-3 py-2 text-right font-semibold">Non-cash Bad Debt</th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("netProfit")}>Net Profit<SortIcon col="netProfit" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("marginPct")}>Margin %<SortIcon col="marginPct" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("avgTurnaroundDays")}>Avg Turnaround<SortIcon col="avgTurnaroundDays" /></th>
+                      <th className="px-3 py-2 text-right font-semibold cursor-pointer select-none hover:text-foreground" onClick={() => handleSort("outstandingReceivables")}>Outstanding AR<SortIcon col="outstandingReceivables" /></th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map(r => (
                       <tr key={r.branchId} className="border-t border-border/40 hover:bg-muted/20">
-                        <td className="px-4 py-3 font-medium flex items-center gap-2">
+                        <td className="px-3 py-2 font-medium flex items-center gap-2">
                           {r.branchName}
                           {!r.isActive && <Badge variant="outline" className="text-[10px]">inactive</Badge>}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono">{r.containers}</td>
-                        <td className="px-4 py-3 text-right font-mono">{formatCurrency(r.revenue)}</td>
-                        <td className="px-4 py-3 text-right font-mono text-orange-400">{formatCurrency(r.costs)}</td>
-                        <td className={`px-4 py-3 text-right font-mono font-semibold ${r.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                        <td className="px-3 py-2 text-right font-mono">{r.containers}</td>
+                        <td className="px-3 py-2 text-right font-mono">{formatCurrency(r.revenue)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(r.costs)}</td>
+                        <td className={`px-3 py-2 text-right font-mono font-semibold ${r.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
                           <span className="inline-flex items-center gap-1 justify-end">
                             {r.grossProfit >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                             {formatCurrency(r.grossProfit)}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-orange-400">{formatCurrency(r.overheads)}</td>
-                        <td className="px-4 py-3 text-right font-mono text-destructive">{formatCurrency(r.badDebts ?? 0)}</td>
-                        <td className={`px-4 py-3 text-right font-mono font-semibold ${r.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(r.netProfit)}{r.otherIncome!==undefined&&r.otherIncome!==0&&<p className="text-xs font-normal">Includes recovery income {formatCurrency(r.otherIncome)}</p>}</td>
-                        <td className={`px-4 py-3 text-right font-mono ${r.marginPct >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(r.overheads)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-destructive">{formatCurrency(r.badDebts ?? 0)}</td>
+                        <td className={`px-3 py-2 text-right font-mono font-semibold ${r.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(r.netProfit)}{r.otherIncome!==undefined&&r.otherIncome!==0&&<p className="text-xs font-normal">Includes recovery income {formatCurrency(r.otherIncome)}</p>}</td>
+                        <td className={`px-3 py-2 text-right font-mono ${r.marginPct >= 0 ? "text-emerald-400" : "text-destructive"}`}>
                           {r.marginPct.toFixed(1)}%
                         </td>
-                        <td className="px-4 py-3 text-right font-mono">{r.avgTurnaroundDays.toFixed(1)}d</td>
-                        <td className="px-4 py-3 text-right font-mono text-amber-400">{formatCurrency(r.outstandingReceivables)}</td>
+                        <td className="px-3 py-2 text-right font-mono">{r.avgTurnaroundDays.toFixed(1)}d</td>
+                        <td className="px-3 py-2 text-right font-mono text-amber-400">{formatCurrency(r.outstandingReceivables)}</td>
                       </tr>
                     ))}
                     {rows.length === 0 && (
@@ -254,19 +254,19 @@ export default function BranchComparisonPage() {
                   {totals && rows.length > 0 && (
                     <tfoot className="bg-secondary/40 font-semibold">
                       <tr>
-                        <td className="px-4 py-3">Total</td>
-                        <td className="px-4 py-3 text-right font-mono">{totals.containers}</td>
-                        <td className="px-4 py-3 text-right font-mono">{formatCurrency(totals.revenue)}</td>
-                        <td className="px-4 py-3 text-right font-mono text-orange-400">{formatCurrency(totals.costs)}</td>
-                        <td className={`px-4 py-3 text-right font-mono ${totals.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
+                        <td className="px-3 py-2">Total</td>
+                        <td className="px-3 py-2 text-right font-mono">{totals.containers}</td>
+                        <td className="px-3 py-2 text-right font-mono">{formatCurrency(totals.revenue)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(totals.costs)}</td>
+                        <td className={`px-3 py-2 text-right font-mono ${totals.grossProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>
                           {formatCurrency(totals.grossProfit)}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-orange-400">{formatCurrency(totals.overheads)}</td>
-                        <td className="px-4 py-3 text-right font-mono text-destructive">{formatCurrency(totals.badDebts ?? 0)}</td>
-                        <td className={`px-4 py-3 text-right font-mono ${totals.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(totals.netProfit)}</td>
-                        <td className="px-4 py-3" />
-                        <td className="px-4 py-3" />
-                        <td className="px-4 py-3 text-right font-mono text-amber-400">{formatCurrency(totals.outstandingReceivables)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-orange-400">{formatCurrency(totals.overheads)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-destructive">{formatCurrency(totals.badDebts ?? 0)}</td>
+                        <td className={`px-3 py-2 text-right font-mono ${totals.netProfit >= 0 ? "text-emerald-400" : "text-destructive"}`}>{formatCurrency(totals.netProfit)}</td>
+                        <td className="px-3 py-2" />
+                        <td className="px-3 py-2" />
+                        <td className="px-3 py-2 text-right font-mono text-amber-400">{formatCurrency(totals.outstandingReceivables)}</td>
                       </tr>
                     </tfoot>
                   )}
@@ -289,10 +289,10 @@ export default function BranchComparisonPage() {
 function SumCard({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
     <Card className="border-border/40 bg-card/40">
-      <CardContent className="p-4">
-        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
+      <CardContent className="px-3 py-2">
+        <p className="text-[11px] uppercase tracking-wider text-muted-foreground truncate" title={label}>{label}</p>
         {/* Fix 6 (2026-12-24): keep the minus sign on the same line as the number; long figures use a smaller size. */}
-        <p className={`${value.length > 13 ? "text-base" : "text-xl"} font-bold font-mono mt-1 whitespace-nowrap ${color ?? "text-foreground"}`} title={value}>{value}</p>
+        <p className={`${value.length > 13 ? "text-base" : "text-lg"} font-bold tabular-nums whitespace-nowrap ${color ?? "text-foreground"}`} title={value}>{value}</p>
       </CardContent>
     </Card>
   );

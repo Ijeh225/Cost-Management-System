@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 14:56 WAT - Tidy Part 4B live: clearer accounting book pages (PR 57)
+- Built (code `9f3972e`, PR 57, merged `6dbb960`, Railway SUCCESS, healthz ok): only book chosen automatically and last branch remembered on all accounting pages; reports open by themselves from the book start date; short report top with 'Books add up' badge and 'N items not in the books yet' link; warnings, snapshot codes and source coverage folded into 'Notes for the accountant' (still printed and in CSV/PDF); plain page lines and Dr/Cr help; General Ledger plain source words; rows about 29 px (were 57-66), Trial Balance table at 552 px (was 905). Live check as Owner (read-only) PASS, 0 page errors. Evidence `docs/evidence/2026-12-30-tidy4b-live-check.json`, TIDY4B_* pictures. No figure, posting rule or right changed.
+- Next action: Build Tidy Part 4C (reports and admin pages), already approved in the plan.
+
 ## 2026-12-30 14:43 WAT - Tidy Part 4A live: Overhead Expenses, banks, recent payments (PR 56)
 - Owner said "Proceed" to the Tidy Part 4 plan. Part A built (code `c148ffe`, PR 56, merged `0466446`, Railway SUCCESS, healthz ok): Overhead Expenses one line per expense (about 60 to 40 px, 8 on screen), icon buttons named on hover, details on hover, phones 3 lines, slimmer summary boxes; bank cards two lines (name + balance, then branch, account and buttons); recent container payments two lines (93 to 46 px). Live check as Owner (read-only) PASS, 0 page errors. Evidence `docs/evidence/2026-12-30-tidy4a-live-check.json`, TIDY4A_live_* pictures. No money, permission or data change.
 - Next action: Build Tidy Part 4B (accounting books pages), already approved in the plan.
