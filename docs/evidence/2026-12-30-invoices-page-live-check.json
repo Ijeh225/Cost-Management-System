@@ -51,7 +51,7 @@
     "22 test invoices; nothing was created, changed or deleted.",
     "clippedCells and moneyCut count status labels and amounts cut off; both 0.",
     "Settled invoices show 'Settled' with the amount paid on hover; container numbers show on hover on a laptop.",
-    "phone.onScreen is measured at load; the phone picture is scrolled down to show the rows."
+    "phone.onScreen counts invoices fully visible on the first phone screen at load (3, was 1); the phone picture shows that first screen."
   ],
   "result": "PASS"
 }
