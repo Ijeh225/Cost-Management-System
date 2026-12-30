@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useListClients, useCreateClient, useDeleteClient, useCreateClientsBulk,
@@ -27,9 +27,9 @@ import { useBranches } from "@/pages/branches";
 import { BranchChip } from "@/components/layout/branch-chip";
 import { useBranchScope } from "@/components/layout/branch-provider";
 import {
-  Users, Plus, Search, Loader2, Trash2, ChevronRight, ChevronDown,
-  Phone, Mail, MapPin, Building2, Upload, Download, AlertTriangle,
-  CheckCircle2, CreditCard,
+  Users, Plus, Search, Loader2, Trash2, ChevronDown,
+  Building2, Upload, Download, AlertTriangle,
+  CheckCircle2, CreditCard, LayoutGrid, List,
 } from "lucide-react";
 
 const CLIENT_TEMPLATE_ROWS = [
@@ -47,12 +47,22 @@ function downloadClientTemplate() {
   XLSX.writeFile(wb, "client_upload_template.xlsx");
 }
 
-function ClientCard({ client, isAdmin }: { client: Client; isAdmin: boolean }) {
+// Clients page: smaller cards or a one-line list, with a switch (owner approved 2026-12-30).
+const VIEW_KEY = "clients-view";
+function readView(): "cards" | "list" {
+  try { return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "cards"; } catch { return "cards"; }
+}
+
+function owedLabel(amount: number) {
+  return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", notation: "compact", maximumFractionDigits: 1 }).format(amount);
+}
+
+function useDeleteClientAction(client: Client) {
   const { toast } = useToast();
   const deleteMutation = useDeleteClient();
-
   const handleDelete = async (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     if (!confirm(`Delete client "${client.name}"? Any linked containers will be unlinked.`)) return;
     try {
       await deleteMutation.mutateAsync(client.id);
@@ -61,67 +71,139 @@ function ClientCard({ client, isAdmin }: { client: Client; isAdmin: boolean }) {
       toast({ variant: "destructive", title: "Failed to delete client" });
     }
   };
+  return { handleDelete, isPending: deleteMutation.isPending };
+}
+
+function ClientCard({ client, isAdmin }: { client: Client; isAdmin: boolean }) {
+  const { handleDelete, isPending } = useDeleteClientAction(client);
+  const owed = (client as any).totalOutstanding as number | undefined;
+  const count = (client as any).containerCount as number | null | undefined;
+  const line2 = [client.contactName, client.contactPhone].filter(Boolean).join(" · ");
+  const line3 = [client.contactEmail, client.address].filter(Boolean).join(" · ");
 
   return (
     <Link href={`/clients/${client.id}`}>
-      <Card className="group border-border/50 bg-card/40 hover:bg-card/70 hover:border-primary/30 hover:shadow-md transition-all duration-200 cursor-pointer">
-        <CardContent className="p-5">
-          <div className="flex items-start justify-between gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5 text-primary" />
+      <Card className="group h-full border-border/50 bg-card/40 hover:bg-card/70 hover:border-primary/30 hover:shadow-md transition-all duration-200 cursor-pointer" data-testid="client-card">
+        <CardContent className="px-3 py-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <Building2 className="w-3.5 h-3.5 text-primary" />
             </div>
-            <div className="flex items-center gap-2 flex-wrap justify-end">
-              {(client as any).containerCount != null && (
-                <Badge variant="secondary" className="text-xs font-mono">
-                  {(client as any).containerCount} containers
-                </Badge>
+            <h3 className="flex-1 min-w-0 font-semibold text-sm text-foreground truncate" title={client.name}>{client.name}</h3>
+            {isAdmin && (
+              <button
+                onClick={handleDelete}
+                aria-label={`Delete client ${client.name}`}
+                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity w-7 h-7 rounded-lg flex items-center justify-center hover:bg-destructive/20 hover:text-destructive text-muted-foreground shrink-0"
+              >
+                {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              </button>
+            )}
+          </div>
+          {((client as { branchId?: number }).branchId != null || count != null || (owed ?? 0) > 0) && (
+            <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
+              <BranchChip branchId={(client as { branchId?: number }).branchId} className="!ml-0" />
+              {count != null && (
+                <Badge variant="secondary" className="text-[10px] font-mono px-1.5 py-0">{count} containers</Badge>
               )}
-              {(client as any).totalOutstanding > 0 && (
-                <Badge className="text-xs font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 gap-1 flex items-center">
+              {(owed ?? 0) > 0 && (
+                <Badge className="text-[10px] font-mono px-1.5 py-0 bg-amber-500/15 text-amber-400 border border-amber-500/30 gap-1 flex items-center">
                   <CreditCard className="w-2.5 h-2.5" />
-                  {new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", notation: "compact", maximumFractionDigits: 1 }).format((client as any).totalOutstanding)} owed
+                  {owedLabel(owed!)} owed
                 </Badge>
               )}
-              {isAdmin && (
-                <button
-                  onClick={handleDelete}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity w-7 h-7 rounded-lg flex items-center justify-center hover:bg-destructive/20 hover:text-destructive text-muted-foreground"
-                >
-                  {deleteMutation.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-                </button>
-              )}
             </div>
-          </div>
-          <h3 className="font-semibold text-sm text-foreground mb-1 truncate flex items-center">{client.name}<BranchChip branchId={(client as { branchId?: number }).branchId} /></h3>
-          {client.contactName && (
-            <p className="text-xs text-muted-foreground truncate mb-2">{client.contactName}</p>
           )}
-          <div className="space-y-1">
-            {client.contactPhone && (
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Phone className="w-3 h-3 shrink-0" />
-                <span className="truncate">{client.contactPhone}</span>
-              </div>
-            )}
-            {client.contactEmail && (
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Mail className="w-3 h-3 shrink-0" />
-                <span className="truncate">{client.contactEmail}</span>
-              </div>
-            )}
-            {client.address && (
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <MapPin className="w-3 h-3 shrink-0" />
-                <span className="truncate">{client.address}</span>
-              </div>
-            )}
-          </div>
-          <div className="flex items-center justify-end mt-3 pt-2 border-t border-border/30">
-            <ChevronRight className="w-4 h-4 text-muted-foreground" />
-          </div>
+          <p className="text-xs text-muted-foreground truncate mt-1.5" title={line2 || undefined}>{line2 || "No contact person"}</p>
+          {line3 && <p className="text-xs text-muted-foreground truncate" title={line3}>{line3}</p>}
         </CardContent>
       </Card>
     </Link>
+  );
+}
+
+function ClientListRow({ client, isAdmin, showBranch, branchName }: { client: Client; isAdmin: boolean; showBranch: boolean; branchName?: string }) {
+  const { handleDelete, isPending } = useDeleteClientAction(client);
+  const [, setLocation] = useLocation();
+  const owed = (client as any).totalOutstanding as number | undefined;
+  const td = "px-3 py-2 text-xs text-muted-foreground truncate";
+  return (
+    <tr
+      className="group border-t border-border/40 hover:bg-accent/30 cursor-pointer transition-colors"
+      onClick={() => setLocation(`/clients/${client.id}`)}
+      data-testid="client-row"
+    >
+      <td className="px-3 py-2 truncate">
+        <Link href={`/clients/${client.id}`} className="font-semibold text-[13px] text-foreground hover:text-primary" title={client.name} onClick={e => e.stopPropagation()}>
+          {client.name}
+        </Link>
+      </td>
+      {showBranch && (
+        <td className="px-3 py-2 overflow-hidden">
+          {branchName ? (
+            <span className="inline-block max-w-full truncate align-middle text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 rounded-full border border-border" title={branchName}>{branchName}</span>
+          ) : <span className="text-xs text-muted-foreground">—</span>}
+        </td>
+      )}
+      <td className={td} title={client.contactName || undefined}>{client.contactName || "—"}</td>
+      <td className={`${td} font-mono`}>{client.contactPhone || "—"}</td>
+      <td className={td} title={client.contactEmail || undefined}>{client.contactEmail || "—"}</td>
+      <td className={td} title={client.address || undefined}>{client.address || "—"}</td>
+      <td className={`px-3 py-2 text-xs text-right font-mono whitespace-nowrap ${(owed ?? 0) > 0 ? "text-amber-400" : "text-muted-foreground"}`}>
+        {(owed ?? 0) > 0 ? owedLabel(owed!) : "—"}
+      </td>
+      {isAdmin && (
+        <td className="px-1 py-1 text-right">
+          <button
+            onClick={handleDelete}
+            aria-label={`Delete client ${client.name}`}
+            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity w-7 h-7 rounded-lg inline-flex items-center justify-center hover:bg-destructive/20 hover:text-destructive text-muted-foreground"
+          >
+            {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+          </button>
+        </td>
+      )}
+    </tr>
+  );
+}
+
+function ClientsList({ clients, isAdmin }: { clients: Client[]; isAdmin: boolean }) {
+  const { isSuperAdmin, activeBranchId, branches } = useBranchScope();
+  const showBranch = !!isSuperAdmin && activeBranchId === "all";
+  const nameOf = (id?: number | null) => (id == null ? undefined : branches.find(b => b.id === id)?.name ?? `Branch #${id}`);
+  const th = "px-3 py-2 text-left text-[11px] font-medium uppercase tracking-wider whitespace-nowrap";
+  return (
+    <div className="rounded-xl border border-border/50 bg-card/40 overflow-hidden" data-testid="clients-list">
+      <table className="w-full table-fixed">
+        <colgroup>
+          <col style={{ width: showBranch ? "23%" : "30%" }} />
+          {showBranch && <col style={{ width: "17%" }} />}
+          <col style={{ width: showBranch ? "13%" : "15%" }} />
+          <col style={{ width: "13%" }} />
+          <col style={{ width: showBranch ? "17%" : "20%" }} />
+          <col style={{ width: showBranch ? "8%" : "12%" }} />
+          <col style={{ width: "7%" }} />
+          {isAdmin && <col style={{ width: "2.5rem" }} />}
+        </colgroup>
+        <thead className="bg-secondary/30 text-muted-foreground">
+          <tr>
+            <th className={th}>Client</th>
+            {showBranch && <th className={th}>Branch</th>}
+            <th className={th}>Contact</th>
+            <th className={th}>Phone</th>
+            <th className={th}>Email</th>
+            <th className={th}>Place</th>
+            <th className={`${th} text-right`}>Owed</th>
+            {isAdmin && <th className={th}><span className="sr-only">Delete</span></th>}
+          </tr>
+        </thead>
+        <tbody>
+          {clients.map(c => (
+            <ClientListRow key={c.id} client={c} isAdmin={isAdmin} showBranch={showBranch} branchName={nameOf((c as { branchId?: number }).branchId)} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -485,6 +567,8 @@ function BulkUploadDialog({ open, onClose }: { open: boolean; onClose: () => voi
 export default function ClientsPage() {
   const { isAdmin } = useAuth();
   const [search, setSearch] = useState("");
+  const [view, setViewState] = useState<"cards" | "list">(readView);
+  const setView = (v: "cards" | "list") => { setViewState(v); try { localStorage.setItem(VIEW_KEY, v); } catch {} };
   const [showCreate, setShowCreate] = useState(false);
   const [showBulk, setShowBulk] = useState(false);
 
@@ -542,14 +626,32 @@ export default function ClientsPage() {
         </DropdownMenu>
       </div>
 
-      <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="Search clients..."
-          className="pl-9 h-9"
-        />
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            placeholder="Search clients..."
+            className="pl-9 h-9"
+          />
+        </div>
+        <span className="text-xs text-muted-foreground">{filtered.length} client{filtered.length === 1 ? "" : "s"}</span>
+        {/* Cards or List; the choice is remembered. Phones always show cards. */}
+        <div className="hidden md:flex ml-auto shrink-0 rounded-lg border border-border overflow-hidden" role="group" aria-label="Cards or list">
+          {(["cards", "list"] as const).map(v => (
+            <button
+              key={v}
+              onClick={() => setView(v)}
+              aria-pressed={view === v}
+              data-testid={`clients-view-${v}`}
+              className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
+            >
+              {v === "cards" ? <LayoutGrid className="w-3.5 h-3.5" /> : <List className="w-3.5 h-3.5" />}
+              {v === "cards" ? "Cards" : "List"}
+            </button>
+          ))}
+        </div>
       </div>
 
       {isLoading ? (
@@ -565,11 +667,18 @@ export default function ClientsPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {filtered.map(client => (
-            <ClientCard key={client.id} client={client} isAdmin={!!isAdmin} />
-          ))}
-        </div>
+        <>
+          {view === "list" && (
+            <div className="hidden md:block">
+              <ClientsList clients={filtered} isAdmin={!!isAdmin} />
+            </div>
+          )}
+          <div className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2.5 ${view === "list" ? "md:hidden" : ""}`}>
+            {filtered.map(client => (
+              <ClientCard key={client.id} client={client} isAdmin={!!isAdmin} />
+            ))}
+          </div>
+        </>
       )}
 
       <CreateClientDialog open={showCreate} onClose={() => setShowCreate(false)} />

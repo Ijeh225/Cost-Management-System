@@ -3496,3 +3496,6 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 
 ## 2026-12-29 20:06 WAT - Page tidy Part 2 live check (6fef264)
 - PASS: Branches/Users/Reports tables fit 1044 px laptop box; rows 60/57/49 px (were 134/71/92); 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part2-live-check.json`.
+
+## 2026-12-29 20:15 WAT - Page tidy Part 3 live check (ad3d4d2)
+- PASS: schedule cards 149 px (was 247), invoice rows 55 (was 63), Banks full width with 6 on screen (was 4), Overhead full width; 0 page errors. Evidence: `docs/evidence/2026-12-29-page-tidy-part3-live-check.json`.

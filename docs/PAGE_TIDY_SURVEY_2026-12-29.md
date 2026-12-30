@@ -1,6 +1,6 @@
 # Page tidy survey (2026-12-29)
 
-Status: APPROVED (owner: "Yes tidy all 11"). Part 1 LIVE (854b7f9, PR 48). Part 2 LIVE (6fef264, PR 49). Part 3 in progress.
+Status: APPROVED (owner: "Yes tidy all 11"). Part 1 LIVE (854b7f9, PR 48). Part 2 LIVE (6fef264, PR 49). Part 3 LIVE (ad3d4d2, PR 50). All 11 pages DONE.
 
 The owner asked: "look at the pages that we have and tidy them; tidy the ones that are not."
 This was checked read-only on the live app as Owner (All branches) on a laptop
