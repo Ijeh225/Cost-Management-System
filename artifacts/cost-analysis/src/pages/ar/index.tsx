@@ -213,34 +213,37 @@ function RecordPaymentDialog({
   );
 }
 
+// Money cells: small, right-aligned, one line (owner approved 2026-12-30).
+const AR_TH = "py-2 px-1.5 whitespace-nowrap text-right text-[10px] font-semibold text-muted-foreground uppercase tracking-wider";
+const MONEY_TD = "py-1.5 px-1.5 text-right text-[12px] tabular-nums whitespace-nowrap";
+
 function InvoiceSubRow({ inv, onRecordPayment }: { inv: ArUnpaidInvoice; onRecordPayment: (id: number) => void }) {
   const canPay = inv.outstanding > 0 && inv.status !== "paid" && inv.status !== "written_off";
   return (
-    <tr className="bg-muted/20 border-b border-border/20">
-      <td className="pl-12 py-2">
-        <Link href={`/invoices/${inv.id}`} className="flex items-center gap-1 text-xs font-mono text-primary hover:underline">
-          {inv.invoiceNumber}
-          <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-        </Link>
+    <tr className="bg-muted/20 border-b border-border/20" data-testid="ar-invoice-subrow">
+      <td colSpan={2} className="pl-8 pr-2 py-1.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <Link href={`/invoices/${inv.id}`} className="flex items-center gap-1 text-xs font-mono text-primary hover:underline whitespace-nowrap">
+            {inv.invoiceNumber}
+            <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+          </Link>
+          {statusBadge(inv.status)}
+        </div>
       </td>
-      <td className="py-2 px-3">
-        {statusBadge(inv.status)}
-      </td>
-      <td className="py-2 px-3 text-xs text-right font-mono">{formatCurrency(inv.total)}</td>
-      <td className="py-2 px-3 text-xs text-right font-mono text-emerald-400">{formatCurrency(inv.totalPaid)}</td>
-      <td className="py-2 px-3 text-xs text-right font-mono text-amber-400 font-semibold">{formatCurrency(inv.outstanding)}</td>
-      <td className="py-2 px-3 text-xs text-muted-foreground">
+      <td className={`${MONEY_TD} text-muted-foreground`}>{formatCurrency(inv.total)}</td>
+      <td className={`${MONEY_TD} text-emerald-400`}>{formatCurrency(inv.totalPaid)}</td>
+      <td className={`${MONEY_TD} text-amber-400 font-semibold`}>{formatCurrency(inv.outstanding)}</td>
+      <td className="py-1.5 px-1.5 text-xs text-muted-foreground whitespace-nowrap">
         {inv.dueDate
           ? <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{inv.dueDate}</span>
           : <span className="text-muted-foreground/40">No due date</span>}
       </td>
-      <td colSpan={6} />
-      <td className="py-2 px-3 text-right">
+      <td colSpan={4} className="py-1.5 px-2 text-right">
         {canPay && (
           <Button
             size="sm"
             variant="outline"
-            className="h-6 px-2 text-[10px] gap-1 border-primary/40 text-primary hover:bg-primary/10"
+            className="h-6 !min-h-0 px-2 text-[10px] gap-1 border-primary/40 text-primary hover:bg-primary/10"
             onClick={e => { e.stopPropagation(); onRecordPayment(inv.id); }}
           >
             <CreditCard className="w-3 h-3" /> Pay
@@ -265,64 +268,55 @@ function ClientTableRow({ client, expanded, onToggle, isAdmin, onRecordPayment }
         className={`border-b border-border/40 cursor-pointer hover:bg-accent/30 transition-colors ${highlight}`}
         onClick={onToggle}
       >
-        <td className="py-2 pl-4 pr-2 w-8">
-          <button className="text-muted-foreground hover:text-foreground transition-colors">
+        <td className="py-1.5 pl-2 pr-0">
+          <button className="text-muted-foreground hover:text-foreground transition-colors" aria-label={expanded ? "Hide invoices" : "Show invoices"}>
             {expanded
               ? <ChevronDown className="w-4 h-4" />
               : <ChevronRight className="w-4 h-4" />}
           </button>
         </td>
-        {/* Client name on one line, full name on hover (owner approved 2026-12-29). */}
-        <td className="py-2 px-3 min-w-[12rem]">
-          <div className="font-medium text-sm text-foreground truncate max-w-[18rem]" title={client.clientName}>{client.clientName}</div>
-          <div className="text-[11px] text-muted-foreground">{client.invoiceCount} invoice{client.invoiceCount !== 1 ? "s" : ""}</div>
+        {/* Client name, invoice count and the Statement printer on one line (owner approved 2026-12-30). */}
+        <td className="py-1.5 px-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="font-medium text-[13px] text-foreground truncate" title={client.clientName}>{client.clientName}</span>
+            <span
+              className="shrink-0 min-w-[1.25rem] text-center rounded-full bg-muted/60 px-1.5 text-[10px] text-muted-foreground"
+              title={`${client.invoiceCount} invoice${client.invoiceCount !== 1 ? "s" : ""}`}
+              aria-label={`${client.invoiceCount} invoice${client.invoiceCount !== 1 ? "s" : ""}`}
+            >{client.invoiceCount}</span>
+            {isAdmin && client.clientId != null && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="ml-auto h-6 w-6 !min-h-0 p-0 shrink-0 text-muted-foreground hover:text-foreground"
+                title="Print statement"
+                aria-label={`Print statement for ${client.clientName}`}
+                onClick={e => { e.stopPropagation(); window.open(`/reports/client-statement/print?clientId=${client.clientId}`, "_blank"); }}
+              >
+                <Printer className="w-3.5 h-3.5" />
+              </Button>
+            )}
+          </div>
         </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono">{formatCurrency(client.totalInvoiced)}</td>
-        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono text-emerald-400">{formatCurrency(client.totalCollected)}</td>
-        <td className="py-2 px-3 whitespace-nowrap text-right text-sm font-mono font-semibold text-foreground">
+        <td className={MONEY_TD}>{formatCurrency(client.totalInvoiced)}</td>
+        <td className={`${MONEY_TD} text-emerald-400`}>{formatCurrency(client.totalCollected)}</td>
+        <td className={`${MONEY_TD} font-semibold text-foreground`}>
           <div>{formatCurrency(client.effectiveOutstanding)}</div>
           {client.effectiveOutstanding < client.outstanding && (
-            <div className="text-[10px] text-muted-foreground/60">gross {formatCurrency(client.outstanding)}</div>
+            <div className="text-[10px] font-normal text-muted-foreground/60">gross {formatCurrency(client.outstanding)}</div>
+          )}
+          {client.unallocatedDeposits > 0 && (
+            <div className="text-[10px] font-normal whitespace-normal leading-tight text-sky-400" title="Unallocated deposits: money received, not yet on an invoice">+{formatCurrency(client.unallocatedDeposits)} deposit</div>
+          )}
+          {client.creditBalance > 0 && (
+            <div className="text-[10px] font-normal whitespace-normal leading-tight text-violet-400" title="Credit balance from overpayments">{formatCurrency(client.creditBalance)} credit</div>
           )}
         </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          <AgingBadge amount={client.aging.current}    label="Current" color="text-foreground" />
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          <AgingBadge amount={client.aging.days1to30}  label="1–30d"   color="text-amber-400" />
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          <AgingBadge amount={client.aging.days31to60} label="31–60d"  color="text-orange-400" />
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          <AgingBadge amount={client.aging.days61to90} label="61–90d"  color="text-red-400" />
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          <AgingBadge amount={client.aging.days90plus} label="90+d"    color="text-red-600 font-semibold" />
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          {client.unallocatedDeposits > 0
-            ? <span className="text-xs font-mono text-sky-400">{formatCurrency(client.unallocatedDeposits)}</span>
-            : <span className="text-muted-foreground/40 text-xs">—</span>}
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right">
-          {client.creditBalance > 0
-            ? <span className="text-xs font-mono text-violet-400">{formatCurrency(client.creditBalance)}</span>
-            : <span className="text-muted-foreground/40 text-xs">—</span>}
-        </td>
-        <td className="py-2 px-3 whitespace-nowrap text-right" onClick={e => e.stopPropagation()}>
-          {isAdmin && client.clientId != null && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 px-2 text-xs gap-1 text-muted-foreground hover:text-foreground"
-              onClick={() => window.open(`/reports/client-statement/print?clientId=${client.clientId}`, "_blank")}
-            >
-              <Printer className="w-3.5 h-3.5" />
-              Statement
-            </Button>
-          )}
-        </td>
+        <td className={MONEY_TD}><AgingBadge amount={client.aging.current}    label="Current" color="text-foreground" /></td>
+        <td className={MONEY_TD}><AgingBadge amount={client.aging.days1to30}  label="1–30d"   color="text-amber-400" /></td>
+        <td className={MONEY_TD}><AgingBadge amount={client.aging.days31to60} label="31–60d"  color="text-orange-400" /></td>
+        <td className={MONEY_TD}><AgingBadge amount={client.aging.days61to90} label="61–90d"  color="text-red-400" /></td>
+        <td className={MONEY_TD}><AgingBadge amount={client.aging.days90plus} label="90+d"    color="text-red-600 font-semibold" /></td>
       </tr>
       {expanded && client.unpaidInvoices.map(inv => (
         <InvoiceSubRow key={inv.id} inv={inv} onRecordPayment={onRecordPayment} />
@@ -441,7 +435,7 @@ export default function AccountsReceivablePage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex items-center gap-3">
         <BookOpen className="w-5 h-5 text-primary" />
         <div>
@@ -461,106 +455,102 @@ export default function AccountsReceivablePage() {
 
       {/* Summary Cards */}
       {/* Money boxes: 3 across on laptops so a number never breaks in two (owner approved 2026-12-29). */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3 2xl:grid-cols-6" data-testid="ar-money-boxes">
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Net Outstanding</CardTitle>
-            <CreditCard className="w-4 h-4 text-amber-400" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Net Outstanding</CardTitle>
+            <CreditCard className="w-3.5 h-3.5 shrink-0 text-amber-400" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-amber-400">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-amber-400">
               {formatCurrency(clients.reduce((s, c) => s + (c.effectiveOutstanding ?? c.outstanding), 0))}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[11px] text-muted-foreground truncate">
               Gross: {formatCurrency(summary?.totalOutstanding ?? 0)} · {summary?.openInvoiceCount ?? 0} invoices
             </p>
           </CardContent>
         </Card>
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Overdue</CardTitle>
-            <AlertTriangle className="w-4 h-4 text-red-400" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Total Overdue</CardTitle>
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-red-400" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-red-400">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-red-400">
               {formatCurrency(summary?.totalOverdue ?? 0)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Past due date</p>
+            <p className="text-[11px] text-muted-foreground truncate">Past due date</p>
           </CardContent>
         </Card>
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Collected This Month</CardTitle>
-            <Wallet className="w-4 h-4 text-emerald-400" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Collected This Month</CardTitle>
+            <Wallet className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-emerald-400">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-emerald-400">
               {formatCurrency(summary?.collectedThisMonth ?? 0)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[11px] text-muted-foreground truncate">
               {new Date().toLocaleString("default", { month: "long", year: "numeric" })}
             </p>
           </CardContent>
         </Card>
         <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Invoiced</CardTitle>
-            <ReceiptText className="w-4 h-4 text-muted-foreground" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Total Invoiced</CardTitle>
+            <ReceiptText className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-foreground">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-foreground">
               {formatCurrency(summary?.totalInvoiced ?? 0)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[11px] text-muted-foreground truncate">
               {formatCurrency(summary?.totalCollected ?? 0)} collected
             </p>
           </CardContent>
         </Card>
         <Card className="border-border/40 bg-sky-500/5 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Unallocated Deposits</CardTitle>
-            <Banknote className="w-4 h-4 text-sky-400" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Unallocated Deposits</CardTitle>
+            <Banknote className="w-3.5 h-3.5 shrink-0 text-sky-400" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-sky-400">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-sky-400">
               {formatCurrency(summary?.totalUnallocatedDeposits ?? 0)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Not yet on invoice</p>
+            <p className="text-[11px] text-muted-foreground truncate">Not yet on invoice</p>
           </CardContent>
         </Card>
         <Card className="border-border/40 bg-violet-500/5 backdrop-blur-sm">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Credit Balances</CardTitle>
-            <CreditCard className="w-4 h-4 text-violet-400" />
+          <CardHeader className="flex flex-row items-center justify-between gap-2 px-3 pt-2.5 pb-0 space-y-0">
+            <CardTitle className="text-xs font-medium text-muted-foreground truncate">Credit Balances</CardTitle>
+            <CreditCard className="w-3.5 h-3.5 shrink-0 text-violet-400" />
           </CardHeader>
-          <CardContent>
-            <div className="whitespace-nowrap text-xl font-bold text-violet-400">
+          <CardContent className="px-3 pb-2.5 pt-0.5">
+            <div className="whitespace-nowrap text-base sm:text-lg font-bold leading-snug text-violet-400">
               {formatCurrency(summary?.totalCreditBalance ?? 0)}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">From overpayments</p>
+            <p className="text-[11px] text-muted-foreground truncate">From overpayments</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Aging Breakdown */}
-      <Card className="border-border/40 bg-card/40 backdrop-blur-sm">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-primary" />
-            Aging Analysis
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {agingBuckets.map(b => (
-              <div key={b.label} className={`rounded-lg p-3 ${b.bg} border border-border/30`}>
-                <div className="text-[11px] text-muted-foreground font-medium mb-1">{b.label}</div>
-                <div className={`text-sm font-bold ${b.color}`}>{formatCurrency(b.value)}</div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {/* Aging Breakdown: one thin strip (owner approved 2026-12-30). */}
+      <div className="space-y-1.5" data-testid="ar-aging-strip">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+          <TrendingUp className="w-3.5 h-3.5 text-primary" />
+          Aging Analysis
+        </p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {agingBuckets.map(b => (
+            <div key={b.label} className={`rounded-lg px-3 py-1.5 ${b.bg} border border-border/30 flex flex-col xl:flex-row xl:items-baseline xl:justify-between xl:gap-2`}>
+              <div className="text-[11px] text-muted-foreground font-medium whitespace-nowrap">{b.label}</div>
+              <div className={`text-sm font-bold whitespace-nowrap ${b.color}`}>{formatCurrency(b.value)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-2">
@@ -603,28 +593,33 @@ export default function AccountsReceivablePage() {
       {/* Table */}
       <Card className="border-border/40 bg-card/40 backdrop-blur-sm overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          {/* Fits a laptop box with no sideways scroll; phones still scroll inside the box. */}
+          <table className="w-full min-w-[60rem] table-fixed text-sm" data-testid="ar-client-table">
+            <colgroup>
+              <col style={{ width: "1.5rem" }} />
+              <col style={{ width: "19%" }} />
+              <col style={{ width: "10%" }} /><col style={{ width: "10%" }} /><col style={{ width: "10%" }} />
+              <col style={{ width: "10%" }} /><col style={{ width: "10%" }} /><col style={{ width: "9.5%" }} />
+              <col style={{ width: "9.5%" }} /><col style={{ width: "9.5%" }} />
+            </colgroup>
             <thead>
               <tr className="border-b border-border/50 bg-muted/30">
-                <th className="py-3 pl-4 pr-2 w-8" />
-                <th className="py-3 px-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Client</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Invoiced</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Collected</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Outstanding</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Current</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">1–30d</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">31–60d</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">61–90d</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">90+d</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-sky-400/80 uppercase tracking-wider">Unalloc.</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-violet-400/80 uppercase tracking-wider">Credit Bal.</th>
-                <th className="py-2.5 px-3 whitespace-nowrap text-right text-xs font-semibold text-muted-foreground uppercase tracking-wider">Actions</th>
+                <th className="py-2 pl-2 pr-0" />
+                <th className="py-2 px-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Client</th>
+                <th className={AR_TH}>Invoiced</th>
+                <th className={AR_TH}>Collected</th>
+                <th className={AR_TH} title="Also shows unallocated deposits and credit balances when not zero">Outstanding</th>
+                <th className={AR_TH}>Current</th>
+                <th className={AR_TH}>1–30d</th>
+                <th className={AR_TH}>31–60d</th>
+                <th className={AR_TH}>61–90d</th>
+                <th className={AR_TH}>90+d</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="py-16 text-center text-muted-foreground text-sm">
+                  <td colSpan={10} className="py-16 text-center text-muted-foreground text-sm">
                     No clients match your filters.
                   </td>
                 </tr>
@@ -647,38 +642,23 @@ export default function AccountsReceivablePage() {
             {filtered.length > 0 && (
               <tfoot>
                 <tr className="border-t border-border/50 bg-muted/30 font-semibold">
-                  <td colSpan={2} className="py-3 px-3 text-sm text-muted-foreground">Total ({filtered.length} clients)</td>
-                  <td className="py-3 px-3 text-right text-sm font-mono">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.totalInvoiced, 0))}
+                  <td colSpan={2} className="py-2 px-2 text-xs text-muted-foreground">Total ({filtered.length} clients)</td>
+                  <td className={MONEY_TD}>{formatCurrency(filtered.reduce((s, c) => s + c.totalInvoiced, 0))}</td>
+                  <td className={`${MONEY_TD} text-emerald-400`}>{formatCurrency(filtered.reduce((s, c) => s + c.totalCollected, 0))}</td>
+                  <td className={`${MONEY_TD} font-bold`}>
+                    <div>{formatCurrency(filtered.reduce((s, c) => s + (c.effectiveOutstanding ?? c.outstanding), 0))}</div>
+                    {filtered.some(c => (c.unallocatedDeposits ?? 0) > 0) && (
+                      <div className="text-[10px] font-normal whitespace-normal leading-tight text-sky-400">+{formatCurrency(filtered.reduce((s, c) => s + (c.unallocatedDeposits ?? 0), 0))} deposit</div>
+                    )}
+                    {filtered.some(c => (c.creditBalance ?? 0) > 0) && (
+                      <div className="text-[10px] font-normal whitespace-normal leading-tight text-violet-400">{formatCurrency(filtered.reduce((s, c) => s + (c.creditBalance ?? 0), 0))} credit</div>
+                    )}
                   </td>
-                  <td className="py-3 px-3 text-right text-sm font-mono text-emerald-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.totalCollected, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-sm font-mono font-bold">
-                    {formatCurrency(filtered.reduce((s, c) => s + (c.effectiveOutstanding ?? c.outstanding), 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.aging.current, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-amber-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.aging.days1to30, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-orange-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.aging.days31to60, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-red-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.aging.days61to90, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-red-600 font-bold">
-                    {formatCurrency(filtered.reduce((s, c) => s + c.aging.days90plus, 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-sky-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + (c.unallocatedDeposits ?? 0), 0))}
-                  </td>
-                  <td className="py-3 px-3 text-right text-xs font-mono text-violet-400">
-                    {formatCurrency(filtered.reduce((s, c) => s + (c.creditBalance ?? 0), 0))}
-                  </td>
-                  <td />
+                  <td className={MONEY_TD}>{formatCurrency(filtered.reduce((s, c) => s + c.aging.current, 0))}</td>
+                  <td className={`${MONEY_TD} text-amber-400`}>{formatCurrency(filtered.reduce((s, c) => s + c.aging.days1to30, 0))}</td>
+                  <td className={`${MONEY_TD} text-orange-400`}>{formatCurrency(filtered.reduce((s, c) => s + c.aging.days31to60, 0))}</td>
+                  <td className={`${MONEY_TD} text-red-400`}>{formatCurrency(filtered.reduce((s, c) => s + c.aging.days61to90, 0))}</td>
+                  <td className={`${MONEY_TD} text-red-600 font-bold`}>{formatCurrency(filtered.reduce((s, c) => s + c.aging.days90plus, 0))}</td>
                 </tr>
               </tfoot>
             )}

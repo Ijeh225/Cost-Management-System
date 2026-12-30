@@ -3504,3 +3504,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, no data changed).
 - Cards 235 to 111 px, 12 on laptop screen; list rows 41 px, fits; switch remembered; phones show cards; search and opening a client work; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-clients-page-live-check.json`.
+
+## 2026-12-30 09:27 WAT - Invoices page smaller rows (PR 52, live `f5ba661`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Laptop rows 55 to 40 px, 10 on screen (was 7); phone rows 201 to 72 px; no cut amounts or status labels; search and opening an invoice work; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-invoices-page-live-check.json`.

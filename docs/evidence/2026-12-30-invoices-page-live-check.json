@@ -1,0 +1,57 @@
+{
+  "title": "Invoices page smaller rows - live check",
+  "date": "2026-12-30 09:27 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 52,
+  "code_commit": "72de3e0",
+  "live_deploy": "f5ba661",
+  "before": {
+    "laptopRowH": 55,
+    "laptopOnScreen": 7,
+    "phoneRowH": 201,
+    "phoneOnFirstScreen": 1
+  },
+  "after": {
+    "laptop": {
+      "invoices": 22,
+      "rowH": 40,
+      "rowHmax": 40,
+      "onScreen": 10,
+      "clippedCells": 0,
+      "moneyCut": 0,
+      "header": true,
+      "side": false
+    },
+    "search": 1,
+    "opens": "/invoices/32",
+    "wide": {
+      "invoices": 22,
+      "rowH": 40,
+      "rowHmax": 40,
+      "onScreen": 16,
+      "clippedCells": 0,
+      "moneyCut": 0,
+      "header": true,
+      "side": false
+    },
+    "phone": {
+      "invoices": 22,
+      "rowH": 72,
+      "rowHmax": 72,
+      "onScreen": 3,
+      "clippedCells": 0,
+      "moneyCut": 0,
+      "header": false,
+      "side": false
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "22 test invoices; nothing was created, changed or deleted.",
+    "clippedCells and moneyCut count status labels and amounts cut off; both 0.",
+    "Settled invoices show 'Settled' with the amount paid on hover; container numbers show on hover on a laptop.",
+    "phone.onScreen counts invoices fully visible on the first phone screen at load (3, was 1); the phone picture shows that first screen."
+  ],
+  "result": "PASS"
+}
