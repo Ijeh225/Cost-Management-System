@@ -1,5 +1,17 @@
 # Railway Outage and Restore
 
+## 2026-12-30 15:35 WAT - Settings page smaller: plan (proposed)
+- Owner asked to make the Settings page smaller. Read-only live check (Owner, 0 page errors): Company Profile 1010 px, Email Alerts 2282 px (12 big alert cards), Container Aging/Documentation/Workflow already fit, AI Governance 3074 px (left alone, AI on hold). Plan in `docs/SETTINGS_PAGE_SMALLER_PLAN_2026-12-30.md`: Email Alerts one line per alert type (about 800 px), Company Profile 3 fields per row (about 550 px), small padding on the others. Looks only. Before pictures SETTINGS_before_*. Nothing changed.
+- Next action: Owner says yes (or changes) to the Settings page plan.
+
+## 2026-12-30 15:33 WAT - Owner accepted the Reports page (PR 59)
+- Owner reply after seeing the live Reports page: "Is okay". No changes asked. Running version stays `e3149f7`.
+- Next action: Wait for the owner's next request.
+
+## 2026-12-30 15:29 WAT - Reports page smaller: LIVE (PR 59)
+- Owner: "Proceed". Built in `pages/reports/index.tsx` (code `6c3120a`, PR 59, merged `e3149f7`, Railway SUCCESS, healthz ok): filters on one line, number boxes 91 to 55 px, container rows 49 to 29 px (10 on a laptop screen, was 5; table at 374 px, was 498) with BL, full titles, status and date on hover; other tabs' rows 33-35 px. Live check as Owner (read-only) PASS on all 5 tabs and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-reports-page-live-check.json`, REPORTS_live_* pictures. Figures, filters and exports unchanged.
+- Next action: Owner looks at the new Reports page and says if anything should change.
+
 ## 2026-12-30 15:10 WAT - Reports page smaller: plan (proposed)
 - Owner asked to make the Reports page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, number boxes 91 px, container table starts at 498 px with 49 px rows (5 on screen); Client Report 55 px, Monthly 45 px, Operations/Financial 41 px rows. Plan in `docs/REPORTS_PAGE_SMALLER_PLAN_2026-12-30.md`: filters on one line, boxes about 58 px, smaller tabs, one-line container rows about 34 px (about 12 on screen), other tabs tighter. Looks only. Before pictures REPORTS_before_*. Nothing changed.
 - Next action: Owner says yes (or changes) to the Reports page plan.

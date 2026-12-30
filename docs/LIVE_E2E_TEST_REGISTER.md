@@ -3539,3 +3539,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner).
 - Analytics boxes 76 px, Branch Comparison boxes 63 px, admin rows 48-53 px; laptop and phone, no sideways scroll; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-tidy4c-live-check.json`.
+
+## 2026-12-30 15:29 WAT - Reports page smaller (PR 59, live `e3149f7`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Container rows 29 px, 10 on screen (was 5); boxes 55 px; all 5 tabs and phone checked; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-reports-page-live-check.json`.

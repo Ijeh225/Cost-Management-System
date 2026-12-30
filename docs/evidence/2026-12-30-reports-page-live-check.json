@@ -1,0 +1,106 @@
+{
+  "title": "Reports page smaller - live check",
+  "date": "2026-12-30 15:29 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 59,
+  "code_commit": "6c3120a",
+  "live_deploy": "e3149f7",
+  "before": {
+    "filters_px": 154,
+    "boxes_px": 91,
+    "table_top_px": 498,
+    "container_row_px": 49,
+    "on_screen": 5,
+    "client_row_px": 55,
+    "monthly_row_px": 45,
+    "ops_fin_row_px": 41
+  },
+  "after": {
+    "all": {
+      "boxes": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "tableTop": 374,
+      "rows": 39,
+      "rowH": 29,
+      "onScreen": 10,
+      "side": null
+    },
+    "Client Report": {
+      "boxes": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "tableTop": 391,
+      "rows": 14,
+      "rowH": 35,
+      "onScreen": 7,
+      "side": null
+    },
+    "Operations": {
+      "boxes": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "tableTop": 519,
+      "rows": 19,
+      "rowH": 33,
+      "onScreen": 4,
+      "side": null
+    },
+    "Financial": {
+      "boxes": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "tableTop": 519,
+      "rows": 6,
+      "rowH": 33,
+      "onScreen": 4,
+      "side": null
+    },
+    "Monthly Summary": {
+      "boxes": [
+        55,
+        55,
+        55,
+        55
+      ],
+      "tableTop": 391,
+      "rows": 4,
+      "rowH": 33,
+      "onScreen": 4,
+      "side": null
+    },
+    "phone": {
+      "boxes": [
+        51,
+        51,
+        71,
+        71
+      ],
+      "tableTop": 850,
+      "rows": 39,
+      "rowH": 29,
+      "onScreen": 0,
+      "side": false
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "Each tab was opened; nothing was exported, changed or saved.",
+    "Long names are shortened with the full text on hover.",
+    "Phone: the page does not scroll sideways; the table scrolls inside its box as before."
+  ],
+  "result": "PASS"
+}
