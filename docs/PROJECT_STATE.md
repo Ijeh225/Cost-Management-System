@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 08:10 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 08:49 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `ad3d4d2` (page tidy Part 3, all 11 pages, 2026-12-29).
+- Running version: `e40e9b5` (PR 51, Clients page cards and list with switch).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Clients page: two style drafts made (A smaller cards, B one-line list), not built. Next: Owner picks Option A, Option B, or both with a switch.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Invoices page smaller rows: checked and PROPOSED (not built). Next: Owner says yes or no to the Invoices page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 08:49 WAT - Invoices page smaller rows: checked and PROPOSED (not built)
+- Owner: "Make the Invoices page cards smaller too". Read-only check of live /invoices (`pages/invoices/index.tsx`) as Owner: 22 invoices; laptop rows 55 px (2 lines each), only 7 on screen because the 5 money boxes, note, and search sit above them; phone rows 201 px, only 1 invoice on the first screen. No errors, no side scroll. Plan: (1) laptop: one line per invoice with a small header row (Invoice, Client, Due, Total, Outstanding, Status) instead of the words 'Total'/'Outstanding' under each number; container numbers on hover; about 38 px per row, about 11 on screen; (2) phone: number and status on line 1, client and due date on line 2, total and outstanding on line 3, about 90 px; (3) money boxes and search a little slimmer. Unchanged: search, status filter, New Invoice, admin delete, tapping an invoice, Written Off and Cancelled sections, all amounts. Pictures `docs/evidence/INVOICES_before_*.png`. Waiting for owner yes.
+- Next action: Owner says yes or no to the Invoices page plan.
+
+## 2026-12-30 08:20 WAT - Clients page cards and list with switch: LIVE (PR 51)
+- Owner: "Build both with the switch". Built in `pages/clients/index.tsx` (code `51b91ad`, PR 51, merged `e40e9b5`, Railway SUCCESS, healthz ok). Cards: 235 to 111 px, 12 clients on a laptop screen (was 6), 4 across on extra-wide screens; icon beside name, branch and owed below, contact+phone and email+place on single lines. List: Client, Branch (all-branches view only), Contact, Phone, Email, Place, Owed, rows 41 px, fits the box. Cards/List switch remembered; phones always cards. Live check as Owner (read-only) PASS: both styles, switch, remembered choice, search, card and row open the client, phone view, 0 page errors. Names cut on a laptop: 17 to 6 (full name on hover). Unchanged: search, Add Client, bulk upload, admin delete. Evidence `docs/evidence/2026-12-30-clients-page-live-check.json` and CLIENTS_live_* pictures.
+- Next action: Owner looks at the new Clients page and says if anything should change.
 
 ## 2026-12-30 08:10 WAT - Clients page: two style drafts made (A smaller cards, B one-line list), not built
 - Owner: "draft another style for me". Drew two drafts on the live /clients page in a test browser only with the real 18 test clients (nothing saved): Option A smaller cards about 115 px, 12 on a laptop screen; Option B list with columns Client, Branch, Contact, Phone, Email, Place, Owed, about 35 px rows, 14 on screen, most names in full (phones would use A cards). Also offered A+B with a switch like Operations. Container counts are not in the client list today, so not shown. Draft `docs/CLIENTS_PAGE_DESIGN_DRAFT_2026-12-30.md`; pictures `docs/evidence/CLIENTS_draft_option_A_cards.png`, `..._B_list.png`.

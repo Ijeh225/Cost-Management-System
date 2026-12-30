@@ -1,6 +1,8 @@
 # Session Summaries
 
-- Latest 2026-12-30 08:10 WAT: [Clients page: two style drafts made (A smaller cards, B one-line list), not built](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 08:49 WAT: [Invoices page smaller rows: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
+- 2026-12-30 08:20 WAT: [Clients page cards and list with switch: LIVE (PR 51)](2026-12-21-railway-restore.md)
+- 2026-12-30 08:10 WAT: [Clients page: two style drafts made (A smaller cards, B one-line list), not built](2026-12-21-railway-restore.md)
 - 2026-12-30 01:39 WAT: [Clients page smaller cards: checked and PROPOSED (not built)](2026-12-21-railway-restore.md)
 - 2026-12-29 20:15 WAT: [Page tidy Part 3 (Payment Schedule, Invoices, Banks, Overhead), LIVE (ad3d4d2, PR 50); all 11 pages done](2026-12-21-railway-restore.md)
 - 2026-12-29 20:06 WAT: [Page tidy Part 2 (Branches, User Management, Reports), LIVE (6fef264, PR 49)](2026-12-21-railway-restore.md)

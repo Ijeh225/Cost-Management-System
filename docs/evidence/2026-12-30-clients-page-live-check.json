@@ -1,0 +1,84 @@
+{
+  "title": "Clients page cards and list with switch - live check",
+  "date": "2026-12-30 08:20 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 51,
+  "code_commit": "51b91ad",
+  "live_deploy": "e40e9b5",
+  "before": {
+    "cardHeightPx": 235,
+    "perRow": 3,
+    "onLaptopScreen": 6,
+    "namesCutLaptop": 17
+  },
+  "after": {
+    "laptopCards": {
+      "cards": 18,
+      "rows": 0,
+      "unitH": 111,
+      "perRow": 3,
+      "onScreen": 12,
+      "namesCut": 6,
+      "side": false,
+      "tableFits": null,
+      "switchShown": true
+    },
+    "laptopList": {
+      "cards": 0,
+      "rows": 18,
+      "unitH": 41,
+      "perRow": 1,
+      "onScreen": 12,
+      "namesCut": 6,
+      "side": false,
+      "tableFits": true,
+      "switchShown": true
+    },
+    "rememberedList": true,
+    "searchRows": 1,
+    "rowOpens": "/clients/21",
+    "wideList": {
+      "cards": 0,
+      "rows": 18,
+      "unitH": 41,
+      "perRow": 1,
+      "onScreen": 18,
+      "namesCut": 1,
+      "side": false,
+      "tableFits": true,
+      "switchShown": true
+    },
+    "wideCards": {
+      "cards": 18,
+      "rows": 0,
+      "unitH": 111,
+      "perRow": 4,
+      "onScreen": 18,
+      "namesCut": 6,
+      "side": false,
+      "tableFits": null,
+      "switchShown": true
+    },
+    "phoneWithListChosen": {
+      "cards": 18,
+      "rows": 0,
+      "unitH": 111,
+      "perRow": 1,
+      "onScreen": 4,
+      "namesCut": 6,
+      "side": false,
+      "tableFits": true,
+      "switchShown": false
+    },
+    "cardOpens": "/clients/21"
+  },
+  "page_errors": 0,
+  "notes": [
+    "Measured with 18 test clients; nothing was created, changed or deleted.",
+    "namesCut counts names still shortened with '...'; the full name shows on hover.",
+    "Phones always show cards even when List was chosen on a computer.",
+    "Pictures: CLIENTS_live_cards_laptop.png, CLIENTS_live_list_laptop.png, CLIENTS_live_phone.png."
+  ],
+  "result": "PASS"
+}
