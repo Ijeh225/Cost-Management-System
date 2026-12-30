@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 16:43 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 17:04 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Analytics page smaller: LIVE (PR 61). Next: Owner looks at the new Analytics page and says if anything should change.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner decision: send pictures, no look-check question. Next: Wait for the owner's next request.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 17:04 WAT - Owner decision: send pictures, no look-check question
+- Owner asked what "does it look right" meant; told them it is only about the look (size, spacing, cut-off text), never the figures, which do not change in these UI tidies. Owner decided: "Just send the picture". From now on, after a look-only change goes live, send the picture and do not ask whether it looks right; the owner speaks up only if something looks wrong. No reply counts as no change asked, not as a formal acceptance. Plans for new changes still need the owner's yes before building (AGENTS.md rules 1-2 unchanged). Analytics page (PR 61) is live with no change asked.
+- Next action: Wait for the owner's next request.
 
 ## 2026-12-30 16:43 WAT - Analytics page smaller: LIVE (PR 61)
 - Owner: "Proceed". Built in `pages/analytics/index.tsx` (code `a098cb3`, PR 61, merged `6d1bb7e`, Railway SUCCESS, healthz ok): all number boxes 76 px (second row was 93), shorter charts with less padding, vessel chart key moved above, Loss-Making Containers one line (32 px), Staff Productivity one line per person with all columns fitting. Page 2751 to 2125 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-analytics-page-live-check.json`, ANALYTICS_live_* pictures.
