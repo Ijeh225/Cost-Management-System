@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 18:13 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 18:36 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Branch Comparison turnaround fix: LIVE (PR 63). Next: Wait for the owner's next request.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner asked what next: recommendation given. Next: Owner picks the next step (recommended: fill in Company Profile, then a print check).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 18:36 WAT - Owner asked what next: recommendation given
+- Owner asked "what next?". All retest fix batches 1-8 are LIVE; page tidies done (latest PR 59-63). Recommended order: (1) owner fills in Company Profile in Settings (seen blank on the live site 2026-12-30; printed invoices and papers take the company name and details from it; no code needed); (2) get from the client company the launch items still open: real chart of accounts and VAT rules, opening balances, evidence for the 3 unknown money sources, bank reconciliation, staff training, owner sign-off, then handle test data and switches with explicit approval; (3) optional: site-down alarm, keep Railway billing current; (4) Email, WhatsApp and AI stay on hold until the owner says. Proposal only; nothing changed.
+- Next action: Owner picks the next step (recommended: fill in Company Profile, then a print check).
 
 ## 2026-12-30 18:13 WAT - Branch Comparison turnaround fix: LIVE (PR 63)
 - Owner: "Proceed". `api-server/src/routes/reports.ts` now counts turnaround in whole calendar days between gate-in and delivery, never below 0, like Analytics (code `808f487`, PR 63, merged `c42f4af`, Railway SUCCESS, healthz ok). Checks: typecheck, server build, 519 unit tests pass (3 skipped). Live check as Owner (read-only): Lagos -0.8d now 0.0d, Head Office and Abuja 0.0d, 0 page errors. No saved data changed. Evidence `docs/evidence/2026-12-30-branch-turnaround-fix-live-check.json`, BRANCHCMP_turnaround_fixed.png.
