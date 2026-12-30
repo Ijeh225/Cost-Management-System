@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2026-12-30 17:04 WAT: [Owner decision: send pictures, no look-check question](2026-12-21-railway-restore.md)
+- Latest 2026-12-30 17:06 WAT: [Branch Comparison page smaller: plan (proposed)](2026-12-21-railway-restore.md)
+- 2026-12-30 17:04 WAT: [Owner decision: send pictures, no look-check question](2026-12-21-railway-restore.md)
 - 2026-12-30 16:43 WAT: [Analytics page smaller: LIVE (PR 61)](2026-12-21-railway-restore.md)
 - 2026-12-30 16:16 WAT: [Analytics page smaller: plan (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-30 16:15 WAT: [Owner accepted the Settings page (PR 60)](2026-12-21-railway-restore.md)

@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 17:06 WAT - Branch Comparison page smaller: plan (proposed)
+- Owner asked to make the Branch Comparison page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, chart 382 px, branch table 11 columns too wide for a laptop (last 3 columns hidden), rows 77-97 px from wrapped names and figures. Plan in `docs/BRANCH_COMPARISON_SMALLER_PLAN_2026-12-30.md`: one-line filter, shorter chart, table that fits with all columns and one-line rows. Looks only. Before picture BRANCHCMP_before_sheet.png. Nothing changed.
+- Next action: Owner says yes (or changes) to the Branch Comparison plan.
+
 ## 2026-12-30 17:04 WAT - Owner decision: send pictures, no look-check question
 - Owner asked what "does it look right" meant; told them it is only about the look (size, spacing, cut-off text), never the figures, which do not change in these UI tidies. Owner decided: "Just send the picture". From now on, after a look-only change goes live, send the picture and do not ask whether it looks right; the owner speaks up only if something looks wrong. No reply counts as no change asked, not as a formal acceptance. Plans for new changes still need the owner's yes before building (AGENTS.md rules 1-2 unchanged). Analytics page (PR 61) is live with no change asked.
 - Next action: Wait for the owner's next request.
