@@ -509,7 +509,7 @@ export default function SettingsPage() {
       </Tabs>
 
       {activeTab === "workflow" && <Card className="rounded-xl border-border/60 bg-card shadow-sm">
-        <CardHeader className="p-6 pb-0">
+        <CardHeader className="px-5 pt-4 pb-0">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Users className="w-4 h-4 text-primary" />
             Workflow & Assignments
@@ -518,7 +518,7 @@ export default function SettingsPage() {
             Assign the users who can perform sensitive verification and berthing workflow actions.
           </p>
         </CardHeader>
-        <CardContent className="space-y-5 p-6">
+        <CardContent className="space-y-4 px-5 py-4">
           <div className="grid gap-5 lg:grid-cols-2">
             <OfficerMultiSelect
               title="Verification Officers"
@@ -553,7 +553,7 @@ export default function SettingsPage() {
       </Card>}
 
       {activeTab === "aging" && <Card className="rounded-xl border-border/60 bg-card shadow-sm">
-        <CardHeader className="p-6 pb-0">
+        <CardHeader className="px-5 pt-4 pb-0">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Clock className="w-4 h-4 text-primary" />
             Container Aging
@@ -562,7 +562,7 @@ export default function SettingsPage() {
             Set the lead time for due-date reminders and the thresholds used for clearing and inactivity alerts.
           </p>
         </CardHeader>
-        <CardContent className="space-y-6 p-6">
+        <CardContent className="space-y-4 px-5 py-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-lg border border-border/60 bg-muted/20 p-4 space-y-2">
               <Label className="text-sm font-medium">Notify Before Due Date</Label>
@@ -590,14 +590,14 @@ export default function SettingsPage() {
       </Card>}
 
       {activeTab === "documentation" && <Card className="rounded-xl border-border/60 bg-card shadow-sm">
-        <CardHeader className="p-6 pb-0">
+        <CardHeader className="px-5 pt-4 pb-0">
           <CardTitle className="flex items-center gap-2 text-lg">
             <FolderOpen className="w-4 h-4 text-primary" />
             Document Sections
           </CardTitle>
           <p className="text-sm text-muted-foreground">Organise uploaded job documents into the categories your team uses. Existing files keep their recorded section if a category is removed.</p>
         </CardHeader>
-        <CardContent className="space-y-4 p-6">
+        <CardContent className="space-y-3 px-5 py-4">
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {documentSections.map((section) => (
               <div key={section.id} className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/60 p-2">
@@ -646,7 +646,7 @@ export default function SettingsPage() {
       </Card>}
 
       {activeTab === "email" && <Card className="rounded-xl border-border/60 bg-card shadow-sm">
-        <CardHeader className="p-6 pb-0">
+        <CardHeader className="px-5 pt-4 pb-0">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Mail className="w-4 h-4 text-primary" />
             Email Alerts
@@ -655,7 +655,7 @@ export default function SettingsPage() {
             Choose which operational events and job conditions should be automatically emailed to selected recipients.
           </p>
         </CardHeader>
-        <CardContent className="space-y-6 p-6">
+        <CardContent className="space-y-4 px-5 py-4">
           {!emailServiceConfigured && (
             <div className="flex items-start gap-3 p-3 rounded-lg border border-amber-500/40 bg-amber-500/10">
               <KeyRound className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
@@ -764,43 +764,41 @@ export default function SettingsPage() {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div>
               <p className="text-sm font-semibold">Alert Categories</p>
               <p className="mt-1 text-xs text-muted-foreground">Choose recipients and delivery frequency for each report. Separate email addresses with commas.</p>
             </div>
-            <div className="max-w-sm space-y-1.5">
-              <Label className="text-sm font-medium">Daily / weekly send time</Label>
-              <Input type="time" value={digestTime} onChange={(event) => { setDigestTime(event.target.value); mark(); }} className="h-10 text-sm" disabled={!emailEnabled} />
+            <div className="flex items-center gap-3">
+              <Label className="text-sm font-medium whitespace-nowrap">Daily / weekly send time</Label>
+              <Input type="time" value={digestTime} onChange={(event) => { setDigestTime(event.target.value); mark(); }} className="h-8 w-36 text-sm" disabled={!emailEnabled} />
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
+            {/* One line per alert type (owner approved 2026-12-30); the note shows on hover. */}
+            <div className="rounded-lg border border-border/50 overflow-hidden" data-testid="email-alert-list">
+              <div className="hidden md:grid grid-cols-[2.5rem_minmax(0,1.3fr)_minmax(0,2fr)_10rem] gap-3 px-3 py-1.5 bg-secondary/20 text-[11px] uppercase tracking-wider text-muted-foreground">
+                <span>On</span><span>Alert</span><span>Recipients</span><span>Frequency</span>
+              </div>
+              <div className="divide-y divide-border/40">
               {EMAIL_ALERT_CATEGORIES.map((category) => {
                 const preference = emailPreferences[category.id];
                 return (
-                  <div key={category.id} className={`rounded-xl border p-4 space-y-4 transition-colors ${emailEnabled && preference.enabled ? "border-border/60 bg-background" : "border-border/40 bg-muted/30 opacity-60"}`}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium">{category.title}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{category.helper}</p>
-                      </div>
-                      <Switch checked={preference.enabled} disabled={!emailEnabled} onCheckedChange={(enabled) => { setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], enabled } })); mark(); }} />
-                    </div>
-                    <div className="space-y-1.5"><Label className="text-xs font-medium">Recipients</Label><Input value={preference.recipients} placeholder="recipient@example.com" disabled={!emailEnabled || !preference.enabled} onChange={(event) => { const recipients = event.target.value; setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], recipients } })); mark(); }} className="h-10 text-sm" /></div>
-                    <div className="space-y-1.5">
-                      <Label className="text-xs font-medium">Frequency</Label>
-                      <Select value={preference.frequency} disabled={!emailEnabled || !preference.enabled} onValueChange={(frequency) => { setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], frequency: frequency as EmailAlertPreference["frequency"] } })); mark(); }}>
-                        <SelectTrigger className="h-10 text-sm"><SelectValue /></SelectTrigger>
-                        <SelectContent><SelectItem value="none">Manual only</SelectItem><SelectItem value="daily">Daily</SelectItem><SelectItem value="weekly">Weekly (Mondays)</SelectItem></SelectContent>
-                      </Select>
-                    </div>
+                  <div key={category.id} data-testid="email-alert-row" className={`grid grid-cols-[2.5rem_minmax(0,1fr)] md:grid-cols-[2.5rem_minmax(0,1.3fr)_minmax(0,2fr)_10rem] items-center gap-x-3 gap-y-1.5 px-3 py-1.5 transition-colors ${emailEnabled && preference.enabled ? "" : "bg-muted/30 opacity-60"}`}>
+                    <Switch checked={preference.enabled} disabled={!emailEnabled} aria-label={category.title} onCheckedChange={(enabled) => { setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], enabled } })); mark(); }} />
+                    <p className="text-sm font-medium truncate" title={category.helper}>{category.title}</p>
+                    <Input value={preference.recipients} aria-label={`${category.title} recipients`} title={category.helper} placeholder="recipient@example.com" disabled={!emailEnabled || !preference.enabled} onChange={(event) => { const recipients = event.target.value; setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], recipients } })); mark(); }} className="h-8 text-sm col-span-2 md:col-span-1" />
+                    <Select value={preference.frequency} disabled={!emailEnabled || !preference.enabled} onValueChange={(frequency) => { setEmailPreferences((current) => ({ ...current, [category.id]: { ...current[category.id], frequency: frequency as EmailAlertPreference["frequency"] } })); mark(); }}>
+                      <SelectTrigger className="h-8 text-sm col-span-2 md:col-span-1" aria-label={`${category.title} frequency`}><SelectValue /></SelectTrigger>
+                      <SelectContent><SelectItem value="none">Manual only</SelectItem><SelectItem value="daily">Daily</SelectItem><SelectItem value="weekly">Weekly (Mondays)</SelectItem></SelectContent>
+                    </Select>
                   </div>
                 );
               })}
+              </div>
             </div>
           </div>
 
           {digestLastSentAt && <div className="flex items-center gap-2 text-xs text-muted-foreground"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />Last test email: {formatLastSent(digestLastSentAt)}</div>}
-          <div className="flex items-center justify-start border-t border-border/50 pt-5">
+          <div className="flex items-center justify-start border-t border-border/50 pt-3">
             <Button
               variant="default"
               onClick={handleSendDigest}

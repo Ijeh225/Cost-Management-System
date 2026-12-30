@@ -56,33 +56,36 @@ export function CompanyProfileSettings() {
 
   if (isLoading) return <div className="p-8 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>;
   return (
-    <Card className="rounded-xl border-border/60 bg-card shadow-sm p-6 space-y-5" data-testid="company-profile-settings">
+    <Card className="rounded-xl border-border/60 bg-card shadow-sm px-5 py-4 space-y-3" data-testid="company-profile-settings">
       <div>
-        <h2 className="text-lg font-semibold">Company Profile</h2>
-        <p className="text-sm text-muted-foreground">Your company details, typed once. Every printed paper and the app name use them. Only the owner can change them.</p>
+        <h2 className="text-base font-semibold">Company Profile</h2>
+        <p className="text-xs text-muted-foreground">Your company details, typed once. Every printed paper and the app name use them. Only the owner can change them.</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      {/* Three fields per row on a laptop (owner approved 2026-12-30). */}
+      <div className="grid gap-x-4 gap-y-2.5 md:grid-cols-2 lg:grid-cols-3">
         {FIELDS.map(f => (
-          <div key={f.key} className={f.long ? "space-y-1 md:col-span-2" : "space-y-1"}>
-            <Label htmlFor={`cp-${f.key}`}>{f.label}</Label>
+          <div key={f.key} className={f.long ? "space-y-0.5 md:col-span-2 lg:col-span-3" : "space-y-0.5"}>
+            <Label htmlFor={`cp-${f.key}`} className="text-xs">{f.label}</Label>
             {f.long
-              ? <Textarea id={`cp-${f.key}`} rows={2} value={form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />
-              : <Input id={`cp-${f.key}`} value={form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />}
-            {f.hint && <p className="text-xs text-muted-foreground">{f.hint}</p>}
+              ? <Textarea id={`cp-${f.key}`} rows={1} className="min-h-8 py-1.5 text-sm" value={form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />
+              : <Input id={`cp-${f.key}`} className="h-8 text-sm" value={form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />}
+            {f.hint && <p className="text-[11px] leading-tight text-muted-foreground truncate" title={f.hint}>{f.hint}</p>}
           </div>
         ))}
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="cp-logo">Logo (PNG or JPEG, up to 300 KB)</Label>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="space-y-1">
+        <Label htmlFor="cp-logo" className="text-xs">Logo (PNG or JPEG, up to 300 KB)</Label>
         <div className="flex items-center gap-3 flex-wrap">
-          {form.logoDataUrl && <img src={form.logoDataUrl} alt="Company logo" className="h-14 max-w-[180px] object-contain border rounded bg-white p-1" />}
-          <Input id="cp-logo" type="file" accept="image/png,image/jpeg" className="max-w-xs" onChange={e => pickLogo(e.target.files?.[0])} />
+          {form.logoDataUrl && <img src={form.logoDataUrl} alt="Company logo" className="h-10 max-w-[160px] object-contain border rounded bg-white p-1" />}
+          <Input id="cp-logo" type="file" accept="image/png,image/jpeg" className="max-w-xs h-8 text-sm" onChange={e => pickLogo(e.target.files?.[0])} />
           {form.logoDataUrl && <Button type="button" variant="ghost" size="sm" className="gap-1 text-destructive" onClick={() => setForm({ ...form, logoDataUrl: "" })}><Trash2 className="w-3 h-3" /> Remove logo</Button>}
         </div>
       </div>
       <Button onClick={() => save.mutate()} disabled={!dirty || save.isPending} className="gap-2">
         {save.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save Company Profile
       </Button>
+      </div>
     </Card>
   );
 }
