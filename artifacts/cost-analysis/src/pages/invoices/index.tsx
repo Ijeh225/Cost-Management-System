@@ -84,87 +84,124 @@ function InvoiceRow({ invoice, isAdmin }: { invoice: Invoice; isAdmin: boolean }
     }
   };
 
+  const statusBadges = (
+    <>
+      <Badge className={`text-[11px] border px-1.5 py-0 flex items-center gap-1 w-fit whitespace-nowrap ${cfg.color}`}>
+        <StatusIcon className="w-3 h-3" />
+        {cfg.label}
+      </Badge>
+      {aging && (
+        <Badge className={`text-[10px] border px-1.5 py-0 w-fit whitespace-nowrap ${aging.color}`}>
+          {aging.days}d overdue
+        </Badge>
+      )}
+      {invoice.creditNotes && invoice.creditNotes.length > 0 && (
+        <Badge className="text-[10px] border px-1.5 py-0 w-fit whitespace-nowrap bg-cyan-500/20 text-cyan-400 border-cyan-500/40 flex items-center gap-0.5">
+          <ReceiptText className="w-2.5 h-2.5" />
+          {invoice.creditNotes.length} CN
+        </Badge>
+      )}
+    </>
+  );
+  const containers = containerSummary(invoice);
+  const numberBits = (
+    <>
+      <span className="text-[13px] font-mono font-semibold text-foreground whitespace-nowrap">{invoice.invoiceNumber}</span>
+      {isMulti && (
+        <Badge className="text-[10px] px-1.5 py-0 bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 flex items-center gap-0.5 shrink-0">
+          <Package className="w-2.5 h-2.5" />
+          {invoice.items.length}
+        </Badge>
+      )}
+      <span className="min-w-0 overflow-hidden"><BranchChip branchId={(invoice as { branchId?: number }).branchId} className="!ml-0" /></span>
+    </>
+  );
+  const deleteButton = isAdmin && (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="h-7 w-7 !min-h-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-destructive"
+      onClick={handleDelete}
+      aria-label={`Delete invoice ${invoice.invoiceNumber}`}
+    >
+      <Trash2 className="w-3.5 h-3.5" />
+    </Button>
+  );
+  const paidTitle = `${formatCurrency(invoice.totalPaid)} paid`;
+
+  // Smaller invoice rows (owner approved 2026-12-30): one line on a laptop, three short lines on a phone.
   return (
     <Link href={`/invoices/${invoice.id}`}>
       <motion.div
         initial={{ opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-3 px-3 py-2 rounded-lg border border-border/50 bg-card hover:bg-accent/30 hover:border-primary/30 cursor-pointer transition-all group"
+        data-testid="invoice-row"
+        className="rounded-lg border border-border/50 bg-card hover:bg-accent/30 hover:border-primary/30 cursor-pointer transition-all group"
       >
-        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-          <FileText className="w-4 h-4 text-primary" />
-        </div>
-
-        <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-5 gap-1 sm:gap-4 items-center">
-          <div className="sm:col-span-1">
-            <p className="text-sm font-mono font-semibold text-foreground flex items-center">{invoice.invoiceNumber}<BranchChip branchId={(invoice as { branchId?: number }).branchId} /></p>
-            <div className="flex items-center gap-1 flex-wrap">
-              {isMulti && (
-                <Badge className="text-[10px] px-1.5 py-0 bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 flex items-center gap-0.5">
-                  <Package className="w-2.5 h-2.5" />
-                  {invoice.items.length}
-                </Badge>
-              )}
-              <p className="text-xs text-muted-foreground truncate max-w-[120px]">
-                {containerSummary(invoice)}
-              </p>
-            </div>
-          </div>
-          <div className="sm:col-span-1">
-            <p className="text-sm text-foreground truncate">{invoice.clientName ?? "No client"}</p>
-            <p className="text-xs text-muted-foreground">{invoice.dueDate ? `Due ${invoice.dueDate}` : "No due date"}</p>
-          </div>
-          <div className="sm:col-span-1 text-right sm:text-left">
-            <p className="text-sm font-semibold text-foreground">{formatCurrency(invoice.total)}</p>
-            <p className="text-xs text-muted-foreground">Total</p>
-          </div>
-          <div className="sm:col-span-1">
-            {invoice.outstanding > 0 ? (
-              <>
-                <p className="text-sm font-semibold text-amber-400">{formatCurrency(invoice.outstanding)}</p>
-                <p className="text-xs text-muted-foreground">Outstanding</p>
-              </>
-            ) : (
-              <>
-                <p className="text-sm font-semibold text-emerald-400">Settled</p>
-                <p className="text-xs text-muted-foreground">{formatCurrency(invoice.totalPaid)} paid</p>
-              </>
-            )}
-          </div>
-          <div className="sm:col-span-1 flex items-center flex-wrap gap-1.5">
-            <Badge className={`text-xs border px-2 py-0.5 flex items-center gap-1 w-fit ${cfg.color}`}>
-              <StatusIcon className="w-3 h-3" />
-              {cfg.label}
-            </Badge>
-            {aging && (
-              <Badge className={`text-[10px] border px-1.5 py-0 w-fit ${aging.color}`}>
-                {aging.days}d overdue
-              </Badge>
-            )}
-            {invoice.creditNotes && invoice.creditNotes.length > 0 && (
-              <Badge className="text-[10px] border px-1.5 py-0 w-fit bg-cyan-500/20 text-cyan-400 border-cyan-500/40 flex items-center gap-0.5">
-                <ReceiptText className="w-2.5 h-2.5" />
-                {invoice.creditNotes.length} CN
-              </Badge>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          {isAdmin && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive"
-              onClick={handleDelete}
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </Button>
+        {/* Laptop and wider: one line, matching the column titles above the list. */}
+        <div className={`hidden lg:grid ${INVOICE_GRID} items-center gap-3 px-3 py-1.5`}>
+          <div className="flex items-center gap-1.5 min-w-0" title={containers || undefined}>{numberBits}</div>
+          <p className="text-[13px] text-foreground truncate" title={invoice.clientName ?? undefined}>{invoice.clientName ?? "No client"}</p>
+          <p className="text-xs text-muted-foreground whitespace-nowrap">{invoice.dueDate ?? "—"}</p>
+          <p className="text-[13px] font-semibold text-foreground text-right tabular-nums whitespace-nowrap">{formatCurrency(invoice.total)}</p>
+          {invoice.outstanding > 0 ? (
+            <p className="text-[13px] font-semibold text-amber-400 text-right tabular-nums whitespace-nowrap">{formatCurrency(invoice.outstanding)}</p>
+          ) : (
+            <p className="text-[13px] font-semibold text-emerald-400 text-right whitespace-nowrap" title={paidTitle}>Settled</p>
           )}
-          <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+          <div className="flex items-center gap-1 min-w-0 overflow-hidden">{statusBadges}</div>
+          <div className="flex items-center justify-end gap-1">
+            {deleteButton}
+            <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+          </div>
+        </div>
+
+        {/* Phone and tablet: three short lines. */}
+        <div className="lg:hidden flex items-center gap-2 px-3 py-2">
+          <div className="flex-1 min-w-0 space-y-0.5">
+            <div className="flex items-center gap-1.5 min-w-0">
+              {numberBits}
+              <div className="ml-auto flex items-center gap-1 shrink-0">{statusBadges}</div>
+            </div>
+            <p className="text-xs text-muted-foreground truncate">
+              <span className="text-foreground">{invoice.clientName ?? "No client"}</span>
+              {" · "}{invoice.dueDate ? `Due ${invoice.dueDate}` : "No due date"}
+            </p>
+            <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis">
+              Total <span className="font-semibold text-foreground">{formatCurrency(invoice.total)}</span>
+              {" · "}
+              {invoice.outstanding > 0 ? (
+                <>Owed <span className="font-semibold text-amber-400">{formatCurrency(invoice.outstanding)}</span></>
+              ) : (
+                <span className="font-semibold text-emerald-400" title={paidTitle}>Settled</span>
+              )}
+            </p>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            {deleteButton}
+            <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+          </div>
         </div>
       </motion.div>
     </Link>
+  );
+}
+
+// Column sizes shared by the laptop row and its column titles.
+const INVOICE_GRID = "grid-cols-[minmax(0,1.6fr)_minmax(0,1.4fr)_5rem_minmax(0,1.1fr)_minmax(0,1.1fr)_10.5rem_3.25rem]";
+
+function InvoiceListHeader() {
+  const th = "text-[11px] font-medium uppercase tracking-wider text-muted-foreground whitespace-nowrap";
+  return (
+    <div className={`hidden lg:grid ${INVOICE_GRID} gap-3 px-3 pb-0.5`} data-testid="invoice-list-header">
+      <span className={th}>Invoice</span>
+      <span className={th}>Client</span>
+      <span className={th}>Due</span>
+      <span className={`${th} text-right`}>Total</span>
+      <span className={`${th} text-right`}>Outstanding</span>
+      <span className={th}>Status</span>
+      <span />
+    </div>
   );
 }
 
@@ -239,7 +276,7 @@ export default function InvoicesPage() {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { label: "Issued Outstanding", value: formatCurrency(issuedOutstanding), color: "text-amber-400" },
           { label: "Draft Value", value: formatCurrency(draftValue), color: "text-muted-foreground" },
@@ -248,9 +285,9 @@ export default function InvoicesPage() {
           { label: "Overdue", value: String(overdueCount), color: overdueCount > 0 ? "text-red-400" : "text-muted-foreground" },
         ].map(stat => (
           <Card key={stat.label} className="border-border/50">
-            <CardContent className="px-3 py-2.5">
-              <p className="text-xs text-muted-foreground mb-0.5">{stat.label}</p>
-              <p className={`whitespace-nowrap text-lg font-bold ${stat.color}`}>{stat.value}</p>
+            <CardContent className="px-3 py-2">
+              <p className="text-xs text-muted-foreground">{stat.label}</p>
+              <p className={`whitespace-nowrap text-base sm:text-lg font-bold leading-snug ${stat.color}`}>{stat.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -266,11 +303,11 @@ export default function InvoicesPage() {
             placeholder="Search by invoice number, client or container..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="pl-9"
+            className="pl-9 h-9"
           />
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-full sm:w-36 shrink-0">
+          <SelectTrigger className="w-full sm:w-36 shrink-0 h-9">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -326,7 +363,8 @@ export default function InvoicesPage() {
       ) : (
         <>
           {filtered.length > 0 && (
-            <div className="space-y-1.5">
+            <div className="space-y-1">
+              <InvoiceListHeader />
               {filtered.map(inv => (
                 <InvoiceRow key={inv.id} invoice={inv} isAdmin={!!isAdmin} />
               ))}
