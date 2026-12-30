@@ -1,0 +1,101 @@
+{
+  "title": "Tidy Part 4A (Overhead Expenses, Bank Management, Container Payments) - live check",
+  "date": "2026-12-30 14:43 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 56,
+  "code_commit": "c148ffe",
+  "live_deploy": "0466446",
+  "before": {
+    "overhead_row_px": 60,
+    "overhead_on_screen": 4,
+    "bank_card_px": 80,
+    "recent_payment_px": 93
+  },
+  "after": {
+    "L_overhead": {
+      "items": 14,
+      "h": [
+        40,
+        40
+      ],
+      "onScreen": 8,
+      "firstTop": 441,
+      "cut": [
+        "Bad Debt Write-off: INV-202612-007",
+        "RT1225 security guard allowance",
+        "RT1225 Lagos office rent December",
+        "FULLTEST-20261221 office expense test"
+      ],
+      "side": false
+    },
+    "expandOpens": true,
+    "L_banks": {
+      "items": 10,
+      "h": [
+        72,
+        72
+      ],
+      "onScreen": 10,
+      "firstTop": 247,
+      "cut": [],
+      "side": false
+    },
+    "L_recent": {
+      "items": 15,
+      "h": [
+        46,
+        46
+      ],
+      "onScreen": 10,
+      "firstTop": 250,
+      "cut": [],
+      "side": false
+    },
+    "P_overhead": {
+      "items": 14,
+      "h": [
+        84,
+        84
+      ],
+      "onScreen": 1,
+      "firstTop": 709,
+      "cut": [
+        "STEP12-GAPS-20261015 fictional original supplier obligation1",
+        "STEP12 TEST ONLY office obligation 20261014",
+        "E2E-20260901 controlled direct overhead test",
+        "31 Aug 26 \u00b7 Total \u20a68,500,000.00 \u00b7 Bal \u20a63,000,000.00"
+      ],
+      "side": false
+    },
+    "P_banks": {
+      "items": 10,
+      "h": [
+        72,
+        72
+      ],
+      "onScreen": 6,
+      "firstTop": 287,
+      "cut": [],
+      "side": false
+    },
+    "P_recent": {
+      "items": 15,
+      "h": [
+        46,
+        46
+      ],
+      "onScreen": 3,
+      "firstTop": 681,
+      "cut": [],
+      "side": false
+    }
+  },
+  "page_errors": 0,
+  "notes": [
+    "Nothing was created, paid, edited or deleted; one expense row was expanded to show money added.",
+    "cut lists long test names that are shortened with the full name on hover; on a phone one 8.5M expense line ends with '...' (small).",
+    "Bank cards are 72 px including the card border (two lines)."
+  ],
+  "result": "PASS"
+}

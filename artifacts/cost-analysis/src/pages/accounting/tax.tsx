@@ -7,6 +7,7 @@ import { useBranchScope } from "@/components/layout/branch-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription } from "@/components/ui/dialog";
 import { SourceReviewWorkspace } from './source-review';
+import { useBookChoice } from "./use-book-choice";
 const field="w-full min-w-0 rounded-lg border bg-background px-3 py-2 text-sm";
 const error=(e:unknown)=>e instanceof Error?e.message:"Unable to complete VAT/direct expense request";
 function Notice({children,bad=false}:{children:React.ReactNode;bad?:boolean}){return <div role={bad?"alert":"status"} className={`rounded-xl border p-4 text-sm ${bad?"border-destructive/30 bg-destructive/5":"bg-muted/30"}`}>{children}</div>;}
@@ -121,6 +122,7 @@ export function Workspace({scope,userId,preset,sourcePreset,postingOnly=false}:{
 function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|'all'}) {
   const [bookId,setBookId]=useState<number|undefined>(),[branchId,setBranchId]=useState<number|'all'>(activeBranchId),scope={userId,activeBranchId,bookId,branchId};
   const catalog=useAccountingCatalog(scope),books=[...new Map((catalog.data?.books??[]).map(b=>[b.id,b])).values()];
+  useBookChoice({books:books,catalogBooks:catalog.data?.books??[],bookId,setBookId,branchId,setBranchId,activeBranchId});
   return <div className="space-y-6 min-w-0"><header><h1 className="text-2xl font-bold">VAT and Direct Expenses</h1><p className="text-muted-foreground">Set up VAT, and the accounts used for customs duty, shipping and terminal costs.</p></header>
     {catalog.isLoading?<Notice>Checking authorised accounting scope...</Notice>:catalog.error?<Notice bad>{error(catalog.error)}</Notice>:catalog.data?.status==='inactive'?<Notice>Official accounting is inactive. VAT and direct-expense setup is built but unavailable for official postings until separately approved book, chart, permissions and opening setup. No live tax decision or activation occurs here.</Notice>:<><div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2"><label className="text-sm">Accounting book<select aria-label="Accounting book" className={field} value={bookId??''} onChange={e=>{setBookId(Number(e.target.value)||undefined);setBranchId(activeBranchId);}}><option value="">Select authorised approved book</option>{books.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label><label className="text-sm">Configuration branch<select aria-label="Configuration branch" className={field} value={branchId} disabled={activeBranchId!=='all'} onChange={e=>setBranchId(Number(e.target.value)||'all')}><option value="all">Select one branch</option>{catalog.data?.books.filter(b=>b.id===bookId).map(b=><option key={b.branchId} value={b.branchId}>{b.branchName}</option>)}</select></label></div>
       {bookId&&branchId!=='all'?<Workspace key={`${bookId}:${branchId}`} scope={scope} userId={userId}/>:<Notice>Choose a book and a branch to start. Each branch has its own VAT set-up.</Notice>}

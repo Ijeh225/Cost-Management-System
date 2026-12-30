@@ -6,6 +6,7 @@ import { useAuth } from "@/components/layout/auth-provider";
 import { useBranchScope } from "@/components/layout/branch-provider";
 import { Button } from "@/components/ui/button";
 import { PdfDownloadButton } from "./pdf-download";
+import { useBookChoice } from "./use-book-choice";
 const field="w-full min-w-0 rounded-lg border bg-background px-3 py-2 text-sm";
 const fresh=():AffairsRequest=>({requestId:crypto.randomUUID(),asOf:"",title:"",scopeEvidence:"",limitations:"",lines:[]});
 const line=():AffairsLine=>({key:crypto.randomUUID(),category:"asset",name:"",value:"",bookValue:null,basis:"estimate",basisExplanation:"",evidence:""});
@@ -70,6 +71,7 @@ function Workspace({scope,userId}:{scope:AccountingScope;userId:number}) {
 function Page({userId,activeBranchId}:{userId:number;activeBranchId:number|"all"}){
   const [bookId,setBookId]=useState<number|undefined>(),[branchId,setBranchId]=useState<number|"all">(activeBranchId),scope={userId,activeBranchId,bookId,branchId};
   const catalog=useAccountingCatalog(scope),books=[...new Map((catalog.data?.books??[]).map(b=>[b.id,b])).values()];
+  useBookChoice({books:books,catalogBooks:catalog.data?.books??[],bookId,setBookId,branchId,setBranchId,activeBranchId});
   return <div className="space-y-6 min-w-0"><style>{`@media print {
     @page{size:A4 portrait;margin:12mm}
     body{background:white!important;color:black!important}
