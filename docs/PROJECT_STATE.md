@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 13:59 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 14:19 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner accepted the Payment Schedule page (PR 55). Next: Wait for the owner's next request.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Tidy Part 4 plan and plain accounting guide (proposed). Next: Owner says yes (or changes) to Tidy Part 4; then build Part A first.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 14:19 WAT - Tidy Part 4 plan and plain accounting guide (proposed)
+- Owner asked to tidy Overhead Expenses, Bank Management, everything under Accounting books, Reports and Admin, and to check the accounting books in plain words. Read-only check of 19 live pages (laptop and phone, 0 page errors). Accounting check on the TEST book (Lagos): Trial Balance equal (44,580,603.84 each side), Balance Sheet equation holds; 17 Lagos items wait in Post to the Books (two-person rule); duty for clients goes to 1120 as decided; TEST book only, Head Office in no book, manual journals locked until the chart review. Problems: book must be chosen each visit, long warnings and computer codes push tables about 900-1400 px down, rows 57-66 px. Wrote `docs/ACCOUNTING_BOOKS_PLAIN_GUIDE_2026-12-30.md` and `docs/TIDY_PART4_PLAN_2026-12-30.md` (Parts A money pages, B accounting books, C reports/admin; looks and words only). Before pictures BOOKS_before_*, TIDY4_before_*. Nothing changed.
+- Next action: Owner says yes (or changes) to Tidy Part 4; then build Part A first.
 
 ## 2026-12-30 13:59 WAT - Owner accepted the Payment Schedule page (PR 55)
 - Owner reply after seeing the live Payment Schedule page: "Is okay". No changes asked. Pages made smaller today: Clients (PR 51), Invoices (PR 52), Accounts Receivable (PR 53), Duty Payments (PR 54), Payment Schedule (PR 55), all live and checked. Running version stays `8d2fd98`.
