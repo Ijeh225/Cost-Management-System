@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 17:19 WAT - Branch Comparison page smaller: LIVE (PR 62)
+- Owner: "Proceed". Built in `pages/reports/branch-comparison/index.tsx` (code `ee22088`, PR 62, merged `67e2281`, Railway SUCCESS, healthz ok): one-line period filter (154 to 78 px), shorter chart, branch table shows all 11 columns on a laptop (3 were hidden) with 30 px one-line rows and no cut figures. Page 1317 to 925 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Seen, not changed: Lagos test branch average turnaround shows -0.8 days (likely a test container with finish date before start date). Picture sent to owner (owner prefers pictures without a look-check question).
+- Next action: Wait for the owner's next request. Optional, only if asked: look into the -0.8 day turnaround on Branch Comparison.
+
 ## 2026-12-30 17:06 WAT - Branch Comparison page smaller: plan (proposed)
 - Owner asked to make the Branch Comparison page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, chart 382 px, branch table 11 columns too wide for a laptop (last 3 columns hidden), rows 77-97 px from wrapped names and figures. Plan in `docs/BRANCH_COMPARISON_SMALLER_PLAN_2026-12-30.md`: one-line filter, shorter chart, table that fits with all columns and one-line rows. Looks only. Before picture BRANCHCMP_before_sheet.png. Nothing changed.
 - Next action: Owner says yes (or changes) to the Branch Comparison plan.

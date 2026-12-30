@@ -1,4 +1,4 @@
-# Branch Comparison Page Smaller: Plan (PROPOSED)
+# Branch Comparison Page Smaller: Plan (APPROVED and LIVE, PR 62)
 
 Owner asked 2026-12-30: "Make the Branch Comparison page cards smaller too". Read-only check
 of the live page as Owner (laptop 1366x768, 0 page errors). The 5 number boxes were already
