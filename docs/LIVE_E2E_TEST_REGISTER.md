@@ -3514,3 +3514,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, no data changed).
 - Laptop: table fits (1042 of 1044 px, was 1569), rows 37 px, 6 clients on screen (was 1); no cut amounts; client expand, search and Statement work; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-accounts-receivable-live-check.json`.
+
+## 2026-12-30 11:33 WAT - Duty Payments page smaller (PR 54, live `c508e1e`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Laptop: table fits (1044 of 1044 px, was 1480), rows 37 px, 11 on screen (was 7), buttons always visible; nothing cut off; search by BL and History window work; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-duty-payments-live-check.json`.

@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 10:15 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 11:33 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `cdc7dd1` (PR 53, Accounts Receivable page smaller).
+- Running version: `c508e1e` (PR 54, Duty Payments page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Duty Payments page smaller: checked and PROPOSED (not built). Next: Owner says yes or no to the Duty Payments page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Duty Payments page smaller: LIVE (PR 54). Next: Owner looks at the new Duty Payments page and says if anything should change.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 11:33 WAT - Duty Payments page smaller: LIVE (PR 54)
+- Owner: "Proceed". Built in `pages/duty-payments/index.tsx` (code `2663a2f`, PR 54, merged `c508e1e`, Railway SUCCESS, healthz ok). One line per container (rows 53 to 37 px), BL and branch on hover of the container number, stage name on hover, History and Record as icon buttons with names on hover, short date with full date on hover; table fits the laptop box (1480 to 1044 px) so Status and the buttons are always visible; total boxes 86 to 68 px; smaller title. 11 rows on a laptop screen (was 7), 20 on 1920. Phone: boxes 282 to 224 px, table scrolls inside its box. Live check as Owner (read-only) PASS: nothing cut off, search by BL works, History window opens (nothing recorded), 0 page errors. Amounts, filters, download, pages, Record and Reverse unchanged. Evidence `docs/evidence/2026-12-30-duty-payments-live-check.json`, DUTY_live_* pictures.
+- Next action: Owner looks at the new Duty Payments page and says if anything should change.
 
 ## 2026-12-30 10:15 WAT - Duty Payments page smaller: checked and PROPOSED (not built)
 - Owner: "Make the Duty Payments page cards smaller too". Read-only check of live /duty-payments (`pages/duty-payments/index.tsx`) as Owner: 39 containers (25 per page, 2 pages). Laptop: 3 total boxes 86 px; rows 53 px (container number and BL on 2 lines); 7 rows on screen; the table is 1480 px wide in a 1044 px box, so Status, Last Updated and the History/Record buttons are hidden off to the right until you scroll sideways. Phone: boxes 282 px, table scrolls inside its box. No errors. Plan: (1) slimmer total boxes (about 56 px); (2) one line per container: BL and branch name shown when you hover the container number (not on their own line/badge), History and Record as small icon buttons with names on hover, shorter date; table fits the laptop box with no sideways scroll; rows about 38 px; about 10-11 rows on a laptop screen; (3) slightly smaller page title. Unchanged: all amounts and totals, search (still finds BL), status filter, More dates, Download Excel/PDF, pages, History, Record, Reverse, clicking a container to open it. Pictures `docs/evidence/DUTY_before_*.png`. Waiting for owner yes.
