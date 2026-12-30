@@ -84,6 +84,11 @@ const CATEGORY_PALETTE = [
   "border-pink-500/30 text-pink-400 bg-pink-500/10",
   "border-gray-500/30 text-gray-400 bg-gray-500/10",
 ];
+// Shared column sizes for the one-line expense rows and their titles.
+const OVERHEAD_GRID = "grid-cols-[1rem_minmax(0,2.3fr)_minmax(0,1.9fr)_4.5rem_6.5rem_6.5rem_6.5rem_11rem]";
+const OVERHEAD_TH = "text-[10px] font-medium uppercase tracking-wider text-muted-foreground whitespace-nowrap";
+const OVERHEAD_MONEY = "text-right text-[12px] tabular-nums whitespace-nowrap";
+
 function catColor(name: string) {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
@@ -473,8 +478,9 @@ export default function OverheadExpensesPage() {
 function OverheadExpensesPageContent() {
   // Retest batch 3 (RT-35): the Branch Admin manages overhead expenses (the server allows it).
   const { isAdminOrAbove } = useAuth();
-  const { activeBranchId, isSuperAdmin } = useBranchScope();
+  const { activeBranchId, isSuperAdmin, branches } = useBranchScope();
   const showBranchColumn = isSuperAdmin && activeBranchId === "all";
+  const branchName = (id?: number | null) => id == null ? null : `Branch: ${branches.find(b => b.id === id)?.name ?? `#${id}`}`;
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -689,24 +695,24 @@ function OverheadExpensesPageContent() {
       {mainTab === "expenses" && (
         <>
           {/* Summary Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" data-testid="overhead-summary">
             <Card className="border-border/50 bg-card/40">
-              <CardContent className="pt-4">
+              <CardContent className="px-3 py-2">
                 <p className="text-xs text-muted-foreground">Outstanding Balance</p>
-                <p className="text-2xl font-bold text-amber-400 mt-1">{summaryReady ? formatCurrency(totalOutstanding) : "—"}</p>
-                <p className="text-xs text-muted-foreground/60 mt-1">Unpaid + partially paid</p>
+                <p className="text-lg font-bold text-amber-400 leading-snug">{summaryReady ? formatCurrency(totalOutstanding) : "—"}</p>
+                <p className="text-[11px] text-muted-foreground/60">Unpaid + partially paid</p>
               </CardContent>
             </Card>
             <Card className="border-border/50 bg-card/40">
-              <CardContent className="pt-4">
+              <CardContent className="px-3 py-2">
                 <p className="text-xs text-muted-foreground">Paid This Month</p>
-                <p className="text-2xl font-bold text-green-400 mt-1">{summaryReady ? formatCurrency(totalPaidThisMonth) : "—"}</p>
+                <p className="text-lg font-bold text-green-400 leading-snug">{summaryReady ? formatCurrency(totalPaidThisMonth) : "—"}</p>
               </CardContent>
             </Card>
             <Card className="border-border/50 bg-card/40">
-              <CardContent className="pt-4">
-                <p className="text-xs text-muted-foreground mb-2">By Category (total billed)</p>
-                <div className="space-y-1">
+              <CardContent className="px-3 py-2">
+                <p className="text-xs text-muted-foreground mb-1">By Category (total billed)</p>
+                <div className="space-y-0.5">
                   {Object.entries(byCategory).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([cat, amt]) => (
                     <div key={cat} className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground truncate">{cat}</span>
@@ -721,7 +727,7 @@ function OverheadExpensesPageContent() {
 
           {/* List Card */}
           <Card className="border-border/50 bg-card/40">
-            <CardHeader className="pb-0 border-b border-border/40 space-y-3 pt-4">
+            <CardHeader className="px-3 pb-0 border-b border-border/40 space-y-2 pt-2.5">
               {/* Status sub-tabs */}
               <div className="flex gap-1">
                 {statusTabs.map(t => (
@@ -737,7 +743,7 @@ function OverheadExpensesPageContent() {
                 </div>
               )}
               {/* Filters */}
-              <div className="flex items-center gap-2 flex-wrap pb-3">
+              <div className="flex items-center gap-2 flex-wrap pb-2.5">
                 <Filter className="w-4 h-4 text-muted-foreground shrink-0" />
                 <div className="relative min-w-[220px] flex-1">
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -774,82 +780,84 @@ function OverheadExpensesPageContent() {
                 </div>
               ) : (
                 <div className="divide-y divide-border/30">
+                  <div className={`hidden lg:grid ${OVERHEAD_GRID} gap-2.5 px-3 py-1.5 bg-muted/20`} data-testid="overhead-list-header">
+                    <span />
+                    {["Expense", "Category / status", "Date"].map(h => <span key={h} className={OVERHEAD_TH}>{h}</span>)}
+                    {["Total", "Paid", "Balance"].map(h => <span key={h} className={`${OVERHEAD_TH} text-right`}>{h}</span>)}
+                    <span />
+                  </div>
                   {visibleExpenses.map(e => {
                     const isExpanded = expandedId === e.id;
                     const progressPct = e.amount > 0 ? Math.min(100, (e.totalPaid / e.amount) * 100) : 0;
                     const payableSchedule = getPayableSchedule(e);
+                    const dateText = new Date(e.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "2-digit" });
+                    const hover = [
+                      e.description,
+                      e.reference ? `Ref: ${e.reference}` : null,
+                      e.recordedByName ? `Recorded by ${e.recordedByName}` : null,
+                      showBranchColumn ? branchName(e.branchId) : null,
+                      e.hasApprovedPendingPayment ? `MD approved ${formatCurrency(e.scheduledPendingApprovedTotal)}; paid and balance update after Accounts records payment.` : null,
+                      e.status === "non_cash" ? "Kept as a record; nothing to pay." : null,
+                    ].filter(Boolean).join("\n");
+                    const chevron = (
+                      <button onClick={() => setExpandedId(isExpanded ? null : e.id)} aria-label={isExpanded ? "Hide money added and payments" : "Show money added and payments"} className="text-muted-foreground hover:text-foreground transition-colors shrink-0">
+                        {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                      </button>
+                    );
+                    const badges = (
+                      <>
+                        <Badge variant="outline" className={`text-[10px] px-1.5 py-0 font-medium min-w-[3.5rem] max-w-[9rem] shrink ${catColor(e.category)}`} title={e.category}><span className="truncate">{e.category}</span></Badge>
+                        <Badge variant="outline" className={`text-[10px] px-1.5 py-0 font-medium whitespace-nowrap shrink-0 ${STATUS_COLORS[e.status]}`} title={STATUS_LABELS[e.status]}>{e.status === "non_cash" ? "Write-off" : STATUS_LABELS[e.status]}</Badge>
+                        {e.hasApprovedPendingPayment && (
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 font-medium whitespace-nowrap border-emerald-500/40 text-emerald-500 bg-emerald-500/10" title={`MD approved, awaiting payment: ${formatCurrency(e.scheduledPendingApprovedTotal)}`}>
+                            MD approved
+                          </Badge>
+                        )}
+                      </>
+                    );
+                    const iconBtn = "w-7 h-7 !min-h-0";
+                    const actions = (
+                      <div className="flex items-center justify-end gap-0.5 shrink-0">
+                        <Button size="icon" variant="ghost" className={iconBtn} title="Generate Statement" aria-label="Generate Statement" onClick={() => window.open(`/overhead-expenses/${e.id}/print`, "_blank", "noopener,noreferrer")}><Receipt className="w-3.5 h-3.5" /></Button>
+                        <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className={`${iconBtn} text-blue-400`} title="Add Money" aria-label="Add Money" onClick={() => setTopupTarget(e)}><WalletCards className="w-3.5 h-3.5" /></Button>
+                        {e.status !== "paid" && e.status !== "non_cash" && (
+                          <>
+                            <Button size="icon" variant="ghost" className={`${iconBtn} text-green-400`} title="Pay Now" aria-label="Pay Now" onClick={() => setPaymentTarget(e)}><CreditCard className="w-3.5 h-3.5" /></Button>
+                            <Button size="icon" variant="ghost" className={`${iconBtn} text-primary`} title="Schedule Payment" aria-label="Schedule Payment" onClick={() => setScheduleTarget(e)}><CalendarClock className="w-3.5 h-3.5" /></Button>
+                            {payableSchedule && (
+                              <Button size="sm" className="h-7 !min-h-0 px-2 text-[11px]" title="Pay Approved Payment" onClick={() => setApprovedPaymentTarget({ expense: e, schedule: payableSchedule })}>Pay approved</Button>
+                            )}
+                          </>
+                        )}
+                        <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className={iconBtn} title="Edit" aria-label="Edit" onClick={() => setEditTarget(e)}><Pencil className="w-3.5 h-3.5" /></Button>
+                        <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className={`${iconBtn} text-destructive hover:text-destructive`} title="Delete" aria-label="Delete" onClick={() => setDeleteId(e.id)}><Trash2 className="w-3.5 h-3.5" /></Button>
+                      </div>
+                    );
                     return (
                       <div key={e.id}>
-                        <div className="px-3 py-2 hover:bg-accent/10 transition-colors">
-                          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-                            <button onClick={() => setExpandedId(isExpanded ? null : e.id)} className="mt-1 text-muted-foreground hover:text-foreground transition-colors shrink-0">
-                              {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                            </button>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-sm font-medium text-foreground">{e.description}</span>
-                                <Badge variant="outline" className={`text-[10px] font-medium shrink-0 ${catColor(e.category)}`}>{e.category}</Badge>
-                                <Badge variant="outline" className={`text-[10px] font-medium shrink-0 ${STATUS_COLORS[e.status]}`}>{STATUS_LABELS[e.status]}</Badge>
-                                {e.hasApprovedPendingPayment && (
-                                  <Badge variant="outline" className="text-[10px] font-medium shrink-0 border-emerald-500/40 text-emerald-500 bg-emerald-500/10">
-                                    MD Approved Pending: {formatCurrency(e.scheduledPendingApprovedTotal)}
-                                  </Badge>
-                                )}
-                                {showBranchColumn && <BranchChip branchId={e.branchId} />}
-                              </div>
-                              <div className="flex items-center gap-2 mt-0.5 text-xs text-muted-foreground flex-wrap">
-                                {e.reference && <span>Ref: {e.reference}</span>}
-                                <span>{new Date(e.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span>
-                                {e.recordedByName && <span>· {e.recordedByName}</span>}
-                              </div>
-                              <div className="mt-2 space-y-1">
-                                <div className="w-full bg-muted rounded-full h-1.5">
-                                  <div className={`h-1.5 rounded-full transition-all ${e.status === "paid" ? "bg-green-500" : "bg-amber-500"}`} style={{ width: `${progressPct}%` }} />
-                                </div>
-                                <div className="flex justify-between text-[10px] text-muted-foreground">
-                                  <span>Paid: <span className="text-green-400 font-medium">{formatCurrency(e.totalPaid)}</span></span>
-                                  {e.balance > 0 && <span>Balance: <span className="text-red-400 font-medium">{formatCurrency(e.balance)}</span></span>}
-                                  <span>Total: <span className="font-medium text-foreground/80">{formatCurrency(e.amount)}</span></span>
-                                </div>
-                                {e.hasApprovedPendingPayment && (
-                                  <div className="flex flex-wrap items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/5 px-2 py-1 text-[11px]">
-                                    <span className="font-medium text-emerald-500">Awaiting payment: {formatCurrency(e.scheduledPendingApprovedTotal)}</span>
-                                    <span className="text-muted-foreground">MD approved this amount. Paid and balance update after Accounts records payment.</span>
-                                  </div>
-                                )}
-                              </div>
+                        {/* One line per expense on a laptop, three short lines on a phone (owner approved 2026-12-30). */}
+                        <div className="hover:bg-accent/10 transition-colors" data-testid="overhead-row">
+                          <div className={`hidden lg:grid ${OVERHEAD_GRID} items-center gap-2.5 px-3 py-1.5`}>
+                            {chevron}
+                            <div className="min-w-0 flex items-baseline gap-1.5" title={hover}>
+                              <button onClick={() => setExpandedId(isExpanded ? null : e.id)} className="min-w-0 truncate text-[13px] font-medium text-foreground text-left hover:text-primary">{e.description}</button>
                             </div>
-                            <div className="flex w-full flex-wrap items-center gap-1 sm:mt-0.5 sm:w-auto sm:flex-nowrap">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="h-7 px-2 text-[11px] gap-1"
-                                onClick={() => window.open(`/overhead-expenses/${e.id}/print`, "_blank", "noopener,noreferrer")}
-                              >
-                                <Receipt className="w-3 h-3" /> Generate Statement
-                              </Button>
-                              <Button disabled={e.status === "non_cash"} size="sm" variant="outline" className="h-7 px-2 text-[11px] gap-1 text-blue-400 border-blue-500/30 hover:bg-blue-500/10" onClick={() => setTopupTarget(e)}>
-                                <WalletCards className="w-3 h-3" /> Add Money
-                              </Button>
-                              {e.status !== "paid" && e.status !== "non_cash" && (
-                                <>
-                                  <Button size="sm" variant="outline" className="h-7 px-2 text-[11px] gap-1 text-green-400 border-green-500/30 hover:bg-green-500/10" onClick={() => setPaymentTarget(e)}>
-                                    <CreditCard className="w-3 h-3" /> Pay Now
-                                  </Button>
-                                  <Button size="sm" variant="outline" className="h-7 px-2 text-[11px] gap-1 text-primary border-primary/30 hover:bg-primary/10" onClick={() => setScheduleTarget(e)}>
-                                    <CalendarClock className="w-3 h-3" /> Schedule Payment
-                                  </Button>
-                                  {payableSchedule && (
-                                    <Button size="sm" className="h-7 px-2 text-[11px] gap-1" onClick={() => setApprovedPaymentTarget({ expense: e, schedule: payableSchedule })}>
-                                      <CreditCard className="w-3 h-3" /> Pay Approved Payment
-                                    </Button>
-                                  )}
-                                </>
-                              )}
-                              <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className="w-7 h-7" onClick={() => setEditTarget(e)}><Pencil className="w-3.5 h-3.5" /></Button>
-                              <Button disabled={e.status === "non_cash"} size="icon" variant="ghost" className="w-7 h-7 text-destructive hover:text-destructive" onClick={() => setDeleteId(e.id)}><Trash2 className="w-3.5 h-3.5" /></Button>
-                              {e.status === "non_cash" && <span className="text-xs text-muted-foreground">Kept as a record; nothing to pay.</span>}
+                            <div className="flex items-center gap-1 min-w-0 overflow-hidden">{badges}</div>
+                            <div className="text-xs whitespace-nowrap">{dateText}</div>
+                            <div className={OVERHEAD_MONEY}>{formatCurrency(e.amount)}</div>
+                            <div className={`${OVERHEAD_MONEY} text-green-400`}>{formatCurrency(e.totalPaid)}</div>
+                            <div className={`${OVERHEAD_MONEY} font-semibold ${e.balance > 0 ? "text-red-400" : "text-muted-foreground"}`}>{formatCurrency(e.balance)}</div>
+                            {actions}
+                          </div>
+                          <div className="lg:hidden px-3 py-2 space-y-0.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              {chevron}
+                              <button onClick={() => setExpandedId(isExpanded ? null : e.id)} className="min-w-0 truncate text-[13px] font-medium text-left">{e.description}</button>
                             </div>
+                            <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis" title={hover}>
+                              {dateText} · Total <b className="text-foreground">{formatCurrency(e.amount)}</b> · Bal <b className={e.balance > 0 ? "text-red-400" : "text-foreground"}>{formatCurrency(e.balance)}</b>
+                            </p>
+                            <div className="flex items-center gap-2"><div className="flex items-center gap-1 min-w-0 overflow-hidden">{badges}</div><div className="ml-auto">{actions}</div></div>
                           </div>
                         </div>
                         {isExpanded && (

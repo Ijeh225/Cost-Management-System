@@ -340,65 +340,49 @@ function BankCard({
   onDelete: (b: Bank) => void;
   onAddFunds: (b: Bank) => void;
 }) {
+  const balance = (bank as { currentBalance?: number }).currentBalance;
   return (
     <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
       <Card className={`border-border/40 bg-card/40 backdrop-blur-sm transition-all ${!bank.isActive ? "opacity-50" : ""}`}>
-        <CardContent className="px-3 py-2.5">
-          {/* Phone: the buttons go on their own row under the bank, so the name and balance have room. */}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                <Landmark className="w-4 h-4 text-primary" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <p className="font-semibold text-foreground break-words flex flex-wrap items-center">{bank.name}<BranchChip branchId={(bank as { branchId?: number }).branchId} /></p>
-                  {bank.isActive
-                    ? <Badge className="text-[10px] px-1.5 py-0 bg-emerald-500/10 text-emerald-400 border-emerald-500/30">Active</Badge>
-                    : <Badge className="text-[10px] px-1.5 py-0 bg-muted/60 text-muted-foreground border-border/40">Inactive</Badge>
-                  }
-                </div>
-                <div className="flex items-center gap-3 mt-0.5 flex-wrap">
-                  {bank.accountNumber && <p className="text-xs text-muted-foreground font-mono">{bank.accountNumber}</p>}
-                  {bank.bankCode && <p className="text-xs text-muted-foreground">Code: {bank.bankCode}</p>}
-                  {!bank.accountNumber && !bank.bankCode && <p className="text-xs text-muted-foreground italic">No account details</p>}
-                </div>
-                {/* Retest batch 8 (RT-6): show the balance on each bank card. */}
-                {typeof (bank as { currentBalance?: number }).currentBalance === "number" && (
-                  <p className={`text-sm font-semibold mt-1 ${((bank as { currentBalance?: number }).currentBalance ?? 0) < 0 ? "text-destructive" : "text-foreground"}`} data-testid="bank-balance">
-                    Balance: <span className="whitespace-nowrap">₦{((bank as { currentBalance?: number }).currentBalance ?? 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  </p>
-                )}
-              </div>
+        {/* Slim bank card: name and balance on line 1, account details and buttons on line 2 (owner approved 2026-12-30). */}
+        <CardContent className="px-3 py-2" data-testid="bank-card">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+              <Landmark className="w-3.5 h-3.5 text-primary" />
             </div>
-            <div className="flex items-center gap-1 shrink-0 self-end sm:self-auto">
+            <p className="min-w-0 truncate text-[13px] font-semibold text-foreground" title={bank.name}>{bank.name}</p>
+            {!bank.isActive && <Badge className="text-[10px] px-1.5 py-0 bg-muted/60 text-muted-foreground border-border/40">Inactive</Badge>}
+            {typeof balance === "number" && (
+              <p className={`ml-auto shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums ${balance < 0 ? "text-destructive" : "text-foreground"}`} data-testid="bank-balance" title="Balance">
+                ₦{balance.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center gap-2 min-w-0 pl-9">
+            <BranchChip branchId={(bank as { branchId?: number }).branchId} className="!ml-0 shrink-0" />
+            <p className="min-w-0 truncate text-xs text-muted-foreground">
+              {bank.accountNumber || bank.bankCode
+                ? [bank.accountNumber, bank.bankCode ? `Code: ${bank.bankCode}` : null].filter(Boolean).join(" · ")
+                : <span className="italic">No account details</span>}
+            </p>
+            <div className="ml-auto flex items-center gap-0.5 shrink-0">
               {bank.isActive && (
-                <Button
-                  variant="ghost" size="icon"
-                  className="w-8 h-8 text-emerald-500 hover:text-emerald-400"
-                  onClick={() => onAddFunds(bank)}
-                  title="Add Funds"
-                >
+                <Button variant="ghost" size="icon" className="w-7 h-7 !min-h-0 text-emerald-500 hover:text-emerald-400" onClick={() => onAddFunds(bank)} title="Add Funds" aria-label="Add Funds">
                   <PlusCircle className="w-3.5 h-3.5" />
                 </Button>
               )}
               <Link href={`/banks/${bank.id}`}>
-                <Button variant="ghost" size="icon" className="w-8 h-8 text-muted-foreground hover:text-foreground" title="View Statement">
+                <Button variant="ghost" size="icon" className="w-7 h-7 !min-h-0 text-muted-foreground hover:text-foreground" title="View Statement" aria-label="View Statement">
                   <FileText className="w-3.5 h-3.5" />
                 </Button>
               </Link>
-              <Button variant="ghost" size="icon" className="w-8 h-8 text-muted-foreground hover:text-foreground" onClick={() => onEdit(bank)} title="Edit">
+              <Button variant="ghost" size="icon" className="w-7 h-7 !min-h-0 text-muted-foreground hover:text-foreground" onClick={() => onEdit(bank)} title="Edit" aria-label="Edit">
                 <Pencil className="w-3.5 h-3.5" />
               </Button>
-              <Button
-                variant="ghost" size="icon"
-                className={`w-8 h-8 ${bank.isActive ? "text-amber-400 hover:text-amber-300" : "text-emerald-400 hover:text-emerald-300"}`}
-                onClick={() => onToggle(bank)}
-                title={bank.isActive ? "Disable" : "Enable"}
-              >
+              <Button variant="ghost" size="icon" className={`w-7 h-7 !min-h-0 ${bank.isActive ? "text-amber-400 hover:text-amber-300" : "text-emerald-400 hover:text-emerald-300"}`} onClick={() => onToggle(bank)} title={bank.isActive ? "Disable" : "Enable"} aria-label={bank.isActive ? "Disable" : "Enable"}>
                 {bank.isActive ? <ToggleRight className="w-4 h-4" /> : <ToggleLeft className="w-4 h-4" />}
               </Button>
-              <Button variant="ghost" size="icon" className="w-8 h-8 text-destructive/60 hover:text-destructive" onClick={() => onDelete(bank)} title="Delete">
+              <Button variant="ghost" size="icon" className="w-7 h-7 !min-h-0 text-destructive/60 hover:text-destructive" onClick={() => onDelete(bank)} title="Delete" aria-label="Delete">
                 <Trash2 className="w-3.5 h-3.5" />
               </Button>
             </div>
