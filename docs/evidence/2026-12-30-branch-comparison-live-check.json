@@ -1,0 +1,35 @@
+{
+  "title": "Branch Comparison page smaller - live check",
+  "date": "2026-12-30 17:19 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 62,
+  "code_commit": "ee22088",
+  "live_deploy": "67e2281",
+  "before": {
+    "filter_px": 154,
+    "chart_box_px": 382,
+    "row_px": "77-97",
+    "table_fits_laptop": false,
+    "hidden_columns": [
+      "Margin %",
+      "Avg Turnaround",
+      "Outstanding AR"
+    ],
+    "page_px": 1317
+  },
+  "after": {
+    "filter_px": 78,
+    "row_px": 30,
+    "table_fits_laptop": true,
+    "cut_figures": 0,
+    "page_px": 925,
+    "phone_side_scroll": false
+  },
+  "page_errors": 0,
+  "notes": [
+    "Page only viewed; nothing changed or exported.",
+    "Seen, not changed: the Lagos test branch shows an average turnaround of -0.8 days. A negative number of days is not possible, so one test container likely has a finish date before its start date. Recorded for later; not part of this look-only change."
+  ],
+  "result": "PASS"
+}

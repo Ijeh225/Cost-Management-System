@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 17:06 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 18:05 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `6d1bb7e` (PR 61, Analytics page smaller).
+- Running version: `67e2281` (PR 62, Branch Comparison smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Branch Comparison page smaller: plan (proposed). Next: Owner says yes (or changes) to the Branch Comparison plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Branch Comparison -0.8 days turnaround: cause found, fix proposed. Next: Owner says yes (or no) to the turnaround fix.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 18:05 WAT - Branch Comparison -0.8 days turnaround: cause found, fix proposed
+- Owner: "Yes, look into it". Read-only check of code and live data. Cause: Branch Comparison (`api-server/src/routes/reports.ts` about line 2537) subtracts gate-in (saved with time, e.g. 22:48) from delivery (saved as day only = midnight); 11 same-day Lagos test containers therefore count as about -0.9 days, average -0.8. Data is fine; the sum is wrong. Analytics already counts whole calendar days (never below 0). Proposed fix in `docs/BRANCH_TURNAROUND_FINDING_2026-12-30.md`: use the same whole-day count. Server code, so waiting for owner permission. Nothing changed.
+- Next action: Owner says yes (or no) to the turnaround fix.
+
+## 2026-12-30 17:19 WAT - Branch Comparison page smaller: LIVE (PR 62)
+- Owner: "Proceed". Built in `pages/reports/branch-comparison/index.tsx` (code `ee22088`, PR 62, merged `67e2281`, Railway SUCCESS, healthz ok): one-line period filter (154 to 78 px), shorter chart, branch table shows all 11 columns on a laptop (3 were hidden) with 30 px one-line rows and no cut figures. Page 1317 to 925 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Seen, not changed: Lagos test branch average turnaround shows -0.8 days (likely a test container with finish date before start date). Picture sent to owner (owner prefers pictures without a look-check question).
+- Next action: Wait for the owner's next request. Optional, only if asked: look into the -0.8 day turnaround on Branch Comparison.
 
 ## 2026-12-30 17:06 WAT - Branch Comparison page smaller: plan (proposed)
 - Owner asked to make the Branch Comparison page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, chart 382 px, branch table 11 columns too wide for a laptop (last 3 columns hidden), rows 77-97 px from wrapped names and figures. Plan in `docs/BRANCH_COMPARISON_SMALLER_PLAN_2026-12-30.md`: one-line filter, shorter chart, table that fits with all columns and one-line rows. Looks only. Before picture BRANCHCMP_before_sheet.png. Nothing changed.

@@ -2535,12 +2535,16 @@ reportsRouter.get("/reports/branch-comparison", requireAuth, requireSuperAdmin, 
       const marginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
 
       // Turnaround = gate-in → delivered (operational lifecycle), not created → closed.
+      // Whole calendar days, never below 0, the same way Analytics counts them (owner approved
+      // 2026-12-30): gate-in is saved with a time but delivery as a day only, so subtracting raw
+      // times made same-day jobs look about -0.9 days.
+      const calendarDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
       const delivered = branchContainers.filter(c => c.gateInDate !== null && c.deliveredAt !== null);
       const turnaroundDays = delivered.length > 0
         ? delivered.reduce((s, c) => {
-            const gateIn = c.gateInDate as Date;
-            const delivAt = c.deliveredAt as Date;
-            return s + (delivAt.getTime() - gateIn.getTime()) / (1000 * 60 * 60 * 24);
+            const gateIn = new Date(c.gateInDate as Date);
+            const delivAt = new Date(c.deliveredAt as Date);
+            return s + Math.max(0, Math.round((calendarDay(delivAt) - calendarDay(gateIn)) / (1000 * 60 * 60 * 24)));
           }, 0) / delivered.length
         : 0;
 
