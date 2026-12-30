@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:33 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:35 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Owner accepted the Reports page (PR 59). Next: Wait for the owner's next request.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Settings page smaller: plan (proposed). Next: Owner says yes (or changes) to the Settings page plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 15:35 WAT - Settings page smaller: plan (proposed)
+- Owner asked to make the Settings page smaller. Read-only live check (Owner, 0 page errors): Company Profile 1010 px, Email Alerts 2282 px (12 big alert cards), Container Aging/Documentation/Workflow already fit, AI Governance 3074 px (left alone, AI on hold). Plan in `docs/SETTINGS_PAGE_SMALLER_PLAN_2026-12-30.md`: Email Alerts one line per alert type (about 800 px), Company Profile 3 fields per row (about 550 px), small padding on the others. Looks only. Before pictures SETTINGS_before_*. Nothing changed.
+- Next action: Owner says yes (or changes) to the Settings page plan.
 
 ## 2026-12-30 15:33 WAT - Owner accepted the Reports page (PR 59)
 - Owner reply after seeing the live Reports page: "Is okay". No changes asked. Running version stays `e3149f7`.
