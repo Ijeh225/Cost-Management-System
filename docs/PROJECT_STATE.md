@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 18:54 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 20:33 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -60,9 +60,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature plan A to Z written (proposed). Next: Owner approves the order (or changes it) and says when to start Batch 1.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 1: checked plan (proposed). Next: Owner says yes (or changes) to the checked Batch 1 plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 20:33 WAT - Feature Batch 1: checked plan (proposed)
+- Owner: "Start Batch 1". Read-only check (Owner, 0 page errors). Found the dashboard/My Tasks 'Needs your attention' list (`components/dashboard/today-panel.tsx`) already shows verification, section approvals, past-due money (N2,618,000, 4 invoices) and smart alerts, so a new 'Owner today' strip would repeat it. Missing: payments waiting for MD approval (2 live) and approved payments due/late (3 live). Changed plan in `docs/FEATURE_BATCH1_PLAN_2026-12-30.md`: add those 2 lines to the existing list; tick boxes + 'Approve selected' on Approvals (sections) and Payment Schedule (MD approvers, confirm box with total); each runs the existing approve action, so all checks stay. No server/database change. Before pictures BATCH1_before_*. Nothing built.
+- Next action: Owner says yes (or changes) to the checked Batch 1 plan.
 
 ## 2026-12-30 18:54 WAT - Feature plan A to Z written (proposed)
 - Owner asked for an A-to-Z plan of all 6 new features and 6 changes, arranged batch by batch. Checked the code first (container dates incl. eta, berthing, empty-return due; approve actions in containers.ts and payment-schedules.ts; client page already has Wallet, Summary, AR, Client Info; container upload already exists; migrations run additively in api-server index.ts). Plan in `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md`: Batch 1 bulk approvals + Owner today strip; 2 same date style, time per stage, phone desks; 3 free-days countdown; 4 planned vs real + client summary/statement; 5 monthly owner pack; 6 field cash; 7 quotations; 8 trucks and haulage; 9 client tracking link. Each batch: owner questions, tests, additive database changes only. Proposal only; nothing built.
