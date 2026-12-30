@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:10 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 15:29 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `0795cc2` (PR 58, Tidy Part 4C reports and admin).
+- Running version: `e3149f7` (PR 59, Reports page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Reports page smaller: plan (proposed). Next: Owner says yes (or changes) to the Reports page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Reports page smaller: LIVE (PR 59). Next: Owner looks at the new Reports page and says if anything should change.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 15:29 WAT - Reports page smaller: LIVE (PR 59)
+- Owner: "Proceed". Built in `pages/reports/index.tsx` (code `6c3120a`, PR 59, merged `e3149f7`, Railway SUCCESS, healthz ok): filters on one line, number boxes 91 to 55 px, container rows 49 to 29 px (10 on a laptop screen, was 5; table at 374 px, was 498) with BL, full titles, status and date on hover; other tabs' rows 33-35 px. Live check as Owner (read-only) PASS on all 5 tabs and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-reports-page-live-check.json`, REPORTS_live_* pictures. Figures, filters and exports unchanged.
+- Next action: Owner looks at the new Reports page and says if anything should change.
 
 ## 2026-12-30 15:10 WAT - Reports page smaller: plan (proposed)
 - Owner asked to make the Reports page cards smaller. Read-only live check (Owner, 0 page errors): filter box 154 px, number boxes 91 px, container table starts at 498 px with 49 px rows (5 on screen); Client Report 55 px, Monthly 45 px, Operations/Financial 41 px rows. Plan in `docs/REPORTS_PAGE_SMALLER_PLAN_2026-12-30.md`: filters on one line, boxes about 58 px, smaller tabs, one-line container rows about 34 px (about 12 on screen), other tabs tighter. Looks only. Before pictures REPORTS_before_*. Nothing changed.
