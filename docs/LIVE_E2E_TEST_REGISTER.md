@@ -3549,3 +3549,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, nothing saved).
 - Email Alerts 2282 to 1243 px (one line per alert); Company Profile 1010 to 737 px; all 6 tabs and phone checked; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-settings-page-live-check.json`.
+
+## 2026-12-30 16:43 WAT - Analytics page smaller (PR 61, live `6d1bb7e`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Page 2751 to 2125 px; all number boxes 76 px; loss rows 32 px; staff table fits; phone no sideways scroll; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-analytics-page-live-check.json`.

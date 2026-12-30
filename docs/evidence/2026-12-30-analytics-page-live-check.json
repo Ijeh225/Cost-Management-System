@@ -1,0 +1,32 @@
+{
+  "title": "Analytics page smaller - live check",
+  "date": "2026-12-30 16:43 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 61,
+  "code_commit": "a098cb3",
+  "live_deploy": "6d1bb7e",
+  "before": {
+    "page_px": 2751,
+    "second_row_boxes_px": 93,
+    "chart_boxes_px": "358-418",
+    "loss_list_px": 710,
+    "staff_px": 710,
+    "staff_columns_fit": false
+  },
+  "after": {
+    "page_px": 2125,
+    "all_number_boxes_px": 76,
+    "chart_boxes_px": "274-370",
+    "loss_row_px": 32,
+    "loss_and_staff_px": 357,
+    "staff_columns_fit": true,
+    "phone_side_scroll": false
+  },
+  "page_errors": 0,
+  "notes": [
+    "Page only viewed; nothing changed.",
+    "Long customer and staff names are shortened with the full name on hover."
+  ],
+  "result": "PASS"
+}

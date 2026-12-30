@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 16:43 WAT - Analytics page smaller: LIVE (PR 61)
+- Owner: "Proceed". Built in `pages/analytics/index.tsx` (code `a098cb3`, PR 61, merged `6d1bb7e`, Railway SUCCESS, healthz ok): all number boxes 76 px (second row was 93), shorter charts with less padding, vessel chart key moved above, Loss-Making Containers one line (32 px), Staff Productivity one line per person with all columns fitting. Page 2751 to 2125 px. Live check as Owner (read-only) PASS on laptop and phone, 0 page errors. Evidence `docs/evidence/2026-12-30-analytics-page-live-check.json`, ANALYTICS_live_* pictures.
+- Next action: Owner looks at the new Analytics page and says if anything should change.
+
 ## 2026-12-30 16:16 WAT - Analytics page smaller: plan (proposed)
 - Owner asked to make the Analytics page cards smaller. Read-only live check (Owner, 0 page errors): page about 2750 px, second-row boxes 93 px (first row 76 px from PR 58), charts 358-418 px, Loss-Making list and Staff Productivity 710 px each (names wrap, last column cut). Plan in `docs/ANALYTICS_PAGE_SMALLER_PLAN_2026-12-30.md`: matching boxes, shorter charts, one-line lists. Looks only. Before picture ANALYTICS_before_sheet.png. Nothing changed.
 - Next action: Owner says yes (or changes) to the Analytics page plan.
