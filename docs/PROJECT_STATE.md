@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 12:33 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 12:42 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `c508e1e` (PR 54, Duty Payments page smaller).
+- Running version: `8d2fd98` (PR 55, Payment Schedule page smaller).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -58,9 +58,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Payment Schedule page smaller: checked and PROPOSED (not built). Next: Owner says yes or no to the Payment Schedule page plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Payment Schedule page smaller: LIVE (PR 55). Next: Owner looks at the new Payment Schedule page and says if anything should change.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-30 12:42 WAT - Payment Schedule page smaller: LIVE (PR 55)
+- Owner: "Yes build it". Built in `pages/payment-schedules/index.tsx` (code `ebdd442`, PR 55, merged `8d2fd98`, Railway SUCCESS, healthz ok). Count boxes 146 to 59 px; tabs on one line; vendor, client, amount and date filters behind a More filters button that stays open while used and closes on Clear; branch counts beside the schedule count (filter area 233 to 113 px); one line per schedule under column titles (rows 129-149 to 40 px), priority shown only when not normal, overdue days as a small red label by the date, branch/client/overhead source on hover; phones 3 short lines (80 px, was 310-359). 9 schedules on a laptop screen (was 1). Live check as Owner (read-only) PASS: Completed and Overdue tabs, nothing cut off, More filters behaviour, Details opens, 0 page errors. Amounts and all buttons unchanged. Evidence `docs/evidence/2026-12-30-payment-schedule-live-check.json`, PAYSCHED_live_* pictures.
+- Next action: Owner looks at the new Payment Schedule page and says if anything should change.
 
 ## 2026-12-30 12:33 WAT - Payment Schedule page smaller: checked and PROPOSED (not built)
 - Owner: "Make the Payment Schedule page cards smaller too". Read-only check of live /payment-schedules (`pages/payment-schedules/index.tsx`) as Owner: 26 schedules (Completed tab 19). Laptop: 5 count boxes 146 px (one title wraps to 2 lines); tabs, 9 filters and the branch line take 233 px; so the first schedule starts at 556 px and only 1 fits on the screen; each schedule is 129-149 px (name, description, 5 figure boxes, buttons stacked). Phone: boxes 450 px, filters 545 px, schedules 310-359 px each. No errors, no side scroll. Plan: (1) slim count boxes, about 60 px, titles on one line; (2) smaller tabs on one line; search, staff and status always shown, the other 6 filters (vendor, client, min/max amount, dates) behind a 'More filters' button that opens by itself when one is in use; branch counts on the same line as the schedule count; (3) one line per schedule on a laptop under column titles (Vendor / description, Status, Schedule date, Requested by, Requested, Paid, Balance, buttons), about 44 px; branch, client and the overhead-expense source shown on hover; (4) phone: 3 short lines per schedule. Expect about 8-9 schedules on a laptop screen instead of 1. Unchanged: all amounts, tabs and counts, every filter, New Schedule, Details, Approve, Reject, Pay, Comment, the review section below. Pictures `docs/evidence/PAYSCHED_before_*.png`. Waiting for owner yes.

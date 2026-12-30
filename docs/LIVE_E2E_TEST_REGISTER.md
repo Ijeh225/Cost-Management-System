@@ -3519,3 +3519,8 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Result: PASS (read-only UI check as Owner, no data changed).
 - Laptop: table fits (1044 of 1044 px, was 1480), rows 37 px, 11 on screen (was 7), buttons always visible; nothing cut off; search by BL and History window work; 0 page errors.
 - Evidence: `docs/evidence/2026-12-30-duty-payments-live-check.json`.
+
+## 2026-12-30 12:42 WAT - Payment Schedule page smaller (PR 55, live `8d2fd98`)
+- Result: PASS (read-only UI check as Owner, no data changed).
+- Laptop: rows 40 px, 9 on screen (was 1); boxes 59 px, filters 113 px; More filters opens, stays open while used, closes on Clear; Details opens; nothing cut off; 0 page errors.
+- Evidence: `docs/evidence/2026-12-30-payment-schedule-live-check.json`.
