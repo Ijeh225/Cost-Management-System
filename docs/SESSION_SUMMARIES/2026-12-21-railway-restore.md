@@ -1,5 +1,9 @@
 # Railway Outage and Restore
 
+## 2026-12-30 18:54 WAT - Feature plan A to Z written (proposed)
+- Owner asked for an A-to-Z plan of all 6 new features and 6 changes, arranged batch by batch. Checked the code first (container dates incl. eta, berthing, empty-return due; approve actions in containers.ts and payment-schedules.ts; client page already has Wallet, Summary, AR, Client Info; container upload already exists; migrations run additively in api-server index.ts). Plan in `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md`: Batch 1 bulk approvals + Owner today strip; 2 same date style, time per stage, phone desks; 3 free-days countdown; 4 planned vs real + client summary/statement; 5 monthly owner pack; 6 field cash; 7 quotations; 8 trucks and haulage; 9 client tracking link. Each batch: owner questions, tests, additive database changes only. Proposal only; nothing built.
+- Next action: Owner approves the order (or changes it) and says when to start Batch 1.
+
 ## 2026-12-30 18:48 WAT - Launch steps bookmarked; feature ideas proposed
 - Owner: leave the launch steps for the launch period and bookmark them; asked for new feature ideas and changes to existing features. Bookmark and ideas written in `docs/IDEAS_NEW_FEATURES_AND_CHANGES_2026-12-30.md` (checked against the code to avoid repeats). New: N1 free-days/demurrage countdown, N2 quotations, N3 field cash (imprest) with receipt photos, N4 client tracking link, N5 haulage and trucks, N6 monthly owner pack. Changes: C1 planned vs actual, C2 bulk approvals, C3 'Owner today' strip, C4 consistent dates and per-stage turnaround, C5 phone-friendly desks, C6 client summary. Recommended first: N1, then C2+C3, then N3. Proposals only; nothing built.
 - Next action: Owner picks which idea(s) to plan first. LAUNCH BOOKMARK: Company Profile + print check, client company launch items, sign-off, holds (see ideas doc).
