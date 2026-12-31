@@ -131,6 +131,33 @@ function ContainerRow({ row, showBranch }: { row: DisbursementReconciliationRow;
   );
 }
 
+type Money = { budgeted: number; disbursed: number; variance: number };
+type ClientGroup = { key: string; clientId: number | null; customerName: string; containers: number; overPlanContainers: number; sections: Record<string, Money>; totals: Money };
+type MonthRow = { month: string; sections: Record<string, number>; total: number };
+
+function downloadCsv(lines: string[], filename: string) {
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+const csvEsc = (v: string | number | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+const monthLabel = (m: string) => m === "unknown" ? "No date" : new Date(m + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+
+function exportClientCsv(groups: ClientGroup[], filename: string) {
+  downloadCsv([
+    ["Client", "Jobs", "Jobs over plan", "Planned (₦)", "Paid (₦)", "Difference (₦)", ...SECTIONS.flatMap(sec => [`${SECTION_LABELS[sec]} Planned (₦)`, `${SECTION_LABELS[sec]} Paid (₦)`, `${SECTION_LABELS[sec]} Difference (₦)`])].map(csvEsc).join(","),
+    ...groups.map(g => [csvEsc(g.customerName), g.containers, g.overPlanContainers, g.totals.budgeted.toFixed(2), g.totals.disbursed.toFixed(2), g.totals.variance.toFixed(2),
+      ...SECTIONS.flatMap(sec => { const m = g.sections[sec] ?? { budgeted: 0, disbursed: 0, variance: 0 }; return [m.budgeted.toFixed(2), m.disbursed.toFixed(2), m.variance.toFixed(2)]; })].join(",")),
+  ], filename);
+}
+function exportMonthCsv(rows: MonthRow[], filename: string) {
+  downloadCsv([
+    ["Month", ...SECTIONS.map(sec => `${SECTION_LABELS[sec]} paid (₦)`), "No category (₦)", "Total paid (₦)"].map(csvEsc).join(","),
+    ...rows.map(r => [csvEsc(monthLabel(r.month)), ...SECTIONS.map(sec => (r.sections[sec] ?? 0).toFixed(2)), (r.sections.other ?? 0).toFixed(2), r.total.toFixed(2)].join(",")),
+  ], filename);
+}
+
 function exportCsv(rows: DisbursementReconciliationRow[], filename: string) {
   const esc = (v: string | number | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const headers = [
@@ -169,6 +196,8 @@ export default function DisbursementReconciliationPage() {
   const [generated, setGenerated] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("variance");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
+  // Feature Batch 4 (owner approved 2026-12-31): show the same figures by container, client or month.
+  const [view, setView] = useState<"container" | "client" | "month">("container");
 
   const { data, isLoading, isError, refetch } = useGetDisbursementReconciliation(
     applied
@@ -383,8 +412,122 @@ export default function DisbursementReconciliationPage() {
             </div>
           </div>
 
+          {/* Feature Batch 4: Show by container / client / month */}
+          <div className="flex flex-wrap items-center gap-2" data-testid="recon-view-switch">
+            <span className="text-xs text-muted-foreground">Show by:</span>
+            {([["container", "Container"], ["client", "Client"], ["month", "Month"]] as const).map(([v, label]) => (
+              <Button key={v} size="sm" variant={view === v ? "default" : "outline"} className="h-7 !min-h-0 px-3 text-xs"
+                onClick={() => setView(v)} aria-pressed={view === v} data-testid={`recon-view-${v}`}>{label}</Button>
+            ))}
+            {view !== "container" && (
+              <Button size="sm" variant="outline" className="h-7 !min-h-0 px-2.5 text-xs gap-1 ml-auto"
+                onClick={() => view === "client"
+                  ? exportClientCsv(((data as any).byClient ?? []) as ClientGroup[], `planned-vs-paid-by-client.csv`)
+                  : exportMonthCsv(((data as any).byMonth ?? []) as MonthRow[], `paid-by-month.csv`)}>
+                <Download className="w-3 h-3" /> CSV
+              </Button>
+            )}
+          </div>
+
+          {view === "client" && (() => {
+            const groups = ((data as any).byClient ?? []) as ClientGroup[];
+            return (
+              <Card className="border-border/40 bg-card/40" data-testid="recon-client-table">
+                <CardHeader className="px-4 pt-3 pb-2 border-b border-border/30">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                    <Scale className="w-4 h-4 text-primary" /> Planned vs paid by client
+                    <span className="text-xs text-muted-foreground font-normal">— most over plan first</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 overflow-x-auto">
+                  <table className="w-full text-sm min-w-[640px]">
+                    <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
+                      <tr>
+                        <th className="px-4 py-2 text-left font-medium">Client</th>
+                        <th className="px-4 py-2 text-right font-medium">Jobs</th>
+                        <th className="px-4 py-2 text-right font-medium">Planned (₦)</th>
+                        <th className="px-4 py-2 text-right font-medium">Paid (₦)</th>
+                        <th className="px-4 py-2 text-right font-medium">Difference (₦)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {groups.map(g => (
+                        <tr key={g.key} className="border-b border-border/20" data-testid="recon-client-row">
+                          <td className="px-4 py-2">
+                            <div className="font-medium truncate max-w-[260px]">{g.customerName}</div>
+                            {g.overPlanContainers > 0 && <div className="text-[10px] text-red-400">{g.overPlanContainers} job{g.overPlanContainers === 1 ? "" : "s"} over plan</div>}
+                          </td>
+                          <td className="px-4 py-2 text-right tabular-nums">{g.containers}</td>
+                          <td className="px-4 py-2 text-right font-mono text-muted-foreground">{formatCurrency(g.totals.budgeted)}</td>
+                          <td className="px-4 py-2 text-right font-mono">{formatCurrency(g.totals.disbursed)}</td>
+                          <td className="px-4 py-2 text-right"><VarianceCell variance={Math.round(g.totals.variance * 100) / 100} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot className="border-t-2 border-border/40 bg-muted/10">
+                      <tr>
+                        <td className="px-4 py-2 font-bold">Totals ({groups.length} clients)</td>
+                        <td className="px-4 py-2 text-right font-bold tabular-nums">{groups.reduce((t, g) => t + g.containers, 0)}</td>
+                        <td className="px-4 py-2 text-right font-mono font-bold text-muted-foreground">{formatCurrency(agg.totals.budgeted)}</td>
+                        <td className="px-4 py-2 text-right font-mono font-bold">{formatCurrency(agg.totals.disbursed)}</td>
+                        <td className="px-4 py-2 text-right"><VarianceCell variance={agg.totals.variance} /></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </CardContent>
+              </Card>
+            );
+          })()}
+
+          {view === "month" && (() => {
+            const months = ((data as any).byMonth ?? []) as MonthRow[];
+            return (
+              <Card className="border-border/40 bg-card/40" data-testid="recon-month-table">
+                <CardHeader className="px-4 pt-3 pb-2 border-b border-border/30">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                    <Scale className="w-4 h-4 text-primary" /> Money paid out each month
+                  </CardTitle>
+                  <p className="text-[11px] text-muted-foreground">
+                    By payment date (Lagos time). The planned cost belongs to each job, not to a month, so compare planned and paid in the Container or Client view.
+                  </p>
+                </CardHeader>
+                <CardContent className="p-0 overflow-x-auto">
+                  {months.length === 0 ? <p className="px-4 py-8 text-center text-sm text-muted-foreground">No payments in this period.</p> : (
+                  <table className="w-full text-sm min-w-[720px]">
+                    <thead className="border-b border-border/50 bg-secondary/20 text-xs text-muted-foreground uppercase tracking-wider">
+                      <tr>
+                        <th className="px-4 py-2 text-left font-medium">Month</th>
+                        {SECTIONS.map(sec => <th key={sec} className="px-3 py-2 text-right font-medium">{SECTION_LABELS[sec]}</th>)}
+                        <th className="px-3 py-2 text-right font-medium">No category</th>
+                        <th className="px-4 py-2 text-right font-medium">Total paid</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {months.map(m => (
+                        <tr key={m.month} className="border-b border-border/20" data-testid="recon-month-row">
+                          <td className="px-4 py-2 font-medium">{monthLabel(m.month)}</td>
+                          {SECTIONS.map(sec => <td key={sec} className="px-3 py-2 text-right font-mono text-xs">{m.sections[sec] ? formatCurrency(m.sections[sec]) : "—"}</td>)}
+                          <td className="px-3 py-2 text-right font-mono text-xs">{m.sections.other ? formatCurrency(m.sections.other) : "—"}</td>
+                          <td className="px-4 py-2 text-right font-mono font-semibold">{formatCurrency(m.total)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot className="border-t-2 border-border/40 bg-muted/10">
+                      <tr>
+                        <td className="px-4 py-2 font-bold">Total</td>
+                        {SECTIONS.map(sec => <td key={sec} className="px-3 py-2 text-right font-mono text-xs font-bold">{formatCurrency(months.reduce((t, m) => t + (m.sections[sec] ?? 0), 0))}</td>)}
+                        <td className="px-3 py-2 text-right font-mono text-xs font-bold">{formatCurrency(months.reduce((t, m) => t + (m.sections.other ?? 0), 0))}</td>
+                        <td className="px-4 py-2 text-right font-mono font-bold">{formatCurrency(months.reduce((t, m) => t + m.total, 0))}</td>
+                      </tr>
+                    </tfoot>
+                  </table>)}
+                </CardContent>
+              </Card>
+            );
+          })()}
+
           {/* Container table */}
-          {sortedRows.length === 0 ? (
+          {view === "container" && (sortedRows.length === 0 ? (
             <div className="py-16 text-center text-muted-foreground text-sm">
               No disbursements found for the selected filters.
             </div>
@@ -443,7 +586,7 @@ export default function DisbursementReconciliationPage() {
                 </div>
               </CardContent>
             </Card>
-          )}
+          ))}
         </>
       )}
 

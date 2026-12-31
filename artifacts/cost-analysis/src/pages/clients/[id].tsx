@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef } from "react";
+import { ClientJobsSummary, ClientStatementButton } from "@/components/clients/client-jobs-summary";
 import { useGoBack } from "@/lib/back-nav";
 import { useParams, Link } from "wouter";
 import {
@@ -321,7 +322,7 @@ export default function ClientDetailPage() {
   const { id } = useParams<{ id: string }>();
   const clientId = parseInt(id ?? "");
   const { toast } = useToast();
-  const { isAdmin, isAdminOrAbove } = useAuth();
+  const { isAdmin, isAdminOrAbove, canAccessFinance } = useAuth();
   const { data: client, isLoading } = useGetClient(isNaN(clientId) ? null : clientId);
   const { data: receivables } = useGetClientReceivables(isNaN(clientId) ? null : clientId);
   const { data: walletSummary } = useGetClientWalletSummary(isNaN(clientId) ? null : clientId);
@@ -489,11 +490,14 @@ export default function ClientDetailPage() {
           </div>
           <h1 className="text-xl font-bold tracking-tight">{client.name}</h1>
         </div>
-        {!editing && (
-          <Button variant="outline" size="sm" onClick={startEdit} className="ml-auto gap-2">
-            <Pencil className="w-3.5 h-3.5" /> Edit
-          </Button>
-        )}
+        <div className="ml-auto flex items-center gap-2">
+          {canAccessFinance && <ClientStatementButton clientId={clientId} />}
+          {!editing && (
+            <Button variant="outline" size="sm" onClick={startEdit} className="gap-2">
+              <Pencil className="w-3.5 h-3.5" /> Edit
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Stats */}
@@ -503,6 +507,9 @@ export default function ClientDetailPage() {
         <StatCard label="Container Sizes" value={Object.entries(sizes).map(([k, v]) => `${v}×${k}`).join(", ") || "—"} />
         <StatCard label="Since" value={new Date(client.createdAt).toLocaleDateString("en-NG", { month: "short", year: "numeric" })} />
       </div>
+
+      {/* Feature Batch 4: jobs and profit, slowest jobs */}
+      <ClientJobsSummary summary={(client as any).summary} />
 
       {/* ─── Wallet ─────────────────────────────────────────────────────────── */}
       <Card className="border-border/50 bg-card/50">

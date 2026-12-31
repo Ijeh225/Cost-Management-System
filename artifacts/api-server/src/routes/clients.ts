@@ -5,8 +5,10 @@ import {
   db, clientsTable, containersTable, invoicesTable, invoiceItemsTable, invoicePaymentsTable,
   clientDepositsTable, shippingChargesTable, customsChargesTable,
   terminalChargesTable, deliveryChargesTable, operationsChargesTable,
-  usersTable, banksTable, shipmentsTable, invoiceAuditLogTable,
+  usersTable, banksTable, shipmentsTable, invoiceAuditLogTable, containerExtraChargesTable,
 } from "@workspace/db";
+import { clientSummary } from "../lib/client-summary.js";
+import { canSeeContainerPrices } from "../lib/price-visibility.js";
 import { eq, desc, sum, inArray, gte, and, isNull, isNotNull, sql, ne } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, requireFinanceAccess, AuthRequest, verifyPassword, userCanAccessBranch, getBranchScope, resolveCreateBranch } from "../lib/auth.js";
 import { calcTotalCost } from "../lib/calculations.js";
@@ -137,7 +139,40 @@ clientsRouter.get("/clients/:id", requireAuth, async (req: AuthRequest, res) => 
       clearingCharges: containersTable.clearingCharges,
       createdAt: containersTable.createdAt,
     }).from(containersTable).where(eq(containersTable.clientId, id)).orderBy(desc(containersTable.createdAt));
-    return res.json({ ...client, containers });
+    // Feature Batch 4 (owner approved 2026-12-31): jobs and profit at a glance. Profit only for
+    // users who may see container prices; planned cost = the charges typed on each container.
+    let summary = null;
+    try {
+      const ids = containers.map(c => c.id);
+      const timing = ids.length ? await db.select({ id: containersTable.id, verifiedAt: containersTable.verifiedAt, deliveredAt: containersTable.deliveredAt })
+        .from(containersTable).where(inArray(containersTable.id, ids)) : [];
+      const showMoney = canSeeContainerPrices(req);
+      const costById = new Map<number, number>();
+      if (showMoney && ids.length) {
+        const [sh, cu, te, de, op, ex] = await Promise.all([
+          db.select().from(shippingChargesTable).where(inArray(shippingChargesTable.containerId, ids)),
+          db.select().from(customsChargesTable).where(inArray(customsChargesTable.containerId, ids)),
+          db.select().from(terminalChargesTable).where(inArray(terminalChargesTable.containerId, ids)),
+          db.select().from(deliveryChargesTable).where(inArray(deliveryChargesTable.containerId, ids)),
+          db.select().from(operationsChargesTable).where(inArray(operationsChargesTable.containerId, ids)),
+          db.select({ containerId: containerExtraChargesTable.containerId, amount: containerExtraChargesTable.amount })
+            .from(containerExtraChargesTable).where(inArray(containerExtraChargesTable.containerId, ids)),
+        ]);
+        const by = <T extends { containerId: number }>(rows: T[]) => new Map(rows.map(r => [r.containerId, r]));
+        const [mS, mC, mT, mD, mO] = [by(sh), by(cu), by(te), by(de), by(op)];
+        for (const cid of ids) costById.set(cid, calcTotalCost(mS.get(cid) ?? {}, mC.get(cid) ?? {}, mT.get(cid) ?? {}, mD.get(cid) ?? {}, mO.get(cid) ?? {}) as number);
+        for (const e of ex) costById.set(e.containerId, (costById.get(e.containerId) ?? 0) + parseFloat(e.amount ?? "0"));
+      }
+      const tMap = new Map(timing.map(t => [t.id, t]));
+      summary = clientSummary(containers.map(c => ({
+        id: c.id, containerNumber: c.containerNumber, status: c.status,
+        clearingCharges: parseFloat(c.clearingCharges ?? "0") || 0, plannedCost: costById.get(c.id) ?? 0,
+        createdAt: c.createdAt, verifiedAt: tMap.get(c.id)?.verifiedAt, deliveredAt: tMap.get(c.id)?.deliveredAt,
+      })), showMoney);
+    } catch (err) {
+      console.error("[clients/:id summary]", err);
+    }
+    return res.json({ ...client, containers, summary });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Server error" });
