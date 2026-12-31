@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 10:10 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 16:55 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -60,9 +60,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 3 (free-days countdown): checked plan (proposed). Next: Owner answers the 3 questions and says yes (or changes) to the Batch 3 plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 3: owner idea - free days typed per job. Next: Owner says yes to the revised Batch 3 plan (and the who-can-change rule).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-31 16:55 WAT - Feature Batch 3: owner idea - free days typed per job
+- Owner asked how free days would work as every shipping line and terminal differs, and suggested typing them when the container is entered. Agreed and plan revised: 2 optional boxes on New container, Edit container details and Upload Data; empty = no countdown; no Settings defaults or shipping-line list; proposed that only Admin or the job's creator changes them afterwards (audit trail). Nothing built.
+- Next action: Owner says yes to the revised Batch 3 plan (and the who-can-change rule).
 
 ## 2026-12-31 10:10 WAT - Feature Batch 3 (free-days countdown): checked plan (proposed)
 - Owner: "Plan Batch 3". Read-only check: app already has custody days from gate-in (fixed 14/21-day warnings), a hand-typed empty-return-due date with an overdue alert, and demurrage only as a cost typed afterwards; no free-days numbers, countdown or early warning, and no shipping-line field. Live (39 containers): ETA 20, berthing confirmed 4, gate-in 14, gate-out 13, empty-return-due 10. Plan in `docs/FEATURE_BATCH3_PLAN_2026-12-31.md`: two clocks (shipping-line free days from berthing/ETA to empty return; terminal free days from gate-in to gate-out), defaults in Settings plus per-container change (2 new optional columns), red at 3 days or fewer, shown on container page, lists/desks, dashboard attention line and notifications; suggest empty-return-due when blank. Owner questions: real free-day numbers (defaults 0 = not set until given); one default vs per shipping line (recommend one + per container); money estimate (recommend later). Nothing built.

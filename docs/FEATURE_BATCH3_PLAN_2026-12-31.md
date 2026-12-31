@@ -1,4 +1,4 @@
-# Feature Batch 3: Free-Days Countdown (PROPOSED, checked plan)
+# Feature Batch 3: Free-Days Countdown (PROPOSED, checked plan, revised with owner idea)
 
 Owner said "Plan Batch 3" (2026-12-31). Code and live data checked read-only as Owner.
 Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md` (N1).
@@ -57,3 +57,18 @@ Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md` (N1).
 - Typecheck, build, all server tests; migration tested so existing containers keep working.
 - Preview against live data, read-only, with test numbers only in the browser; live check after
   going live without saving anything.
+
+## Owner idea and revised plan (2026-12-31 16:55 WAT)
+Owner: each shipping line and terminal has its own free days, so type them **when the container is
+entered**. Agreed; this replaces the Settings defaults.
+- New container form (`components/containers/new-container-dialog.tsx`): 2 optional boxes,
+  "Shipping line free days" and "Terminal free days".
+- Edit container details: same 2 boxes, to fill or correct later.
+- Upload Data (spreadsheet): 2 optional columns.
+- Empty box = no countdown for that container (no false warnings).
+- No Settings defaults and no shipping-line list.
+- Proposed: only Admin (or the person who entered the job) can change the numbers afterwards; each
+  change is kept in the audit trail.
+- Everything else as above (two clocks, colours, container box, chips, dashboard line, notifications).
+- Owner questions 1 and 2 are answered by this; question 3 (money estimate) stays "later" unless the
+  owner says otherwise.
