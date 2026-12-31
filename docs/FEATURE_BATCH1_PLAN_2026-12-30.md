@@ -1,4 +1,4 @@
-# Feature Batch 1: Approve Several at Once + Owner Today (PROPOSED, checked plan)
+# Feature Batch 1: Approve Several at Once + Owner Today (APPROVED and LIVE, PR 64)
 
 Owner said "Start Batch 1" (2026-12-30). Live pages and code checked read-only as Owner
 (0 page errors). Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md`.

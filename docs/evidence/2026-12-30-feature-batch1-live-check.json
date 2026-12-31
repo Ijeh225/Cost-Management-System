@@ -1,0 +1,38 @@
+{
+  "title": "Feature Batch 1 (approve several at once + 2 payment lines) - live check",
+  "date": "2026-12-30 21:55 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 64,
+  "code_commit": "821851a",
+  "live_deploy": "c8c207b",
+  "live_results": {
+    "attention_lines": [
+      "2 payments waiting for your approval (N80,000.00 total) - Review",
+      "3 approved payments due today or late (N105,001.00 total) - Open"
+    ],
+    "link_opens": "/payment-schedules?status=pending_approval",
+    "tick_boxes_on_waiting_rows": true,
+    "approve_selected_button": "Approve selected (1) - N20,000.00",
+    "confirm_box_total": "Total (1) N20,000.00",
+    "more_on_other_tabs_note": "1 more waiting on other date tabs",
+    "phone_side_scroll": false
+  },
+  "safety": "The live check pressed Cancel in the confirm box; a guard in the test browser blocked any approve/reject/pay call. 0 calls reached the server. Nothing was approved.",
+  "preview_tests": [
+    "Approve all with a faked accepted answer: 1 of 1 approved shown",
+    "Approve all with a faked refusal: 0 of 1 approved, 'Refused: Only a pending payment schedule can be approved.'"
+  ],
+  "checks": [
+    "typecheck pass",
+    "build pass",
+    "server tests 519 passed, 3 skipped"
+  ],
+  "not_tested_live": [
+    "A real bulk approval (owner may try on test payments)",
+    "Approvals page bar (0 sections waiting on the live site)",
+    "Branch Admin view (no Branch Admin login used)"
+  ],
+  "page_errors": 0,
+  "result": "PASS"
+}

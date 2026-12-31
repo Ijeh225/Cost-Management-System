@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { deskDays, deskStart } from "../lib/desk-days.js";
 import { canSeeContainerPrices } from "../lib/price-visibility.js";
 import { db, containersTable, usersTable, shippingChargesTable, customsChargesTable, terminalChargesTable, deliveryChargesTable, operationsChargesTable, containerExtraChargesTable, sectionApprovalsTable, branchesTable, invoicesTable, invoicePaymentsTable } from "@workspace/db";
 import { eq, desc, gte, lte, and, inArray, isNotNull, ne, type SQL } from "drizzle-orm";
@@ -450,6 +451,7 @@ analyticsRouter.get("/analytics/turnaround", requireAuth, requireBranchAdminOrAb
     const rows = await db.select({
       id: containersTable.id,
       createdAt: containersTable.createdAt,
+      verifiedAt: containersTable.verifiedAt,
       paarReleasedAt: containersTable.paarReleasedAt,
       transireReleasedAt: containersTable.transireReleasedAt,
       doReleasedAt: containersTable.doReleasedAt,
@@ -478,44 +480,24 @@ analyticsRouter.get("/analytics/turnaround", requireAuth, requireBranchAdminOrAb
     }
     const clearanceDistribution = Object.entries(dist).map(([label, count]) => ({ label, count }));
 
-    // 6 distinct stages using consecutive milestone timestamps
+    // Feature Batch 2 (owner approved 2026-12-31): Transire, Shipping, Terminal and Pull-Out
+    // run side by side, so each desk is measured from the day the desks start (verification,
+    // or the day typed in for older jobs) to that desk's own release, in whole Lagos days.
     const stageAcc = [
-      { stage: "Documentation", durations: [] as number[] },
-      { stage: "Customs",       durations: [] as number[] },
-      { stage: "Shipping",      durations: [] as number[] },
-      { stage: "Terminal",      durations: [] as number[] },
-      { stage: "Pull-Out",      durations: [] as number[] },
-      { stage: "Delivery",      durations: [] as number[] },
-    ];
+      { stage: "Documentation", key: "paarReleasedAt",     durations: [] as number[] },
+      { stage: "Transire",      key: "transireReleasedAt", durations: [] as number[] },
+      { stage: "Shipping",      key: "doReleasedAt",       durations: [] as number[] },
+      { stage: "Terminal",      key: "tdoReleasedAt",      durations: [] as number[] },
+      { stage: "Pull-Out",      key: "pulloutReleasedAt",  durations: [] as number[] },
+      { stage: "Delivery",      key: "deliveredAt",        durations: [] as number[] },
+    ] as const;
 
     for (const r of rows) {
-      const created   = coerceDate(r.createdAt);
-      const paar      = coerceDate(r.paarReleasedAt);
-      const transire  = coerceDate(r.transireReleasedAt);
-      const doR       = coerceDate(r.doReleasedAt);
-      const tdoR      = coerceDate(r.tdoReleasedAt);
-      const pullout   = coerceDate(r.pulloutReleasedAt);
-      const delivered = coerceDate(r.deliveredAt);
-
-      // 1. Documentation: registration → PAAR released
-      const d0 = diffDays(created, paar);
-      // 2. Customs: PAAR → Transire released
-      const d1 = diffDays(paar, transire);
-      // 3. Shipping: Transire → DO released
-      const d2 = diffDays(transire, doR);
-      // 4. Terminal: DO → TDO released
-      const d3 = diffDays(doR, tdoR);
-      // 5. Pull-Out: TDO → Pullout released
-      const d4 = diffDays(tdoR, pullout);
-      // 6. Delivery: Pullout → Delivered
-      const d5 = diffDays(pullout, delivered);
-
-      if (d0 !== null) stageAcc[0].durations.push(d0);
-      if (d1 !== null) stageAcc[1].durations.push(d1);
-      if (d2 !== null) stageAcc[2].durations.push(d2);
-      if (d3 !== null) stageAcc[3].durations.push(d3);
-      if (d4 !== null) stageAcc[4].durations.push(d4);
-      if (d5 !== null) stageAcc[5].durations.push(d5);
+      const start = deskStart(r);
+      for (const st of stageAcc) {
+        const d = deskDays(start, (r as Record<string, unknown>)[st.key]);
+        if (d !== null) (st.durations as number[]).push(d);
+      }
     }
 
     const stageTurnaround = stageAcc

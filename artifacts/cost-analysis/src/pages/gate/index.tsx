@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from "react";
+import { TodayButton } from "@/components/today-button";
 import { Link } from "wouter";
 import {
   useListContainers,
@@ -416,7 +417,7 @@ export default function GatePage() {
               {canOperate && (
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
                   <Button
-                    className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-40"
+                    className="flex-1 h-11 sm:h-9 bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-40"
                     disabled={!canGateIn || gateIn.isPending || gateOut.isPending}
                     onClick={handleGateIn}
                   >
@@ -425,7 +426,7 @@ export default function GatePage() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="flex-1 border-amber-500/40 text-amber-400 hover:bg-amber-500/10 hover:text-amber-400 disabled:opacity-40"
+                    className="flex-1 h-11 sm:h-9 border-amber-500/40 text-amber-400 hover:bg-amber-500/10 hover:text-amber-400 disabled:opacity-40"
                     disabled={!canGateOut || gateIn.isPending || gateOut.isPending}
                     onClick={handleGateOut}
                   >
@@ -459,11 +460,11 @@ export default function GatePage() {
               {logData && <span className="text-xs text-muted-foreground font-normal bg-muted/50 px-2 py-0.5 rounded-full">{entries.length} entries</span>}
             </CardTitle>
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+              <div className="flex items-center gap-1.5 w-full sm:w-auto">
+                <Calendar className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                 <Input
                   type="date"
-                  className="h-7 text-xs w-36"
+                  className="h-9 md:h-7 text-xs flex-1 min-w-0 sm:flex-none sm:w-36"
                   value={fromDate}
                   onChange={e => setFromDate(e.target.value)}
                   placeholder="From"
@@ -471,16 +472,17 @@ export default function GatePage() {
                 <span className="text-xs text-muted-foreground">–</span>
                 <Input
                   type="date"
-                  className="h-7 text-xs w-36"
+                  className="h-9 md:h-7 text-xs flex-1 min-w-0 sm:flex-none sm:w-36"
                   value={toDate}
                   onChange={e => setToDate(e.target.value)}
                   placeholder="To"
                 />
               </div>
-              <Button variant="ghost" size="sm" className="h-7 px-2" onClick={() => refetchLog()} disabled={logLoading}>
+              <TodayButton onPick={d => { setFromDate(d); setToDate(d); }} />
+              <Button variant="ghost" size="sm" className="h-9 w-9 md:h-7 md:w-auto px-2 !min-h-0" onClick={() => refetchLog()} disabled={logLoading} aria-label="Refresh gate log">
                 <RefreshCw className={`w-3.5 h-3.5 ${logLoading ? "animate-spin" : ""}`} />
               </Button>
-              <Button variant="outline" size="sm" className="h-7 px-2.5 text-xs gap-1" onClick={handleCsvDownload} disabled={entries.length === 0}>
+              <Button variant="outline" size="sm" className="h-9 md:h-7 !min-h-0 px-2.5 text-xs gap-1" onClick={handleCsvDownload} disabled={entries.length === 0}>
                 <Download className="w-3 h-3" /> CSV
               </Button>
             </div>
@@ -498,7 +500,31 @@ export default function GatePage() {
             </div>
           )}
           {!logLoading && entries.length > 0 && (
-            <div className="overflow-x-auto">
+            <div className="md:hidden divide-y divide-border/30" data-testid="gate-log-cards">
+              {entries.map(e => (
+                <button key={e.id} type="button" className="w-full text-left px-4 py-3 active:bg-accent/20"
+                  onClick={() => { setSearch(e.containerNumber); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  data-testid="gate-log-card">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-semibold text-sm">{e.containerNumber}</span>
+                    <StatusBadge status={e.status} />
+                  </div>
+                  <p className="text-xs text-muted-foreground truncate">{e.customerName}{e.size ? ` · ${e.size}` : ""}</p>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-1 text-[11px] font-mono">
+                    <span className={e.gateInDate ? "text-emerald-400" : "text-muted-foreground/50"}>In: {e.gateInDate ? fmtShort(e.gateInDate) : "—"}</span>
+                    <span className={e.gateOutDate ? "text-amber-400" : "text-muted-foreground/50"}>Out: {e.gateOutDate ? fmtShort(e.gateOutDate) : (e.gateInDate ? "In terminal" : "—")}</span>
+                    {(e.emptyGateInDate || e.emptyGateOutDate) && <>
+                      <span className="text-violet-300">Empty in: {e.emptyGateInDate ? fmtShort(e.emptyGateInDate) : "—"}</span>
+                      <span className="text-green-400">Empty out: {e.emptyGateOutDate ? fmtShort(e.emptyGateOutDate) : "—"}</span>
+                    </>}
+                  </div>
+                  {canOperate && <p className="text-[10px] text-primary mt-1">Tap to pick this container above</p>}
+                </button>
+              ))}
+            </div>
+          )}
+          {!logLoading && entries.length > 0 && (
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border/40 bg-muted/20">

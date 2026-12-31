@@ -19,7 +19,7 @@ and is NOT in this plan.
 ## The order and why
 | Batch | Contains | Why in this place | Size | New database parts |
 | --- | --- | --- | --- | --- |
-| 1 | C2 Approve several at once + C3 "Owner today" strip | Small, used every day, no new tables | Small | None |
+| 1 (LIVE PR 64) | C2 Approve several at once + 2 payment lines on 'Needs your attention' (replaces the C3 strip) | Small, used every day, no new tables | Small | None |
 | 2 | C4 Same date style + time per stage, C5 Phone-friendly desks | Fixes the date base that Batches 3 and 4 need | Small-Medium | None (dates tidied) |
 | 3 | N1 Free-days countdown (demurrage and storage) | Saves real money; needs Batch 2 dates | Medium | Few new container columns + defaults per shipping line |
 | 4 | C1 Planned vs real cost + C6 Client summary and statement | Uses the money figures we already have | Medium | None |

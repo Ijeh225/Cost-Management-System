@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { DeskTimeStrip } from "@/components/containers/desk-time-strip";
 import { useGoBack } from "@/lib/back-nav";
 import { ShipmentContainers } from "@/components/containers/shipment-containers";
 import { WorkspaceFollowups } from "@/components/containers/workspace-followups";
@@ -2727,6 +2728,8 @@ export default function ContainerDetail() {
         </CardContent>
       </Card>
 
+      {/* Feature Batch 2: time per desk */}
+      <DeskTimeStrip container={container} />
 
       {/* Live Tracking Panel (Maersk) */}
       {trackingOpen && (
