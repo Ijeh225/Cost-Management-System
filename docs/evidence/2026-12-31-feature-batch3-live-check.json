@@ -1,0 +1,46 @@
+{
+  "title": "Feature Batch 3 (free-days countdown, typed per job) - live check",
+  "date": "2026-12-31 17:14 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 66,
+  "code_commit": "4f8bbfb",
+  "live_deploy": "8e52f61",
+  "migration": "container_free_days_v1 ran on start (server healthy; new fields present in list, detail and pipeline answers)",
+  "live_results": {
+    "free_days_watch": "HTTP 200, 0 items (no container has free days yet)",
+    "containers_with_free_days_set": 0,
+    "container_box": "Shipping line and Terminal both 'Not set. Add it in Edit container details...'",
+    "new_container_form_boxes": 2,
+    "edit_dialog_boxes": 2,
+    "list_labels": 0,
+    "dashboard_line": "hidden (nothing running out)",
+    "phone_side_scroll": false,
+    "saving_calls_sent": 0
+  },
+  "preview_with_madeup_numbers": {
+    "note": "Made-up free days were added only inside the test browser (nothing saved).",
+    "box": [
+      "Shipping line 10 days free - 2 days left - last free day 2 Jan 2027",
+      "Terminal 3 days free - 2 days over - last free day 29 Dec 2026"
+    ],
+    "labels": [
+      "Terminal: 2 days over",
+      "Shipping: 5 days left",
+      "Shipping: 9 days left"
+    ],
+    "dashboard": "1 container running out of free days (1 already over)"
+  },
+  "checks": [
+    "typecheck pass",
+    "builds pass",
+    "server tests 540 passed, 3 skipped (14 new free-days tests incl. Admin-only change rule)"
+  ],
+  "not_tested_live": [
+    "Typing free days on a real container and seeing the live countdown (no live saving without the owner)",
+    "The Admin-only refusal for a non-Admin user on the live site (covered by unit tests)",
+    "Free-days notifications appearing (need a container with free days)"
+  ],
+  "page_errors": 0,
+  "result": "PASS"
+}

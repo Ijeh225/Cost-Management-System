@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 16:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 17:14 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `e8bdad0` (PR 65, Feature Batch 2).
+- Running version: `8e52f61` (PR 66, Feature Batch 3).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -60,9 +60,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 3: owner idea - free days typed per job. Next: Owner says yes to the revised Batch 3 plan (and the who-can-change rule).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 3: LIVE (PR 66). Next: Owner types free days on a test container to try the countdown, and says when to plan Batch 4 (C1 + C6).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-31 17:14 WAT - Feature Batch 3: LIVE (PR 66)
+- Owner: "Yes, build Batch 3 that way" (free days typed per job). Code `4f8bbfb`, PR 66, merged `8e52f61`, Railway SUCCESS, healthz ok; additive migration `container_free_days_v1` added `shipping_free_days` and `terminal_free_days` (optional INTEGER) to containers. Boxes on New container, Edit container details and Upload Data (2 optional columns + template). Clocks in `api-server/src/lib/free-days.ts`: shipping line from berthing (ETA until confirmed) to empty return; terminal from gate-in to gate-out; whole Lagos days; >7 green, 4-7 amber, <=3 red, then 'N days over'. Shown: container 'Free days' box, labels on containers list/Delivery/Gate, dashboard line (new `GET /api/containers/free-days-watch`), notifications (low = warning, over = critical). Rule: anyone who can edit fills an empty box; changing a set number is Admin-only (server-enforced) and audited (no 'created by' field exists, so creator check not possible). Checks: typecheck, builds, 540 server tests (14 new). Live check (Owner, read-only, 0 saving calls, 0 page errors): watch list 200 with 0 items, 0 containers have free days, box shows 'Not set', form boxes present. Countdown seen only in preview with made-up numbers in the test browser. Not tested live: real countdown, non-Admin refusal, free-days notifications. Evidence `docs/evidence/2026-12-31-feature-batch3-live-check.json`, BATCH3_* pictures.
+- Next action: Owner types free days on a test container to try the countdown, and says when to plan Batch 4 (C1 + C6).
 
 ## 2026-12-31 16:55 WAT - Feature Batch 3: owner idea - free days typed per job
 - Owner asked how free days would work as every shipping line and terminal differs, and suggested typing them when the container is entered. Agreed and plan revised: 2 optional boxes on New container, Edit container details and Upload Data; empty = no countdown; no Settings defaults or shipping-line list; proposed that only Admin or the job's creator changes them afterwards (audit trail). Nothing built.

@@ -1,4 +1,4 @@
-# Feature Batch 3: Free-Days Countdown (PROPOSED, checked plan, revised with owner idea)
+# Feature Batch 3: Free-Days Countdown (APPROVED and LIVE, PR 66)
 
 Owner said "Plan Batch 3" (2026-12-31). Code and live data checked read-only as Owner.
 Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md` (N1).
@@ -72,3 +72,8 @@ entered**. Agreed; this replaces the Settings defaults.
 - Everything else as above (two clocks, colours, container box, chips, dashboard line, notifications).
 - Owner questions 1 and 2 are answered by this; question 3 (money estimate) stays "later" unless the
   owner says otherwise.
+
+## Built (2026-12-31)
+- Live in PR 66 (`8e52f61`), as revised with the owner's idea.
+- Difference: containers have no 'created by' field, so changing a set number is Admin-only (the creator cannot be checked).
+- No money estimate (left for later, as recommended).
