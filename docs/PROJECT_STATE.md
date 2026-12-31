@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-30 21:55 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 03:04 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -60,9 +60,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 1: LIVE (PR 64). Next: Owner tries it (optional: approve the 2 test payments together) and says when to plan Batch 2 (time per stage + phone-friendly desks).
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 2: checked plan (proposed). Next: Owner answers the 2 questions and says yes (or changes) to the Batch 2 plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2026-12-31 03:04 WAT - Feature Batch 2: checked plan (proposed)
+- Owner: "Plan Batch 2". Read-only check (Owner, 0 page errors). Found: Analytics already has a Stage Turnaround chart but counts desks one-after-another though Transire/Shipping/Terminal/Pull-Out run side by side; container page has no time-per-desk view; on a 390 px phone Gate's table is cut off with 32 under-size controls, Delivery's Quick Start box fills the top and Expenses buttons are 26 px, Documentation tabs 31 px; other desks fine. Plan in `docs/FEATURE_BATCH2_PLAN_2026-12-31.md`: A) time-per-desk strip on the container page (from verification, whole Lagos days, nothing new saved); B) fix the Analytics chart to count each desk the same way (change to a working module, needs owner OK); C) phone cards and big buttons on Gate, folded Quick Start and bigger buttons on Delivery/Documentation, 'Today' buttons on desk dates. Owner questions: count from verification? OK to change the Analytics chart? Before picture BATCH2_before_desks_phone.png. Nothing built.
+- Next action: Owner answers the 2 questions and says yes (or changes) to the Batch 2 plan.
 
 ## 2026-12-30 21:55 WAT - Feature Batch 1: LIVE (PR 64)
 - Owner: "Proceed with building batch one with those two lines". Code `821851a`, PR 64, merged `c8c207b`, Railway SUCCESS, healthz ok. 'Needs your attention' (dashboard and My Tasks, `components/dashboard/today-panel.tsx`) now shows payments waiting for MD approval and approved payments due today or late, with totals and links. Approvals and Payment Schedule have tick boxes, Select all and Approve selected; new shared `components/bulk-approve-dialog.tsx` lists items and total first, runs the existing approve action one by one, and shows approved/refused with reasons. Payment Schedule reads ?status= and notes payments on other date tabs. No server/database change. Checks: typecheck, build, 519 server tests. Live check (Owner, read-only, Cancel pressed, 0 approve calls sent): lines show 2 waiting N80,000 and 3 due N105,001; link, ticks, total and box correct; phone OK; 0 page errors. Approve-all and refusal tested in preview with faked answers. Not tested live: a real bulk approval (owner may try), Approvals bar (0 waiting), Branch Admin view. Evidence `docs/evidence/2026-12-30-feature-batch1-live-check.json`, BATCH1_live_* pictures.
