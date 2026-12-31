@@ -96,6 +96,9 @@ export const containersTable = pgTable("containers", {
   emptyGateOutDate: timestamp("empty_gate_out_date"),
   // Stage timing — set whenever container moves to a new pipeline stage (fixes daysInStage accuracy)
   stageEnteredAt: timestamp("stage_entered_at"),
+  // Feature Batch 3: free days typed per job (empty = no countdown).
+  shippingFreeDays: integer("shipping_free_days"),
+  terminalFreeDays: integer("terminal_free_days"),
   // Early Start authorization (allows operations to begin before documentation completes)
   earlyStartAuthorized: boolean("early_start_authorized").notNull().default(false),
   earlyStartAuthorizedById: integer("early_start_authorized_by_id").references(() => usersTable.id),

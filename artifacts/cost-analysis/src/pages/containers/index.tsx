@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FreeDaysChip } from "@/components/containers/free-days";
 import { useListContainers, customFetch, ApiError } from "@workspace/api-client-react";
 import { formatCurrency, getStatusColor, getStatusLabel, WORKFLOW_STAGES, getDutyPaymentStatus, dutyPaymentChipClass, dutyPaymentLabel, type DutyPaymentStatus } from "@/lib/format";
 import { useLocation } from "wouter";
@@ -609,6 +610,7 @@ export default function Containers() {
                         </div>
                         <div className="flex items-center gap-1 mt-0.5 whitespace-nowrap overflow-hidden">
                           <HoldChip hold={holds.get(container.id)} />
+                          <FreeDaysChip freeDays={(container as any).freeDays} />
                           {container.paarReleasedAt ? (
                             <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-1.5 py-0.5">
                               <FileCheck2 className="w-2.5 h-2.5" /> PAAR
@@ -725,6 +727,7 @@ export default function Containers() {
                   <div className="mt-1 flex items-center gap-1 flex-wrap">
                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusColor(container.status)}`}>{getStatusLabel(container.status)}</span>
                     <HoldChip hold={holds.get(container.id)} />
+                    <FreeDaysChip freeDays={(container as any).freeDays} />
                     {container.stageOwner && <span className="text-[11px] text-muted-foreground truncate max-w-[10rem]">{container.stageOwner}</span>}
                   </div>
                 </div>

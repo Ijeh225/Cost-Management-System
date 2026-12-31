@@ -32,7 +32,7 @@ const SAMPLE_ROWS = [
   { "CUSTOMER NAME": "BUA Cement Plc",           "CON": "CMAU5553210", "B/LADING": "CMA0078901", "COMMAND": "Apapa",  "DECLARATION": "ND20251003", "SIZE": "40FT",  "VESSEL": "CMA KALAHARI",  "ETA": "",           "CONSIGNEE": ""                        },
   { "CUSTOMER NAME": "Guinness Nigeria Plc",     "CON": "MAEU3214567", "B/LADING": "MAE0034567", "COMMAND": "Lekki",  "DECLARATION": "ND20251004", "SIZE": "40HC",  "VESSEL": "MAERSK ESSEX",  "ETA": "2025-07-01", "CONSIGNEE": "Guinness Nigeria Plc"    },
 ];
-const COLUMNS = ["CUSTOMER NAME", "CON", "B/LADING", "COMMAND", "DECLARATION", "SIZE", "VESSEL", "ETA", "CONSIGNEE"];
+const COLUMNS = ["CUSTOMER NAME", "CON", "B/LADING", "COMMAND", "DECLARATION", "SIZE", "VESSEL", "ETA", "CONSIGNEE", "SHIPPING FREE DAYS", "TERMINAL FREE DAYS"];
 const VALID_COMMANDS_UPLOAD = ["PTML", "TinCan", "Apapa", "Lekki"];
 function normalizeCommandUpload(raw: string): string | undefined {
   const map: Record<string, string> = {
@@ -47,7 +47,7 @@ function normalizeCommandUpload(raw: string): string | undefined {
 function downloadTemplate() {
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.json_to_sheet(SAMPLE_ROWS, { header: COLUMNS });
-  ws["!cols"] = [{ wch: 28 }, { wch: 16 }, { wch: 16 }, { wch: 10 }, { wch: 16 }, { wch: 8 }, { wch: 20 }, { wch: 14 }, { wch: 28 }];
+  ws["!cols"] = [{ wch: 28 }, { wch: 16 }, { wch: 16 }, { wch: 10 }, { wch: 16 }, { wch: 8 }, { wch: 20 }, { wch: 14 }, { wch: 28 }, { wch: 18 }, { wch: 18 }];
   XLSX.utils.book_append_sheet(wb, ws, "Containers");
   XLSX.writeFile(wb, "container_upload_template.xlsx");
 }
@@ -218,6 +218,9 @@ export default function UploadPage() {
           clearingCharges: Number(String(getVal(["clearingcharges", "agreedclearing", "containerprice", "price"]) ?? "").replace(/[,\s₦]/g, "")) || 0,
           eta:             getVal(["eta", "arrivaldate", "arrival_date"]) ?? undefined,
           consignee:       getVal(["consignee", "recipient"]) ?? undefined,
+          // Feature Batch 3: optional free days per job (empty = no countdown)
+          shippingFreeDays: getVal(["shippingfreedays", "shippinglinefreedays", "freedays"]) ?? undefined,
+          terminalFreeDays: getVal(["terminalfreedays"]) ?? undefined,
         });
       });
 

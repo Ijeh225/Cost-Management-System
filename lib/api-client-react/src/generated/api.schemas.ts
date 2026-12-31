@@ -1635,6 +1635,9 @@ export interface UploadRow {
   command?: string;
   eta?: string;
   consignee?: string;
+  /** Feature Batch 3: optional free days per job */
+  shippingFreeDays?: string | number;
+  terminalFreeDays?: string | number;
   clearingCharges?: number;
 }
 

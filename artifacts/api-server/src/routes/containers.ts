@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { containerFreeDays, freeDaysChangeError, parseFreeDays } from "../lib/free-days.js";
 import { BUILT_IN_COST_SECTIONS, getSectionChargedTotals } from "../lib/section-charges.js";
 import { db, containersTable, usersTable, clientsTable, shippingChargesTable, customsChargesTable, terminalChargesTable, deliveryChargesTable, operationsChargesTable, auditLogTable, sectionApprovalsTable, containerTasksTable, containerTimelineTable, containerDocumentsTable, customFieldValuesTable, invoicesTable, invoicePaymentsTable, containerExtraChargesTable, userClientAssignmentsTable, workflowNotificationsTable, containerStageNotesTable, settingsTable, expensePaymentsTable } from "@workspace/db";
 import { eq, ilike, or, sql, desc, and, inArray, ne, isNotNull } from "drizzle-orm";
@@ -293,6 +294,10 @@ function formatContainer(
       return Math.max(0, Math.floor((ref.getTime() - start.getTime()) / 86_400_000));
     })(),
     lifespanClosed: !!(c.emptyReturnDate),
+    // Feature Batch 3: free-days countdown
+    shippingFreeDays: c.shippingFreeDays ?? null,
+    terminalFreeDays: c.terminalFreeDays ?? null,
+    freeDays: containerFreeDays(c),
   };
 }
 
@@ -566,6 +571,11 @@ router.post("/containers", requireAuth, async (req: AuthRequest, res) => {
   try {
     stripPriceFromBody(req, req.body); // Fix 14: only price-allowed users may set the price.
     const { customerName, containerNumber, blNumber, command, declaration, size, vessel, clearingCharges, clientId, eta, consignee } = req.body;
+    const shippingFreeDays = parseFreeDays(req.body.shippingFreeDays);
+    const terminalFreeDays = parseFreeDays(req.body.terminalFreeDays);
+    if (shippingFreeDays === undefined || terminalFreeDays === undefined) {
+      return res.status(400).json({ error: "Free days must be a whole number from 0 to 365, or left empty." });
+    }
     const trimmedCustomer = typeof customerName === "string" ? customerName.trim() : "";
     const parsedClientId = clientId ? Number(clientId) : null;
     if (!containerNumber || !blNumber) {
@@ -612,6 +622,8 @@ router.post("/containers", requireAuth, async (req: AuthRequest, res) => {
       clientId: parsedClientId,
       eta: eta ? new Date(eta) : null,
       consignee: consignee || null,
+      shippingFreeDays,
+      terminalFreeDays,
       branchId: createBranchId,
       verificationOfficerId,
       verificationOfficerIds: stringifyOfficerIds(verificationOfficerIds),
@@ -775,6 +787,9 @@ router.post("/containers/upload", requireAuth, async (req: AuthRequest, res) => 
           clientId: matchedClient?.id ?? null,
           eta: etaDate,
           consignee: row.consignee ?? null,
+          // Feature Batch 3: optional free-day columns; a bad number is left empty.
+          shippingFreeDays: parseFreeDays(row.shippingFreeDays) ?? null,
+          terminalFreeDays: parseFreeDays(row.terminalFreeDays) ?? null,
           branchId: uploadBranchId,
           verificationOfficerId,
           verificationOfficerIds: stringifyOfficerIds(verificationOfficerIds),
@@ -911,6 +926,11 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
       pulloutDelayReason: containersTable.pulloutDelayReason,
       pulloutFinalDate: containersTable.pulloutFinalDate,
       gateInDate: containersTable.gateInDate,
+      gateOutDate: containersTable.gateOutDate,
+      eta: containersTable.eta,
+      berthingConfirmedAt: containersTable.berthingConfirmedAt,
+      shippingFreeDays: containersTable.shippingFreeDays,
+      terminalFreeDays: containersTable.terminalFreeDays,
       emptyReturnDate: containersTable.emptyReturnDate,
       emptyReturnEir: containersTable.emptyReturnEir,
       emptyReturnDueDate: containersTable.emptyReturnDueDate,
@@ -1042,6 +1062,7 @@ router.get("/containers/pipeline", requireAuth, async (req: AuthRequest, res) =>
         emptyReturnDueDate: c.emptyReturnDueDate instanceof Date ? c.emptyReturnDueDate.toISOString() : (c.emptyReturnDueDate ?? null),
         lifespanDays,
         lifespanClosed: !!(c.emptyReturnDate),
+        freeDays: containerFreeDays(c),
         branchId: c.branchId ?? null,
       };
       stages[c.status].push(entry);
@@ -1641,6 +1662,28 @@ router.post("/containers/:id/stage-action", requireAuth, async (req: AuthRequest
 });
 
 // GET /containers/gate-log — gate events log (security + admin)
+// Feature Batch 3 (owner approved 2026-12-31): containers whose free days are 3 or fewer, or over.
+router.get("/containers/free-days-watch", requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const _scope = getBranchScope(req);
+    const conds = [or(isNotNull(containersTable.shippingFreeDays), isNotNull(containersTable.terminalFreeDays))!, ne(containersTable.status, "closed")];
+    if (_scope !== null) conds.push(eq(containersTable.branchId, _scope));
+    const rows = await db.select({
+      id: containersTable.id, containerNumber: containersTable.containerNumber, customerName: containersTable.customerName,
+      status: containersTable.status, branchId: containersTable.branchId,
+      shippingFreeDays: containersTable.shippingFreeDays, terminalFreeDays: containersTable.terminalFreeDays,
+      eta: containersTable.eta, berthingConfirmedAt: containersTable.berthingConfirmedAt, emptyReturnDate: containersTable.emptyReturnDate,
+      gateInDate: containersTable.gateInDate, gateOutDate: containersTable.gateOutDate,
+    }).from(containersTable).where(and(...conds));
+    const items = rows.map(r => ({ id: r.id, containerNumber: r.containerNumber, customerName: r.customerName, status: r.status, branchId: r.branchId, freeDays: containerFreeDays(r) }))
+      .filter(r => [r.freeDays.shipping, r.freeDays.terminal].some(c => c && (c.status === "urgent" || c.status === "over")));
+    return res.json({ items, overCount: items.filter(r => [r.freeDays.shipping, r.freeDays.terminal].some(c => c?.status === "over")).length });
+  } catch (err) {
+    console.error("[free-days-watch]", err);
+    return res.status(500).json({ error: "Server error" });
+  }
+});
+
 router.get("/containers/gate-log", requireAuth, async (req: AuthRequest, res) => {
   try {
     const isAdmin = hasAuthority(req.user!.accessProfile, "admin");
@@ -1973,8 +2016,28 @@ router.put("/containers/:id", requireAuth, async (req: AuthRequest, res) => {
     }
     if (eta !== undefined) updates.eta = eta ? new Date(eta) : null;
     if (consignee !== undefined) updates.consignee = consignee || null;
+    // Feature Batch 3: free days. Anyone who can edit may fill an empty box; changing a number
+    // already set is for Admins only (owner rule), and every change goes in the audit trail.
+    const freeDayChanges: { field: string; oldValue: number | null; newValue: number | null }[] = [];
+    for (const field of ["shippingFreeDays", "terminalFreeDays"] as const) {
+      if (req.body[field] === undefined) continue;
+      const prev = (existing as any)[field] ?? null;
+      const refusal = freeDaysChangeError(prev, req.body[field], isAdmin);
+      if (refusal) return res.status(refusal.status).json({ error: refusal.error });
+      const next = parseFreeDays(req.body[field]) ?? null;
+      if (next === prev) continue;
+      updates[field] = next;
+      freeDayChanges.push({ field, oldValue: prev, newValue: next });
+    }
 
     const [updated] = await db.update(containersTable).set(updates).where(eq(containersTable.id, id)).returning();
+    for (const ch of freeDayChanges) {
+      await db.insert(auditLogTable).values({
+        containerId: id, branchId: existing.branchId, userId: req.user!.id,
+        action: "update_free_days", section: "basic_info", fieldChanged: ch.field,
+        oldValue: ch.oldValue === null ? null : String(ch.oldValue), newValue: ch.newValue === null ? null : String(ch.newValue),
+      });
+    }
 
     // Audit log
     await db.insert(auditLogTable).values({
