@@ -240,6 +240,9 @@ export default function AnalyticsPage() {
                 </ResponsiveContainer>
               </div>
             )}
+            <p className="text-[11px] text-muted-foreground mt-1" data-testid="stage-turnaround-note">
+              Each desk is counted from verification to that desk's release, because Transire, Shipping, Terminal and Pull-Out work at the same time.
+            </p>
           </CardContent>
         </Card>
 

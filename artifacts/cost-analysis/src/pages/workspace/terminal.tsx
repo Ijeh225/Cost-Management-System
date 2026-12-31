@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { TodayButton } from "@/components/today-button";
 import { DutyUnpaidChip } from "@/components/workspace/duty-unpaid-chip";
 import { Link } from "wouter";
 import {
@@ -237,13 +238,16 @@ function FinalReleaseCard({ c, onAdvance, advancePending }: FinalReleaseCardProp
             <Label className="text-[11px] text-muted-foreground flex items-center gap-1">
               <Flag className="w-3 h-3" /> Actual Release Date
             </Label>
-            <Input
-              type="date"
-              className="h-7 text-xs"
-              value={actualReleaseDate}
-              onChange={e => setActualReleaseDate(e.target.value)}
-              disabled={isBusy}
-            />
+            <div className="flex gap-1.5">
+              <Input
+                type="date"
+                className="h-9 md:h-7 text-xs min-w-0"
+                value={actualReleaseDate}
+                onChange={e => setActualReleaseDate(e.target.value)}
+                disabled={isBusy}
+              />
+              <TodayButton onPick={setActualReleaseDate} disabled={isBusy} />
+            </div>
           </div>
         </div>
       )}

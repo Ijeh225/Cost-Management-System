@@ -197,20 +197,23 @@ function CustomLineItems({ containerId, canEdit }: { containerId: number; canEdi
 }
 
 function QuickStartBanner({ onDismiss }: { onDismiss: () => void }) {
+  // Feature Batch 2: on a phone the help folds to one line; tap to open it.
+  const [open, setOpen] = useState(false);
   return (
-    <div className="relative rounded-xl border border-teal-500/30 bg-teal-500/5 px-5 py-4 space-y-3">
+    <div className="relative rounded-xl border border-teal-500/30 bg-teal-500/5 px-4 py-2 sm:px-5 sm:py-4 space-y-3" data-testid="quick-start">
       <button
         onClick={onDismiss}
-        className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
+        className="absolute top-0.5 right-0.5 sm:top-1.5 sm:right-1.5 h-9 w-9 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         aria-label="Dismiss"
       >
         <X className="w-4 h-4" />
       </button>
-      <div className="flex items-center gap-2">
+      <button type="button" className="flex items-center gap-2 min-h-9 pr-9 text-left sm:pointer-events-none" onClick={() => setOpen(v => !v)} aria-expanded={open}>
         <Truck className="w-4 h-4 text-teal-400 shrink-0" />
         <p className="text-sm font-semibold text-teal-400">Quick Start — Delivery Team</p>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-muted-foreground">
+        <ChevronDown className={`w-4 h-4 text-teal-400 sm:hidden transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div className={`${open ? "grid" : "hidden"} sm:grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-muted-foreground`}>
         <div className="flex items-start gap-2">
           <CheckCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
           <span><strong className="text-foreground/80">You can:</strong> view and advance delivery jobs, search by container or BL number, and submit containers to Empty Return or mark them as Closed.</span>
@@ -420,7 +423,7 @@ function ContainerJobCard({
         <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
           <button
             onClick={() => setExpanded(v => !v)}
-            className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition-colors ${
+            className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 min-h-9 sm:min-h-0 rounded-md border transition-colors ${
               expanded
                 ? "border-teal-500/40 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20"
                 : "border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
@@ -431,13 +434,13 @@ function ContainerJobCard({
             {expanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
           <Link href={`/operations/${c.id}`}>
-            <Button size="sm" variant="ghost" className="gap-1 text-xs">
+            <Button size="sm" variant="ghost" className="gap-1 text-xs min-h-9 sm:min-h-8">
               View Job <ChevronRight className="w-3 h-3" />
             </Button>
           </Link>
           <Button
             size="sm"
-            className={`gap-1 text-xs ${isClose ? "bg-emerald-600 hover:bg-emerald-700" : "bg-teal-600 hover:bg-teal-700"}`}
+            className={`gap-1 text-xs min-h-9 sm:min-h-8 ${isClose ? "bg-emerald-600 hover:bg-emerald-700" : "bg-teal-600 hover:bg-teal-700"}`}
             onClick={onSubmit}
             disabled={isSubmitting || waitingForEmptyReturn}
           >
@@ -518,7 +521,7 @@ export default function DeliveryWorkspace() {
       </div>
 
       <Tabs defaultValue="active" className="w-full">
-        <TabsList className="grid grid-cols-2 w-full sm:w-auto sm:inline-grid">
+        <TabsList className="grid grid-cols-2 w-full sm:w-auto sm:inline-grid [&>button]:min-h-9 sm:[&>button]:min-h-0">
           <TabsTrigger value="active" className="gap-1.5">
             <Truck className="w-3.5 h-3.5" /> Active
           </TabsTrigger>

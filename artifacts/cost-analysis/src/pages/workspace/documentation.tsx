@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo, useId, type ReactNode } from "react";
+import { TodayButton } from "@/components/today-button";
 import * as XLSX from "xlsx";
 import {
   useGetPipeline,
@@ -263,13 +264,16 @@ function DocCard({ c, onSubmitSuccess }: { c: DocContainer; onSubmitSuccess: () 
             </div>
             <div className="space-y-1.5">
               <Label htmlFor={`${fieldId}-paar-release`} className="text-xs text-muted-foreground">PAAR Release Date</Label>
-              <Input
-                id={`${fieldId}-paar-release`}
-                type="date"
-                value={paarReleaseDate}
-                onChange={e => setPaarReleaseDate(e.target.value)}
-                className="h-8 text-sm bg-background border-border/60"
-              />
+              <div className="flex gap-1.5">
+                <Input
+                  id={`${fieldId}-paar-release`}
+                  type="date"
+                  value={paarReleaseDate}
+                  onChange={e => setPaarReleaseDate(e.target.value)}
+                  className="h-9 md:h-8 text-sm bg-background border-border/60 min-w-0"
+                />
+                <TodayButton onPick={setPaarReleaseDate} className="md:h-8" />
+              </div>
             </div>
           </div>
 
@@ -558,14 +562,14 @@ export default function DocumentationWorkspace() {
               <p className="text-xs text-muted-foreground">active jobs</p>
             </div>
           )}
-          <Button size="sm" variant="outline" onClick={handleDownload} className="gap-1.5 text-xs h-8">
+          <Button size="sm" variant="outline" onClick={handleDownload} className="gap-1.5 text-xs h-9 sm:h-8">
             <Download className="w-3.5 h-3.5" /> Download
           </Button>
         </div>
       </div>
 
       <Tabs defaultValue="active" className="w-full">
-        <TabsList className="grid grid-cols-2 w-full sm:w-auto sm:inline-grid">
+        <TabsList className="grid grid-cols-2 w-full sm:w-auto sm:inline-grid [&>button]:min-h-9 sm:[&>button]:min-h-0">
           <TabsTrigger value="active" className="gap-1.5">
             <FileCheck2 className="w-3.5 h-3.5" /> Active
           </TabsTrigger>
@@ -598,7 +602,7 @@ export default function DocumentationWorkspace() {
                   type="button"
                   aria-pressed={stageFilter === opt.value}
                   onClick={() => setStageFilter(opt.value)}
-                  className={`text-[11px] px-3 py-1.5 rounded-full border transition-colors ${
+                  className={`text-[11px] px-3 py-1.5 min-h-9 sm:min-h-0 rounded-full border transition-colors ${
                     stageFilter === opt.value
                       ? "bg-primary text-primary-foreground border-primary"
                       : "text-muted-foreground border-border/50 hover:border-border hover:text-foreground"
