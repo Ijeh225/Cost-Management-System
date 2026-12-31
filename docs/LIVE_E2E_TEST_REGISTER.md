@@ -3578,3 +3578,10 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Phone 390 px: Gate/Delivery/Documentation no sideways scroll, 0 controls under 36 px; Gate log shows 15 cards.
 - Not built: red on-hold colour; Terminal buttons still 32 px (outside plan).
 - Evidence: `docs/evidence/2026-12-31-feature-batch2-live-check.json`.
+
+## 2026-12-31 17:14 WAT - Feature Batch 3 free-days countdown (PR 66, live `8e52f61`)
+- Result: PASS (read-only check as Owner; 0 saving calls; 0 page errors). Migration ran; server healthy.
+- Live: free-days watch 200 with 0 items; 0 containers have free days; container box shows 'Not set'; New container and Edit boxes present; phone OK.
+- Countdown, labels and dashboard line seen only in preview with made-up numbers inside the test browser.
+- Not tested live: a real countdown, non-Admin refusal, free-days notifications.
+- Evidence: `docs/evidence/2026-12-31-feature-batch3-live-check.json`.

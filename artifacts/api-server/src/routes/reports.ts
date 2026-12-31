@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { groupByClient } from "../lib/plan-vs-paid.js";
 import { invoiceCashCondition } from "../lib/invoice-cash.js";
 import { loadInvoiceAdjustments } from "../lib/invoice-adjustments.js";
 import { loadStandalonePayments, summarizeStandalonePayments } from "../lib/payment-classification.js";
@@ -2041,6 +2042,7 @@ reportsRouter.get("/reports/disbursement-reconciliation", requireAuth, requireBr
         id: containersTable.id,
         containerNumber: containersTable.containerNumber,
         customerName: containersTable.customerName,
+        clientId: containersTable.clientId,
         blNumber: containersTable.blNumber,
         status: containersTable.status,
         branchId: containersTable.branchId,
@@ -2086,6 +2088,37 @@ reportsRouter.get("/reports/disbursement-reconciliation", requireAuth, requireBr
         .where(and(...dutyConds))
         .groupBy(dutyPaymentTransactionsTable.containerId),
     ]);
+
+    // Feature Batch 4 (owner approved 2026-12-31): money paid out per month (Lagos time, by
+    // payment date). Planned cost belongs to the job, not a month, so this view is paid-only.
+    const lagosMonth = (col: unknown) => sql<string>`to_char(${col} + interval '1 hour', 'YYYY-MM')`;
+    const [disbByMonth, dutyByMonth] = await Promise.all([
+      db.select({
+        month: lagosMonth(containerExpensePaymentsTable.paidAt),
+        section: containerExpensePaymentsTable.section,
+        total: sql<string>`sum(${containerExpensePaymentsTable.amount})`,
+        containers: sql<string>`count(distinct ${containerExpensePaymentsTable.containerId})`,
+      }).from(containerExpensePaymentsTable).where(and(...payConds))
+        .groupBy(lagosMonth(containerExpensePaymentsTable.paidAt), containerExpensePaymentsTable.section),
+      db.select({
+        month: lagosMonth(dutyPaymentTransactionsTable.paidAt),
+        total: sql<string>`sum(${dutyPaymentTransactionsTable.amount})`,
+      }).from(dutyPaymentTransactionsTable).where(and(...dutyConds))
+        .groupBy(lagosMonth(dutyPaymentTransactionsTable.paidAt)),
+    ]);
+    const monthMap = new Map<string, { month: string; sections: Record<string, number>; total: number }>();
+    const monthRow = (m: string | null) => {
+      const key = m ?? "unknown";
+      if (!monthMap.has(key)) monthMap.set(key, { month: key, sections: { shipping: 0, customs: 0, terminal: 0, delivery: 0, operations: 0, other: 0 }, total: 0 });
+      return monthMap.get(key)!;
+    };
+    for (const r of disbByMonth) {
+      const row = monthRow(r.month); const amt = parseFloat(r.total ?? "0");
+      const sec = (SECTIONS as readonly string[]).includes(r.section ?? "") ? r.section! : "other";
+      row.sections[sec] += amt; row.total += amt;
+    }
+    for (const r of dutyByMonth) { const row = monthRow(r.month); const amt = parseFloat(r.total ?? "0"); row.sections.customs += amt; row.total += amt; }
+    const byMonth = [...monthMap.values()].sort((a, b) => b.month.localeCompare(a.month));
 
     // Build disbursements map: containerId -> section -> amount (only for payments within the date range)
     const disbMap = new Map<number, Map<string, number>>();
@@ -2141,6 +2174,7 @@ reportsRouter.get("/reports/disbursement-reconciliation", requireAuth, requireBr
         containerId: id,
         containerNumber: c?.containerNumber ?? "",
         customerName: c?.customerName ?? "",
+        clientId: c?.clientId ?? null,
         blNumber: c?.blNumber ?? null,
         status: c?.status ?? "",
         branchId: c?.branchId ?? null,
@@ -2190,6 +2224,8 @@ reportsRouter.get("/reports/disbursement-reconciliation", requireAuth, requireBr
         summary: "Budgeted charge amounts are compared with actual dated container disbursements and customs-duty payments.",
       },
       rows,
+      byClient: groupByClient(rows),
+      byMonth,
       aggregate: {
         sections: aggSections,
         totals: { budgeted: aggTotalBudgeted, disbursed: aggTotalDisbursed, variance: aggTotalDisbursed - aggTotalBudgeted },

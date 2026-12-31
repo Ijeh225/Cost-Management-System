@@ -941,8 +941,15 @@ function ChargeSectionForm({
                       Due: <span className="font-mono font-semibold text-amber-400">{formatCurrency(sectionPayment.outstanding)}</span>
                     </span>
                   )}
-                  {sectionPayment.outstanding === 0 && sectionPayment.charged > 0 && (
+                  {sectionPayment.outstanding === 0 && sectionPayment.charged > 0 && sectionPayment.paid - sectionPayment.charged <= 0.005 && (
                     <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">Settled</span>
+                  )}
+                  {/* Feature Batch 4: paid more than planned */}
+                  {sectionPayment.paid - sectionPayment.charged > 0.005 && (
+                    <span className="px-1.5 py-0.5 rounded bg-red-500/10 text-red-400 font-semibold" data-testid="section-over-plan"
+                      title={`Planned ${formatCurrency(sectionPayment.charged)}, paid ${formatCurrency(sectionPayment.paid)}`}>
+                      Over plan by {formatCurrency(sectionPayment.paid - sectionPayment.charged)}
+                    </span>
                   )}
                 </div>
               )}
