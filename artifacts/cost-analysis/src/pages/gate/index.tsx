@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from "react";
+import { FreeDaysChip } from "@/components/containers/free-days";
 import { TodayButton } from "@/components/today-button";
 import { Link } from "wouter";
 import {
@@ -66,6 +67,7 @@ type SelectedContainer = {
   doReleasedAt: string | null;
   tdoReleasedAt: string | null;
   pulloutReleasedAt: string | null;
+  freeDays?: unknown;
 };
 
 // Same rule as the server's Gate-In check (getFinalWorkflowMissingStages and
@@ -135,6 +137,7 @@ export default function GatePage() {
 
   const handleSelect = useCallback((c: any) => {
     setSelected({
+      freeDays: c.freeDays ?? null,
       id: c.id,
       containerNumber: c.containerNumber,
       blNumber: c.blNumber,
@@ -333,7 +336,10 @@ export default function GatePage() {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">{selected.customerName} · B/L {selected.blNumber}</p>
                 </div>
-                <StatusBadge status={selected.status} />
+                <div className="flex flex-col items-end gap-1">
+                  <StatusBadge status={selected.status} />
+                  <FreeDaysChip freeDays={selected.freeDays as any} />
+                </div>
               </div>
 
               {/* Timestamp grid — Gate-In / Gate-Out */}

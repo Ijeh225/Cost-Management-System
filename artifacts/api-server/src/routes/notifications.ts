@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { containerFreeDays } from "../lib/free-days.js";
 import { db, notificationsReadTable, containersTable, customsChargesTable, terminalChargesTable, deliveryChargesTable, shippingChargesTable, operationsChargesTable, containerTasksTable, sectionApprovalsTable, settingsTable, auditLogTable, workflowNotificationsTable, systemAlertsHistoryTable, branchesTable } from "@workspace/db";
 import { eq, lt, sql, max, isNotNull, desc, inArray, notInArray, and } from "drizzle-orm";
 import { requireAuth, requireBranchAdminOrAbove, AuthRequest, getBranchScope, userCanAccessBranch } from "../lib/auth.js";
@@ -533,6 +534,27 @@ async function computeAlerts(userId?: number, profile?: ResolvedAccessProfile, b
         message: `${check.label} ${timing}: ${container.containerNumber} (${container.customerName})${container.stageOwner ? ` - owner: ${container.stageOwner}` : ""}`,
         containerId: container.id,
         containerNumber: container.containerNumber,
+        generatedAt: now,
+      });
+    }
+  }
+
+  // Feature Batch 3 (owner approved 2026-12-31): free days running out (3 or fewer) or over.
+  for (const c of allContainers) {
+    if (c.status === "closed") continue;
+    const fd = containerFreeDays(c);
+    for (const [kind, clock, label] of [["shipping", fd.shipping, "Shipping line"], ["terminal", fd.terminal, "Terminal"]] as const) {
+      if (!clock || (clock.status !== "urgent" && clock.status !== "over")) continue;
+      const over = clock.status === "over";
+      alerts.push({
+        alertKey: `free_days_${over ? "over" : "low"}_${kind}_${c.id}`,
+        type: over ? "free_days_over" : "free_days_low",
+        severity: over ? "critical" : "warning",
+        message: over
+          ? `${label} free days over by ${clock.daysOver} day${clock.daysOver === 1 ? "" : "s"}: ${c.containerNumber} (${c.customerName}) — charges are running`
+          : `${label} free days: ${clock.daysLeft === 0 ? "today is the last free day" : `${clock.daysLeft} day${clock.daysLeft === 1 ? "" : "s"} left`} for ${c.containerNumber} (${c.customerName})`,
+        containerId: c.id,
+        containerNumber: c.containerNumber,
         generatedAt: now,
       });
     }

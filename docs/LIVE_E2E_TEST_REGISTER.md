@@ -3571,3 +3571,10 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Attention lines: 2 payments waiting (N80,000), 3 approved due/late (N105,001); filtered link, tick boxes, total, phone OK; 0 page errors.
 - Not tested live: a real bulk approval, Approvals bar (0 waiting), Branch Admin view.
 - Evidence: `docs/evidence/2026-12-30-feature-batch1-live-check.json`.
+
+## 2026-12-31 03:52 WAT - Feature Batch 2 (PR 65, live `e8bdad0`)
+- Result: PASS (read-only check as Owner; 0 saving calls; 0 page errors).
+- Time-per-desk strip matched hand counts on 3 containers; Analytics Stage Turnaround matched a hand count on 39 containers.
+- Phone 390 px: Gate/Delivery/Documentation no sideways scroll, 0 controls under 36 px; Gate log shows 15 cards.
+- Not built: red on-hold colour; Terminal buttons still 32 px (outside plan).
+- Evidence: `docs/evidence/2026-12-31-feature-batch2-live-check.json`.

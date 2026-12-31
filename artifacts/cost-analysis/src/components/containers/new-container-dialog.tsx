@@ -68,6 +68,8 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
     clientId: NO_CLIENT,
     eta: "",
     consignee: "",
+    shippingFreeDays: "",
+    terminalFreeDays: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -141,6 +143,8 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
           clientId: form.clientId !== NO_CLIENT ? Number(form.clientId) : null,
           ...(form.eta && { eta: form.eta }),
           ...(form.consignee.trim() && { consignee: form.consignee.trim() }),
+          ...(form.shippingFreeDays.trim() !== "" && { shippingFreeDays: Number(form.shippingFreeDays) }),
+          ...(form.terminalFreeDays.trim() !== "" && { terminalFreeDays: Number(form.terminalFreeDays) }),
           ...(isSuperAdmin && branchId != null && { branchId }),
         },
       });
@@ -169,6 +173,8 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
         clientId: NO_CLIENT,
         eta: "",
         consignee: "",
+        shippingFreeDays: "",
+        terminalFreeDays: "",
       });
       setErrors({});
     }
@@ -300,6 +306,23 @@ export function NewContainerDialog({ open, onOpenChange }: NewContainerDialogPro
                 value={form.consignee}
                 onChange={(e) => set("consignee")(e.target.value)}
               />
+            </div>
+
+            {/* Feature Batch 3: free days for this job (empty = no countdown) */}
+            <div className="col-span-2 grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="shippingFreeDays">Shipping line free days</Label>
+                <Input id="shippingFreeDays" type="number" inputMode="numeric" min={0} max={365} placeholder="e.g. 7"
+                  value={form.shippingFreeDays} onChange={(e) => set("shippingFreeDays")(e.target.value)} data-testid="input-shipping-free-days" />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="terminalFreeDays">Terminal free days</Label>
+                <Input id="terminalFreeDays" type="number" inputMode="numeric" min={0} max={365} placeholder="e.g. 3"
+                  value={form.terminalFreeDays} onChange={(e) => set("terminalFreeDays")(e.target.value)} data-testid="input-terminal-free-days" />
+              </div>
+              <p className="col-span-2 text-[11px] text-muted-foreground -mt-1">
+                Shipping line days count from vessel arrival until the empty is returned; terminal days from gate-in until gate-out. Leave empty if not known yet.
+              </p>
             </div>
 
             <div className="col-span-2 space-y-1.5">

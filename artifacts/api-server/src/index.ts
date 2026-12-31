@@ -1127,6 +1127,14 @@ async function runStartupMigrations() {
       await runMigration("native_accounting_foundation_v1", async () => {});
     }
     await runMigration("shipment_container_visits_v1", async () => {});
+    // Feature Batch 3 (owner approved 2026-12-31): free days per job; empty = no countdown.
+    await runMigration("container_free_days_v1", async () => {
+      await pool.query(`
+        ALTER TABLE containers
+          ADD COLUMN IF NOT EXISTS shipping_free_days INTEGER,
+          ADD COLUMN IF NOT EXISTS terminal_free_days INTEGER
+      `);
+    });
   } catch (err) {
     console.error("[migration] startup migration failed:", err);
     process.exit(1);

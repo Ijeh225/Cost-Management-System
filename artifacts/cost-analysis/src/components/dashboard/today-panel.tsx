@@ -2,9 +2,10 @@ import { Link } from "wouter";
 import {
   useGetIntelligenceAlerts, useListContainers, useGetApprovalQueue, useGetArLedger, useGetPipeline,
   getBranchQueryOptions, getGetIntelligenceAlertsQueryKey, getListContainersQueryKey,
-  useGetPaymentSchedules,
+  useGetPaymentSchedules, customFetch,
 } from "@workspace/api-client-react";
-import { AlertTriangle, ShieldCheck, ClipboardCheck, Wallet, Sparkles, ChevronRight, CheckCircle2, Banknote, CalendarClock } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { AlertTriangle, ShieldCheck, ClipboardCheck, Wallet, Sparkles, ChevronRight, CheckCircle2, Banknote, CalendarClock, Hourglass } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/components/layout/auth-provider";
@@ -74,6 +75,14 @@ export function TodayPanel({ attentionOnly = false }: { attentionOnly?: boolean 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pipeline = useGetPipeline({ query: { refetchInterval: 60_000, enabled: !attentionOnly } } as any);
 
+  // Feature Batch 3 (owner approved 2026-12-31): containers with 3 or fewer free days left, or over.
+  const freeWatch = useQuery({
+    queryKey: ["/api/containers/free-days-watch", activeBranchId],
+    queryFn: () => customFetch<{ items: Array<{ id: number; containerNumber: string }>; overCount: number }>("/api/containers/free-days-watch"),
+    enabled: isBranchMember || isAdminOrAbove,
+    refetchInterval: 300_000,
+  });
+
   const items: Item[] = [];
   const pendingCount = isBranchMember ? (pending.data?.total ?? 0) : 0;
   if (pendingCount > 0) items.push({
@@ -111,6 +120,17 @@ export function TodayPanel({ attentionOnly = false }: { attentionOnly?: boolean 
       title: `${duePay.length} approved payment${duePay.length === 1 ? "" : "s"} due today or late (${formatCurrency(total)} total)`,
       detail: "Approved, the pay date has come, but not paid yet.",
       href: "/payment-schedules?status=approved", action: "Open",
+    });
+  }
+  const watch = freeWatch.data?.items ?? [];
+  if (watch.length > 0) {
+    const over = freeWatch.data?.overCount ?? 0;
+    const names = watch.slice(0, 3).map(w => w.containerNumber).join(", ") + (watch.length > 3 ? ` and ${watch.length - 3} more` : "");
+    items.push({
+      key: "free-days", tone: over > 0 ? "danger" : "warning", icon: Hourglass,
+      title: `${watch.length} container${watch.length === 1 ? "" : "s"} running out of free days${over > 0 ? ` (${over} already over)` : ""}`,
+      detail: `${names}. Clear or return them before demurrage or storage charges grow.`,
+      href: watch.length === 1 ? `/containers/${watch[0].id}` : "/containers", action: "Open",
     });
   }
   // Everything past its due date (the same ageing the Accounts Receivable page shows).

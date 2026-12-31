@@ -36,6 +36,8 @@ interface ContainerBasicInfo {
   clearingCharges: number;
   eta?: string | null;
   consignee?: string | null;
+  shippingFreeDays?: number | null;
+  terminalFreeDays?: number | null;
 }
 
 interface EditContainerDetailsDialogProps {
@@ -51,7 +53,7 @@ export function EditContainerDetailsDialog({
   container,
   onSaved,
 }: EditContainerDetailsDialogProps) {
-  const { canSeeContainerPrices } = useAuth();
+  const { canSeeContainerPrices, isAdmin } = useAuth();
   const { toast } = useToast();
   const updateMutation = useUpdateContainer();
 
@@ -63,6 +65,8 @@ export function EditContainerDetailsDialog({
     clearingCharges: "",
     eta: "",
     consignee: "",
+    shippingFreeDays: "",
+    terminalFreeDays: "",
   });
 
   useEffect(() => {
@@ -78,6 +82,8 @@ export function EditContainerDetailsDialog({
         clearingCharges: container.clearingCharges > 0 ? String(container.clearingCharges) : "",
         eta: etaVal,
         consignee: container.consignee ?? "",
+        shippingFreeDays: container.shippingFreeDays != null ? String(container.shippingFreeDays) : "",
+        terminalFreeDays: container.terminalFreeDays != null ? String(container.terminalFreeDays) : "",
       });
     }
   }, [open, container]);
@@ -105,7 +111,10 @@ export function EditContainerDetailsDialog({
           ...(canSeeContainerPrices ? { clearingCharges: charges } : {}),
           eta: form.eta || null,
           consignee: form.consignee.trim() || null,
-        },
+          // Feature Batch 3: only send free days that may change (empty box, or Admin).
+          ...(isAdmin || container.shippingFreeDays == null ? { shippingFreeDays: form.shippingFreeDays.trim() === "" ? null : Number(form.shippingFreeDays) } : {}),
+          ...(isAdmin || container.terminalFreeDays == null ? { terminalFreeDays: form.terminalFreeDays.trim() === "" ? null : Number(form.terminalFreeDays) } : {}),
+        } as any,
       });
       toast({ title: "Container details updated" });
       onOpenChange(false);
@@ -198,6 +207,25 @@ export function EditContainerDetailsDialog({
                 placeholder="e.g. Dangote Industries Ltd"
               />
             </div>
+          </div>
+
+          {/* Feature Batch 3: free days; once set, only an Admin can change them */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-shipping-free-days">Shipping line free days</Label>
+              <Input id="edit-shipping-free-days" type="number" inputMode="numeric" min={0} max={365} placeholder="Not set"
+                value={form.shippingFreeDays} onChange={(e) => set("shippingFreeDays")(e.target.value)}
+                disabled={!isAdmin && container.shippingFreeDays != null} data-testid="edit-shipping-free-days" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-terminal-free-days">Terminal free days</Label>
+              <Input id="edit-terminal-free-days" type="number" inputMode="numeric" min={0} max={365} placeholder="Not set"
+                value={form.terminalFreeDays} onChange={(e) => set("terminalFreeDays")(e.target.value)}
+                disabled={!isAdmin && container.terminalFreeDays != null} data-testid="edit-terminal-free-days" />
+            </div>
+            {!isAdmin && (container.shippingFreeDays != null || container.terminalFreeDays != null) && (
+              <p className="col-span-2 text-[11px] text-muted-foreground">Free days already set can only be changed by an Admin.</p>
+            )}
           </div>
 
           <div className="space-y-1.5">

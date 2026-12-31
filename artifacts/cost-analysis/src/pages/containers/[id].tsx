@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { FreeDaysBox } from "@/components/containers/free-days";
 import { DeskTimeStrip } from "@/components/containers/desk-time-strip";
 import { useGoBack } from "@/lib/back-nav";
 import { ShipmentContainers } from "@/components/containers/shipment-containers";
@@ -2122,6 +2123,8 @@ export default function ContainerDetail() {
             clearingCharges: Number(container.clearingCharges) ?? 0,
             eta: container.eta ?? null,
             consignee: container.consignee ?? null,
+            shippingFreeDays: (container as any).shippingFreeDays ?? null,
+            terminalFreeDays: (container as any).terminalFreeDays ?? null,
           }}
           onSaved={() => {
             invalidateShipmentSummaries(queryClient);
@@ -2730,6 +2733,9 @@ export default function ContainerDetail() {
 
       {/* Feature Batch 2: time per desk */}
       <DeskTimeStrip container={container} />
+
+      {/* Feature Batch 3: free-days countdown */}
+      <FreeDaysBox container={container} />
 
       {/* Live Tracking Panel (Maersk) */}
       {trackingOpen && (

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { FreeDaysChip } from "@/components/containers/free-days";
 import { DutyUnpaidChip } from "@/components/workspace/duty-unpaid-chip";
 import { Link } from "wouter";
 import { useForm } from "react-hook-form";
@@ -389,7 +390,7 @@ function ContainerJobCard({
   onSubmit,
   isSubmitting,
 }: {
-  c: { id: number; containerNumber: string; blNumber?: string | null; customerName: string; daysInStage: number; lifespanDays?: number | null; lifespanClosed?: boolean; emptyReturnDate?: string | null; emptyReturnEir?: string | null };
+  c: { id: number; containerNumber: string; blNumber?: string | null; customerName: string; daysInStage: number; lifespanDays?: number | null; lifespanClosed?: boolean; freeDays?: any; emptyReturnDate?: string | null; emptyReturnEir?: string | null };
   isClose: boolean;
   stage: string;
   onSubmit: () => void;
@@ -412,6 +413,7 @@ function ContainerJobCard({
             <DaysChip days={c.daysInStage} />
             <DutyUnpaidChip c={c as { duty?: number | null; dutyNotPaid?: number | null }} />
             <CustodyChip days={c.lifespanDays} closed={c.lifespanClosed} />
+            <FreeDaysChip freeDays={c.freeDays} />
           </div>
           <p className="text-xs text-muted-foreground mt-0.5 lg:mt-0 truncate min-w-0" title={c.customerName}>{c.customerName}</p>
           {waitingForEmptyReturn && (

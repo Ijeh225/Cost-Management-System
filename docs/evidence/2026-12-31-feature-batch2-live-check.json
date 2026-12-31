@@ -1,0 +1,237 @@
+{
+  "title": "Feature Batch 2 (time per desk, fair desk chart, phone-friendly desks) - live check",
+  "date": "2026-12-31 03:52 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 65,
+  "code_commit": "6afe6a0",
+  "live_deploy": "e8bdad0",
+  "analytics_stage_turnaround": {
+    "before": [
+      {
+        "stage": "Documentation",
+        "avgDays": 0.3,
+        "sampleCount": 17
+      },
+      {
+        "stage": "Customs",
+        "avgDays": 0,
+        "sampleCount": 16
+      },
+      {
+        "stage": "Shipping",
+        "avgDays": 0,
+        "sampleCount": 16
+      },
+      {
+        "stage": "Terminal",
+        "avgDays": 0,
+        "sampleCount": 16
+      },
+      {
+        "stage": "Pull-Out",
+        "avgDays": 0,
+        "sampleCount": 17
+      },
+      {
+        "stage": "Delivery",
+        "avgDays": 0.2,
+        "sampleCount": 12
+      }
+    ],
+    "after": [
+      {
+        "stage": "Documentation",
+        "avgDays": 0.2,
+        "sampleCount": 17
+      },
+      {
+        "stage": "Transire",
+        "avgDays": 0.1,
+        "sampleCount": 16
+      },
+      {
+        "stage": "Shipping",
+        "avgDays": 0.1,
+        "sampleCount": 17
+      },
+      {
+        "stage": "Terminal",
+        "avgDays": 0.1,
+        "sampleCount": 18
+      },
+      {
+        "stage": "Pull-Out",
+        "avgDays": 0.1,
+        "sampleCount": 17
+      },
+      {
+        "stage": "Delivery",
+        "avgDays": 0.2,
+        "sampleCount": 13
+      }
+    ],
+    "hand_count_after": [
+      {
+        "stage": "Documentation",
+        "avg": 0.2,
+        "n": 17
+      },
+      {
+        "stage": "Transire",
+        "avg": 0.1,
+        "n": 16
+      },
+      {
+        "stage": "Shipping",
+        "avg": 0.1,
+        "n": 17
+      },
+      {
+        "stage": "Terminal",
+        "avg": 0.1,
+        "n": 18
+      },
+      {
+        "stage": "Pull-Out",
+        "avg": 0.1,
+        "n": 17
+      },
+      {
+        "stage": "Delivery",
+        "avg": 0.2,
+        "n": 13
+      }
+    ],
+    "matches_hand_count": true,
+    "containers": 39
+  },
+  "time_per_desk_strip": [
+    {
+      "container": "RTCU1225001",
+      "status": "closed",
+      "cells": [
+        "Documentation25 Dec \u00b7 0 days",
+        "Transire25 Dec \u00b7 0 days",
+        "Shipping25 Dec \u00b7 0 days",
+        "Terminal25 Dec \u00b7 0 days",
+        "Pull-Out25 Dec \u00b7 0 days",
+        "Release25 Dec \u00b7 0 days",
+        "Delivery25 Dec \u00b7 0 days",
+        "Empty return25 Dec \u00b7 0 days"
+      ],
+      "hand_days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "container": "E2ER260907",
+      "status": "examination",
+      "cells": [
+        "Documentation7 Sept \u00b7 0 days",
+        "Transire7 Sept \u00b7 0 days",
+        "Shipping7 Sept \u00b7 0 days",
+        "Terminal7 Sept \u00b7 0 days",
+        "Pull-Out7 Sept \u00b7 0 days",
+        "ReleaseWaiting 115 days",
+        "DeliveryWaiting 115 days",
+        "Empty return7 Sept \u00b7 0 days"
+      ],
+      "hand_days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        0
+      ]
+    },
+    {
+      "container": "RTCU1225010",
+      "status": "registered",
+      "cells": [
+        "DocumentationWaiting 6 days",
+        "TransireWaiting 6 days",
+        "ShippingWaiting 6 days",
+        "TerminalWaiting 6 days",
+        "Pull-OutWaiting 6 days",
+        "ReleaseWaiting 6 days",
+        "DeliveryWaiting 6 days",
+        "Empty returnWaiting 6 days"
+      ],
+      "hand_days": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "phone_390px": {
+    "/gate": {
+      "side": false,
+      "cards": 15,
+      "today": 1,
+      "qsH": null,
+      "small": 0,
+      "ex": []
+    },
+    "/workspace/delivery": {
+      "side": false,
+      "cards": 0,
+      "today": 0,
+      "qsH": 66,
+      "small": 0,
+      "ex": []
+    },
+    "/workspace/documentation": {
+      "side": false,
+      "cards": 0,
+      "today": 0,
+      "qsH": null,
+      "small": 0,
+      "ex": []
+    },
+    "/workspace/terminal": {
+      "side": false,
+      "cards": 0,
+      "today": 0,
+      "qsH": null,
+      "small": 9,
+      "ex": [
+        "Active:177x32",
+        "Submitted:177x32",
+        "View Job:99x32",
+        "Move to Gate-In:138x32",
+        "View Job:99x32"
+      ]
+    }
+  },
+  "saving_calls_sent": [],
+  "checks": [
+    "typecheck pass",
+    "build pass",
+    "server tests 526 passed, 3 skipped (7 new desk-days tests)"
+  ],
+  "notes": [
+    "Test data mostly has every desk released the same day, so most strip values are 0 days.",
+    "Terminal desk still has 32 px buttons (it was already usable and outside this plan).",
+    "The shared desk form only has an expected-date box, so no Today button there (Today buttons went on actual release dates instead).",
+    "The red 'on hold' colour in the plan was not built; the strip shows amber for past-expected only."
+  ],
+  "page_errors": 0,
+  "result": "PASS"
+}
