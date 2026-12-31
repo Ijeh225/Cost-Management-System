@@ -1,0 +1,87 @@
+{
+  "title": "Feature Batch 4 (planned vs paid by client/month, client jobs and profit) - live check",
+  "date": "2026-12-31 23:38 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": 67,
+  "code_commit": "49938da",
+  "live_deploy": "8f5875d",
+  "reconciliation": {
+    "container_totals": {
+      "budgeted": 9778608.5,
+      "disbursed": 9714026.5,
+      "variance": -64582
+    },
+    "by_client_sum": {
+      "n": 14,
+      "jobs": 39,
+      "budgeted": 9778608.5,
+      "disbursed": 9714026.5,
+      "rows": 39
+    },
+    "client_totals_equal_container_totals": true,
+    "by_month": {
+      "months": [
+        "2026-12:7713002.00",
+        "2026-10:322.50",
+        "2026-09:700.00",
+        "2026-08:2000002.00"
+      ],
+      "total": 9714026.5
+    },
+    "months_total_equals_paid_total": true,
+    "client_table_footer": "Totals (14 clients) 39 \u20a69,778,608.50 \u20a69,714,026.50 -\u20a664,582.00"
+  },
+  "client_page_RT1225_Steady_Importers_Ltd": {
+    "summary": {
+      "jobsOpen": 1,
+      "jobsClosed": 2,
+      "avgClearingDays": 0,
+      "clearedCount": 2,
+      "slowest": [
+        {
+          "id": 52,
+          "containerNumber": "RTCU1225010",
+          "status": "registered",
+          "days": 6
+        }
+      ],
+      "money": {
+        "revenue": 1350000,
+        "plannedCost": 2638000,
+        "grossProfit": -1288000,
+        "avgProfitPerJob": -429333.3333333333
+      }
+    },
+    "cross_check": "planned cost N2,638,000 equals the report's client-view planned figure; revenue N1,350,000 equals the existing Total Revenue card",
+    "statement_opens": "/reports/client-statement/print?clientId=14",
+    "statement_shows_client": true
+  },
+  "over_plan_flag": {
+    "container": "RTCU1225007",
+    "expected": [
+      "shipping:20001.00",
+      "delivery:1.00"
+    ],
+    "shown": [
+      "Over plan by \u20a620,001.00",
+      "Over plan by \u20a61.00"
+    ]
+  },
+  "phone_side_scroll": false,
+  "saving_calls_sent": [],
+  "checks": [
+    "typecheck pass",
+    "builds pass",
+    "server tests 550 passed, 3 skipped (10 new)"
+  ],
+  "notes": [
+    "Avg days to clear shows 0d for this client because test jobs were delivered the same day they were verified.",
+    "Month view is paid-only by design (planned cost belongs to a job, not a month)."
+  ],
+  "not_tested_live": [
+    "A user without container-price access seeing the client page without money (covered by a unit test)"
+  ],
+  "page_errors": 0,
+  "result": "PASS"
+}

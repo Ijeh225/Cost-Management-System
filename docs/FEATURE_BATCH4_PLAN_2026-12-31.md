@@ -1,4 +1,4 @@
-# Feature Batch 4: Planned vs Real Cost (C1) + Client Summary and Statement (C6) (PROPOSED, checked plan)
+# Feature Batch 4: Planned vs Real Cost (C1) + Client Summary and Statement (C6) (APPROVED and LIVE, PR 67)
 
 Owner said "Proceed to plan 4" (2026-12-31). Live pages and code checked read-only as Owner
 (0 saving calls, 0 page errors). Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md`.
@@ -51,3 +51,7 @@ No database change. Figures come from records the app already keeps.
 - Preview against live data, read-only: groups add up to the container view's totals; client cards
   checked by hand for RT1225 Steady Importers Ltd; statement opens with the right client and dates;
   phone view. Nothing saved on the live site.
+
+## Built (2026-12-31)
+- Owner accepted all 3 recommendations. Live in PR 67 (`8f5875d`).
+- Month view is paid-only (planned cost belongs to a job, not a month); plan vs paid stays in the Container and Client views.
