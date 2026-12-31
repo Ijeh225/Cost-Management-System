@@ -1,4 +1,4 @@
-# Feature Batch 2: Time per Desk + Phone-Friendly Desks (PROPOSED, checked plan)
+# Feature Batch 2: Time per Desk + Phone-Friendly Desks (APPROVED and LIVE, PR 65)
 
 Owner said "Plan Batch 2" (2026-12-31). Live pages and code checked read-only as Owner
 (0 page errors). Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md` (C4 + C5).
@@ -53,3 +53,7 @@ Owner said "Plan Batch 2" (2026-12-31). Live pages and code checked read-only as
   dates by hand; Analytics chart numbers checked by hand; desks at 390 px: no sideways
   scroll, no control smaller than 36 px on Gate/Delivery/Documentation. Nothing is saved on
   the live site (Gate-In/Gate-Out are not pressed).
+
+## Built (2026-12-31)
+- Owner chose: count from verification; fix the Analytics chart.
+- Live in PR 65 (`e8bdad0`). Differences from plan: no red 'on hold' colour; Today buttons went on actual release dates (Documentation PAAR release, Terminal release) and the Gate filter, because the shared desk form only has an expected date.
