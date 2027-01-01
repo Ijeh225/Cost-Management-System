@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2027-01-01 14:42 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2027-01-01 15:02 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `8f5875d` (PR 67, Feature Batch 4).
+- Running version: `4abf7e9` (PR 69, Feature Batch 5 monthly pack).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -60,9 +60,13 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 5 (monthly owner pack): checked plan (proposed). Next: Owner answers the 3 questions and says yes (or changes) to the Batch 5 plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 5: monthly owner pack LIVE (PR 68 + 69). Next: Owner looks at the pack and says when to plan Batch 6 (N3 field cash / imprest).
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2027-01-01 15:02 WAT - Feature Batch 5: monthly owner pack LIVE (PR 68 + 69)
+- Owner: "Yes proceed" (3 recommended answers: Super Admin only; money owed as of the day printed; one page). Code `9576b25` (PR 68, merged `4b567b4`) and stage-label fix `d38bf03` (PR 69, merged `4abf7e9`), Railway SUCCESS, healthz ok. Reports 'Monthly Owner Pack' card (Super Admin only, default last month) opens one printable A4 page: jobs entered/delivered/open at month end, money in/out/banks (Cash Flow), profit planned vs really paid (P&L), money owed (Invoice Aging, day printed), top 5 clients, 5 slowest open jobs, free-day overruns, sources footer. New read-only GET /reports/monthly-pack (Super Admin; `lib/monthly-pack.ts`, 6 tests). No database change. Live check Dec 2026 (Owner, read-only, 0 saving calls, 0 page errors): all money figures equal the source reports (in N16,089,151; out N10,370,502; banks N38,020,318.50; net N785,272.42 planned / N850,270.42 real; owed N4,135,250); jobs 17/10/25 match a hand count of the containers list; prints on 1 page. Found and fixed live: raw stage codes in Slowest jobs (PR 69). Not tested live: Admin refused (same check as Branch Comparison); free-day overruns with real free days (none set; unit-tested). Evidence `docs/evidence/2027-01-01-feature-batch5-live-check.json`, BATCH5_live_* files.
+- Next action: Owner looks at the pack and says when to plan Batch 6 (N3 field cash / imprest).
 
 ## 2027-01-01 14:42 WAT - Feature Batch 5 (monthly owner pack): checked plan (proposed)
 - Owner: "Plan Batch 5". Read-only check: printable P&L (planned or real-paid cost), Cash Flow, Invoice Aging, Delivery, VAT, Client Statement and Branch Comparison exist; no one-page month summary. Live December 2026 figures read: revenue N10,259,522.42; net N785,272.42 planned / N850,270.42 real paid; cash in N16,089,151, out N10,370,502, closing N38,020,318.50; money owed N4,135,250. Plan in `docs/FEATURE_BATCH5_PLAN_2027-01-01.md`: Reports 'Monthly pack' card, one printable page (jobs, money in/out, profit planned vs real, money owed, top 5 clients, slowest jobs, free-days overruns, sources footer) built from the existing reports plus one small read-only list; no database change. Owner questions: Super Admin only; money owed 'as of the day you print'; anything else. Nothing built.

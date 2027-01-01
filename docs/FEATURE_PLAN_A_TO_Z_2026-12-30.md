@@ -23,7 +23,7 @@ and is NOT in this plan.
 | 2 (LIVE PR 65) | C4 Same date style + time per stage, C5 Phone-friendly desks | Fixes the date base that Batches 3 and 4 need | Small-Medium | None (dates tidied) |
 | 3 (LIVE PR 66) | N1 Free-days countdown (demurrage and storage) | Saves real money; needs Batch 2 dates | Medium | Few new container columns + defaults per shipping line |
 | 4 (LIVE PR 67) | C1 Planned vs real cost + C6 Client summary and statement | Uses the money figures we already have | Medium | None |
-| 5 | N6 Monthly owner pack (PDF) | Uses Batches 1-4 figures | Small | None |
+| 5 (LIVE PR 68) | N6 Monthly owner pack (PDF) | Uses Batches 1-4 figures | Small | None |
 | 6 | N3 Field cash (imprest) with receipt photos | New money flow; needs owner rules | Medium | New float and float-payment tables |
 | 7 | N2 Quotations | New flow that feeds new jobs | Medium | New quote tables |
 | 8 | N5 Trucks and haulage | Builds on deliveries and payments | Medium-Big | New truck, driver, trip tables |

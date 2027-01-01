@@ -1,4 +1,4 @@
-# Feature Batch 5: Monthly Owner Pack (PROPOSED, checked plan)
+# Feature Batch 5: Monthly Owner Pack (APPROVED and LIVE, PR 68 + 69)
 
 Owner said "Plan Batch 5" (2027-01-01). Reports and live figures checked read-only as Owner.
 Part of `docs/FEATURE_PLAN_A_TO_Z_2026-12-30.md` (N6).
@@ -50,3 +50,6 @@ free days. So every number matches the report it comes from. No database change.
 - Preview and live check, read-only: every pack figure for December 2026 equals the Profit & Loss,
   Cash Flow and Invoice Aging reports for the same month; prints on one page; Admin (non-super)
   refused if option 1 is chosen.
+
+## Built (2027-01-01)
+- Owner accepted the 3 recommended answers. Live in PR 68 (`4b567b4`) and PR 69 (`4abf7e9`, plain stage names).

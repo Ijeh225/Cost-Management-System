@@ -3591,3 +3591,10 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Client view sums to container view (39 jobs, planned N9,778,608.50, paid N9,714,026.50); months sum to paid total; RT1225 Steady Importers planned N2,638,000 matches; over-plan flags match report; statement opens for the right client.
 - Not tested live: client page for a user without price access (unit-tested).
 - Evidence: `docs/evidence/2026-12-31-feature-batch4-live-check.json`.
+
+## 2027-01-01 15:02 WAT - Feature Batch 5 monthly owner pack (PR 68 + 69, live `4abf7e9`)
+- Result: PASS (read-only check as Owner; 0 saving calls; 0 page errors).
+- December 2026 pack: all money figures equal P&L, Cash Flow and Invoice Aging; jobs 17 entered / 10 delivered / 25 open match a hand count; 1 A4 page.
+- Found and fixed: raw stage codes in Slowest jobs (PR 69).
+- Not tested live: Admin refused; free-day overruns with real free days (unit-tested).
+- Evidence: `docs/evidence/2027-01-01-feature-batch5-live-check.json`.

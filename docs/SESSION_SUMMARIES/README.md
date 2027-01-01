@@ -1,6 +1,7 @@
 # Session Summaries
 
-- Latest 2027-01-01 14:42 WAT: [Feature Batch 5 (monthly owner pack): checked plan (proposed)](2026-12-21-railway-restore.md)
+- Latest 2027-01-01 15:02 WAT: [Feature Batch 5: monthly owner pack LIVE (PR 68 + 69)](2026-12-21-railway-restore.md)
+- 2027-01-01 14:42 WAT: [Feature Batch 5 (monthly owner pack): checked plan (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-31 23:38 WAT: [Feature Batch 4: LIVE (PR 67)](2026-12-21-railway-restore.md)
 - 2026-12-31 21:25 WAT: [Feature Batch 4: checked plan (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-31 17:14 WAT: [Feature Batch 3: LIVE (PR 66)](2026-12-21-railway-restore.md)

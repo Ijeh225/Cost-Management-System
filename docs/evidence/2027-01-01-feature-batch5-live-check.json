@@ -1,0 +1,65 @@
+{
+  "title": "Feature Batch 5 (monthly owner pack) - live check",
+  "date": "2027-01-01 15:02 WAT",
+  "tester": "Claude (as Owner, read-only)",
+  "site": "https://donclimaxmanagementapp.com",
+  "pr": [
+    68,
+    69
+  ],
+  "code_commit": [
+    "9576b25",
+    "d38bf03"
+  ],
+  "live_deploy": "4abf7e9",
+  "month_checked": "2026-12",
+  "pack_vs_source_reports": {
+    "source": {
+      "rev": 10259522.42,
+      "planNet": 785272.42,
+      "realNet": 850270.42,
+      "planCos": 7778000,
+      "realCos": 7713002,
+      "in": 16089151,
+      "out": 10370502,
+      "close": 38020318.5,
+      "owed": 4135250
+    },
+    "pack_in": "\u20a616,089,151.00",
+    "pack_out": "\u20a610,370,502.00",
+    "pack_closing": "\u20a638,020,318.50",
+    "pack_profit": " PLANNED COST REALLY PAID Revenue (invoiced, before VAT) \u20a610,259,522.42 \u20a610,259,522.42 Job costs \u20a67,778,000.00 \u20a67,713,002.00 Gross profit \u20a62,481,522.42 \u20a62,546,520.42 Office costs (overheads) \u20a61,107,500.00 \u20a61,107,500.00 Net profit \u20a6785,272.42 \u20a6850,270.42",
+    "pack_owed": "Not yet due \u20a6548,500.00 1 \u2013 30 days late \u20a63,585,750.00 31 \u2013 60 days late \u20a60.00 61 \u2013 90 days late \u20a60.00 Over 90 days late \u20a61,000.00 Total owed \u20a64,135,250.00",
+    "all_money_figures_match": true
+  },
+  "jobs": {
+    "pack": [
+      "17",
+      "10",
+      "25"
+    ],
+    "hand_count_from_containers_list": {
+      "entered": 17,
+      "delivered": 10,
+      "open_at_month_end": 25
+    },
+    "match": true
+  },
+  "top_clients": "CLIENT INVOICES REVENUE RT1225 Bank Payer Foods Ltd 2 \u20a63,590,000.00 RT1225 Steady Importers Ltd 1 \u20a63,300,000.00 RT1225 Bad Payer Traders 2 \u20a61,689,522.42 RT1225 Over Payer Pharma Ltd 1 \u20a61,400,000.00 FULLTEST-20261221 Client 2 \u20a6280,000.00",
+  "slowest": "CONTAINER STAGE DAYS CMAU5553210 \u00b7 Nestl\u00e9 Nigeria Plc Registered 125 MSCU1234567 \u00b7 Nestl\u00e9 Nigeria Plc Registered 125 MAEU3214567 \u00b7 Nestl\u00e9 Nigeria Plc Registered 125 HLCU8765432 \u00b7 Nestl\u00e9 Nigeria Plc Transire Processing 125 TSTU1234567 \u00b7 Nestl\u00e9 Nigeria Plc Transire Processing 122",
+  "free_days": "No free days set on any job yet.",
+  "pdf_pages": 1,
+  "saving_calls_sent": [],
+  "checks": [
+    "typecheck pass",
+    "builds pass",
+    "server tests 556 passed, 3 skipped (6 new)"
+  ],
+  "follow_up": "PR 69: stage codes like 'transire_processing' now show as plain labels ('Transire Processing').",
+  "not_tested_live": [
+    "An Admin (not Super Admin) being refused the pack; the route uses the same Super Admin check as Branch Comparison",
+    "Free-day overruns with real free days (none are set yet; unit-tested)"
+  ],
+  "page_errors": 0,
+  "result": "PASS"
+}
