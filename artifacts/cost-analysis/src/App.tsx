@@ -62,6 +62,7 @@ import DeliveryReportPrint from "@/pages/reports/delivery-report/print";
 import DisbursementReconciliationPage from "@/pages/reports/disbursement-reconciliation/index";
 import BranchComparisonPage from "@/pages/reports/branch-comparison/index";
 import BranchComparisonPrint from "@/pages/reports/branch-comparison/print";
+import MonthlyPackPrint from "@/pages/reports/monthly-pack/print";
 import CreditNotePrintPage from "@/pages/credit-notes/print/[id]";
 import BranchesPage from "@/pages/branches/index";
 import BranchSettingsPage from "@/pages/branch-settings/index";
@@ -318,6 +319,7 @@ function Router() {
       <Route path="/reports/pl/print"><FinanceGuard><ProfitLossPrint /></FinanceGuard></Route>
       <Route path="/reports/delivery-report/print"><FinanceGuard><DeliveryReportPrint /></FinanceGuard></Route>
       <Route path="/reports/branch-comparison/print"><SuperAdminGuard><BranchComparisonPrint /></SuperAdminGuard></Route>
+      <Route path="/reports/monthly-pack/print"><SuperAdminGuard><MonthlyPackPrint /></SuperAdminGuard></Route>
       <Route>
         <AppLayout>
           <PageErrorBoundary>

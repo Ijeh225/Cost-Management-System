@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { lagosMonth, monthlyPackJobs } from "../lib/monthly-pack.js";
 import { groupByClient } from "../lib/plan-vs-paid.js";
 import { invoiceCashCondition } from "../lib/invoice-cash.js";
 import { loadInvoiceAdjustments } from "../lib/invoice-adjustments.js";
@@ -2406,6 +2407,21 @@ reportsRouter.get("/reports/fx-history", requireAuth, requireBranchMemberOrAbove
 
 // ─── GET /reports/branch-comparison (super-admin only) ──────────────────────
 // Cross-branch aggregate KPIs for the executive overview.
+// Feature Batch 5 (owner approved 2027-01-01): monthly owner pack (jobs part). Owner (Super Admin) only.
+// The money figures on the pack come from the existing P&L, Cash Flow and Invoice Aging reports.
+reportsRouter.get("/reports/monthly-pack", requireAuth, requireSuperAdmin, async (req: AuthRequest, res) => {
+  try {
+    const month = String(req.query.month ?? "");
+    if (!lagosMonth(month)) return res.status(400).json({ error: "Pick a month like 2026-12." });
+    const scope = getBranchScope(req);
+    const rows = await db.select().from(containersTable).where(scope !== null ? eq(containersTable.branchId, scope) : undefined);
+    return res.json(monthlyPackJobs(rows as any, month));
+  } catch (err) {
+    console.error("[reports/monthly-pack]", err);
+    return res.status(500).json({ error: "Could not build the monthly pack." });
+  }
+});
+
 reportsRouter.get("/reports/branch-comparison", requireAuth, requireSuperAdmin, async (req: AuthRequest, res) => {
   try {
     const { from, to } = req.query as Record<string, string>;

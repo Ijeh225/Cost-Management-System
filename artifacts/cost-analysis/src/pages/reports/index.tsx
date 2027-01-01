@@ -951,6 +951,12 @@ function PrintableReportsSection() {
   const [plClientId, setPlClientId] = useState("all");
   const [plCostBasis, setPlCostBasis] = useState<"budgeted" | "actual_paid">("actual_paid"); // Retest batch 9 (RT-53): real money by default
   const [, setLocation] = useLocation();
+  // Feature Batch 5: monthly owner pack (Owner / Super Admin only). Default = last month (Lagos).
+  const { isSuperAdmin: packAllowed } = useBranchScope();
+  const [packMonth, setPackMonth] = useState(() => {
+    const d = new Date(Date.now() + 3_600_000); const y = d.getUTCFullYear(), m = d.getUTCMonth();
+    return m === 0 ? `${y - 1}-12` : `${y}-${String(m).padStart(2, "0")}`;
+  });
 
   const openReport = (path: string, params: Record<string, string>) => {
     const qs = new URLSearchParams();
@@ -968,6 +974,27 @@ function PrintableReportsSection() {
         <p className="text-xs text-muted-foreground">Generate formatted documents that open in a new tab, ready to print or save as PDF.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        {/* Feature Batch 5: Monthly owner pack */}
+        {packAllowed && (
+          <Card className="border-primary/40 bg-primary/5" data-testid="monthly-pack-card">
+            <CardHeader className="pb-3 border-b border-border/40">
+              <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <Printer className="w-4 h-4 text-primary" /> Monthly Owner Pack
+              </CardTitle>
+              <p className="text-xs text-muted-foreground mt-0.5">One page for the month: jobs, money in and out, profit (planned and really paid), money owed, top clients, slowest jobs, free days.</p>
+            </CardHeader>
+            <CardContent className="p-4 space-y-3">
+              <div className="space-y-1">
+                <Label className="text-xs">Month</Label>
+                <Input type="month" value={packMonth} onChange={e => setPackMonth(e.target.value)} className="h-8 text-xs" data-testid="monthly-pack-month" />
+              </div>
+              <Button size="sm" className="w-full gap-2 text-xs h-8" disabled={!packMonth}
+                onClick={() => openReport("/reports/monthly-pack/print", { month: packMonth })} data-testid="monthly-pack-open">
+                <ExternalLink className="w-3.5 h-3.5" /> Open pack
+              </Button>
+            </CardContent>
+          </Card>
+        )}
         {/* Client Statement */}
         <Card className="border-border/50 bg-card/40">
           <CardHeader className="pb-3 border-b border-border/40">
