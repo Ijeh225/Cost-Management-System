@@ -4,6 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { customFetch } from "@workspace/api-client-react";
 import { CompanyBrand, CompanyName } from "@/components/company/CompanyBrand";
+import { getStatusLabel } from "@/lib/format";
 
 const fmt = (n: number | null | undefined) =>
   "\u20a6" + Number(n ?? 0).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -18,8 +19,6 @@ type Jobs = { month: string; from: string; to: string; asOf: string; jobs: { ent
   slowest: Array<{ id: number; containerNumber: string; status: string; customerName: string | null; days: number }>;
   freeDayOverruns: Array<{ id: number; containerNumber: string; kind: string; lastFreeDay: string; daysOverInMonth: number }>; freeDaysSetCount: number };
 
-const STATUS: Record<string, string> = { registered: "Registered", documentation: "Documentation", transire: "Transire", shipping: "Shipping",
-  terminal: "Terminal", examination: "Examination", pull_out: "Pull-out", delivery: "Delivery", delivered: "Delivered", closed: "Closed" };
 
 export default function MonthlyPackPrint() {
   const p = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
@@ -143,7 +142,7 @@ export default function MonthlyPackPrint() {
             <h3>Slowest open jobs at month end</h3>
             {jobs.slowest.length ? (
               <table data-testid="pack-slowest"><thead><tr><th>Container</th><th>Stage</th><th className="r">Days</th></tr></thead>
-                <tbody>{jobs.slowest.map(s => <tr key={s.id}><td><b>{s.containerNumber}</b>{s.customerName ? <span style={{ color: "#94a3b8" }}> · {s.customerName}</span> : null}</td><td>{STATUS[s.status] ?? s.status}</td><td className={`r ${s.days > 30 ? "neg" : ""}`}>{s.days}</td></tr>)}</tbody></table>
+                <tbody>{jobs.slowest.map(s => <tr key={s.id}><td><b>{s.containerNumber}</b>{s.customerName ? <span style={{ color: "#94a3b8" }}> · {s.customerName}</span> : null}</td><td>{getStatusLabel(s.status)}</td><td className={`r ${s.days > 30 ? "neg" : ""}`}>{s.days}</td></tr>)}</tbody></table>
             ) : <div className="empty">No open jobs at month end.</div>}
 
             <h3>Free days: containers over their free days</h3>
