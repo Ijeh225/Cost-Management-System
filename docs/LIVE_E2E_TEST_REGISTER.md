@@ -3585,3 +3585,9 @@ Dashboard Completed and Delivery Tracking against the same date and job.
 - Countdown, labels and dashboard line seen only in preview with made-up numbers inside the test browser.
 - Not tested live: a real countdown, non-Admin refusal, free-days notifications.
 - Evidence: `docs/evidence/2026-12-31-feature-batch3-live-check.json`.
+
+## 2026-12-31 23:38 WAT - Feature Batch 4 planned vs paid + client summary (PR 67, live `8f5875d`)
+- Result: PASS (read-only check as Owner; 0 saving calls; 0 page errors).
+- Client view sums to container view (39 jobs, planned N9,778,608.50, paid N9,714,026.50); months sum to paid total; RT1225 Steady Importers planned N2,638,000 matches; over-plan flags match report; statement opens for the right client.
+- Not tested live: client page for a user without price access (unit-tested).
+- Evidence: `docs/evidence/2026-12-31-feature-batch4-live-check.json`.

@@ -1,6 +1,8 @@
 # Session Summaries
 
-- Latest 2026-12-31 21:25 WAT: [Feature Batch 4: checked plan (proposed)](2026-12-21-railway-restore.md)
+- Latest 2027-01-01 14:42 WAT: [Feature Batch 5 (monthly owner pack): checked plan (proposed)](2026-12-21-railway-restore.md)
+- 2026-12-31 23:38 WAT: [Feature Batch 4: LIVE (PR 67)](2026-12-21-railway-restore.md)
+- 2026-12-31 21:25 WAT: [Feature Batch 4: checked plan (proposed)](2026-12-21-railway-restore.md)
 - 2026-12-31 17:14 WAT: [Feature Batch 3: LIVE (PR 66)](2026-12-21-railway-restore.md)
 - 2026-12-31 16:55 WAT: [Feature Batch 3: owner idea - free days typed per job](2026-12-21-railway-restore.md)
 - 2026-12-31 10:10 WAT: [Feature Batch 3 (free-days countdown): checked plan (proposed)](2026-12-21-railway-restore.md)

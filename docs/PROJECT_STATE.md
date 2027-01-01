@@ -1,6 +1,6 @@
 # Project State
 
-## START HERE - Plain-language status (kept up to date; last updated 2026-12-31 21:25 WAT)
+## START HERE - Plain-language status (kept up to date; last updated 2027-01-01 14:42 WAT)
 
 Read this box first. The dated entries below it are the detailed diary, newest
 first. Every section further down that is marked "Historical" is old history.
@@ -15,7 +15,7 @@ Statement of Affairs, VAT, credit notes and bad debts, with PDF downloads.
 **Where it lives.**
 - Live site: https://donclimaxmanagementapp.com (Railway project "Cost-Management-System").
 - Code: GitHub `Ijeh225/Cost-Management-System`. Railway deploys from `master`.
-- Running version: `8e52f61` (PR 66, Feature Batch 3).
+- Running version: `8f5875d` (PR 67, Feature Batch 4).
 
 **Who uses it now.** Nobody outside the company yet: the app is NOT launched.
 All records in it are **test data**. The accounting book is labelled
@@ -60,9 +60,17 @@ report and launch checklist docs linked in the newest dated entry.
 code or working module, check the app before adding anything, explain simply,
 and update these records after every piece of work.
 
-**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 4: checked plan (proposed). Next: Owner answers the 3 questions and says yes (or changes) to the Batch 4 plan.
+**Next step.** Real-life retest FINISHED 2026-12-25 (180 steps; report `docs/REAL_LIFE_RETEST_REPORT_2026-12-25.md`). Fixes run batch by batch from `docs/FIX_PLAN_FROM_RETEST_2026-12-25.md` (owner standing yes 2026-12-25). Latest: Feature Batch 5 (monthly owner pack): checked plan (proposed). Next: Owner answers the 3 questions and says yes (or changes) to the Batch 5 plan.
 
 **Retest owed: none from Stage 3 (steps 68-73 retested 2026-12-23).
+
+## 2027-01-01 14:42 WAT - Feature Batch 5 (monthly owner pack): checked plan (proposed)
+- Owner: "Plan Batch 5". Read-only check: printable P&L (planned or real-paid cost), Cash Flow, Invoice Aging, Delivery, VAT, Client Statement and Branch Comparison exist; no one-page month summary. Live December 2026 figures read: revenue N10,259,522.42; net N785,272.42 planned / N850,270.42 real paid; cash in N16,089,151, out N10,370,502, closing N38,020,318.50; money owed N4,135,250. Plan in `docs/FEATURE_BATCH5_PLAN_2027-01-01.md`: Reports 'Monthly pack' card, one printable page (jobs, money in/out, profit planned vs real, money owed, top 5 clients, slowest jobs, free-days overruns, sources footer) built from the existing reports plus one small read-only list; no database change. Owner questions: Super Admin only; money owed 'as of the day you print'; anything else. Nothing built.
+- Next action: Owner answers the 3 questions and says yes (or changes) to the Batch 5 plan.
+
+## 2026-12-31 23:38 WAT - Feature Batch 4: LIVE (PR 67)
+- Owner: "Yes, build Batch 4 with your recommendations". Code `49938da`, PR 67, merged `8f5875d`, Railway SUCCESS, healthz ok. Disbursement Reconciliation 'Show by Container/Client/Month' (+CSV): client view groups planned/paid/difference by linked client (else typed name), most over plan first (`lib/plan-vs-paid.ts`); month view = money paid each month by payment date (Lagos), paid-only by design. Container sections paid more than planned show 'Over plan by NX'. Client page: Statement button (dates) opening the existing Client Statement; 'Jobs and profit' (open/closed, avg days to clear, planned cost, profit, avg profit per job; money only with container-price access, `lib/client-summary.ts`); 3 slowest open jobs. No database change. Checks: typecheck, builds, 550 server tests (10 new). Live (Owner, read-only, 0 saving calls, 0 page errors): client view 14 clients/39 jobs sums to container totals (planned N9,778,608.50, paid N9,714,026.50); 4 months sum to paid total; RT1225 Steady Importers planned N2,638,000 matches report, revenue N1,350,000; over-plan flags on RTCU1225007 (shipping N20,001, delivery N1) match the report; statement opens for the right client; phone OK. Not tested live: client page for a user without price access (unit-tested). Evidence `docs/evidence/2026-12-31-feature-batch4-live-check.json`, BATCH4_live_* pictures.
+- Next action: Owner looks at it and says when to plan Batch 5 (N6 monthly owner pack).
 
 ## 2026-12-31 21:25 WAT - Feature Batch 4: checked plan (proposed)
 - Owner: "Proceed to plan 4". Read-only check (Owner, 0 saving calls, 0 page errors) found much already built: Disbursement Reconciliation report (planned vs paid per section/container, CSV; live all-time Shipping +N20,309.50 over, Terminal N84,892.50 under), container section Paid/Due/Settled, client page totals/wallet/AR, and a printable Client Statement (each payment under its invoice) not linked from the client page. Missing: by-client and by-month views, over-plan flag on container sections, client profit/clearing time/slowest jobs, statement button. Plan in `docs/FEATURE_BATCH4_PLAN_2026-12-31.md`: A) 'Show by Container/Client/Month' on the reconciliation + 'Over plan by NX' on container sections; B) client page Statement button, Jobs-and-profit row (price rule respected), slowest 3 jobs. No database change. Owner questions: keep statement layout; month by payment date; leave Company Profile blank for now. Before pictures BATCH4_before_*. Nothing built.
